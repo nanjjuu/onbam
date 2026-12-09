@@ -1828,6 +1828,11 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .pad{display:flex;align-items:center;justify-content:flex-end;gap:22px} .pad .keys{order:1;margin-right:auto;text-align:left} .pad .dpad{order:2} .pad .ab{order:3}
 .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:3px} .dpad button{font-size:16px}
 .ab button{width:64px;height:64px;font-size:20px} .ab [data-pad=a]{margin-top:0}
+/* 아래 세 칸은 없애고, 할당량만 메신저 단추 옆에 작게 */
+.rail:empty{display:none!important}
+.qchip{position:absolute;right:calc(100% + 8px);bottom:0;display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:baseline;white-space:nowrap;pointer-events:none;border:1px solid #111;background:#F4F3EF;color:#111;padding:4px 8px 5px;line-height:1.25;text-align:left;font-family:var(--m6)}
+.qchip i{font-style:normal;font-size:9.5px;letter-spacing:.02em;color:#555} .qchip u{text-decoration:none;font-size:9.5px;text-align:right;color:#555} .qchip span{grid-column:1/-1;font-size:11px;font-weight:700}
+@media (max-width:700px){ .qchip i{display:none} .qchip{grid-template-columns:auto;padding:3px 6px} .qchip u{display:none} }
 /* 위쪽 띠 오른쪽 끝: 오늘의 업무 느낌표 단추 + 팝업 */
 .tkw{position:relative;margin-left:auto;flex:none}
 .tkb{position:relative;width:44px;height:44px;border:1.500px solid #111;background:#F4F3EF;display:grid;place-items:center} .tkb b{font-family:'Anton',sans-serif;font-weight:400;font-size:24px;line-height:1}
@@ -3222,7 +3227,7 @@ function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('
 const tkList = tk => tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('');
 function tkBtn(){ const tk = tasks(), left = tk.filter(x=>!x[5]).length;
   return `<div class="tkw"><button class="tkb${left?' has':''}${S.tkOpen?' on':''}" data-act="tkpop" aria-expanded="${!!S.tkOpen}" aria-label="오늘의 업무, 남은 것 ${left}건"><b>!</b>${left?`<u>${left}</u>`:''}</button>${S.tkOpen ? `<div class="tkp" role="dialog" aria-label="오늘의 업무"><div class="h"><span>;TODAY 오늘의 업무</span><em>남은 것 ${left}건</em><button data-act="tkpop" aria-label="닫기">×</button></div><div class="b">${tkList(tk)}${left ? '' : '<p>오늘 업무를 다 끝냈어요.</p>'}</div></div>` : ''}</div>`; }
-const railHTML = () => { if(!isWide()) return ''; const tk = tasks(), left = tk.filter(x=>!x[5]).length;
+const railHTML = () => { return ''; const tk = tasks(), left = tk.filter(x=>!x[5]).length;
   return `<section class="sbox"${cur==='office'?'':' hidden'}><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
     <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
     <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div><button class="btn sm" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>`; };
@@ -3257,7 +3262,7 @@ function onlineHTML(){
 }
 function msgrHTML(){
   const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un);
-  const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}</button>`;
+  const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}${M.open?'':`<span class="qchip" aria-label="4분기 할당량"><i>;QUOTA 4분기 할당량</i><u>${Math.floor(S.quota/200)}%</u><span>${S.quota.toLocaleString()} / 20,000 Zz</span></span>`}</button>`;
   const side = wide ? sayHTML() + onlineHTML() + gchatHTML() : '';
   if(!M.open) return side + launcher;
   if(wide && M.room==='all'){ M.room = null; }
