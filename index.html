@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0E0C0D">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Serif+KR:wght@500;700;900&family=Silkscreen&family=Anton&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Serif+KR:wght@500;700;900&family=Silkscreen&family=Anton&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@200;300;400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 침대 회사가 차린 시설의 사내망. 무덤덤한 안내문과 서류
    IDEA: 엘리베이터 버튼판과 사옥 단면도, 아래층은 흑백 도트 지도
@@ -1387,6 +1387,119 @@ body.lobbying .lrail{display:none} body.lobbying .mainc{grid-column:1/-1}
   .card6 .c-btn{padding:16px 14px 0} .g6{width:104px} .card6 .barc{margin-left:14px} .card6 .fine{padding:12px 14px 16px} .card6 .c-h{padding:0 14px}
   .sg h1{font-size:48px} .sg-r{position:static}
 }
+/* ───────── 간단한 서류 ─────────
+   어두운 바닥 위 흰 종이 한 장. 얇은 글자, 점선 밑줄 제목(한글 / English), 가는 선과 넉넉한 여백. 검은 면은 꼭 필요한 단추에만 */
+:root,:root[data-skin="light"]{
+  --f:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; --fs:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif; --fm:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif;
+  --k0:#F7F7F5; --k1:#1A1A1A; --k2:#D2D2CE; --k3:#EDEDEA; --k6:#E6E6E2;
+  --ink:#1A1A1A; --ink-2:#444; --ink-3:#777; --line:#1A1A1A; --hair:rgba(0,0,0,.12); --hair-2:rgba(0,0,0,.3);
+  --paper:#F7F7F5; --paper-2:#E6E6E2; --bodybg:#2E2E2E; --card:#F7F7F5; --rule:#D2D2CE; --rib:#B3261E; --red:#B3261E;
+}
+body{background:#2E2E2E;font-family:var(--f);font-weight:400;font-size:14.500px;line-height:1.75;color:#1A1A1A}
+b,strong{font-weight:600}
+.hub{max-width:1240px;margin:28px auto 72px;min-height:calc(100vh - 100px);background:linear-gradient(160deg,#FBFBFA,#EFEFEC);box-shadow:0 18px 50px rgba(0,0,0,.45);padding-bottom:0;grid-template-columns:210px minmax(0,1fr);grid-template-rows:84px minmax(0,1fr)}
+.elev{position:static;background:none;border:0}
+.nv{height:84px;padding:0 56px;gap:26px}
+.nv-brand{font-family:var(--f);font-weight:600;font-size:19px;letter-spacing:.34em}
+.nv-tag{font-family:var(--f);font-size:12px;color:#888;border-left:1px solid #1A1A1A;padding-left:14px;line-height:1.5}
+.nv-links{font-size:14px;font-weight:400;gap:22px} .nv-links button{color:#777;border-bottom:1px solid transparent;font-weight:400} .nv-links button.on{color:#1A1A1A;font-weight:600;border-bottom-color:#1A1A1A}
+.nv-me .who{font-family:var(--f);font-size:12.500px;color:#555} .nv-me .who b{font-size:14px;color:#1A1A1A}
+.nv-me .pho{border:1px solid #1A1A1A;border-radius:50%;background:#DDD}
+.nv-me .out{border:1px solid #1A1A1A;border-radius:20px;padding:4px 14px;font-weight:400;font-size:13px}
+/* 제목과 점선 */
+.lbl{font-family:var(--f);font-size:13px;letter-spacing:0;color:#777;font-weight:400}
+.lbl.k,.xs-h,.fi-h{font-family:var(--f);font-size:14.500px;font-weight:500;letter-spacing:0;color:#1A1A1A}
+.xs-h,.lhead,.sbox>.lbl.k{border:0;border-bottom:2px dotted #9A9A96;padding-bottom:8px;margin-bottom:14px}
+.xs-h::before{display:none}
+.xs-h span,.lhead .lbl:not(.k),.sbox .lbl span{font-family:var(--f);font-size:12.500px;color:#888;font-weight:400}
+.ttl{align-items:center;gap:18px;padding:6px 0 4px}
+.ttl .code{font-family:var(--f);font-weight:200;font-size:76px;line-height:1;letter-spacing:-.02em}
+.ttl .tt small{font-family:var(--f);font-size:12.500px;letter-spacing:.12em;color:#888;margin-bottom:2px}
+.ttl h1{font-family:var(--f);font-weight:500;font-size:26px}
+/* 층 목록 */
+.lrail{top:0;height:auto;position:static;border-right:0;padding:8px 0 0 56px;overflow:visible}
+.fi-h{padding:0 0 8px;border-bottom:2px dotted #9A9A96;margin-bottom:6px}
+.fi{border:0;padding:8px 0;gap:10px;color:#666}
+.fi:hover{background:none;color:#1A1A1A} .fi.on{background:none;color:#1A1A1A}
+.fi .n{display:none} .fi .c{font-family:var(--f);font-weight:300;font-size:15px;width:30px} .fi b{font-weight:400;font-size:14.500px}
+.fi.on b{font-weight:600} .fi.on .c{font-weight:600} .fi.on::after{content:"";width:6px;height:6px;border-radius:50%;background:#1A1A1A;align-self:center;margin-left:6px}
+.fi em{font-size:11.500px;font-weight:500;border-radius:10px;padding:0 7px;margin-left:auto}
+.fi-end,.fi-f{display:none}
+.mainc{padding:8px 56px 56px 44px;gap:22px}
+body.lobbying .mainc{padding-left:56px}
+/* 본문 */
+.xwin{border-top:0}
+.xside{border-left:1px solid #D2D2CE}
+.xmain{padding:10px 36px 10px 0} .xbody{padding:10px 0 10px 32px}
+.xtabs{border-bottom:1px solid #D2D2CE;padding:4px 0 0 32px;gap:22px;font-size:14px}
+.xtabs button{font-weight:400;border-bottom:1px solid transparent;margin-bottom:-1px} .xtabs button.on{font-weight:600;border-bottom:1px solid #1A1A1A}
+.xp{font-size:14.500px;color:#444} .hint{font-size:12.500px;color:#888}
+.btn{border:1px solid #1A1A1A;border-radius:22px;font-weight:400;font-size:13.500px;min-height:34px;padding:4px 16px;background:transparent}
+.btn.sm{min-height:28px;padding:2px 12px;font-size:12.500px}
+.btn.pri,.doc .btn,.idc .btn{border:1px solid #1A1A1A;background:#1A1A1A;color:#F7F7F5;font-weight:500}
+.btn.big{font-family:var(--f);font-weight:500;font-size:17px;min-height:48px;padding:6px 30px}
+.tg{font-family:var(--f);font-size:12px;font-weight:400;border-width:1px;border-radius:10px;padding:0 8px}
+.gwrap{border:1px solid #1A1A1A}
+.mainc input:not([type=checkbox]):not([type=radio]):not([type=range]),.mainc select,.mainc textarea{border:0!important;border-bottom:1px solid #1A1A1A!important;background:transparent!important;border-radius:0}
+/* 가는 막대와 점 */
+.bar{height:0;border:0;border-top:2px solid #BDBDB8;overflow:visible;width:110px}
+.bar i{top:-2px;bottom:auto;height:2px;background:#1A1A1A}
+.bar i::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#1A1A1A}
+.bar i.hatch{background:#1A1A1A} .bar.big{height:0;margin:14px 0 6px}
+/* 로비 */
+.lob{gap:56px;padding-top:0}
+.hello{font-family:var(--f);font-weight:300;font-size:40px;line-height:1.25;margin-top:6px}
+.quo>span{display:none} .quo{margin-top:10px} .quo p{font-size:14.500px;color:#555} .quo small{font-family:var(--f);color:#999}
+.ggrid{gap:0;border-top:1px solid #D2D2CE;border-left:1px solid #D2D2CE}
+.gbox{border:0;border-right:1px solid #D2D2CE;border-bottom:1px solid #D2D2CE;height:124px;padding:16px}
+.gbox:hover{background:#EDEDEA;color:#1A1A1A}
+.gbox.hot{background:#1A1A1A;color:#F7F7F5}
+.gbox .c{font-family:var(--f);font-weight:200;font-size:34px;line-height:1} .gbox b{font-weight:500;font-size:15px;margin-top:6px}
+.gbox small{font-size:12.500px;color:#777;margin-top:6px} .gbox.hot small{color:#DDD}
+.gbox .ar{font-size:13px;color:#999} .gbox.hot .ar{font-family:var(--f);border-radius:10px}
+.gbox.none{border:0;border-right:1px solid #D2D2CE;border-bottom:1px solid #D2D2CE;font-family:var(--f);color:#AAA}
+.lob-r{gap:30px} .sbox{border:0;padding:0}
+.todo{font-size:14.500px;line-height:2.1} .todo i{color:#999}
+.todo em{border-radius:10px;font-weight:500}
+.qn b{font-family:var(--f);font-weight:200;font-size:40px} .qn span{font-family:var(--f);color:#777}
+.sbox .run{border-top:1px solid #E2E2DE}
+/* 아래 상태 줄 */
+.dock{position:sticky;bottom:0;grid-column:1/-1;height:48px;padding:0 56px;gap:30px;background:#F3F3F0;border-top:1px solid #D2D2CE;font-family:var(--f);font-size:12.500px;color:#444}
+.ml{background:#1A1A1A;border-radius:22px;bottom:24px;right:24px;padding:8px 16px} .mw{bottom:76px;right:24px;border:1px solid #1A1A1A;border-radius:6px} .toast{bottom:28px;border-radius:22px;font-weight:400}
+.mic{border-radius:50%}
+/* 출근 카드와 가입 */
+.lg6,.sg{background:linear-gradient(160deg,#FBFBFA,#EFEFEC)}
+.lg-top,.sg-top{border-bottom:0;font-family:var(--f);font-size:12.500px;color:#777;height:70px;padding:0 56px}
+.lg-in,.sg-in{padding-left:56px;padding-right:56px}
+.lg-on{font-family:var(--f);font-weight:200;font-size:min(120px,11vw);letter-spacing:.2em;line-height:1.1;margin-left:0}
+.lg-lead,.sg .lead{font-size:14.500px;color:#444}
+.lg-fig{margin-top:30px;opacity:.92}
+.lg-foot{font-family:var(--f);color:#777}
+.card6{border:1px solid #1A1A1A;background:#FBFBFA}
+.card6 .c-h{background:none;color:#1A1A1A;border-bottom:2px dotted #9A9A96;margin:0 22px;padding:0;height:58px}
+.card6 .c-h b{font-family:var(--f);font-weight:600;font-size:16px;letter-spacing:.3em} .card6 .c-h span,.card6 .c-h i{font-family:var(--f);color:#777;opacity:1}
+.card6 .c-ph{border:1px solid #1A1A1A;background:#EDEDEA} .card6 .c-ph.dot{background:radial-gradient(#BBB 1px,transparent 1.300px) 0 0/6px 6px} .card6 .c-ph.dot span{font-family:var(--f);border-top:1px solid #1A1A1A;background:#FBFBFA;color:#777}
+.ul6{border-bottom:1px solid #1A1A1A;font-size:14.500px}
+.b6{border-radius:27px;border:1px solid #1A1A1A;background:#1A1A1A;font-weight:500;font-size:15.500px} .g6{border-radius:27px;border:1px solid #1A1A1A;font-weight:400}
+.card6 .fine,.sg .fine,.lg6 .lp-down{font-family:var(--f);color:#888}
+.sg h1{font-family:var(--f);font-weight:300;font-size:44px}
+.sg-top button{font-family:var(--f);font-weight:400}
+.f6 input,.f6 select{border-bottom:1px solid #1A1A1A;font-size:15px}
+.sw6{border:1px solid #1A1A1A;border-radius:50%;width:38px;height:38px} .sw6.on{outline:1px solid #1A1A1A;outline-offset:4px}
+.sg-box .lhead{margin-top:34px}
+@media (max-width:1280px){ .hub{margin:0 auto;box-shadow:none;min-height:100vh} }
+@media (max-width:900px){
+  .hub{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .nv{height:auto;padding:12px 16px 0} .nv-brand{font-size:17px}
+  .lrail{padding:0 16px;border-bottom:1px solid #D2D2CE;gap:18px;overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100vw;scrollbar-width:none}
+  .hub{overflow-x:clip} .fi-h{display:none} .fi{border:0;padding:10px 0} .fi.on::after{display:none} .fi.on{border-bottom:1px solid #1A1A1A}
+  .mainc,body.lobbying .mainc{padding:16px 16px 40px}
+  .ttl .code{font-size:52px} .ttl h1{font-size:22px}
+  .xmain{padding:10px 0} .xbody{padding-left:0} .xtabs{padding-left:0} .xside{border-left:0;border-top:1px solid #D2D2CE}
+  .hello{font-size:30px} .lob{gap:34px}
+  .dock{padding:0 16px;gap:14px;position:fixed} .ml{bottom:60px;right:12px} .mw{bottom:112px}
+  .lg-top,.sg-top{padding:0 16px;height:50px} .lg-in,.sg-in{padding-left:16px;padding-right:16px} .lg-on{font-size:13vw}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2410,8 +2523,8 @@ function elevHTML(){
 }
 function lrailHTML(){
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
-  return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
-    `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
+  return `<div class="fi-h">층 안내 / Floors</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
+    `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">엘리베이터 / Lifts</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
 }
 const railHTML = () => '';
 function dockHTML(){
@@ -2603,25 +2716,25 @@ function signupPage(){
   return `<div class="lp sg" id="lp"><div class="sg-top"><span>(주)단잠침대 → 온밤 · 인사팀</span><button data-act="authmode" data-v="in">← 출근 화면으로</button></div>
   <form id="authform" class="sg-in" oninput="nuSync()">
     <div class="sg-l">
-      <div class="lbl">;FORM HR-01 — 입사 지원서</div>
+      <div class="lbl">서식 HR-01 / Application</div>
       <h1>입사 지원서</h1>
       <p class="lead">계정을 만들고, 온밤에서 일할 사원을 한 명 만들어 주세요. 이름과 생김새는 입사한 뒤에도 프로필에서 고칠 수 있습니다.</p>
-      <section class="sg-box"><div class="lhead"><span class="lbl k">;01 ACCOUNT 계정</span><span class="lbl">출근할 때 씁니다</span></div>
-        <div class="f6"><label class="lbl" for="au-mail">;MAIL 메일</label><input id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}"></div>
-        <div class="f6"><label class="lbl" for="au-pw">;PASSWORD 암호 (6자 이상)</label><input id="au-pw" type="password" autocomplete="new-password" required minlength="6"></div></section>
-      <section class="sg-box"><div class="lhead"><span class="lbl k">;02 CHARACTER 사원 만들기</span><span class="lbl">오른쪽 사원증에 바로 찍힙니다</span></div>
-        <div class="f6"><label class="lbl" for="au-name">;NAME 이름 (8자까지)</label><input id="au-name" type="text" maxlength="8" required value="${esc(CL.name||'')}"></div>
-        <div class="f6"><label class="lbl" for="nu-team">;DEPT 부서</label><select id="nu-team">${TEAMS.map(t=>`<option${t===n.team?' selected':''}>${t}</option>`).join('')}</select></div>
-        <div class="f6"><label class="lbl" for="nu-motto">;MOTTO 한마디 (24자까지, 비워도 됩니다)</label><input id="nu-motto" type="text" maxlength="24" value="${esc(n.motto)}"></div>
-        ${sw('hair',HAIRS,';HAIR 머리')}${sw('cloth',CLOTHES,';UNIFORM 근무복')}</section>
+      <section class="sg-box"><div class="lhead"><span class="lbl k">계정 / Account</span><span class="lbl">출근할 때 씁니다</span></div>
+        <div class="f6"><label class="lbl" for="au-mail">메일 / Mail</label><input id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}"></div>
+        <div class="f6"><label class="lbl" for="au-pw">암호 (6자 이상) / Password</label><input id="au-pw" type="password" autocomplete="new-password" required minlength="6"></div></section>
+      <section class="sg-box"><div class="lhead"><span class="lbl k">사원 만들기 / Character</span><span class="lbl">오른쪽 사원증에 바로 찍힙니다</span></div>
+        <div class="f6"><label class="lbl" for="au-name">이름 (8자까지) / Name</label><input id="au-name" type="text" maxlength="8" required value="${esc(CL.name||'')}"></div>
+        <div class="f6"><label class="lbl" for="nu-team">부서 / Dept</label><select id="nu-team">${TEAMS.map(t=>`<option${t===n.team?' selected':''}>${t}</option>`).join('')}</select></div>
+        <div class="f6"><label class="lbl" for="nu-motto">한마디 (24자까지, 비워도 됩니다) / Motto</label><input id="nu-motto" type="text" maxlength="24" value="${esc(n.motto)}"></div>
+        ${sw('hair',HAIRS,'머리 / Hair')}${sw('cloth',CLOTHES,'근무복 / Uniform')}</section>
       <p class="fine">* 능력치 20점은 입사한 뒤 프로필에서 나눕니다. 확정하기 전까지는 몇 번이든 바꿀 수 있습니다.</p>
     </div>
     <div class="sg-r"><div class="card6">
         <div class="c-h"><b>DANJAM</b><span>EMPLOYEE ID<br>사원증 · 발급 대기</span><i>No. ______</i></div>
         <div class="c-b"><div class="c-ph" id="nu-prev">${nuPrev()}</div>
-          <div class="c-f"><div class="lbl">;NAME 이름</div><div class="ul6" id="nu-nm">${esc((CL.name||'').trim()) || '이름 없음'}</div>
-            <div class="lbl">;DEPT 부서</div><div class="ul6" id="nu-tm">${esc(n.team)}</div>
-            <div class="lbl">;MOTTO 한마디</div><div class="ul6" id="nu-mt">${esc(n.motto.trim()) || '한마디 없음'}</div></div></div>
+          <div class="c-f"><div class="lbl">이름 / Name</div><div class="ul6" id="nu-nm">${esc((CL.name||'').trim()) || '이름 없음'}</div>
+            <div class="lbl">부서 / Dept</div><div class="ul6" id="nu-tm">${esc(n.team)}</div>
+            <div class="lbl">한마디 / Motto</div><div class="ul6" id="nu-mt">${esc(n.motto.trim()) || '한마디 없음'}</div></div></div>
         ${BARC}
         ${CL.err?`<p class="err">${esc(CL.err)}</p>`:''}
         <div class="c-btn"><button class="b6" type="submit"${CL.busy?' disabled':''}>${CL.busy?'처리 중…':'입사 지원하기 →'}</button></div>
@@ -2634,15 +2747,15 @@ V.login = () => {
   let body;
   if(!CL.ready) body = `<div class="c-b"><p class="wait">사내망에 연결하는 중입니다…</p></div>`;
   else if(inn) body = `<div class="c-b"><div class="c-ph"><div class="ph">${portrait()}</div></div>
-      <div class="c-f"><div class="lbl">;NAME 이름</div><div class="ul6">${esc(P.name)}</div><div class="lbl">;NO 사번</div><div class="ul6">${P.id}</div><div class="lbl">;DEPT 부서</div><div class="ul6">${esc(P.team)} · ${P.rank}</div></div></div>
+      <div class="c-f"><div class="lbl">이름 / Name</div><div class="ul6">${esc(P.name)}</div><div class="lbl">사번 / No</div><div class="ul6">${P.id}</div><div class="lbl">부서 / Dept</div><div class="ul6">${esc(P.team)} · ${P.rank}</div></div></div>
     ${BARC}
     <div class="c-btn">${gone?'<button class="b6" data-act="rehire">다시 입사하기 →</button>':'<button class="b6" data-act="login">출근하기 →</button>'}<button class="g6" data-act="signout">다른 계정</button></div>
     <p class="fine">${gone?'* 사직서가 수리되었습니다. 다시 입사하면 같은 계정으로 처음부터 시작합니다.':'* 진행 상황은 서버에 저장됩니다. 어느 기기에서 들어와도 이어집니다.'}</p>`;
   else if(!sb) body = `<div class="c-b"><p class="err">${esc(CL.err)}</p></div>`;
   else body = `<form id="authform"><div class="c-b"><div class="c-ph dot"><span>자캐 사진 붙이는 곳</span></div>
-      <div class="c-f"><label class="lbl" for="au-mail">;MAIL 메일</label><input class="ul6" id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}">
-        <label class="lbl" for="au-pw">;PASSWORD 암호</label><input class="ul6" id="au-pw" type="password" autocomplete="current-password" required minlength="6">
-        <div class="lbl">;DEPT 부서</div><div class="ul6 dim">출근하면 찍힙니다</div></div></div>
+      <div class="c-f"><label class="lbl" for="au-mail">메일 / Mail</label><input class="ul6" id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}">
+        <label class="lbl" for="au-pw">암호 / Password</label><input class="ul6" id="au-pw" type="password" autocomplete="current-password" required minlength="6">
+        <div class="lbl">부서 / Dept</div><div class="ul6 dim">출근하면 찍힙니다</div></div></div>
     ${BARC}
     ${CL.err?`<p class="err">${esc(CL.err)}</p>`:''}
     <div class="c-btn"><button class="b6" type="submit"${CL.busy?' disabled':''}>${CL.busy?'처리 중…':'출근하기 →'}</button><button class="g6" type="button" data-act="authmode" data-v="up">처음이에요</button></div></form>
@@ -2653,7 +2766,7 @@ V.login = () => {
         <p class="lg-lead">바깥 공기는 이제 못 마셔요. 대신 끝없이 넓고, 이상하게 쾌적한 곳이 있죠.<br>단잠침대는 거기로 통째로 이사했고, 우리는 <b>자면서 일합니다.</b></p>
         <div class="lg-fig">${FIG1}</div><div class="lg-foot">잠들면 출근이다. <span id="ck2">${now()}</span></div></div>
       <div class="lg-r"><div class="card6"><div class="c-h"><b>DANJAM</b><span>EMPLOYEE ID<br>사원증 · 출입 겸용</span><i>No. ${inn?P.id:'______'}</i></div>${body}</div>
-        <a class="lp-down" href="#lp-ed">;NOTICE — 아래로 내리면 회사 소개가 있습니다 ↓</a></div></div></section>`;
+        <a class="lp-down" href="#lp-ed">아래로 내리면 회사 소개가 있습니다 ↓</a></div></div></section>`;
   return landing(hero, inn, gone);
 };
 
@@ -2678,10 +2791,10 @@ V.office = () => {
   const box = (id,code,name,line,warn) => `<button class="gbox${warn?' hot':''}" data-go="${id}"><span class="c">${code}</span><b>${name}</b><small>${warn?'<i></i>':''}${line}</small><span class="ar">${warn?'!! 경보':'↗'}</span></button>`;
   const runs = runsHTML(), qp = Math.floor(S.quota/200);
   return `<div class="lob"><div class="lob-l">
-      <div class="lbl">;LOBBY — ${now()} / 단잠층</div>
+      <div class="lbl">로비 / Lobby · ${now()} / 단잠층</div>
       <h1 class="hello">${esc(P.name)} 님,<br>어서 오세요.</h1>
       <div class="quo"><span>“</span><p>${say}<br><small>— 사내 방송</small></p></div>
-      <div class="lhead"><span class="lbl k">;GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
+      <div class="lhead"><span class="lbl k">어디로 갈까요 / Go to</span><span class="lbl">7 FLOORS</span></div>
       <div class="ggrid">
         ${box('gate','1F','출입구',goSt)}
         ${box('ward','B2','관리동', S.breachDone?`오늘 추출 ${leftToday('extract')}번 남음`:'8호 탈주 징후', !S.breachDone)}
@@ -2693,10 +2806,10 @@ V.office = () => {
         <div class="gbox none">B13 — 없는 층</div>
       </div></div>
     <div class="lob-r">
-      <section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left.length}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
-      <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량</div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,qp)}%"></i></div><button class="btn pri" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>
-      <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runs || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}</section>
-      <section class="sbox"><div class="lbl k">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
+      <section class="sbox"><div class="lbl k">오늘의 업무 / Today<span>남은 것 ${left.length}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
+      <section class="sbox"><div class="lbl k">4분기 할당량 / Quota</div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,qp)}%"></i></div><button class="btn pri" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>
+      <section class="sbox"><div class="lbl k">진행 중 / In progress</div>${runs || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}</section>
+      <section class="sbox"><div class="lbl k">나가 있는 사람 / Out</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
       <section class="sbox">${promoSec()}</section>
     </div></div>`;
 };
