@@ -1679,7 +1679,8 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 /* 로비: 내 상태 · 배너 · 회사 소개 */
 .lrail[hidden]{display:none!important}
 .lob2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 36px;align-items:start}
-.lob-me .hello{font-size:44px;margin-top:10px} .lob-me .quo{margin-top:18px}
+.lob-hi{margin:22px 0 20px} .lob-hi .hello{font-size:72px;line-height:1.05;margin-top:8px;word-break:keep-all} .lob-me .quo{margin-top:18px}
+.lob2 .lme{margin-top:0} .lob-main .first{margin-top:0}
 .lme{border:1.500px solid #111;background:#F4F3EF;padding:14px;margin-top:18px}
 .lme-t{display:flex;gap:12px;align-items:center;margin-bottom:12px} .lme .ph{width:64px;height:64px;border:1.500px solid #111;background:#9A9890;overflow:hidden;flex:none;display:block;padding:0;cursor:pointer} .lme .ph .px{width:100%;height:100%;display:block}
 .lme .nm b{font-size:20px;display:block} .lme .nm small{font-family:var(--m6);font-size:12px;color:#555;line-height:1.5}
@@ -1707,7 +1708,7 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .admtabs button{font:inherit;border:1.500px solid #111;border-bottom:0;background:#EEEDE9;color:#111;padding:9px 18px 8px;margin-right:-1.500px;cursor:pointer;text-align:left} .admtabs button b{display:block;font-size:15px} .admtabs button small{font-size:12px;color:#666}
 .admtabs button.on{background:#111;color:#F4F3EF} .admtabs button.on small{color:#bbb}
 .admtabs .rf{margin-left:auto;margin-right:0;border:0;background:transparent;font-size:13px;text-decoration:underline;padding:8px 2px}
-@media (max-width:1180px){ .lob2{grid-template-columns:minmax(0,1fr)} .hist{grid-template-columns:minmax(0,1fr)} .about h2{font-size:26px} }
+@media (max-width:1180px){ .lob-hi .hello{font-size:44px} .lob2{grid-template-columns:minmax(0,1fr)} .hist{grid-template-columns:minmax(0,1fr)} .about h2{font-size:26px} }
 .fnm{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .fnm span{position:absolute;transform:translate(-50%,-100%);background:rgba(11,13,14,.82);color:#F4F3EF;font-size:11.500px;font-weight:700;line-height:1;padding:3px 5px;white-space:nowrap}
 .fbar small{opacity:.7;margin-left:6px;font-weight:500}
@@ -3278,13 +3279,14 @@ V.office = () => {
   const box = (id,code,name,line,warn) => `<button class="gbox${warn?' hot':''}" data-go="${id}"><span class="c">${code}</span><b>${name}</b><small>${warn?'<i></i>':''}${line}</small><span class="ar">${warn?'!! 경보':'↗'}</span></button>`;
   const runs = runsHTML(), qp = Math.floor(S.quota/200);
   return `<div class="lob"><div class="lob-l">
+      ${bannerHTML()}
+      <div class="lob-hi"><div class="lbl">;LOBBY — ${now()} / 단잠층</div>
+        <h1 class="hello">${esc(P.name)} 님, 어서 오세요.</h1></div>
       <div class="lob2"><aside class="lob-me">
-          <div class="lbl">;LOBBY — ${now()} / 단잠층</div>
-          <h1 class="hello">${esc(P.name)} 님,<br>어서 오세요.</h1>
           ${isWide() ? lobMe() : ''}
           <div class="quo"><span>“</span><p>${say}<br><small>— 사내 방송</small></p></div>
         </aside>
-        <div class="lob-main">${bannerHTML()}
+        <div class="lob-main">
 ${firstTask(tk)}
           ${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}
           <section class="aboutbox"><div class="lbl">;ABOUT 온밤은 이런 회사예요</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p></section>
