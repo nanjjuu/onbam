@@ -1755,10 +1755,10 @@ body.wide6 .lrail.bnrail,body.wide6.lobbying .lrail.bnrail{display:block;padding
 .lob2{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 .lid{width:min(100%,290px);aspect-ratio:54/86;margin:14px auto 0;display:flex;flex-direction:column}
 .lid-hole{margin:8px auto 4px;flex:none} .lid-h{padding:0 14px 7px;flex:none} .lid-h b{font-size:17px} .lid-h span{font-size:10.500px}
-.lid-ph{width:96px;height:114px;margin:12px auto 8px;flex:none}
+.lid-ph{width:116px;height:138px;margin:16px auto 10px;flex:none}
 .lid-n b{font-size:21px} .lid-n span{font-size:12px;margin-top:0} .lid-n small{font-size:12.500px;margin-top:2px}
-.lid-g{padding:8px 14px 0} .lid .gg6{margin:3px 0;font-size:12.500px}
-.lid .sts{margin:7px 14px 0} .lid .sts span{font-size:10.500px;padding:3px 0 2px} .lid .sts b{font-size:17px}
+.lid-g{padding:12px 14px 0} .lid .gg6{margin:3px 0;font-size:12.500px}
+.lid .sts{margin:10px 14px 0} .lid .sts span{font-size:10.500px;padding:3px 0 2px} .lid .sts b{font-size:17px}
 .lid-b{padding:7px 14px 0} .lid-b .lbl{font-size:11px} .lid .lbag6{flex-wrap:nowrap;gap:4px;margin-top:3px;overflow:hidden} .lid .lbag6>div{width:30px;height:30px;flex:none} .lid .lbag6 .px{width:21px;height:21px}
 .lid-f{margin-top:auto;padding:7px 14px;flex:none} .lid-f .barcode{height:13px}
 .aboutbox{border:0;background:none;padding:6px 0 0;margin-top:14px}
@@ -1800,6 +1800,11 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .xf-pl i{width:18px;height:18px;border:1.500px solid #111;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;flex:none;margin-top:1px;background:#FBFAF6} .xf-pl.on{border-style:solid;background:#EDEBE5} .xf-pl.on i{background:#111;color:#F4F3EF}
 .xf .ff{padding-top:14px;gap:14px} .xf .ff .pledge{font-size:13px;color:#555}
 @media (max-width:700px){ .xf .fh{padding:14px 12px 12px} .xf .fh .dt{font-size:19px;letter-spacing:.2em} .xf-top{padding:6px 12px} .xf-body{padding:12px} .xf table.f th{width:68px;padding:9px 8px} .xf table.f td{padding:9px 10px} .xf .sign>div{width:52px} .dp-list{grid-template-columns:minmax(0,1fr)} .dsel-b{margin-left:0} }
+
+.sbox.saybox,#msgr .sbox.saybox,body.wide6 .sbox.saybox{border:0!important;background:none!important;box-shadow:none!important;padding:2px 2px 6px}
+/* 농장: 온실 이름표 */
+.fnm span.gh{background:#F4F3EF;color:#111;border:1.500px solid #111;font-size:11px;padding:2px 5px} .fnm span.gh.me{background:#111;color:#F4F3EF;border-color:#F4F3EF}
+.ftip small{white-space:normal;max-width:300px}
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -1893,7 +1898,7 @@ const ITEMS = {
 const CROPS = [{k:'lettuce',n:'1구획 상추',g:2},{k:'potato',n:'2구획 감자',g:6},{k:'bean',n:'3구획 콩',g:4}];
 const STAGE = ['빈 밭','심어 둠','자라는 중','수확할 때'];
 const FIELD = {a:'외형',b:'습성',c:'약점'};
-const SN = {str:'근력',agi:'민첩',men:'정신력',vit:'체력'};
+const SN = {vit:'체력',str:'근력',agi:'민첩',men:'정신력'};
 const CREATURES = [
   {id:'C-0301',name:'누워 있는 마네킹',grade:0,at:'B3 침구 매장',a:'체험용 침대에 누운 마네킹. 얼굴에 베개 자국이 있음',b:'불이 꺼지면 자리를 옮김. 사람이 있는 쪽 침대로 옴',c:'이불을 덮어 주면 움직이지 않음'},
   {id:'C-0322',name:'식지 않는 주전자',grade:0,at:'B5 끝없는 탕비실',a:'코드가 꽂혀 있지 않은데 늘 끓는 전기주전자',b:'따라 마신 사람 앞에 탕비실 문이 하나씩 늘어남',c:'찬물을 부으면 조용해짐'},
@@ -2146,7 +2151,7 @@ const P = { name:'서하람', id:'ON-0017', team:'크리처관리 2팀', rank:'�
 const S = { in:false, at:'desk', hp:72, ero:34, eroLock:0, mood:30, gave:0, gear:{}, gearOn:{}, notes:[], pet:null, petLove:0, eroTier:0, lastGacha:null, cap:{}, raid:{}, barr:0, wins:0, str:4, agi:5, men:6, vit:5, sp:0, statLock:false, zz:1240, quota:12480, day:{k:'',sleep:0,extract:0,explore:0}, wk:-1,
   breach:100, breachDone:false, bt:{n:0,last:null,log:[]}, room:'3', lastEx:null, wardLog:[], busy:null,
   didExtract:false, didExplore:false, didWater:false, ration:false, rule:'3', takeTorch:true, ex:null, modal:null, note:'',
-  bag:{water:1,torch:1}, farm:[], fp:{}, farmV:2, gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
+  bag:{water:1,torch:1}, farm:[], fp:{}, farmV:3, gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
   arc:'C-0388', post:-1,
   resigned:false, rsWhy:RS_WHY[0], rsAck:false, rsName:'', rsNote:'',
   msg:{open:false, tab:'msg', room:null}, set:{alarm:true, dm:true, font:'보통', status:'근무 중'},
@@ -2287,6 +2292,8 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{});
       /* 예전 혼자 쓰던 밭: 다 자란 건 가방에 넣어 주고 비운다 */
       if(d.S.farmV !== 2){ (Array.isArray(d.S.farm) ? d.S.farm : []).forEach((q,i) => { const k = (CROPS[Math.floor(i/4)]||{}).k; if(q && q.s===3 && k && ITEMS[k]) S.bag[k] = (S.bag[k]||0)+1; }); S.fp = {}; S.farmV = 2; }
       S.farm = []; if(!S.fp || typeof S.fp !== 'object' || Array.isArray(S.fp)) S.fp = {};
+      if(S.farmV !== 3){ const cnt = [0,0,0], nf = {}; Object.entries(S.fp).forEach(([i,q]) => { const c = Math.min(2, Math.floor((+i||0)/80)), k = (CROPS[c]||{}).k; if(!q || !q.s) return; const e = q.u && Date.now() >= q.u ? Math.min(3, q.s+1) : q.s;
+          if(cnt[c] < 6) nf['g'+(c*6+cnt[c]++)] = {s:q.s, u:q.u||0}; else if(e === 3 && k && ITEMS[k]) S.bag[k] = (S.bag[k]||0)+1; }); S.fp = nf; S.farmV = 3; }
       DISP.forEach(s => { if(S.docs[s.cr.id] && !CR(s.cr.id)) CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); }); }
     else if(d.set) Object.assign(S.set, d.set);
     if(d.skin==='light') document.documentElement.dataset.skin='light'; } }catch(e){}
@@ -2450,7 +2457,7 @@ const vAdmin = () => { if(CL.adm.mode==='edit') return ttl('管','관리자실')
   const IN = 'background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px;min-width:0';
   const sn = sel && sel.snap || {};
   const detail = !sel ? '<p class="xp">왼쪽 명부에서 사원을 고르면 여기에서 조정할 수 있습니다.</p>' :
-    `<div class="ln"><span></span><div><b>${esc(sel.name)} ${pad4(sel.emp_no)}</b><small>체력 ${sn.hp??'?'}/${sn.mhp??'?'} · 침식도 ${sn.ero??'?'} · ${sn.zz??'?'} Zz · 근력 ${sn.str??'?'} 민첩 ${sn.agi??'?'} 정신력 ${sn.men??'?'} 체력 ${sn.vit??'?'} · 문서 ${sn.cells??0}칸 · 포획 ${sn.caps??0}</small></div><span></span></div>
+    `<div class="ln"><span></span><div><b>${esc(sel.name)} ${pad4(sel.emp_no)}</b><small>체력 ${sn.hp??'?'}/${sn.mhp??'?'} · 침식도 ${sn.ero??'?'} · ${sn.zz??'?'} Zz · 체력 스탯 ${sn.vit??'?'} 근력 ${sn.str??'?'} 민첩 ${sn.agi??'?'} 정신력 ${sn.men??'?'} · 문서 ${sn.cells??0}칸 · 포획 ${sn.caps??0}</small></div><span></span></div>
     <form id="admgrant" class="rowx" style="flex-wrap:wrap;gap:6px;margin-top:10px"><select id="ag-kind" style="${IN}" aria-label="조정 항목" onchange="document.getElementById('ag-amt').hidden=this.value==='rank';document.getElementById('ag-rank').hidden=this.value!=='rank'">${Object.entries(GK).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
       <input id="ag-amt" type="number" placeholder="+100 또는 -50" style="${IN};width:120px" aria-label="수치"><select id="ag-rank" hidden style="${IN}" aria-label="직급">${RANKS.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
       <input id="ag-memo" maxlength="40" placeholder="사유 (사원에게 보임)" style="${IN};flex:1" aria-label="사유"><button class="btn sm" type="submit">보내기</button></form>
@@ -2943,7 +2950,7 @@ function gInput(k, down){
 const TTL_EN = {'기숙사':'DORMITORY','사무실':'OFFICE / BOARD','문서고':'ARCHIVE','비품실':'SUPPLY ROOM','출입구':'GATE / EXPEDITION','농장':'FARM','관리동':'WARD / EXTRACTION','내 프로필':'PERSONNEL FILE','사원 명부':'ROSTER','안내':'GUIDE','신입 사원 안내서':'읽는 데 4분','사직서':'FORM HR-99','관리자실':'ADMIN'};
 const ttl = (code,name,extra) => `<div class="ttl"><span class="code">${code}</span><div class="tt"><small>${TTL_EN[name]||'ONBAM'}</small><h1>${name}</h1></div>${extra?`<div class="tx">${extra}</div>`:''}</div>`;
 const gauges = () => `<div class="g"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%;background:var(--hp)"></i></span><span class="v">${S.hp}/${maxHp()}</span></div><div class="g"><span>침식도</span><span class="bar"><i style="width:${S.ero}%;background:var(--ero)"></i></span><span class="v">${S.ero}/100</span></div>`;
-const statline = () => `<span>근력<b style="color:var(--str)">${S.str}</b></span><span>민첩<b style="color:var(--agi)">${S.agi}</b></span><span>정신력<b style="color:var(--men)">${S.men}</b></span><span>체력<b style="color:var(--hp)">${S.vit}</b></span>`;
+const statline = () => `<span>체력<b style="color:var(--hp)">${S.vit}</b></span><span>근력<b style="color:var(--str)">${S.str}</b></span><span>민첩<b style="color:var(--agi)">${S.agi}</b></span><span>정신력<b style="color:var(--men)">${S.men}</b></span>`;
 const dots3 = n => `<span class="prog">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
 function idcard(){
   return `<div class="idc doc" id="idcard"><div class="strap"></div><div class="slot"></div>
@@ -3042,7 +3049,7 @@ function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('
       <div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank} · ${P.id}</small></div>
       <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
         <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
-      <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
+      <div class="sts">${[['vit','체력'],['str','근력'],['agi','민첩'],['men','정신력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
       <div class="bg"><span class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,6).map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
@@ -3326,15 +3333,14 @@ function firstTask(tk){ const left = tk.filter(x => !x[5]), t = left.find(x => x
   return `<section class="first"><small>;${fresh ? 'FIRST 첫 업무' : 'NEXT 다음 업무'}</small>
     <button class="first-go" data-go="${t[4]}"><b>${TASK_AT[t[4]] || ''}에서 ${esc(t[2])}</b><span>가기 ↗</span></button>
     ${rest.length ? `<div class="first-rest"><i>그다음</i>${rest.map(x => `<button data-go="${x[4]}">${esc(x[2])}${x[3]==='즉시' ? '<em>즉시</em>' : ''}</button>`).join('')}</div>` : ''}</section>`; }
-function lobMe(){ const bag = Object.keys(S.bag).filter(k => ITEMS[k]);
+function lobMe(){
   return `<div class="lid"><i class="lid-hole"></i>
     <div class="lid-h"><b>ONBAM</b><span>ID CARD</span></div>
     <button class="lid-ph" data-go="profile" aria-label="내 프로필">${myPhoto()}</button>
     <div class="lid-n"><b>${esc(P.name)}</b><span>${P.id}</span><small>${esc(P.team)} / ${P.rank}</small></div>
     <div class="lid-g"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
       <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
-    <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-    <div class="lid-b"><span class="lbl">;BAG ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,7).map(k=>`<div title="${esc(ITEMS[k].n)}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>
+    <div class="sts">${[['vit','체력'],['str','근력'],['agi','민첩'],['men','정신력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
     <div class="lid-f"><span class="barcode"></span></div></div>`; }
 const LB_SAY = ['손끝이 낯설게 느껴지면 그건 착각이 아닙니다.','어제 자고 일어났더니 베개가 하나 더 있었습니다. 그것도 일단 등록해 주세요.','오늘 밤엔 무엇을 잃어버렸는지 확인해 보세요.','복도 끝이 평소보다 멀어 보이면 시설팀에 알려 주세요.','커피는 리필되지 않습니다.','8호 앞은 조용히 지나가 주세요.','상추에 물 주는 걸 잊지 마세요.','엘리베이터에 없는 층 버튼이 보이면 누르지 마세요.','거울 속 사원이 먼저 웃었다면 인사는 생략하셔도 됩니다.','오늘 퇴근 인원이 출근 인원보다 한 명 많습니다. 확인 중입니다.','꿈에서 받은 명함은 총무팀에 반납해 주세요.','탕비실 냉장고의 이름 없는 도시락은 누구의 것도 아닙니다. 드시지 마세요.','하품이 세 번 연속 나오면 그 자리에서 물러나세요.','자기 이름이 금방 떠오르지 않으면 사원증을 먼저 확인하세요.','B2에서 콧노래가 들려도 따라 부르지 마세요.','잠열 계량기가 거꾸로 돌면 손대지 말고 신고해 주세요.','오늘의 구내식당 메뉴는 어제와 같습니다. 내일도 같습니다.','기숙사 침대 밑은 청소 구역이 아닙니다.','탐사 중에 주운 열쇠는 맞는 문을 찾지 마세요.','복도 불이 깜빡이면 숫자를 세지 마세요.','회의실 3은 오늘도 예약되어 있습니다. 예약자는 없습니다.','졸린 건 정상입니다. 졸리지 않은 쪽이 문제입니다.','크리처에게 본명을 알려 주지 마세요. 사번이면 충분합니다.','문서고에서 자기 필체를 발견해도 놀라지 마세요.','농장 흙에서 뭔가 반짝이면 그냥 덮어 두세요.','비품실 재고가 맞지 않습니다. 늘어난 쪽으로요.','사내 메신저에 모르는 사원이 말을 걸면 답장은 내일 하세요.','어제 꾼 꿈이 기억나지 않는다면 잘 주무신 겁니다.','출입구 바깥 날씨는 안내하지 않습니다.','시계가 서로 다른 시간을 가리키면 가장 늦은 쪽을 믿으세요.','그림자가 한 박자 늦게 따라오면 잠시 앉았다 가세요.','야근 수당은 잠열로 지급됩니다. 이의는 꿈에서 제기해 주세요.','오늘 분실물: 왼쪽 장갑 하나, 누군가의 낮잠 한 번.','계단은 내려갈 때와 올라올 때 칸 수가 다를 수 있습니다.','옆자리가 비어 있다면 원래 비어 있던 자리입니다.','진정제는 하루 권장량을 지켜 주세요. 권장량은 아직 정하는 중입니다.','사원증 사진이 조금 달라 보여도 본인이 맞습니다.','크리처가 이름을 불러도 대답은 한 번만 하세요.','자판기에서 따뜻한 우유가 나오면 오늘은 일찍 주무세요.','복도에서 뛰지 마세요. 따라옵니다.','꿈속에서 한 결재는 효력이 없습니다.','방독면 필터는 숨이 달아지기 전에 갈아 주세요.','이불을 개지 않은 사원은 이불이 직접 찾아갑니다.','창문처럼 보이는 것은 창문이 아닙니다.','탐사 쪽지는 다음 사람을 위해 남겨 주세요. 다음 사람이 본인일 수도 있습니다.','오늘 8호의 기분은 흐림입니다.','잠꼬대로 한 약속도 기록됩니다.','아래층에서 올라온 물건은 사흘 동안 말을 걸지 마세요.','사내 방송이 두 번 겹쳐 들리면 뒤에 나온 쪽은 무시하세요.','눈을 감았다 떴는데 자리가 바뀌어 있다면 그대로 근무하세요.'];
 const CUT = {
@@ -3453,82 +3459,122 @@ V.store = () => ttl('2F','비품실') + frame({ main:'배급 · 매점',
 
 /* ───────── 걸어 다니는 농장 ─────────
    밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
-/* 밭은 모두가 같이 씁니다. 한 사람이 열두 칸까지 심고, 물은 누구 칸에나 줄 수 있고, 거두는 건 심은 사람만 합니다.
-   표(farm_plots)가 없거나 로그인 전이면 혼자 쓰는 밭으로 열립니다 */
-const FBEDS = 10, FSEC = 80, FCAP = 12;
-const FARM = (() => { const w = 2 + FBEDS*3 + 1, rows = [];
-  const line = f => Array.from({length:w}, (_,x) => x===0 || x===w-1 ? '#' : f(x)).join('');
-  rows.push('#'.repeat(w), '#'.repeat(w), line(x => x===1 ? 'M' : x===w-2 ? 'S' : '.'), line(() => '.'));
-  for(let s=0; s<3; s++){ for(let r=0; r<4; r++) rows.push(line(x => x >= 2 && x < 2+FBEDS*3 && (x-2)%3 < 2 ? String(s+1) : '.')); rows.push(line(() => '.'), line(() => '.')); }
-  rows.push('#'.repeat(w)); return {fl:'asph', w, h:rows.length, map:rows}; })();
+/* B1 농장: 공용 밭 + 사원마다 유리 온실 한 채 */
+const FPUB = 6, FGS = 18, GH0 = 1000, GHW = 32, LOTK = 6, FPUBN = 54;
+TD['%'] = R => { R(0,0,16,16,'k'); R(1,1,14,14,'l'); R(8,1,1,14,'m'); R(1,8,14,1,'m'); R(3,5,1,1,'m'); R(4,4,1,1,'m'); R(5,3,1,1,'m'); R(11,13,1,1,'m'); R(12,12,1,1,'m'); R(13,11,1,1,'m'); };
+TD['&'] = R => { R(7,9,2,6,'k'); R(2,2,12,8,'k'); R(3,3,10,6,'l'); R(5,5,6,1,'d'); R(5,7,4,1,'d'); };
+TD['^'] = R => { R(1,0,14,16,'k'); R(2,0,12,15,'m'); R(3,1,10,6,'l'); R(11,9,1,2,'k'); R(2,15,12,1,'l'); };
 const FK = () => window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'A' : 'Z';
-const F = {x:15, y:3, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0};
-let FP = {};
-const fChar = (x,y) => (FARM.map[y]||'')[x] || '#';
-const fIdx = (x,y) => { const c = fChar(x,y); if(!'123'.includes(c)) return -1; const s = +c-1; return s*FSEC + Math.floor((x-2)/3)*8 + (y-(4+s*6))*2 + (x-2)%3; };
-const fSolid = (x,y) => '#MSP'.includes(fChar(x,y)) || fIdx(x,y) >= 0;
-const cropOf = i => CROPS[Math.min(CROPS.length-1, Math.floor(i/FSEC))] || CROPS[0];
+const F = {x:16, y:3, room:0, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0, wt:0};
+let FP = {}, FCM = null;
+const fMyLot = () => Math.max(1, Math.min(2000, parseInt(String(P.id||'').replace(/\D/g,''), 10) || 1));
+const fLots = () => { const s = new Set([fMyLot()]); (CL.roster||[]).forEach(e => { const n = e.emp_no|0; if(n > 0 && n <= 2000) s.add(n); }); return [...s].sort((a,b) => a-b).slice(0,120); };
+const fOwner = n => { if(n === fMyLot()) return P.name; const e = (CL.roster||[]).find(e => (e.emp_no|0) === n); return e ? String(e.name||'사원').slice(0,12) : '사원'; };
+function fCommons(){ const lots = fLots(), key = lots.join(','); if(FCM && FCM.key === key) return FCM;
+  const w = 34, g = [], at = {}, door = {}, blank = () => Array.from({length:w}, (_,x) => x===0 || x===w-1 ? '#' : '.');
+  g.push(Array(w).fill('#'), Array(w).fill('#')); let r = blank(); r[1] = 'M'; r[w-2] = 'S'; g.push(r, blank());
+  for(let y=0; y<3; y++){ r = blank(); for(let x=2; x<32; x++){ const inn = (x-2)%10; if(inn < 8 && inn%3 < 2) r[x] = String(Math.floor((x-2)/10)+1); } g.push(r); }
+  g.push(blank(), blank());
+  for(let R=0; R<Math.ceil(lots.length/LOTK); R++){ const a = blank(), b = blank(), c = blank();
+    for(let C=0; C<LOTK; C++){ const n = lots[R*LOTK+C]; if(!n) break; const x0 = 2+C*5, y0 = 9+R*5;
+      [a,b].forEach(q => { q[x0] = q[x0+1] = q[x0+2] = '%'; }); c[x0] = '%'; c[x0+1] = 'D'; c[x0+2] = '%'; c[x0+3] = '&';
+      at[(x0+1)+','+(y0+2)] = n; at[(x0+3)+','+(y0+2)] = n; door[n] = [x0+1, y0+2]; }
+    g.push(a, b, c, blank(), blank()); }
+  g.push(Array(w).fill('#'));
+  return FCM = {key, fl:'asph', w, h:g.length, map:g.map(q => q.join('')), at, door, lots}; }
+const FGH = (() => { const w = 12, g = [], blank = () => Array.from({length:w}, (_,x) => x===0 || x===w-1 ? '%' : '.');
+  g.push(Array(w).fill('%'), Array(w).fill('%')); let r = blank(); r[1] = 'M'; r[w-2] = 'S'; g.push(r, blank());
+  for(let y=0; y<3; y++){ r = blank(); for(let x=2; x<10; x++) if((x-2)%3 < 2) r[x] = 'uvw'[Math.floor((x-2)/3)]; g.push(r); }
+  g.push(blank(), blank()); r = Array(w).fill('%'); r[5] = '^'; g.push(r);
+  return {fl:'tile', w, h:g.length, map:g.map(q => q.join('')), at:{}, door:{}, lots:[]}; })();
+const fMap = () => F.room ? FGH : fCommons();
+const fChar = (x,y) => (fMap().map[y]||'')[x] || '#';
+const fIdx = (x,y) => { const c = fChar(x,y);
+  if(F.room){ const b = 'uvw'.indexOf(c); return b < 0 ? -1 : GH0 + F.room*GHW + b*6 + (y-4)*2 + (x-2)%3; }
+  if(!'123'.includes(c)) return -1; const inn = (x-2)%10; return (+c-1)*18 + (y-4)*6 + Math.floor(inn/3)*2 + inn%3; };
+const fPos = i => { if(i >= GH0){ const s = (i-GH0)%GHW, q = s%6; return [2 + Math.floor(s/6)*3 + q%2, 4 + Math.floor(q/2)]; } const q = i%18, col = q%6; return [2 + Math.floor(i/18)*10 + Math.floor(col/2)*3 + col%2, 4 + Math.floor(q/6)]; };
+const fRoomOf = i => i >= GH0 ? Math.floor((i-GH0)/GHW) : 0;
+const fValid = i => (i >= 0 && i < FPUBN) || (i >= GH0 && i < GH0 + 2001*GHW && (i-GH0)%GHW < FGS);
+const fSolid = (x,y) => '#MSP%&^D'.includes(fChar(x,y)) || fIdx(x,y) >= 0;
+const cropOf = i => CROPS[Math.min(CROPS.length-1, i >= GH0 ? Math.floor(((i-GH0)%GHW)/6) : Math.floor(i/18))] || CROPS[0];
 const fFace = () => { const [dx,dy] = DIRV[F.dir]; return [F.x+dx, F.y+dy]; };
 const fOn = () => !!(CL.farmOn && sb && CL.user);
 const fMine = p => !fOn() || (CL.user && p.uid === CL.user.id);
 const fEff = p => { const done = p.u && Date.now() >= p.u; return {s:Math.min(3, p.s + (done ? 1 : 0)), wet:p.u && !done ? p.u : 0}; };
-const fMyN = () => Object.values(FP).filter(fMine).length;
+const fPubN = () => Object.entries(FP).filter(([i,p]) => +i < GH0 && fMine(p)).length;
 function fSync(){ const mine = Object.values(FP).filter(fMine).map(p => { const e = fEff(p); return {s:e.s, u:e.wet}; }), j = JSON.stringify(mine), ch = j !== F.last; F.last = j; S.farm = mine; return ch; }
-function fLocal(){ FP = {}; Object.entries(S.fp||{}).forEach(([i,p]) => { if(p && p.s) FP[i] = {uid:'me', who:P.name, s:p.s, u:p.u||0}; }); fSync(); }
-function fKeep(){ if(fOn()) return; S.fp = {}; Object.entries(FP).forEach(([i,p]) => { S.fp[i] = {s:p.s, u:p.u}; }); }
+function fLocal(){ FP = {}; const my = fMyLot(); Object.entries(S.fp||{}).forEach(([k,p]) => { if(!p || !p.s) return; const i = k[0]==='g' ? GH0 + my*GHW + (+k.slice(1)) : +k; if(fValid(i)) FP[i] = {uid:'me', who:P.name, s:p.s, u:p.u||0}; }); fSync(); }
+function fKeep(){ if(fOn()) return; S.fp = {}; Object.entries(FP).forEach(([i,p]) => { S.fp[+i >= GH0 ? 'g'+((+i-GH0)%GHW) : i] = {s:p.s, u:p.u}; }); }
 async function pullFarm(){ if(!sb || !CL.user) return;
   try{ const {data, error} = await sb.from('farm_plots').select('idx,user_id,who,s,u');
     if(error){ if(CL.farmOn !== false){ CL.farmOn = false; fLocal(); } return; }
-    CL.farmOn = true; const nx = {}; (data||[]).forEach(r => { const i = r.idx|0; if(i < 0 || i >= FSEC*3) return; nx[i] = {uid:r.user_id, who:String(r.who||'사원').slice(0,12), s:r.s===2 ? 2 : 1, u:r.u ? new Date(r.u).getTime() : 0}; });
+    CL.farmOn = true; const nx = {}; (data||[]).forEach(r => { const i = r.idx|0; if(!fValid(i)) return; nx[i] = {uid:r.user_id, who:String(r.who||'사원').slice(0,12), s:r.s===2 ? 2 : 1, u:r.u ? new Date(r.u).getTime() : 0}; });
     FP = nx; if(fSync() && cur==='farm') refreshSide(); if(cur==='farm') fBar();
   }catch(e){ if(CL.farmOn !== false){ CL.farmOn = false; fLocal(); } } }
 function farmTick(){ return fSync(); }
-const fPos = i => { const sx = Math.floor(i/FSEC), r = i % FSEC, q = r % 8; return [2 + Math.floor(r/8)*3 + q%2, 4 + sx*6 + Math.floor(q/2)]; };
-function fGoal(){ const mine = Object.entries(FP).filter(([,p]) => fMine(p)).map(([i,p]) => [+i, fEff(p)]), dist = i => { const [x,y] = fPos(i); return Math.abs(x-F.x) + Math.abs(y-F.y); }, near = arr => arr.sort((a,b) => dist(a)-dist(b))[0];
-  const ripe = mine.filter(([,e]) => e.s===3).map(([i]) => i), dry = mine.filter(([,e]) => e.s<3 && !e.wet).map(([i]) => i);
-  if(ripe.length) return [near(ripe), '거둘 수 있는 '+ITEMS[cropOf(near(ripe)).k].n];
-  if(dry.length) return [near(dry), '물 줄 '+ITEMS[cropOf(near(dry)).k].n];
-  if(mine.length >= FCAP) return null;
-  let best = -1; for(let i=0; i<FSEC*3; i++){ if(!FP[i] && (best < 0 || dist(i) < dist(best))) best = i; }
-  return best < 0 ? null : [best, '빈 밭']; }
-function fGuide(){ const g = fGoal(); if(!g) return `지금은 돌볼 칸이 없어요 · 자라는 동안 다른 층을 둘러보세요`;
-  const [x,y] = fPos(g[0]), spots = [[0,-1,'아래'],[0,1,'위'],[-1,0,'오른쪽'],[1,0,'왼쪽']].map(([ox,oy,face]) => [x+ox, y+oy, face]).filter(([sx,sy]) => !fSolid(sx,sy)).sort((p,q) => (Math.abs(p[0]-F.x)+Math.abs(p[1]-F.y)) - (Math.abs(q[0]-F.x)+Math.abs(q[1]-F.y)));
-  if(!spots.length) return `${esc(g[1])} 쪽으로 가 보세요`;
+/* 지금 뭘 하면 좋은지: [x, y, 이름] */
+function fGoal(){ const my = fMyLot(), here = F.room, all = Object.entries(FP).map(([i,p]) => [+i, p, fEff(p)]), inRoom = all.filter(([i]) => fRoomOf(i) === here);
+  const dist = i => { const [x,y] = fPos(i); return Math.abs(x-F.x) + Math.abs(y-F.y); }, near = arr => arr.map(a => a[0]).sort((a,b) => dist(a)-dist(b))[0];
+  const goal = (i, what) => { const [x,y] = fPos(i); return [x, y, what]; }, nm = i => ITEMS[cropOf(i).k].n;
+  const ripe = inRoom.filter(([,p,e]) => fMine(p) && e.s===3), dry = inRoom.filter(([,p,e]) => fMine(p) && e.s<3 && !e.wet);
+  if(ripe.length){ const i = near(ripe); return goal(i, '거둘 수 있는 '+nm(i)); }
+  if(dry.length){ const i = near(dry); return goal(i, '물 줄 '+nm(i)); }
+  const empty = () => { let best = -1; const lo = here ? GH0+here*GHW : 0, n = here ? FGS : FPUBN; for(let k=0; k<n; k++){ const i = lo+k; if(!FP[i] && (best < 0 || dist(i) < dist(best))) best = i; } return best; };
+  if(here === my){ const i = empty(); if(i >= 0) return goal(i, '빈 밭'); }
+  if(!here){ const gh = all.filter(([i,p]) => fRoomOf(i) === my && fMine(p)), d = fCommons().door[my];
+    if(d && (!gh.length || gh.some(([,,e]) => e.s===3 || (e.s<3 && !e.wet)))) return [d[0], d[1], gh.length ? '내 온실 문' : '내 온실 문 · 팻말에 내 이름이 있어요'];
+    if(fPubN() < FPUB){ const i = empty(); if(i >= 0) return goal(i, '빈 공용 밭'); } }
+  const oth = inRoom.filter(([,p,e]) => !fMine(p) && e.s<3 && !e.wet);
+  if(oth.length){ const i = near(oth); return goal(i, `물이 마른 ${FP[i].who} 님 칸`); }
+  return null; }
+function fGuide(){ const g = fGoal(); if(!g) return F.room && F.room !== fMyLot() ? `${esc(fOwner(F.room))} 님 온실을 구경하는 중이에요 · 아래쪽 문으로 나가요` : '지금은 돌볼 칸이 없어요 · 자라는 동안 다른 층을 둘러보세요';
+  const [x,y,what] = g, spots = [[0,-1,'아래'],[0,1,'위'],[-1,0,'오른쪽'],[1,0,'왼쪽']].map(([ox,oy,face]) => [x+ox, y+oy, face]).filter(([sx,sy]) => !fSolid(sx,sy)).sort((p,q) => (Math.abs(p[0]-F.x)+Math.abs(p[1]-F.y)) - (Math.abs(q[0]-F.x)+Math.abs(q[1]-F.y)));
+  if(!spots.length) return `${esc(what)} 쪽으로 가 보세요`;
   const [sx,sy,face] = spots[0], dx = sx - F.x, dy = sy - F.y, parts = [dx ? `${dx>0?'오른쪽':'왼쪽'}으로 ${Math.abs(dx)}칸` : '', dy ? `${dy>0?'아래':'위'}로 ${Math.abs(dy)}칸` : ''].filter(Boolean);
-  return parts.length ? `${esc(g[1])}까지 ${parts.join(', ')} 더 가세요` : `${face}${face.length===1?'를':'을'} 바라보고 <b>${FK()}</b>를 누르세요 · ${esc(g[1])}`; }
+  return parts.length ? `${esc(what)}까지 ${parts.join(', ')} 더 가세요` : `${face}${face.length===1?'를':'을'} 바라보고 <b>${FK()}</b>를 누르세요 · ${esc(what)}`; }
 function fHint(){
   if(F.msg && Date.now() < F.mt) return F.msg;
-  const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
+  const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty), my = fMyLot();
   if(i >= 0){ const p = FP[i], nm = esc(ITEMS[cropOf(i).k].n);
-    if(!p) return `빈 밭 · <b>${FK()}</b> ${nm} 심기 <small>내 밭 ${fMyN()}/${FCAP}</small>`;
+    if(!p) return F.room ? (F.room === my ? `빈 밭 · <b>${FK()}</b> ${nm} 심기` : `빈 밭 · ${esc(fOwner(F.room))} 님만 심을 수 있어요`) : `빈 공용 밭 · <b>${FK()}</b> ${nm} 심기 <small>내 칸 ${fPubN()}/${FPUB}</small>`;
     const e = fEff(p), own = fMine(p), who = own ? '내' : `${esc(p.who)} 님의`;
     if(e.s===3) return own ? `내 ${nm} · 다 자랐다 · <b>${FK()}</b> 거두기` : `${who} ${nm} · 다 자랐다 · 주인이 거둘 차례`;
     if(e.wet) return `${who} ${nm} · ${STAGE[e.s]} · ${fmtLeft(e.wet-Date.now())} 남음`;
     return `${who} ${nm} · 흙이 말랐다 · <b>${FK()}</b> 물 주기`; }
+  if(c==='D' || c==='&'){ const n = fMap().at[tx+','+ty], who = n === my ? '내' : `${esc(fOwner(n))} 님의`; return c==='D' ? `${who} 온실 · <b>${FK()}</b> 들어가기` : `팻말 · ${who} 온실 · 누구나 들어가서 물을 줄 수 있어요`; }
+  if(c==='^') return `<b>${FK()}</b> 공용 밭으로 나가기`;
   if(c==='M') return '급수기 · 물뿌리개는 늘 채워져 있다';
-  if(c==='S') return '창고 선반 · <b>${FK()}</b> 거둔 것 보기';
+  if(c==='S') return `창고 선반 · <b>${FK()}</b> 거둔 것 보기`;
   return fGuide();
 }
 function fTipOff(){ if(S.farmTip) return; S.farmTip = 1; const t = $('#ftip'); if(t) t.remove(); }
 function fBar(){ const el = $('#fbar'); if(el) el.innerHTML = fHint(); }
 function fSay(t){ F.msg = t; F.mt = Date.now() + 1800; fBar(); }
 function fDone(){ fSync(); fKeep(); refreshSide(); $('#dock').innerHTML = dockHTML(); $('#lrail').innerHTML = lrailHTML(); save(); farmSend('plots'); }
+/* 온실 드나들기 */
+function fGo(room){ const from = F.room; room = room|0; if(room === from) return; farmLeave(); F.room = room; F.mv = null; F.held = []; F.msg = ''; F.wt = Date.now(); F.nh = null;
+  if(room){ F.x = 5; F.y = 8; F.dir = 'up'; } else { const d = fCommons().door[from]; if(d){ F.x = d[0]; F.y = d[1]+1; } else { F.x = 16; F.y = 3; } F.dir = 'down'; }
+  fTipOff(); render(); fSay(room ? (room === fMyLot() ? '내 온실에 들어왔다' : `${esc(fOwner(room))} 님의 온실에 들어왔다`) : '공용 밭으로 나왔다'); }
 async function fAct(){
   const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
   if(c==='S'){ const ks = CROPS.map(x=>x.k).filter(k=>S.bag[k]); return fSay(ks.length ? ks.map(k=>`${esc(ITEMS[k].n)} ${S.bag[k]}`).join(' · ') : '선반이 비어 있다'); }
+  if(c==='D'){ const n = fMap().at[tx+','+ty]; if(n) fGo(n); return; }
+  if(c==='^') return fGo(0);
+  if(c==='&'){ const n = fMap().at[tx+','+ty], k = Object.keys(FP).filter(j => fRoomOf(+j) === n).length; return fSay(`${n === fMyLot() ? '내' : esc(fOwner(n))+' 님의'} 온실 · 지금 ${k}칸 심겨 있다`); }
   fTipOff(); if(i < 0){ F.msg = ''; return fSay(fGuide()); }
   if(F.busy) return;
   const p = FP[i], cr = cropOf(i), nm = esc(ITEMS[cr.k].n), on = fOn(), now = performance.now();
   F.busy = 1;
   try{
     if(!p){
-      if(fMyN() >= FCAP){ fSay(`한 사람이 ${FCAP}칸까지 심을 수 있어요`); return; }
+      if(F.room && F.room !== fMyLot()){ fSay(`${esc(fOwner(F.room))} 님 온실이라 심을 수는 없어요 · 물은 줄 수 있어요`); return; }
+      if(!F.room && fPubN() >= FPUB){ fSay(`공용 밭은 한 사람이 ${FPUB}칸까지예요 · 더 심으려면 내 온실로 가요`); return; }
       if(on){ const {error} = await sb.from('farm_plots').insert({idx:i, who:(P.name||'사원').slice(0,12)}); if(error){ await pullFarm(); fSay(FP[i] ? '한발 늦었다. 누가 먼저 심었다' : '지금은 심을 수 없다'); return; } }
       FP[i] = {uid:on ? CL.user.id : 'me', who:P.name, s:1, u:0}; F.fx = {k:'dig', x:tx, y:ty, t:now}; fSay(`${nm} 씨앗을 심었다`); }
     else { const e = fEff(p), own = fMine(p);
       if(e.s===3){ if(!own){ fSay(`${esc(p.who)} 님이 거둘 차례다`); return; }
         if(on){ const {error} = await sb.from('farm_plots').delete().eq('idx', i).eq('user_id', CL.user.id); if(error){ fSay('지금은 거둘 수 없다'); return; } }
-        const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); delete FP[i]; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:now, n}; fSay(`${nm} +${n}`); }
+        const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); delete FP[i]; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:now, n, c:cr.k}; fSay(`${nm} +${n}`); }
       else if(e.wet){ fSay(`자라는 중 · ${fmtLeft(e.wet-Date.now())} 뒤에 다시 오자`); return; }
       else { const hrs = Math.max(0.1, Math.min(48, (+cr.g||2)/2));
         if(on){ const {data, error} = await sb.rpc('farm_water', {p_idx:i, p_hours:hrs}); if(error || data === false){ await pullFarm(); fSay('누가 방금 물을 줬다'); return; } }
@@ -3536,14 +3582,14 @@ async function fAct(){
     fDone();
   } finally { F.busy = 0; }
 }
-/* 같이 있는 사원: 자리만 주고받습니다 */
+/* 같은 곳에 있는 사원: 자리만 주고받습니다 */
 const fLook = k => { k = k || {}; return {h:HAIRS.includes(k.h)?k.h:HAIRS[0], c:CLOTHES.includes(k.c)?k.c:CLOTHES[1], s:SKINS.includes(k.s)?k.s:SKINS[0], hs:lookN(k.hs,HSTY.length), ey:lookN(k.ey,EYES.length), ac:lookN(k.ac,ACCS.length)}; };
 function farmSend(ev){ const ch = CL.fch; if(!ch || !CL.fok) return; const t = F.mv || {tx:F.x, ty:F.y};
   try{ ch.send({type:'broadcast', event:ev||'pos', payload:{id:CL.user.id, n:(P.name||'사원').slice(0,12), x:t.tx, y:t.ty, d:F.dir, lk:LK()}}); }catch(e){} }
 function farmJoin(){ if(CL.fch || !sb || typeof sb.channel !== 'function' || !CL.user) return; CL.fpeers = {};
-  try{ const ch = sb.channel('onbam-farm-b1', {config:{broadcast:{self:false}}});
+  try{ const ch = sb.channel(F.room ? 'onbam-farm-g'+F.room : 'onbam-farm-c2', {config:{broadcast:{self:false}}});
     ch.on('broadcast', {event:'pos'}, m => { const d = m && m.payload; if(!d || typeof d.id !== 'string' || d.id.length > 64 || d.id === CL.user.id) return;
-        const x = d.x|0, y = d.y|0; if(x < 0 || y < 0 || x >= FARM.w || y >= FARM.h || !DIRV[d.d]) return;
+        const x = d.x|0, y = d.y|0, mp = fMap(); if(x < 0 || y < 0 || x >= mp.w || y >= mp.h || !DIRV[d.d]) return;
         const o = CL.fpeers[d.id] || (CL.fpeers[d.id] = {px:x*16, py:y*16, st:0}); o.n = String(d.n||'사원').slice(0,12); o.x = x; o.y = y; o.d = d.d; o.lk = fLook(d.lk); o.t = Date.now(); })
       .on('broadcast', {event:'bye'}, m => { const d = m && m.payload; if(d && typeof d.id === 'string') delete CL.fpeers[d.id]; })
       .on('broadcast', {event:'plots'}, () => pullFarm())
@@ -3559,22 +3605,25 @@ function fLoop(ts){
   F.raf = requestAnimationFrame(fLoop);
   if(F.mv){ F.mv.p = Math.min(1, (ts-F.mv.t0)/150); if(F.mv.p >= 1){ F.x = F.mv.tx; F.y = F.mv.ty; F.mv = null; fBar(); } }
   if(!F.mv && !S.modal){ const d = F.held[F.held.length-1];
-    if(d){ const turn = F.dir !== d; F.dir = d; const [dx,dy] = DIRV[d], tx = F.x+dx, ty = F.y+dy;
-      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; farmSend('pos'); if(F.steps > 2) fTipOff(); } else if(turn){ F.msg = ''; fBar(); farmSend('pos'); } } }
+    if(d){ const turn = F.dir !== d; F.dir = d; const [dx,dy] = DIRV[d], tx = F.x+dx, ty = F.y+dy, c = fChar(tx,ty);
+      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; farmSend('pos'); if(F.steps > 2) fTipOff(); }
+      else if(!turn && (c==='D' || c==='^') && Date.now() - F.wt > 450){ const n = c==='D' ? fMap().at[tx+','+ty] : 0; if(c==='^' || n){ fGo(n); return; } }
+      else if(turn){ F.msg = ''; fBar(); farmSend('pos'); } } }
   fDraw(ts);
 }
-/* 넓은 화면에서는 밭 전체를, 좁은 화면에서는 내 주변만 보여 줍니다 */
-const fView = () => window.innerWidth >= 900 ? [FARM.w*16, FARM.h*16] : [VW, VH];
+/* 내 주변만 크게 보여 줍니다. 온실처럼 작은 곳은 통째로 */
+const fView = () => { const m = fMap(), b = window.innerWidth >= 900 ? [288, 192] : [VW, VH]; return [Math.min(b[0], m.w*16), Math.min(b[1], m.h*16)]; };
 function fDraw(ts){
   const cv = document.getElementById('fm'); if(!cv) return;
-  const FW = cv.width, FH = cv.height, x = cv.getContext('2d'); x.imageSmoothingEnabled = false; const f = Math.floor(ts/520) % 2;
+  const m = fMap(), FW = cv.width, FH = cv.height, x = cv.getContext('2d'); x.imageSmoothingEnabled = false; const f = Math.floor(ts/520) % 2, my = fMyLot();
   let px = F.x*16, py = F.y*16;
   if(F.mv){ px = (F.mv.fx + (F.mv.tx-F.mv.fx)*F.mv.p)*16; py = (F.mv.fy + (F.mv.ty-F.mv.fy)*F.mv.p)*16; }
-  const cx = Math.round(Math.max(0, Math.min(FARM.w*16-FW, px+8-FW/2))), cy = Math.round(Math.max(0, Math.min(FARM.h*16-FH, py+8-FH/2)));
+  const cx = Math.round(Math.max(0, Math.min(m.w*16-FW, px+8-FW/2))), cy = Math.round(Math.max(0, Math.min(m.h*16-FH, py+8-FH/2)));
+  x.fillStyle = PX.k; x.fillRect(0, 0, FW, FH);
   x.save(); x.translate(-cx, -cy);
-  const x0 = Math.floor(cx/16), y0 = Math.floor(cy/16);
-  for(let ty=y0; ty<=y0+Math.ceil(FH/16) && ty<FARM.h; ty++) for(let tx=x0; tx<=x0+Math.ceil(FW/16) && tx<FARM.w; tx++){
-    x.drawImage(tileImg(FARM,tx,ty,f), tx*16, ty*16);
+  const x0 = Math.max(0, Math.floor(cx/16)), y0 = Math.max(0, Math.floor(cy/16));
+  for(let ty=y0; ty<=y0+Math.ceil(FH/16) && ty<m.h; ty++) for(let tx=x0; tx<=x0+Math.ceil(FW/16) && tx<m.w; tx++){
+    x.drawImage(tileImg(m,tx,ty,f), tx*16, ty*16);
     const i = fIdx(tx,ty); if(i < 0) continue;
     const p = FP[i], e = p ? fEff(p) : null, wet = e && e.wet ? 1 : 0;
     x.drawImage(mk('soil'+wet, R => { R(0,0,16,16,'k'); R(1,1,14,14, wet?'k':'d'); [3,8,13].forEach(y => R(2,y,12,1, wet?'d':'m')); if(wet){ R(4,5,1,1,'m'); R(10,10,1,1,'m'); } }), tx*16, ty*16);
@@ -3583,14 +3632,15 @@ function fDraw(ts){
     if(fMine(p)){ x.fillStyle = PX.l; x.fillRect(tx*16+12, ty*16+1, 3, 1); x.fillRect(tx*16+14, ty*16+1, 1, 3);
       if(e.s===3){ const by = ty*16 - 7 - (f ? 1 : 0); x.fillStyle = PX.k; x.fillRect(tx*16+4, by-1, 8, 5); x.fillStyle = PX.l; x.fillRect(tx*16+5, by, 6, 1); x.fillRect(tx*16+6, by+1, 4, 1); x.fillRect(tx*16+7, by+2, 2, 1); } }
   }
-  /* 다른 사원 */
   const now = Date.now(), tags = [];
+  /* 온실마다 주인 이름표 */
+  if(!F.room) m.lots.forEach(n => { const d = m.door[n]; if(d) tags.push([fOwner(n), d[0]*16+8-cx, (d[1]-2)*16+7-cy, n === my ? 'gh me' : 'gh']); });
   Object.entries(CL.fpeers||{}).forEach(([id,o]) => { if(now - o.t > 9000){ delete CL.fpeers[id]; return; }
     const gx = o.x*16, gy = o.y*16, sp = 1.8; const mvg = o.px !== gx || o.py !== gy;
     if(Math.abs(gx-o.px) > 48 || Math.abs(gy-o.py) > 48){ o.px = gx; o.py = gy; } else { o.px += Math.max(-sp, Math.min(sp, gx-o.px)); o.py += Math.max(-sp, Math.min(sp, gy-o.py)); }
     const wf = mvg ? (Math.floor(ts/150) % 2 ? 'a' : 'b') : '';
     x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[o.d]+wf, {...o.lk, flip:o.d==='right'}), Math.round(o.px), Math.round(o.py) - (wf ? 1 : 0));
-    tags.push([o.n, o.px-cx+8, o.py-cy-3]); });
+    tags.push([o.n, o.px-cx+8, o.py-cy-3, '']); });
   const wf = F.mv && F.mv.p < .55 ? (F.steps % 2 ? 'a' : 'b') : '';
   x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[F.dir]+wf, {...LK(), flip:F.dir==='right'}), Math.round(px), Math.round(py) - (wf ? 1 : 0));
   /* 바라보는 밭 칸에 모서리 표시 */
@@ -3598,23 +3648,26 @@ function fDraw(ts){
     [[0,0],[13,0],[0,13],[13,13]].forEach(([u,v]) => { x.fillRect(a+u, b+(v?15:0), 3, 1); x.fillRect(a+(u?15:0), b+v, 1, 3); }); } }
   if(F.fx){ const t = (ts - F.fx.t)/500; if(t >= 1 || t < 0) F.fx = null; else { const a = F.fx.x*16, b = F.fx.y*16; x.fillStyle = PX.l;
     if(F.fx.k==='water') [[3,0],[8,3],[12,1],[6,6]].forEach(([u,v]) => x.fillRect(a+u, b-6+v+Math.round(t*12), 1, 2));
-    else if(F.fx.k==='get'){ x.drawImage(spCanvas(cropOf(fIdx(F.fx.x,F.fx.y)).k), a, b-4-Math.round(t*10)); }
+    else if(F.fx.k==='get'){ x.drawImage(spCanvas(F.fx.c || CROPS[0].k), a, b-4-Math.round(t*10)); }
     else [[2,12],[13,11],[7,13]].forEach(([u,v]) => x.fillRect(a+u+Math.round((u-8)*t*.5), b+v-Math.round(t*6), 1, 1)); } }
   x.restore();
-  if(ts - F.nt > 90){ F.nt = ts; const el = document.getElementById('fnm'); if(el){ const h = tags.filter(t => t[1] > -10 && t[1] < FW+10 && t[2] > 0 && t[2] < FH).map(t => `<span style="left:${(t[1]/FW*100).toFixed(2)}%;top:${(t[2]/FH*100).toFixed(2)}%">${esc(t[0])}</span>`).join(''); if(h !== F.nh){ F.nh = h; el.innerHTML = h; } } }
+  if(ts - F.nt > 90){ F.nt = ts; const el = document.getElementById('fnm'); if(el){ const h = tags.filter(t => t[1] > -10 && t[1] < FW+10 && t[2] > 2 && t[2] < FH).map(t => `<span class="${t[3]}" style="left:${(t[1]/FW*100).toFixed(2)}%;top:${(t[2]/FH*100).toFixed(2)}%">${esc(t[0])}</span>`).join(''); if(h !== F.nh){ F.nh = h; el.innerHTML = h; } } }
 }
-const farmSide = () => { const mine = Object.entries(FP).filter(([,p]) => fMine(p)), peers = Object.values(CL.fpeers||{});
-  return sec('내 밭', `${mine.length} / ${FCAP}칸`, CROPS.map((c,b) => { const t = mine.filter(([i]) => cropOf(+i) === c).map(([,p]) => fEff(p)), ripe = t.filter(e=>e.s===3).length, dry = t.filter(e=>e.s<3&&!e.wet).length, grow = t.filter(e=>e.wet), nx = grow.length ? Math.min(...grow.map(e=>e.wet)) : 0;
-      return `<div class="ln">${pix(c.k,36)}<div><b>${esc(c.n)}</b><small>${t.length ? [t.length+'칸 심음', ripe?'거둘 것 '+ripe+'칸':'', dry?'마른 흙 '+dry+'칸':'', nx?'다음 성장 '+fmtLeft(nx-Date.now())+' 뒤':''].filter(Boolean).join(' · ') : '아직 안 심음'}</small></div></div>`; }).join('')
-    + `<p class="hint" style="margin-top:8px">${fOn() ? `모두 같이 쓰는 밭이에요. 한 사람이 ${FCAP}칸까지 심고, 물은 남의 칸에도 줄 수 있어요. 거두는 건 심은 사람만 해요.` : '지금은 혼자 쓰는 밭으로 열렸어요. 공용 밭 표가 만들어지면 다 같이 쓰게 돼요.'} 심고 나서 물을 두 번 줘야 다 자라요. 모서리에 흰 표시가 있는 칸이 내 칸이에요.</p>`)
-  + (fOn() ? sec('밭에 있는 사람', `${peers.length+1}명`, `<div class="ln"><span></span><div><b>${esc(P.name)}</b><small>나</small></div></div>` + peers.map(o => `<div class="ln"><span></span><div><b>${esc(o.n)}</b></div></div>`).join('')) : '')
-  + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
-V.farm = () => (farmTick(), farmJoin(), ttl('B1','농장')) + frame({
-  left: `<div class="gwrap" id="fwrap" style="aspect-ratio:${fView()[0]}/${fView()[1]};max-width:calc((100vh - 200px)*${fView()[0]}/${fView()[1]})"><canvas id="fm" width="${fView()[0]}" height="${fView()[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요</small></div>`}<div class="fbar" id="fbar"></div></div>
+const farmSide = () => { const my = fMyLot(), mine = Object.entries(FP).filter(([,p]) => fMine(p)), gh = mine.filter(([i]) => +i >= GH0), peers = Object.values(CL.fpeers||{}), here = F.room;
+  const rows = list => CROPS.map(c => { const t = list.filter(([i]) => cropOf(+i) === c).map(([,p]) => fEff(p)), ripe = t.filter(e=>e.s===3).length, dry = t.filter(e=>e.s<3&&!e.wet).length, grow = t.filter(e=>e.wet), nx = grow.length ? Math.min(...grow.map(e=>e.wet)) : 0;
+      return `<div class="ln">${pix(c.k,36)}<div><b>${esc(ITEMS[c.k].n)}</b><small>${t.length ? [t.length+'칸 심음', ripe?'거둘 것 '+ripe+'칸':'', dry?'마른 흙 '+dry+'칸':'', nx?'다음 성장 '+fmtLeft(nx-Date.now())+' 뒤':''].filter(Boolean).join(' · ') : '아직 안 심음'}</small></div></div>`; }).join('');
+  return sec('지금 있는 곳', here ? '유리 온실' : '공용 밭', `<div class="ln"><span></span><div><b>${here ? (here === my ? '내 온실' : esc(fOwner(here))+' 님의 온실') : 'B1 공용 밭'}</b><small>${here ? (here === my ? '심는 건 나만, 물은 누구나 줄 수 있어요' : '구경하고 물을 줄 수 있어요. 심고 거두는 건 주인만 해요') : '온실 문 앞에서 위로 걸어가면 들어가요'}</small></div><button class="btn sm" data-act="fwarp">${here ? '공용 밭으로' : '내 온실로'}</button></div>`)
+    + sec('내 온실', `${gh.length} / ${FGS}칸`, rows(gh))
+    + sec('공용 밭 내 칸', `${mine.length-gh.length} / ${FPUB}칸`, `<p class="hint">공용 밭은 한 사람이 ${FPUB}칸까지 심어요. 물은 남의 칸에도 줄 수 있고, 거두는 건 심은 사람만 해요. 심고 나서 물을 두 번 줘야 다 자라요.${fOn() ? '' : ' 지금은 혼자 쓰는 밭으로 열렸어요. 농장 표가 만들어지면 다 같이 쓰게 돼요.'}</p>`)
+    + (fOn() ? sec('여기 있는 사람', `${peers.length+1}명`, `<div class="ln"><span></span><div><b>${esc(P.name)}</b><small>나</small></div></div>` + peers.map(o => `<div class="ln"><span></span><div><b>${esc(o.n)}</b></div></div>`).join('')) : '')
+    + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
+V.farm = () => { farmTick(); if(F.room && !fLots().includes(F.room)) F.room = 0; if(fSolid(F.x,F.y)){ if(F.room){ F.x = 5; F.y = 8; } else { F.x = 16; F.y = 3; } } farmJoin(); const v = fView();
+  return ttl('B1','농장') + frame({
+  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 300px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]}" height="${v[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
-      <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기) &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
+      <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기), 온실 문 열기 &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
       <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
-  main:'밭', aside: farmSide, tabs:[] });
+  main: F.room ? (F.room === fMyLot() ? '내 온실' : fOwner(F.room)+' 님의 온실') : '공용 밭', aside: farmSide, tabs:[] }); };
 
 const hapHTML = r => `<div class="hap"><div class="sd${r.res==='win'?' w':''}">${esc(P.name)} · ${r.label}<b>${r.mine}</b>주사위 ${r.md} + ${r.sname} ${r.stat}${r.bonus?' + 버티기 '+r.bonus:''} + 윤도현 1</div><span class="vs">합</span><div class="sd${r.res==='lose'?' w':''}">${FOE.name}<b>${r.foe}</b>주사위 ${r.ed} + ${FOE.bonus}</div></div><p class="narr">${r.t}</p>`;
 V.ward = () => {
@@ -3777,7 +3830,7 @@ V.profile = () => {
           ${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div>
         <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
       <div class="pf-b"><div class="lbl k">;B. 능력치 <span>남은 포인트 <b>${S.sp}</b></span></div>
-        ${sp('str','근력')}${sp('agi','민첩')}${sp('men','정신력')}${sp('vit','체력')}
+        ${sp('vit','체력')}${sp('str','근력')}${sp('agi','민첩')}${sp('men','정신력')}
         ${S.statLock ? '<p class="fine6">* 확정된 능력치입니다. 크리처 문서 한 건을 다 채울 때마다 1점을 받고, 합계는 100까지 올릴 수 있습니다.</p>' : '<button class="btn pri wide6" data-act="statlock">이대로 확정</button><p class="fine6">* 처음 20점은 확정하기 전까지 자유롭게 나눕니다. 체력 1점마다 최대 체력이 5% 늘어납니다. 확정하면 다시 내릴 수 없습니다.</p>'}</div>
       <div class="pf-n"><div><small>;문서 채운 칸</small><b>${filled}/${CREATURES.length*3}</b></div><div><small>;포획</small><b>${capsDone()}</b></div><div><small>;보유 잠열</small><b>${S.zz.toLocaleString()}</b></div><div><small>;할당량 기여</small><b>${S.quota.toLocaleString()}</b></div></div></div>`,
     tabs:[['card','사원증',()=>`<div class="pfc2"><div id="pfcard">${idcard()}</div>${teamSec()}</div>`],
@@ -3839,7 +3892,8 @@ function go(name){
   if(S.ex && !S.ex.fin && !['gate','office','login'].includes(name)){ toast('탐사 중입니다. 엘리베이터로 돌아가야 다른 층에 갈 수 있어요.'); name = 'gate'; }
   cur = name; S.note = ''; G.held = [];
   if(name==='admin' && !CL.admin){ cur = name = 'office'; }
-  if((name==='roster' || name==='profile') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
+  if(name==='farm') setTimeout(() => { const w = document.getElementById('fwrap'); if(w && cur==='farm') w.scrollIntoView({block:'center'}); }, 80);
+  if((name==='roster' || name==='profile' || name==='farm') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
   if(name==='admin') admLoad();
   if(name==='farm') pullFarm();
   if(name==='desk') pullNotes().then(()=>{ if(cur==='desk') refreshSide(); });
@@ -4059,6 +4113,7 @@ const ACT = {
   destg(el){ el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); destFilter(); },
   exwhy(el){ S.exWhy = +el.dataset.v; render(); },
   pledge(){ S.pledge = !S.pledge; render(); },
+  fwarp(){ if(cur === 'farm') fGo(F.room ? 0 : fMyLot()); },
   godest(el){ S.dest = +el.dataset.v; S.gtab = 'self'; go('gate'); },
   depart(){ if(S.stamping || S.ex) return; if(locked(MAPS[S.dest])){ toast(lockMsg(MAPS[S.dest])); return; } if(!leftToday('explore')){ toast('오늘은 더 내려갈 수 없어요.'); return; } if(!S.pledge){ toast('서약에 먼저 체크해 주세요.'); return; } S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
   back(){ S.ex = null; go('office'); },
