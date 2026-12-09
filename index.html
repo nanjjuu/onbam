@@ -2034,11 +2034,9 @@ function barrSec(){ const k = JUNK.find(x=>S.bag[x]);
   return sec('바리케이드', `${S.barr} / 4단`, `<p class="xp">아래층에서 주운 잡동사니를 납품해 8호 앞을 막습니다. 8호가 조용한 날, 다음 날 탈주 징후가 뜰 확률은 <b>${breachChance()}%</b>입니다. 하루가 지나면 한 단씩 무너집니다.</p><div class="rowx" style="margin-top:10px"><button class="btn" data-act="barr"${k && S.barr<4?'':' disabled'}>${S.barr>=4?'더 쌓을 수 없습니다':k?ITEMS[k].n+' 납품하고 한 단 쌓기':'납품할 잡동사니가 없습니다'}</button></div>`); }
 /* 탐사는 들어갈 때마다 다릅니다: 일부 장소가 비고, 주울 물건이 새로 놓입니다 */
 function randomizeEx(m){ const ex = S.ex; ex.loot = []; ex.walk = 0;
-  const opt = m.ev.map((e,i)=>i).filter(i=>!m.ev[i].cr && m.ev[i].spr!=='npc'); let drop = rnd(0, Math.min(2, opt.length-1));
-  while(drop-- > 0 && opt.length){ const i = opt.splice(rnd(0,opt.length-1),1)[0]; ex.gone[i] = 1; ex.done[i] = 1; }
-  const free = []; m.map.forEach((row,y) => { for(let x=0;x<row.length;x++) if('.,'.includes(row[x]) && !(x===m.start[0] && y===m.start[1]) && !m.ev.some(e=>e.x===x && e.y===y)) free.push([x,y]); });
-  const pool = m.items.concat(['can','water']);
-  for(let n = rnd(2,4); n > 0 && free.length; n--){ const [x,y] = free.splice(rnd(0,free.length-1),1)[0]; ex.loot.push({x, y, k:pick(pool), heavy:Math.random() < .35}); } }
+  const free = []; m.map.forEach((row,y) => { for(let x=0;x<row.length;x++) if('.,'.includes(row[x]) && !(Math.abs(x-m.start[0])+Math.abs(y-m.start[1]) < 3) && !m.ev.some(e=>e.x===x && e.y===y)) free.push([x,y]); });
+  const pool = m.items.concat(m.items, ['can','water','calm']).filter(k => ITEMS[k]);
+  for(let n = m.rooms ? rnd(7,11) : rnd(2,4); n > 0 && free.length; n--){ const [x,y] = free.splice(rnd(0,free.length-1),1)[0]; ex.loot.push({x, y, k:pick(pool), heavy:Math.random() < .3}); } }
 /* ───────── 주방 · 제작 · 뽑기 · 장비 · 반려 크리처 · 포스트잇 ───────── */
 Object.assign(ITEMS, { ssam:{n:'상추쌈',d:'체력 +45',hp:45}, jorim:{n:'감자조림',d:'체력 +60',hp:60}, kong:{n:'콩국',d:'체력 +30, 침식도 -5',hp:30,ero:-5}, tonic:{n:'강장제',d:'능력치 점수 +1',sp:1} });
 const RECIPES = [
@@ -2383,14 +2381,129 @@ const G = {held:[], mv:null, raf:0, lt:0, steps:0, bumped:'', sx:0, sy:0};
 const DIRV = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
 const SOLID = '#~BTLSDEPchsMVkCb';
 const LOOK = {B:'침대다.',T:'책상이다. 서랍은 잠겨 있다.',L:'사물함이다.',S:'선반이다.',D:'문이 잠겨 있다.',M:'기계가 웅웅거린다.',V:'카운터다.',h:'거울에 내가 비친다.',s:'물이 똑똑 떨어진다.',P:'기둥이다.',c:'빈 차다.','~':'물이다. 들어가지 않는다.',k:'까만 판이다.',C:'빈 의자다.',b:'버튼판이다.'};
-const MM = () => MAPS[S.ex.m];
+/* ───────── 탐사 지도: 내려갈 때마다 방을 새로 잇는다 ───────── */
+function rng32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const WALLY = 'shkDSLb', WALKT = '.,-x';
+const GNOTE = [
+  n => ['벽에 안내문이 붙어 있다.', `「이 층의 방은 ${n-1}개입니다. 그보다 많이 보았다면 마지막 방에는 들어가지 마십시오.」`, '방을 세어 보려다 그만둔다.'],
+  () => ['바닥에 메모지가 떨어져 있다.', '「뒤에서 이름을 부르면 세 번째에 대답하세요.」', '그 아래 다른 글씨로: 「대답하지 마」'],
+  () => ['구겨진 근무일지다.', '「02:10 이상 없음. 02:10 이상 없음. 02:10 이상 없음.」', '마지막 줄은 아직 잉크가 마르지 않았다.'],
+  () => ['사원증이 떨어져 있다.', '사진 속 얼굴이 낯익다. 이름 칸에 {name}.', '발급일은 내일이다.'],
+  () => ['분실물 상자에 쪽지가 붙어 있다.', '「여기서 주운 것은 여기에 두고 가십시오.」', '「단, 따라오는 것은 분실물이 아닙니다.」'],
+  () => ['벽에 손바닥만 한 쪽지.', '「형광등이 두 번 깜빡이면 정상입니다.」', '「세 번 깜빡이면 고개를 들지 마십시오.」'],
+  () => ['누군가 남긴 포스트잇.', '「엘리베이터는 처음 탄 그 한 대뿐입니다.」', '「다른 문이 열려 있어도 타지 마세요. 저는 탔습니다.」'],
+  () => ['점검표가 걸려 있다.', '「인원 점검: 내려온 사람 1, 올라갈 사람 1.」', '숫자 1 위에 누가 2라고 덧썼다가 지웠다.'],
+  () => ['바닥에 테이프로 네모가 그어져 있다.', '안쪽에 「여기 서 있으면 안 보임」이라고 적혀 있다.', '네모 바깥에는 발자국이 빼곡하다.'],
+  () => ['안내 방송 대본이 떨어져 있다.', '「사원 여러분, 지금 들리는 방송은 방송실에서 보내는 것이 아닙니다.」', '「평소처럼 업무를 계속하십시오.」'],
+  () => ['멈춘 손목시계가 놓여 있다.', '집어 들자 초침이 거꾸로 돌기 시작한다.', '밑에 깔린 쪽지: 「이 층에서는 시간을 묻지 않습니다.」'],
+  () => ['교대 인수인계서다.', '「앞 근무자 특이사항: 없음.」', '「앞 근무자: 없음.」'],
+  () => ['벽에 낙서가 있다.', '「문은 들어온 문으로만 나갑니다.」', '바로 옆에 같은 글씨로: 「들어온 문이 어느 쪽이었지」'],
+  () => ['종이컵에 쪽지가 꽂혀 있다.', '「누가 커피를 권하면 이미 마셨다고 하세요.」', '컵은 아직 따뜻하다.'],
+];
+const GRULE = [
+  r => ['벽에 수칙 한 줄이 붙어 있다.', `「${r}」`, '마지막 글자만 다른 펜으로 덧쓰여 있다.'],
+  r => ['찢어진 수칙서 조각이다.', `「${r}」`, '뒷면에: 「이것만 지키면 됩니다. 나머지는 그 사람이 쓴 겁니다.」'],
+];
+const GSTEP = [
+  {t:['등 뒤에서 누가 {name} 사원을 부른다.','목소리가 내 목소리다.'],ch:[{l:'돌아보지 않고 걷는다',r:{t:'부르는 소리가 발소리로 바뀌어 한참 따라오다 멎는다.',ero:3}},{l:'돌아본다',chk:['men',40],ok:{t:'아무도 없다. 젖은 발자국만 내 쪽을 향해 찍혀 있다.',ero:4},ng:{t:'바로 뒤에 내가 서 있었다. 눈을 감았다 뜨니 없다.',ero:12}}]},
+  {t:['형광등이 깜빡인다. 한 번, 두 번, 세 번.'],ch:[{l:'고개를 숙이고 지나간다',r:{t:'머리 위로 무언가 스치고 지나간다. 보지 않았다.'}},{l:'올려다본다',chk:['men',35],ok:{t:'천장 타일 하나가 살짝 열려 있다가 닫힌다.',ero:5},ng:{t:'천장 틈에서 누가 내려다보고 있었다.',ero:14}}]},
+  {t:['어디선가 전화벨이 울린다.','주머니 속 내 전화기는 조용하다.'],ch:[{l:'못 들은 척한다',r:{t:'벨은 일곱 번 울리고 끊긴다.'}},{l:'소리 나는 쪽을 살핀다',r:{t:'바닥에 수화기만 놓여 있다. "…지금 어디세요?"',ero:8}}]},
+  {t:['발밑이 푹 꺼지는 느낌이 든다.'],ch:[{l:'벽을 짚고 천천히 간다',r:{t:'벽이 사람 체온만큼 따뜻하다. 얼른 손을 뗀다.',ero:4}},{l:'뛰어서 지나간다',chk:['str',35],ok:{t:'한달음에 지나왔다. 뒤는 돌아보지 않는다.'},ng:{t:'발을 헛디뎌 무릎을 찧었다.',hp:-10}}]},
+  {t:['맞은편에서 누가 걸어온다. 사원증을 걸고 있다.','이 층에 내려온 사람은 나뿐이다.'],ch:[{l:'인사 없이 비켜선다',r:{t:'그 사람은 그대로 벽 속으로 걸어 들어간다.',ero:3}},{l:'인사한다',r:{t:'"수고하십니다." 그 사람이 내 사원증을 한참 들여다본다.',ero:10}}]},
+  {t:['바닥에 동전이 한 줄로 놓여 있다.'],ch:[{l:'따라가며 줍는다',r:{t:'동전은 통조림 하나 앞에서 끝난다. 통조림이 따뜻하다.',item:'can',ero:6}},{l:'밟지 않고 넘어간다',r:{t:'동전 한 닢이 굴러와 발끝에 닿는다.'}}]},
+  {t:['갑자기 조용해진다.','환풍기 소리도, 내 발소리도 없다.'],ch:[{l:'숨을 참고 기다린다',chk:['men',30],ok:{t:'소리가 한꺼번에 돌아온다.'},ng:{t:'숨소리가 하나 더 들린다.',ero:9}},{l:'소리를 내 본다',r:{t:'"아." 조금 늦게, 옆방에서 같은 소리가 돌아온다.',ero:7}}]},
+  {t:['바닥에 내 그림자가 둘이다.'],ch:[{l:'불빛 탓이라고 넘긴다',r:{t:'걷는 동안 하나가 반 박자 늦다.',ero:4}},{l:'멈춰서 지켜본다',chk:['men',45],ok:{t:'하나가 슬그머니 벽 쪽으로 물러난다.',ero:2},ng:{t:'늦은 쪽이 손을 흔든다.',ero:13}}]},
+  {t:['문턱에 소금이 뿌려져 있다.','누가 발로 흩어 놓았다.'],ch:[{l:'다시 모아 놓는다',r:{t:'손끝이 시리다. 숨이 조금 편해진다.',hp:5}},{l:'그냥 지나간다',r:{t:'소금 알갱이가 신발 밑에서 으적거린다.'}}]},
+  {t:['벽 틈에서 생수병 하나가 굴러 나온다.'],ch:[{l:'줍는다',r:{t:'뚜껑이 이미 열려 있다. 그래도 챙긴다.',item:'water',ero:5}},{l:'발로 밀어 돌려보낸다',r:{t:'틈 안에서 누가 "아깝네" 하고 중얼거린다.',ero:3}}]},
+  {t:['방 안 냄새가 바뀐다. 방금 끓인 라면 냄새다.'],ch:[{l:'코를 막고 지나간다',r:{t:'냄새는 세 걸음 뒤에서 뚝 끊긴다.'}},{l:'냄새를 따라가 본다',r:{t:'구석에 젓가락 한 벌이 가지런히 놓여 있다. 그릇은 없다.',ero:6}}]},
+  {t:['뒤에서 문 닫히는 소리가 난다.','지나온 길에 문짝은 없었다.'],ch:[{l:'돌아가서 확인한다',chk:['men',40],ok:{t:'길은 그대로 열려 있다. 바닥에 문 모양 자국만 남아 있다.',ero:3},ng:{t:'닫힌 문이 있다. 안쪽에서 누가 손잡이를 돌려 본다.',ero:11}},{l:'앞만 보고 간다',r:{t:'손잡이 돌아가는 소리가 두어 번 나다 만다.',ero:2}}]},
+];
+const GNPC = [
+  {spr:'npc',h:'#26292A',c:'#8C7276',once:1,after:'그 사람은 벽을 보고 서 있다.',t:['벽을 보고 서 있는 사원이 있다.','명찰의 이름 칸이 비어 있다.'],ch:[{l:'지나친다',keep:1,r:{t:'지나치는 동안 그 사람의 고개가 천천히 따라온다.'}},{l:'어깨를 두드린다',chk:['men',40],ok:{t:'"…여기 몇 층이에요?" 대답하기도 전에 그 사람은 없다.',ero:5},ng:{t:'돌아본 얼굴에 내 명찰이 붙어 있다.',ero:14}}]},
+  {spr:'npc',h:'#8C7276',c:'#0E0C0D',once:1,after:'그 사람은 아직 길을 찾고 있다.',t:['서류 가방을 든 사원이 서성인다.','"저 올라가는 길인데, 엘리베이터가 어느 쪽이었죠?"'],ch:[{l:'알려 준다',r:{t:'고맙다고 하더니 반대쪽으로 걸어간다.',ero:4}},{l:'모른다고 한다',r:{t:'"그렇죠. 저도 사흘째예요." 그 사람이 웃는다.',ero:6}}]},
+];
+function genTry(mi, seed){
+  const B = MAPS[mi], R = rng32(seed), ri = (a,b) => a + Math.floor(R()*(b-a+1)), rp = a => a[ri(0,a.length-1)];
+  const sh = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = ri(0,i); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const all = B.map.join(''), fc = (all.split(',').length > all.split('.').length) ? ',' : '.';
+  const [nc,nr] = rp([[2,2],[3,2],[3,2],[2,3],[3,2]]);
+  const cw = Array.from({length:nc}, () => ri(8,12)), rh = Array.from({length:nr}, () => ri(5,8));
+  const X0 = [], Y0 = []; let W = 1, H = 1; cw.forEach(w => { X0.push(W); W += w+1; }); rh.forEach(h => { Y0.push(H); H += h+1; });
+  const g = Array.from({length:H}, () => Array(W).fill('#'));
+  const rooms = []; for(let r=0;r<nr;r++) for(let c=0;c<nc;c++){ const o = {i:rooms.length, c, r, l:X0[c], t:Y0[r], rr:X0[c]+cw[c]-1, b:Y0[r]+rh[r]-1, d:99}; rooms.push(o); for(let y=o.t;y<=o.b;y++) for(let x=o.l;x<=o.rr;x++) g[y][x] = fc; }
+  const K = (x,y) => x+','+y, resv = new Set(), occ = new Set(), doors = [];
+  const keep = (x,y) => { [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => resv.add(K(x+a,y+b))); };
+  /* 방 잇기: 전부 닿게 하나씩, 그리고 샛길 조금 */
+  const edges = []; rooms.forEach(a => { if(a.c < nc-1) edges.push([a.i, a.i+1, 'h']); if(a.r < nr-1) edges.push([a.i, a.i+nc, 'v']); });
+  const par = rooms.map(r => r.i), find = i => par[i]===i ? i : (par[i] = find(par[i])), adj = rooms.map(() => []);
+  let merged = 0;
+  sh(edges).forEach(([a,b,k]) => { const fa = find(a), fb = find(b), tree = fa !== fb; if(!tree && R() > .22) return; par[fa] = fb; adj[a].push(b); adj[b].push(a);
+    const A = rooms[a];
+    if(tree && !merged && rooms.length > 4 && R() < .3){ merged = 1; if(k==='h') for(let y=A.t+1;y<=A.b-1;y++){ g[y][A.rr+1] = fc; keep(A.rr+1,y); } else for(let x=A.l+2;x<=A.rr-1;x++){ g[A.b+1][x] = fc; keep(x,A.b+1); } return; }
+    let x, y; if(k==='h'){ x = A.rr+1; y = ri(A.t+1, A.b); } else { y = A.b+1; x = ri(A.l+2, A.rr-1); }
+    g[y][x] = fc; keep(x,y); doors.push([x,y]);
+    if(R() < .3){ const x2 = k==='h' ? x : x-1, y2 = k==='h' ? y-1 : y; if(k==='h' ? y2 > A.t : x2 > A.l+1){ g[y2][x2] = fc; keep(x2,y2); } } });
+  const S0 = rp(rooms), sx = S0.l+1, sy = S0.t; g[S0.t][S0.l] = 'E'; keep(sx,sy); keep(sx+1,sy); keep(S0.l,S0.t+1);
+  S0.d = 0; for(const q = [S0.i]; q.length;){ const a = q.shift(); adj[a].forEach(b => { if(rooms[b].d > rooms[a].d+1){ rooms[b].d = rooms[a].d+1; q.push(b); } }); }
+  const walk = (x,y) => y>=0 && y<H && x>=0 && x<W && WALKT.includes(g[y][x]) && !occ.has(K(x,y));
+  const plain = (x,y) => y>=0 && y<H && x>=0 && x<W && g[y][x]===fc && !occ.has(K(x,y)) && !resv.has(K(x,y));
+  const isleOK = (x,y,w,h) => { for(let b=-1;b<=h;b++) for(let a=-1;a<=w;a++){ const inn = a>=0 && a<w && b>=0 && b<h; if(inn ? !plain(x+a,y+b) : !walk(x+a,y+b)) return false; } return true; };
+  const wallOK = (o,x,w) => { for(let a=0;a<w;a++) if(!plain(x+a,o.t) || !walk(x+a,o.t+1) || g[o.t-1][x+a] !== '#') return false; return true; };
+  const put = (x,y,w,h,ch) => { for(let b=0;b<h;b++) for(let a=0;a<w;a++) g[y+b][x+a] = ch; };
+  const isle = (o,ch,w,h) => { for(let n=0;n<40;n++){ const x = ri(o.l+1, o.rr-w), y = ri(o.t+1, o.b-h); if(x < o.l+1 || y < o.t+1) return null; if(isleOK(x,y,w,h)){ if(ch) put(x,y,w,h,ch); return [x,y]; } } return null; };
+  const wall = (o,ch,w) => { for(let n=0;n<30;n++){ const x = ri(o.l, o.rr-w+1); if(wallOK(o,x,w)){ put(x,o.t,w,1,ch); return [x,o.t]; } } return null; };
+  const place = (o,ch,w) => (WALLY.includes(ch) && wall(o,ch,w)) || isle(o,ch,w,1);
+  const anyRoom = (first, fn) => { for(const o of [first].concat(sh(rooms))){ const p = fn(o); if(p) return p; } return null; };
+  const runAt = (x,y) => { const row = B.map[y], c = row[x]; let a = x, b = x; while(row[a-1]===c) a--; while(row[b+1]===c) b++; return b-a+1; };
+  const others = sh(rooms.filter(o => o !== S0)), far = rooms.slice().sort((a,b) => b.d-a.d); let turn = 0;
+  const nextRoom = () => others[turn++ % others.length];
+  const dq = sh(doors), stepUsed = new Set();
+  const stepSpot = () => { while(dq.length){ const d = dq.pop(); if(!stepUsed.has(K(d[0],d[1]))) return d; }
+    for(let n=0;n<60;n++){ const o = nextRoom(), x = ri(o.l,o.rr), y = ri(o.t+1,o.b); if(plain(x,y) && !stepUsed.has(K(x,y))) return [x,y]; } return null; };
+  const pool = o => { const w = Math.min(ri(3,6), o.rr-o.l-2), h = Math.min(ri(2,3), o.b-o.t-2); return w > 0 && h > 0 ? isle(o,'~',w,h) && 1 : null; };
+  const ev = [];
+  /* 원래 그 층에 있던 것들: 자리는 매번 다른 방 */
+  for(const e of B.ev){
+    const t0 = B.map[e.y][e.x]; let p;
+    if(e.step){ p = stepSpot(); if(p) stepUsed.add(K(p[0],p[1])); }
+    else { const first = e.cr ? far[ri(0, Math.min(1, far.length-1))] : nextRoom();
+      if(t0==='~') p = anyRoom(first, o => { const w = Math.min(ri(3,6), o.rr-o.l-2), h = Math.min(ri(2,3), o.b-o.t-2); if(w < 1 || h < 1) return null; const q = isle(o,'~',w,h); return q && [q[0]+ri(0,w-1), q[1]+h-1]; });
+      else if(WALKT.includes(t0)){ p = anyRoom(first, o => isle(o,'',1,1)); if(p) occ.add(K(p[0],p[1])); }
+      else { const w = Math.min(runAt(e.x,e.y), ri(1,3)); p = anyRoom(first, o => { const q = place(o,t0,w); return q && [q[0]+ri(0,w-1), q[1]]; }); } }
+    if(!p) return null; ev.push({...e, x:p[0], y:p[1]}); }
+  if(all.includes('~')) for(let n = ri(1,2); n > 0; n--) pool(nextRoom());
+  /* 가구: 그 층에서 쓰던 것들로 방마다 줄 맞춰 채운다 */
+  const pieces = []; B.map.forEach(row => { for(let x=0;x<row.length;x++){ const c = row[x]; if(!SOLID.includes(c) || '#E~'.includes(c)) continue; let n = 1; while(row[x+n]===c) n++; pieces.push([c,n]); x += n-1; } });
+  const wp = pieces.filter(p => WALLY.includes(p[0])), fp0 = pieces.filter(p => !WALLY.includes(p[0])), fp = fp0.length ? fp0 : wp.filter(p => 'LS'.includes(p[0]));
+  rooms.forEach(o => {
+    if(wp.length) for(let n = ri(1,3); n > 0; n--){ const [c,l] = rp(wp); wall(o, c, Math.max(1, Math.min(l, ri(1,4), o.rr-o.l-1))); }
+    if(!fp.length) return; const [c,l] = rp(fp), L = l===1 ? 1 : Math.max(2, Math.min(l, ri(2,4), o.rr-o.l-3)), gap = L===1 ? 1 : ri(1,2);
+    for(let y = o.t+ri(1,2); y <= o.b-1; y += ri(2,3)) for(let x = o.l+1+ri(0,1); x+L-1 <= o.rr-1; x += L+gap){ if(R() < .82 && isleOK(x,y,L,1)){ put(x,y,L,1,c); if(c==='c' && plain(x,y+1)) g[y+1][x] = '-'; } }
+    if(R() < .5){ const [c2,l2] = rp(fp); isle(o, c2, Math.min(l2, 2), 1); } });
+  if(B.trap) for(let n = ri(6,10), k = 0; n > 0 && k < 200; k++){ const o = rp(rooms), x = ri(o.l,o.rr), y = ri(o.t+1,o.b); if(plain(x,y)){ g[y][x] = 'x'; n--; } }
+  /* 덧붙는 괴담: 쪽지, 지나가다 겪는 일, 낯선 사원 */
+  const notes = sh(GNOTE).slice(0, ri(3,5)).map(f => f(rooms.length)).concat(sh(B.rules).slice(0,2).map((r,i) => GRULE[i](r)));
+  sh(notes).forEach(t => { const p = anyRoom(nextRoom(), o => isle(o,'',1,1)); if(p){ occ.add(K(p[0],p[1])); ev.push({x:p[0], y:p[1], spr:'note', t}); } });
+  if(R() < .65){ const p = anyRoom(nextRoom(), o => isle(o,'',1,1)); if(p){ occ.add(K(p[0],p[1])); ev.push({...rp(GNPC), x:p[0], y:p[1]}); } }
+  sh(GSTEP).slice(0, ri(4,6)).forEach(s => { const p = stepSpot(); if(p){ stepUsed.add(K(p[0],p[1])); ev.push({...s, x:p[0], y:p[1], step:1}); } });
+  /* 끝까지 걸어서 닿는지 확인 */
+  const seen = new Set([K(sx,sy)]); for(const q = [[sx,sy]]; q.length;){ const [x,y] = q.pop(); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => { const k = K(x+a,y+b); if(!seen.has(k) && walk(x+a,y+b)){ seen.add(k); q.push([x+a,y+b]); } }); }
+  let total = 0; for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(walk(x,y)) total++;
+  if(total !== seen.size) return null;
+  for(const e of ev){ if(e.step ? !seen.has(K(e.x,e.y)) : ![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b]) => seen.has(K(e.x+a,e.y+b)))) return null; }
+  if(B.bump) for(const c of Object.keys(B.bump)) if(!g.some(r => r.includes(c))) return null;
+  return {...B, map:g.map(r => r.join('')), ev, w:W, h:H, start:[sx,sy,'right'], rooms:rooms.length - merged};
+}
+function genMap(mi, seed){ for(let t=0;t<40;t++){ const m = genTry(mi, seed + t*7919); if(m) return m; } return MAPS[mi]; }
+const GEN = {k:'', m:null};
+const MM = () => { const ex = S.ex; if(ex.seed == null) return MAPS[ex.m]; const k = ex.m+':'+ex.seed; if(GEN.k !== k){ GEN.k = k; GEN.m = genMap(ex.m, ex.seed); } return GEN.m; };
 const tileAt = (x,y) => (MM().map[y]||'')[x] || '#';
 function evAt(x,y){ const ex = S.ex; return MM().ev.findIndex((e,i)=>e.x===x && e.y===y && !e.step && !ex.gone[i]); }
 const blocked = (x,y) => SOLID.includes(tileAt(x,y)) || evAt(x,y) >= 0;
 const gBusy = () => { const ex = S.ex; return !ex || ex.dlg || ex.encId || ex.roll || ex.fin; };
 function startEx(i){
-  const m = MAPS[i];
-  S.day.explore++; S.ex = {m:i, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], torch:torchOn(), fin:0, dim:0, encId:null, roll:0};
+  S.ex = {m:i, seed:rnd(1,2147483646)}; const m = MM();
+  S.day.explore++; S.ex = {m:i, seed:S.ex.seed, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], torch:torchOn(), fin:0, dim:0, encId:null, roll:0};
   G.held = []; G.mv = null; G.bumped = ''; randomizeEx(m);
   post('work',{sys:1,t:`${P.name} 사원이 ${m.f} ${m.n}(으)로 내려갔습니다.`});
   say([`엘리베이터 ▼ ${m.f}. 문이 열린다.`, m.intro]);
