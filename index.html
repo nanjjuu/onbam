@@ -1831,8 +1831,9 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 /* 아래 세 칸은 없애고, 할당량만 메신저 단추 옆에 작게 */
 .rail:empty{display:none!important}
 .qchip{position:absolute;right:calc(100% + 8px);bottom:0;display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:baseline;white-space:nowrap;pointer-events:none;border:1px solid #111;background:#F4F3EF;color:#111;padding:4px 8px 5px;line-height:1.25;text-align:left;font-family:var(--m6)}
+.qchip{grid-template-columns:auto auto auto} .qchip span{grid-column:1/3!important} .qchip .qadd{grid-column:3;grid-row:1/3;align-self:stretch;display:grid;place-items:center;pointer-events:auto;cursor:pointer;background:#111;color:#F4F3EF;font-size:10px;font-weight:700;padding:0 7px;margin:-4px -8px -5px 2px} .qchip .qadd:hover{background:#B3261E}
 .qchip i{font-style:normal;font-size:9.5px;letter-spacing:.02em;color:#555} .qchip u{text-decoration:none;font-size:9.5px;text-align:right;color:#555} .qchip span{grid-column:1/-1;font-size:11px;font-weight:700}
-@media (max-width:700px){ .qchip i{display:none} .qchip{grid-template-columns:auto;padding:3px 6px} .qchip u{display:none} }
+@media (max-width:700px){ .qchip i,.qchip u{display:none} .qchip{grid-template-columns:auto auto;padding:3px 6px} .qchip span{grid-column:1!important} .qchip .qadd{grid-column:2;grid-row:1;margin:-3px -6px -3px 2px} }
 /* 위쪽 띠 오른쪽 끝: 오늘의 업무 느낌표 단추 + 팝업 */
 .tkw{position:relative;margin-left:auto;flex:none}
 .tkb{position:relative;width:44px;height:44px;border:1.500px solid #111;background:#F4F3EF;display:grid;place-items:center} .tkb b{font-family:'Anton',sans-serif;font-weight:400;font-size:24px;line-height:1}
@@ -3262,7 +3263,7 @@ function onlineHTML(){
 }
 function msgrHTML(){
   const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un);
-  const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}${M.open?'':`<span class="qchip" aria-label="4분기 할당량"><i>;QUOTA 4분기 할당량</i><u>${Math.floor(S.quota/200)}%</u><span>${S.quota.toLocaleString()} / 20,000 Zz</span></span>`}</button>`;
+  const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}${M.open?'':`<span class="qchip" aria-label="4분기 할당량"><i>;QUOTA 4분기 할당량</i><u>${Math.floor(S.quota/200)}%</u><span>${S.quota.toLocaleString()} / 20,000 Zz</span><b class="qadd" role="button" tabindex="0" data-act="donate" aria-label="할당량에 100 Zz 넣기">+100 Zz 넣기</b></span>`}</button>`;
   const side = wide ? sayHTML() + onlineHTML() + gchatHTML() : '';
   if(!M.open) return side + launcher;
   if(wide && M.room==='all'){ M.room = null; }
