@@ -1823,6 +1823,12 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .gtb th,.gtb td{border:1px solid #111;padding:9px 10px;text-align:center;vertical-align:middle} .gtb thead th{background:#111;color:#F4F3EF} .gtb thead small{display:block;font-family:var(--m6);font-size:11px;opacity:.7;margin-top:4px;font-weight:400}
 .gtb tbody th{background:#E9E7E2;text-align:left;font-weight:600;font-size:13.500px} .gtb th.cat{width:64px;text-align:center;font-weight:800;background:#DAD8D0} .gtb td{font-weight:700} .gtb td.nm{font-weight:500;font-size:12.500px;line-height:1.5;color:#444}
 .gtb thead .tg{background:#F4F3EF}
+
+/* 조작 단추: 방향 단추를 오른쪽 A 단추 옆으로, 크게 */
+.pad{display:flex;align-items:center;justify-content:flex-end;gap:22px} .pad .keys{order:1;margin-right:auto;text-align:left} .pad .dpad{order:2} .pad .ab{order:3}
+.dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:3px} .dpad button{font-size:16px}
+.ab button{width:64px;height:64px;font-size:20px} .ab [data-pad=a]{margin-top:0}
+@media (max-width:700px){ .pad{justify-content:center;gap:28px} .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,44px)} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -3722,7 +3728,7 @@ const farmSide = () => { const my = fMyLot(), mine = Object.entries(FP).filter((
     + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
 V.farm = () => { farmTick(); if(F.room && !fLots().includes(F.room)) F.room = 0; if(fSolid(F.x,F.y)){ if(F.room){ F.x = 5; F.y = 8; } else { F.x = 16; F.y = 3; } } farmJoin(); const v = fView();
   return ttl('B1','농장') + frame({
-  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 300px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]}" height="${v[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
+  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 350px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]}" height="${v[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기), 온실 문 열기 &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
       <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
