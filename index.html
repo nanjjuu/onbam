@@ -1980,7 +1980,7 @@ const extractRate = () => Math.min(95, 60 + S.men + Math.floor((S.mood||0)/10));
 const LIM = {sleep:3, extract:5, explore:3, raid:3, care:3, feed:1};
 let noSave = false, farmSec = 0;
 const maxHp = () => Math.round(100*(1 + S.vit*0.05));
-const chkRate = (s,p,torch) => Math.min(95, Math.round(p + 20 + S[s]*0.6 + (torch?10:0)));
+const chkRate = (s,p,torch) => Math.max(5, Math.min(95, Math.round(p + S[s]*8 + (torch?10:0))));
 const fightVal = k => Math.round(S[k]*0.6) + 1;
 const critRate = () => Math.min(60, 15 + S.agi*2);
 const freeEx = k => k==='explore' && CL.admin;
@@ -2574,7 +2574,7 @@ function dlgHTML(){
   const D = S.ex && S.ex.dlg; if(!D) return '';
   const line = D.q[D.i], shown = D.full ? line : line.slice(0, Math.floor(D.n));
   return `<button class="dbox" data-gtap aria-label="대화 넘기기"><span id="dlgt">${esc(shown)}</span>${D.full && !atChoice(D) ? '<i class="dn">▼</i>' : ''}</button>`
-    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk?`<small>${SN[c.chk[0]]} 판정</small>`:''}</button>`).join('')}</div>` : '');
+    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk?`<small>${SN[c.chk[0]]} 판정 · 성공 ${chkRate(c.chk[0], c.chk[1], S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
 }
 function paintDlg(){ const d = document.getElementById('dlg'); if(d) d.innerHTML = dlgHTML(); }
 function pressA(){
@@ -3398,7 +3398,7 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
   aside: () => `<div class="lbl k hd6">;STATS 몸 상태와 능력치</div>${STATS.map((s,i)=>`<div class="s6"><i class="${i===1?'hatch':''}"></i><b>${s[0]}</b><p>${s[2]}</p></div>`).join('')}
     <div class="ctl6"><div class="lbl k">;CONTROLS 탐사 조작</div><p>←↑↓→ 이동 · Z 살피기(A)<br>X 취소(B) · 대화창 ▼ 다음</p></div>`,
   tabs:[['key','탐사 조작',()=>sec('직접 탐사','',`<table class="t"><tr><td class="nm">← ↑ ↓ → · WASD</td><td class="dim">한 칸씩 걷기. 누르고 있으면 계속 걷습니다</td></tr><tr><td class="nm">Z · Space · Enter</td><td class="dim">앞에 있는 것 살피기, 대화 넘기기, 고르기</td></tr><tr><td class="nm">X · Esc</td><td class="dim">고르기 창 닫기</td></tr><tr><td class="nm">엘리베이터</td><td class="dim">바라보고 살피면 1F로 복귀</td></tr></table>`)
-          + sec('판정','',`<p class="xp">「판정」이 붙은 고르기는 1~100을 굴립니다. <b>기본 확률 + 20 + 스탯 × 0.6</b> 이하면 성공, 손전등을 가져가면 +10.</p>`)],
+          + sec('판정','',`<p class="xp">「판정」이 붙은 고르기는 1~100을 굴립니다. <b>기본 확률 + 스탯 × 8</b> 이하면 성공, 손전등을 가져가면 +10. 최대 95. 고르기 옆에 성공 확률이 같이 나옵니다.</p>`)],
         ['ls','리미널 스페이스',()=>sec('확인된 공간','6',`<table class="t">${SPACES.map(s=>`<tr><td class="nm">${s[0]} ${s[1]}<br><span class="hint">${s[2]}</span></td><td class="dim">${s[3]}</td></tr>`).join('')}</table>`)]] });
 
 /* ───────── 그리기 ───────── */
