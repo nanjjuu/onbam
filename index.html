@@ -1711,6 +1711,22 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .fnm{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .fnm span{position:absolute;transform:translate(-50%,-100%);background:rgba(11,13,14,.82);color:#F4F3EF;font-size:11.500px;font-weight:700;line-height:1;padding:3px 5px;white-space:nowrap}
 .fbar small{opacity:.7;margin-left:6px;font-weight:500}
+
+/* 첫 업무 · 8호 강조 · 농장 첫 안내 */
+.first{border:1.500px solid #111;background:#F4F3EF;margin-top:10px;padding:14px 16px 14px}
+.first>small{font-family:var(--m6);font-size:12px;letter-spacing:.04em;color:#555;display:block;margin-bottom:8px}
+.first-go{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;background:#111;color:#F4F3EF;border:0;padding:16px 18px;cursor:pointer}
+.first-go b{font-size:22px;line-height:1.3;font-weight:900} .first-go span{margin-left:auto;font-weight:800;white-space:nowrap;border:1.500px solid #F4F3EF;padding:6px 10px}
+.first-go:hover{background:#000} .first-go:hover span{background:#F4F3EF;color:#111}
+.first-rest{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px} .first-rest i{font-style:normal;font-size:12.500px;color:#666;margin-right:2px}
+.first-rest button{font:inherit;font-size:13px;font-weight:700;border:1.500px solid #111;background:transparent;color:#111;padding:5px 9px;cursor:pointer} .first-rest button:hover{background:#111;color:#F4F3EF} .first-rest em{font-style:normal;font-size:11px;background:#B3261E;color:#fff;padding:1px 5px;margin-left:6px}
+.first.done b{font-size:20px} .first.done p{font-size:14px;color:#555;margin-top:4px}
+.about.low{margin-top:34px}
+.wc6.spot{outline:4px solid #B3261E;outline-offset:4px;animation:spot8 .6s ease-in-out 4}
+@keyframes spot8{50%{outline-color:transparent}}
+.ftip{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:4;background:#F4F3EF;color:#111;border:2px solid #111;box-shadow:4px 4px 0 #111;padding:9px 14px;font-size:14px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none}
+.ftip i{display:inline-block;width:1px;height:12px;background:#111;margin:0 8px;vertical-align:-1px} .ftip small{display:block;font-size:12px;font-weight:500;color:#555;margin-top:3px}
+@media (max-width:520px){ .ftip{white-space:normal;width:86%;font-size:13px} .first-go b{font-size:18px} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -3223,8 +3239,15 @@ function bannerHTML(){
   const run = (arr, per) => { let a = arr.slice(); while(a.length && a.length < 6) a = a.concat(arr); const dur = Math.max(12, a.length*per), one = a.map(t => `<span>${esc(t)}</span>`).join(''); return `<div class="mq" style="animation-duration:${dur}s;animation-delay:-${((Date.now()/1000)%dur).toFixed(2)}s">${one}${one}</div>`; };
   const hot = !S.breachDone;
   return `<div class="bns">${list.length ? `<div class="bn bn-k" role="marquee" aria-label="공지">${run(list, 7)}</div>` : ''}` +
-    (hot ? `<button class="bn bn-hot" data-go="ward" aria-label="${esc(BANNERS.alert||'')}">${run(['!! '+(BANNERS.alert||'크리처가 불안정해요')], 5)}<b class="go">지금 가기 ↗</b></button>`
+    (hot ? `<button class="bn bn-hot" data-act="see8" aria-label="${esc(BANNERS.alert||'')}">${run(['!! '+(BANNERS.alert||'크리처가 불안정해요')], 5)}<b class="go">8호 상황 확인 ↗</b></button>`
          : `<div class="bn bn-ok"><i></i>${esc(BANNERS.calm||'')}</div>`) + `</div>`; }
+const TASK_AT = {ward:'B2 관리동', gate:'1F 출입구', farm:'B1 농장', store:'2F 비품실'};
+function firstTask(tk){ const left = tk.filter(x => !x[5]), t = left.find(x => x[4]==='store') || left[0], fresh = !S.ration && !S.didExtract && !S.didExplore;
+  if(!t) return `<section class="first done"><small>;TODAY 오늘의 업무</small><b>오늘 업무를 다 끝냈어요.</b><p>아래에서 가고 싶은 층을 골라 편하게 돌아다녀 보세요.</p></section>`;
+  const rest = left.filter(x => x !== t);
+  return `<section class="first"><small>;${fresh ? 'FIRST 첫 업무' : 'NEXT 다음 업무'}</small>
+    <button class="first-go" data-go="${t[4]}"><b>${TASK_AT[t[4]] || ''}에서 ${esc(t[2])}</b><span>가기 ↗</span></button>
+    ${rest.length ? `<div class="first-rest"><i>그다음</i>${rest.map(x => `<button data-go="${x[4]}">${esc(x[2])}${x[3]==='즉시' ? '<em>즉시</em>' : ''}</button>`).join('')}</div>` : ''}</section>`; }
 function lobMe(){ const bag = Object.keys(S.bag).filter(k => ITEMS[k]);
   return `<div class="lme"><div class="lme-t"><button class="ph" data-go="profile" aria-label="내 프로필">${myAva()}</button><div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank}<br>${P.id}</small></div></div>
     <div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
@@ -3256,9 +3279,7 @@ V.office = () => {
           <div class="quo"><span>“</span><p>${say}<br><small>— 사내 방송</small></p></div>
         </aside>
         <div class="lob-main">${bannerHTML()}
-          <section class="about"><div class="lbl k">;ABOUT 온밤은 이런 회사예요</div>
-            <h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p>
-            <ol class="hist">${WORLD.map((w,i)=>`<li><i>0${i+1}</i><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ol></section>
+${firstTask(tk)}
         </div></div>
       <div class="lhead"><span class="lbl k">;GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
       <div class="ggrid">
@@ -3270,7 +3291,10 @@ V.office = () => {
         ${box('store','2F','비품실', S.ration?'매점 열림':'배급 받을 수 있음')}
         ${box('desk','4F','사무실','게시판과 쪽지')}
         <div class="gbox none">B13 — 없는 층</div>
-      </div></div>
+      </div>
+      <section class="about low"><div class="lbl k">;ABOUT 온밤은 이런 회사예요</div>
+            <h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p>
+            <ol class="hist">${WORLD.map((w,i)=>`<li><i>0${i+1}</i><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ol></section></div>
     <div class="lob-r">
       <section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left.length}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
       <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량</div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,qp)}%"></i></div><button class="btn pri" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>
@@ -3354,7 +3378,8 @@ const FARM = (() => { const w = 2 + FBEDS*3 + 1, rows = [];
   rows.push('#'.repeat(w), '#'.repeat(w), line(x => x===1 ? 'M' : x===w-2 ? 'S' : '.'), line(() => '.'));
   for(let s=0; s<3; s++){ for(let r=0; r<4; r++) rows.push(line(x => x >= 2 && x < 2+FBEDS*3 && (x-2)%3 < 2 ? String(s+1) : '.')); rows.push(line(() => '.'), line(() => '.')); }
   rows.push('#'.repeat(w)); return {fl:'asph', w, h:rows.length, map:rows}; })();
-const F = {x:16, y:3, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0};
+const FK = () => window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'A' : 'Z';
+const F = {x:15, y:3, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0};
 let FP = {};
 const fChar = (x,y) => (FARM.map[y]||'')[x] || '#';
 const fIdx = (x,y) => { const c = fChar(x,y); if(!'123'.includes(c)) return -1; const s = +c-1; return s*FSEC + Math.floor((x-2)/3)*8 + (y-(4+s*6))*2 + (x-2)%3; };
@@ -3375,26 +3400,41 @@ async function pullFarm(){ if(!sb || !CL.user) return;
     FP = nx; if(fSync() && cur==='farm') refreshSide(); if(cur==='farm') fBar();
   }catch(e){ if(CL.farmOn !== false){ CL.farmOn = false; fLocal(); } } }
 function farmTick(){ return fSync(); }
+const fPos = i => { const sx = Math.floor(i/FSEC), r = i % FSEC, q = r % 8; return [2 + Math.floor(r/8)*3 + q%2, 4 + sx*6 + Math.floor(q/2)]; };
+function fGoal(){ const mine = Object.entries(FP).filter(([,p]) => fMine(p)).map(([i,p]) => [+i, fEff(p)]), dist = i => { const [x,y] = fPos(i); return Math.abs(x-F.x) + Math.abs(y-F.y); }, near = arr => arr.sort((a,b) => dist(a)-dist(b))[0];
+  const ripe = mine.filter(([,e]) => e.s===3).map(([i]) => i), dry = mine.filter(([,e]) => e.s<3 && !e.wet).map(([i]) => i);
+  if(ripe.length) return [near(ripe), '거둘 수 있는 '+ITEMS[cropOf(near(ripe)).k].n];
+  if(dry.length) return [near(dry), '물 줄 '+ITEMS[cropOf(near(dry)).k].n];
+  if(mine.length >= FCAP) return null;
+  let best = -1; for(let i=0; i<FSEC*3; i++){ if(!FP[i] && (best < 0 || dist(i) < dist(best))) best = i; }
+  return best < 0 ? null : [best, '빈 밭']; }
+function fGuide(){ const g = fGoal(); if(!g) return `지금은 돌볼 칸이 없어요 · 자라는 동안 다른 층을 둘러보세요`;
+  const [x,y] = fPos(g[0]), spots = [[0,-1,'아래'],[0,1,'위'],[-1,0,'오른쪽'],[1,0,'왼쪽']].map(([ox,oy,face]) => [x+ox, y+oy, face]).filter(([sx,sy]) => !fSolid(sx,sy)).sort((p,q) => (Math.abs(p[0]-F.x)+Math.abs(p[1]-F.y)) - (Math.abs(q[0]-F.x)+Math.abs(q[1]-F.y)));
+  if(!spots.length) return `${esc(g[1])} 쪽으로 가 보세요`;
+  const [sx,sy,face] = spots[0], dx = sx - F.x, dy = sy - F.y, parts = [dx ? `${dx>0?'오른쪽':'왼쪽'}으로 ${Math.abs(dx)}칸` : '', dy ? `${dy>0?'아래':'위'}로 ${Math.abs(dy)}칸` : ''].filter(Boolean);
+  return parts.length ? `${esc(g[1])}까지 ${parts.join(', ')} 더 가세요` : `${face}${face.length===1?'를':'을'} 바라보고 <b>${FK()}</b>를 누르세요 · ${esc(g[1])}`; }
 function fHint(){
   if(F.msg && Date.now() < F.mt) return F.msg;
   const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
   if(i >= 0){ const p = FP[i], nm = esc(ITEMS[cropOf(i).k].n);
-    if(!p) return `빈 밭 · <b>A</b> ${nm} 심기 <small>내 밭 ${fMyN()}/${FCAP}</small>`;
+    if(!p) return `빈 밭 · <b>${FK()}</b> ${nm} 심기 <small>내 밭 ${fMyN()}/${FCAP}</small>`;
     const e = fEff(p), own = fMine(p), who = own ? '내' : `${esc(p.who)} 님의`;
-    if(e.s===3) return own ? `내 ${nm} · 다 자랐다 · <b>A</b> 거두기` : `${who} ${nm} · 다 자랐다 · 주인이 거둘 차례`;
+    if(e.s===3) return own ? `내 ${nm} · 다 자랐다 · <b>${FK()}</b> 거두기` : `${who} ${nm} · 다 자랐다 · 주인이 거둘 차례`;
     if(e.wet) return `${who} ${nm} · ${STAGE[e.s]} · ${fmtLeft(e.wet-Date.now())} 남음`;
-    return `${who} ${nm} · 흙이 말랐다 · <b>A</b> 물 주기`; }
+    return `${who} ${nm} · 흙이 말랐다 · <b>${FK()}</b> 물 주기`; }
   if(c==='M') return '급수기 · 물뿌리개는 늘 채워져 있다';
-  if(c==='S') return '창고 선반 · <b>A</b> 거둔 것 보기';
-  return '밭 앞에 서서 <b>A</b>를 누르면 심고, 물 주고, 거둡니다';
+  if(c==='S') return '창고 선반 · <b>${FK()}</b> 거둔 것 보기';
+  return fGuide();
 }
+function fTipOff(){ if(S.farmTip) return; S.farmTip = 1; const t = $('#ftip'); if(t) t.remove(); }
 function fBar(){ const el = $('#fbar'); if(el) el.innerHTML = fHint(); }
 function fSay(t){ F.msg = t; F.mt = Date.now() + 1800; fBar(); }
 function fDone(){ fSync(); fKeep(); refreshSide(); $('#dock').innerHTML = dockHTML(); $('#lrail').innerHTML = lrailHTML(); save(); farmSend('plots'); }
 async function fAct(){
   const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
   if(c==='S'){ const ks = CROPS.map(x=>x.k).filter(k=>S.bag[k]); return fSay(ks.length ? ks.map(k=>`${esc(ITEMS[k].n)} ${S.bag[k]}`).join(' · ') : '선반이 비어 있다'); }
-  if(i < 0 || F.busy) return;
+  fTipOff(); if(i < 0){ F.msg = ''; return fSay(fGuide()); }
+  if(F.busy) return;
   const p = FP[i], cr = cropOf(i), nm = esc(ITEMS[cr.k].n), on = fOn(), now = performance.now();
   F.busy = 1;
   try{
@@ -3437,7 +3477,7 @@ function fLoop(ts){
   if(F.mv){ F.mv.p = Math.min(1, (ts-F.mv.t0)/150); if(F.mv.p >= 1){ F.x = F.mv.tx; F.y = F.mv.ty; F.mv = null; fBar(); } }
   if(!F.mv && !S.modal){ const d = F.held[F.held.length-1];
     if(d){ const turn = F.dir !== d; F.dir = d; const [dx,dy] = DIRV[d], tx = F.x+dx, ty = F.y+dy;
-      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; farmSend('pos'); } else if(turn){ F.msg = ''; fBar(); farmSend('pos'); } } }
+      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; farmSend('pos'); if(F.steps > 2) fTipOff(); } else if(turn){ F.msg = ''; fBar(); farmSend('pos'); } } }
   fDraw(ts);
 }
 function fDraw(ts){
@@ -3455,7 +3495,8 @@ function fDraw(ts){
     x.drawImage(mk('soil'+wet, R => { R(0,0,16,16,'k'); R(1,1,14,14, wet?'k':'d'); [3,8,13].forEach(y => R(2,y,12,1, wet?'d':'m')); if(wet){ R(4,5,1,1,'m'); R(10,10,1,1,'m'); } }), tx*16, ty*16);
     if(!p) continue;
     x.drawImage(spCanvas(e.s===1?'seed':e.s===2?'sprout':cropOf(i).k), tx*16, ty*16 - (e.s===3 && f ? 1 : 0));
-    if(fMine(p)){ x.fillStyle = PX.l; x.fillRect(tx*16+12, ty*16+1, 3, 1); x.fillRect(tx*16+14, ty*16+1, 1, 3); }
+    if(fMine(p)){ x.fillStyle = PX.l; x.fillRect(tx*16+12, ty*16+1, 3, 1); x.fillRect(tx*16+14, ty*16+1, 1, 3);
+      if(e.s===3){ const by = ty*16 - 7 - (f ? 1 : 0); x.fillStyle = PX.k; x.fillRect(tx*16+4, by-1, 8, 5); x.fillStyle = PX.l; x.fillRect(tx*16+5, by, 6, 1); x.fillRect(tx*16+6, by+1, 4, 1); x.fillRect(tx*16+7, by+2, 2, 1); } }
   }
   /* 다른 사원 */
   const now = Date.now(), tags = [];
@@ -3484,9 +3525,9 @@ const farmSide = () => { const mine = Object.entries(FP).filter(([,p]) => fMine(
   + (fOn() ? sec('밭에 있는 사람', `${peers.length+1}명`, `<div class="ln"><span></span><div><b>${esc(P.name)}</b><small>나</small></div></div>` + peers.map(o => `<div class="ln"><span></span><div><b>${esc(o.n)}</b></div></div>`).join('')) : '')
   + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
 V.farm = () => (farmTick(), farmJoin(), ttl('B1','농장')) + frame({
-  left: `<div class="gwrap" id="fwrap"><canvas id="fm" width="${VW}" height="${VH}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div><div class="fbar" id="fbar"></div></div>
+  left: `<div class="gwrap" id="fwrap"><canvas id="fm" width="${VW}" height="${VH}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요</small></div>`}<div class="fbar" id="fbar"></div></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
-      <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 심기·물 주기·거두기</p>
+      <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기) &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
       <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
   main:'밭', aside: farmSide, tabs:[] });
 
@@ -3500,8 +3541,8 @@ V.ward = () => {
       <button class="wgo" data-act="extract"${S.busy||!leftToday('extract')?' disabled':''}>잠들어 연결하기 <b>${extractRate()}%</b></button>
       ${l?`<p class="narr">${l.ok?`추출 성공. <b>+${l.zz} Zz</b>`:'추출 실패. 꿈이 닿지 않았습니다.'} 침식도 +${l.up}.</p>`:''}
       <p class="fine6">오늘 추출 ${leftToday('extract')}번 · 돌보기 ${leftToday('care')}번 남음 · 할 때마다 침식도가 오릅니다<br>* 안정도 10마다 성공률 +1%, 하루에 20씩 떨어집니다. 자장가는 정신력 판정.</p></div></div>`;
-  const c8 = S.breachDone ? `<div class="wc6"><div class="w-h"><span class="no">08</span><b>복도 끝 발소리</b><span class="st">격리 완료</span></div><div class="w-b"><p class="narr">격리 완료. 8호 문이 닫혔습니다. 오늘은 조용합니다.</p></div></div>`
-    : `<div class="wc6 dk6"><div class="w-h"><span class="no">08</span><b>복도 끝 발소리</b><span class="st al">!! 탈주 징후</span></div>
+  const c8 = S.breachDone ? `<div class="wc6" id="w8"><div class="w-h"><span class="no">08</span><b>복도 끝 발소리</b><span class="st">격리 완료</span></div><div class="w-b"><p class="narr">격리 완료. 8호 문이 닫혔습니다. 오늘은 조용합니다.</p></div></div>`
+    : `<div class="wc6 dk6" id="w8"><div class="w-h"><span class="no">08</span><b>복도 끝 발소리</b><span class="st al">!! 탈주 징후</span></div>
       <div class="w-b"><div class="lbl">ROUND ${S.bt.log.length+1} · 주사위 합으로 겨룹니다</div>
         <div class="scn dice6"${f8?' id="scn"':''}>${f8?'<div class="dice"><b id="d1">?</b><span>VS</span><b id="d2">?</b></div>':r?hapHTML(r):'<p class="narr">8호 침대가 천장에 붙어 있습니다. 복도 끝에서 발소리가 다가옵니다.</p>'}</div>
         <div class="gg6"><span>버티는 힘</span><span class="bar"><i style="width:${S.breach}%"></i></span><span class="v">${S.breach}</span></div>
@@ -3942,6 +3983,7 @@ const ACT = {
     post('work',{sys:1,t:`${P.name} 사원이 ${s.n}(${s.c})에 ${S.dispDays}일 파견됩니다.`}); render(); },
   dispback(){ if(S.disp){ finishDisp(true); render(); } },
   look(el){ P[el.dataset.k] = el.dataset.n ? +el.dataset.v : el.dataset.v; lookFix(P); save(); render(); },
+  see8(){ go('ward'); setTimeout(() => { const el = $('#w8'); if(el){ el.scrollIntoView({block:'center', behavior:'smooth'}); el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 2400); } }, 120); },
   phdel(){ P.photo = ''; P.ph = ''; save(); render(); },
   icpick(el){ CL.ed.pick = CL.ed.pick === el.dataset.p ? null : el.dataset.p; edPaint(); const q = document.querySelector('[data-icq]'); if(q) q.focus(); },
   icset(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = el.dataset.v; CL.ed.pick = null; const st = $('#edst'); edPaint(); const s2 = $('#edst'); if(s2) s2.textContent = '저장 안 한 변경이 있습니다'; },
