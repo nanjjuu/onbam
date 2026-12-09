@@ -1763,6 +1763,43 @@ body.wide6 .lrail.bnrail,body.wide6.lobbying .lrail.bnrail{display:block;padding
 .lid-f{margin-top:auto;padding:7px 14px;flex:none} .lid-f .barcode{height:13px}
 .aboutbox{border:0;background:none;padding:6px 0 0;margin-top:14px}
 .lob-main .first{margin-top:16px}
+
+/* 로비 윗선 맞춤 */
+body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6.lobbying .lrail.bnrail{margin-top:calc(6vh - 14px)}
+.lob-lbl{display:block;margin-bottom:12px} .lob-me .lid{margin-top:0}
+@media (max-width:1180px){ .lob2{grid-template-columns:minmax(0,1fr)} }
+/* 장비 목록 */
+.gearl{align-items:flex-start;gap:16px;padding:18px 0} .gearl .gbody{flex:1;min-width:0} .gearl>.btn,.gearl>.nozz{align-self:center}
+.gt{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .gt b{font-size:17px;line-height:1.3}
+.gd{font-size:14px;line-height:1.6;color:#333;margin-top:6px}
+.gch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .gch span{border:1.500px solid #111;padding:2px 9px;font-size:12.500px;font-weight:700;line-height:1.5;background:#F4F3EF} .gch .gpen{border-color:#B3261E;color:#B3261E}
+.gu{font-size:12.500px;line-height:1.55;color:#777;margin-top:9px}
+/* 탐사 신청서 */
+.xf table.f{table-layout:fixed;width:100%} .xf .ck{white-space:normal;text-align:left;align-items:flex-start} .xf .ck i{flex:none;margin-top:3px}
+.xf .ck{font-size:14px;margin:3px 14px 3px 0} .xf .ck i{width:15px;height:15px;border:1.500px solid #111;background:#FBFAF6} .xf .ck.on i{background:#111;border-color:#111;color:#F4F3EF;font-size:9px}
+.xf{padding:0;border:1.500px solid #111;background:#FBFAF6;box-shadow:6px 6px 0 #111;max-width:780px}
+.xf-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--m6);font-size:11.500px;letter-spacing:.06em;color:#555;padding:7px 20px;border-bottom:1.500px solid #111;background:#E9E7E2}
+.xf .fh{padding:20px 20px 16px;border-bottom:3px double #111;align-items:center} .xf .fh .dt{font-size:27px;letter-spacing:.5em} .xf .fh .no{font-family:var(--m6);font-size:12px;margin-top:8px}
+.xf .sign{border:1.500px solid #111} .xf .sign>div{width:66px;border-left:1.500px solid #111} .xf .sign>div:first-child{border-left:0} .xf .sign .k{border-bottom:1.500px solid #111;background:#E9E7E2;font-weight:700;padding:2px 0} .xf .sign .s{height:62px}
+.xf .hole{width:46px;height:46px;background:none;font:inherit;font-size:12px;cursor:pointer;transition:transform .12s} .xf .hole:hover{transform:scale(1.08);border-color:#111;color:#111}
+.xf .hole.rdy{border:1.500px dashed #B3261E;color:#B3261E;animation:holep 1.3s ease-in-out infinite} @keyframes holep{50%{transform:scale(1.1);background:rgba(179,38,30,.08)}}
+.xf-body{padding:18px 20px 18px}
+.xf table.f{margin:0;font-size:14px} .xf table.f th{width:104px;border:1px solid #111;background:#E9E7E2;padding:11px 12px;font-size:13px;vertical-align:middle} .xf table.f td{border:1px solid #111;padding:11px 14px;vertical-align:middle}
+.xf .sub{font-size:12.500px;color:#777;margin-top:6px}
+.dsel{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .dsel .df{font-family:'Anton',sans-serif;font-size:22px;line-height:1} .dsel b{font-size:15px}
+.dsel-b{margin-left:auto;font:inherit;font-size:13px;font-weight:700;border:1.500px solid #111;background:#F4F3EF;color:#111;padding:5px 11px;cursor:pointer} .dsel-b:hover,.dsel-b[aria-expanded=true]{background:#111;color:#F4F3EF}
+.dp{border:1.500px solid #111;margin-top:10px;background:#F4F3EF}
+.dp-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border-bottom:1.500px solid #111} .dp-h input{flex:1;min-width:150px;font:inherit;font-size:14px;border:1.500px solid #111;background:#FBFAF6;color:#111;padding:6px 9px}
+.dp-g{display:flex;gap:4px;flex-wrap:wrap} .dp-g button{font:inherit;font-size:12.500px;font-weight:700;border:1.500px solid #111;background:none;color:#111;padding:4px 9px;cursor:pointer} .dp-g button.on{background:#111;color:#F4F3EF}
+.dp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:236px;overflow-y:auto}
+.dp-row{display:flex;align-items:center;gap:8px;font:inherit;text-align:left;background:none;color:#111;border:0;border-bottom:1px solid #C9C6BD;border-right:1px solid #C9C6BD;padding:8px 10px;cursor:pointer;min-width:0} .dp-row[hidden]{display:none}
+.dp-row .df{font-family:'Anton',sans-serif;font-size:17px;width:38px;flex:none} .dp-row b{font-size:13.500px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dp-row em{font-style:normal;font-family:var(--m6);font-size:11.500px;color:#666;flex:none}
+.dp-row:hover{background:#E3E1DA} .dp-row.on{background:#111;color:#F4F3EF} .dp-row.on em{color:#C9C6BD}
+.dp-no{grid-column:1/-1;padding:14px;font-size:13.500px;color:#666}
+.xf-pl{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:600;line-height:1.5;color:#111;background:none;border:1.500px dashed #111;padding:11px 14px;margin-top:14px;cursor:pointer}
+.xf-pl i{width:18px;height:18px;border:1.500px solid #111;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;flex:none;margin-top:1px;background:#FBFAF6} .xf-pl.on{border-style:solid;background:#EDEBE5} .xf-pl.on i{background:#111;color:#F4F3EF}
+.xf .ff{padding-top:14px;gap:14px} .xf .ff .pledge{font-size:13px;color:#555}
+@media (max-width:700px){ .xf .fh{padding:14px 12px 12px} .xf .fh .dt{font-size:19px;letter-spacing:.2em} .xf-top{padding:6px 12px} .xf-body{padding:12px} .xf table.f th{width:68px;padding:9px 8px} .xf table.f td{padding:9px 10px} .xf .sign>div{width:52px} .dp-list{grid-template-columns:minmax(0,1fr)} .dsel-b{margin-left:0} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -2222,7 +2259,7 @@ const itFx = it => [it.hp ? `체력 ${sgn(it.hp)}` : '', it.ero ? `침식도 ${s
 const itD = it => { const fx = itFx(it), d = String(it.d||'').replace(/(체력|침식도|능력치 점수)\s*[+−-]\s*\d+/g, '').replace(/^[\s·,.]+|[\s·,.]+$/g, '').replace(/\s*·\s*·\s*/g, ' · '); return [esc(d), fx].filter(Boolean).join(' · '); };
 const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
-function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div><b>${esc(g.n)}</b> <span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span>${g.d?`<small>${esc(g.d)}</small>`:''}<small><b>${SN[g.stat]||g.stat} ${sgn(a)}</b> · 판정 성공률 ${sgn(a*8)}%${pe?` · <b class="gpen">침식도 +${pe}</b>`:''}</small><small>${STAT_USE[g.stat]||''}</small></div>${!S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
+function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${!S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
 const petBonus = () => S.pet ? Math.min(20, S.petLove*2) : 0;
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
@@ -2235,7 +2272,7 @@ const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에
 const eroTier = () => S.ero>=80 ? 3 : S.ero>=60 ? 2 : S.ero>=40 ? 1 : 0;
 /* 파견지 위험 등급은 날짜로 정해져 날마다 바뀝니다 */
 function rollDisp(k){ DISP.forEach((d,i) => { let h = i*7 + 3; for(const ch of k) h = (h*31 + ch.charCodeAt(0)) % 9973; d.g = h % 4; }); }
-const TRANSIENT = ['in','busy','modal','stamping','note'];
+const TRANSIENT = ['in','busy','modal','stamping','note','pledge','destOpen'];
 function save(){ if(noSave || !CL.loaded) return; try{ const o = {}; for(const k in S) if(!TRANSIENT.includes(k)) o[k] = S[k];
   if(S.ex) o.ex = {...S.ex, dlg:null, encId:null, roll:0};
   o.msg = {...S.msg, open:false};
@@ -3318,8 +3355,8 @@ V.office = () => {
   const runs = runsHTML(), qp = Math.floor(S.quota/200);
   return `<div class="lob"><div class="lob-l">
       ${isWide() ? '' : bannerHTML()}
+      <div class="lbl lob-lbl">;LOBBY — ${now()} / 단잠층</div>
       <div class="lob2"><aside class="lob-me">
-          <div class="lbl">;LOBBY — ${now()} / 단잠층</div>
           ${isWide() ? lobMe() : `<div class="quo"><span>“</span><p><span data-say>${esc(say)}</span><br><small>— 사내 방송</small></p></div>`}
         </aside>
         <div class="lob-main">
@@ -3615,24 +3652,37 @@ const signBox = (a,b) => `<div class="sign"><div><div class="k">신청</div><div
 const stampYoon = '<span class="stamp" style="transform:rotate(7deg)">윤<br>도현</span>';
 const stampMe = (cls='') => `<span class="stamp ${cls}" style="transform:rotate(-6deg)">${esc(P.name.slice(0,3))}</span>`;
 const torchRow = () => S.bag.torch ? `<button class="ck${S.takeTorch?' on':''}" data-act="torch"><i>${S.takeTorch?'✓':''}</i>손전등 · 판정 +10%, 어두운 곳이 넓게 보임</button>` : '<span class="ck off"><i></i>손전등 없음 · 2F 매점에서 삽니다</span>';
+const exNo = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return [`탐사-${d.getFullYear()}-${z(d.getMonth()+1)}${z(d.getDate())}`, `${d.getFullYear()}. ${z(d.getMonth()+1)}. ${z(d.getDate())}.`]; };
+const EX_WHY = ['정보수집','크리처 조사','길 확인','그냥 궁금해서'];
+function destPanel(i){ const gs = [...new Set(MAPS.map(d => d.g))].sort();
+  return `<div class="dp" id="dpick"><div class="dp-h"><input data-destq placeholder="층이나 이름으로 찾기" aria-label="행선지 찾기" autocomplete="off">
+      <div class="dp-g"><button class="on" data-act="destg" data-v="">전체 ${MAPS.length}</button>${gs.map(g => `<button data-act="destg" data-v="${g}">${GRADES[g]}</button>`).join('')}</div></div>
+    <div class="dp-list">${MAPS.map((d,k) => { const n = mapDone(d), tot = d.cr.length*3, lk = locked(d);
+      return `<button class="dp-row${k===i?' on':''}" data-act="dest" data-v="${k}" data-g="${d.g}" data-q="${esc((d.f+' '+d.n).toLowerCase())}"><span class="df">${d.f}</span><b>${esc(d.n)}</b><span class="tg ${GC[d.g]}">${GRADES[d.g]}</span><em>${lk ? RANKS[needRank(d.g)].n+'부터' : n===tot ? '완료' : `${n}/${tot}`}</em></button>`; }).join('')}<p class="dp-no" hidden>찾는 곳이 없어요.</p></div></div>`; }
+function destFilter(){ const bx = document.getElementById('dpick'); if(!bx) return; const q = (bx.querySelector('[data-destq]').value||'').trim().toLowerCase(), on = bx.querySelector('.dp-g .on'), g = on ? on.dataset.v : ''; let n = 0;
+  bx.querySelectorAll('.dp-row').forEach(r => { const ok = (!q || r.dataset.q.includes(q)) && (g==='' || r.dataset.g===g); r.hidden = !ok; if(ok) n++; }); bx.querySelector('.dp-no').hidden = n > 0; }
+document.addEventListener('input', e => { if(e.target && e.target.matches && e.target.matches('[data-destq]')) destFilter(); });
 function selfView(){
-  const i = S.dest, m = MAPS[i];
-  const dests = MAPS.map((d,k)=>{ const n = mapDone(d), tot = d.cr.length*3;
-    return `<button class="dest${k===i?' on':''}" data-act="dest" data-v="${k}">${locked(d)?'<span class="ok" style="color:var(--red)">'+RANKS[needRank(d.g)].n+'부터</span>':n===tot?'<span class="ok">완료</span>':''}${crPix(d.cr[0],48)}<span class="df">${d.f}</span><b>${d.n}</b><span class="tg ${GC[d.g]}">${GRADES[d.g]}</span><span class="prog" style="grid-template-columns:repeat(${tot},1fr)">${Array.from({length:tot},(_,j)=>`<i class="${j<n?'f':''}"></i>`).join('')}</span></button>`; }).join('');
-  const form = `<div class="form doc">
-      <div class="fh"><div><div class="dt">탐사신청서</div><div class="no">탐사-2026-1208 · 단잠층 ${m.f} · 정보수집</div></div>${signBox(S.stamping?stampMe('slam'):'<span class="hole">도장</span>',stampYoon)}</div>
-      <table class="f">
+  const i = S.dest, m = MAPS[i], [no, day] = exNo(), why = EX_WHY[S.exWhy||0] || EX_WHY[0], can = !!leftToday('explore'), rdy = S.pledge && can && !S.stamping;
+  const hole = S.stamping ? stampMe('slam') : `<button class="hole${rdy?' rdy':''}" data-act="depart" aria-label="신청 도장 찍기">도장</button>`;
+  const form = `<div class="form doc xf">
+      <div class="xf-top"><span>양식 탐-01</span><span>문서번호 ${no}</span><span>보존 1년</span></div>
+      <div class="fh"><div><div class="dt">탐사신청서</div><div class="no">단잠층 ${m.f} · ${esc(why)}</div></div>${signBox(hole,stampYoon)}</div>
+      <div class="xf-body"><table class="f">
         <tr><th>신청자</th><td><span class="pen">${esc(P.name)}</span> &nbsp;${esc(P.team)} · ${P.id}</td></tr>
-        <tr><th>행선지</th><td><b>단잠층 ${m.f}</b> ${m.n} <span class="tg ${GC[m.g]}">${GRADES[m.g]}</span>${m.dark?' <span class="tg">불 꺼짐</span>':''}</td></tr>
+        <tr><th>신청일</th><td>${day}</td></tr>
+        <tr><th>행선지</th><td><div class="dsel"><span class="df">${m.f}</span><b>${esc(m.n)}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span>${m.dark?'<span class="tg">불 꺼짐</span>':''}<button class="dsel-b" data-act="destopen" aria-expanded="${S.destOpen?'true':'false'}">${S.destOpen?'접기 ▴':`다른 곳 고르기 ▾`}</button></div>${S.destOpen ? destPanel(i) : `<div class="sub">갈 수 있는 곳 ${MAPS.length}곳 가운데 하나예요.</div>`}</td></tr>
+        <tr><th>사유</th><td>${EX_WHY.map((w,k) => `<button class="ck r${(S.exWhy||0)===k?' on':''}" data-act="exwhy" data-v="${k}"><i>${(S.exWhy||0)===k?'●':''}</i>${w}</button>`).join('')}</td></tr>
         <tr><th>가져갈 것</th><td>${torchRow()}</td></tr>
         ${m.id==='B12'?`<tr><th>규칙서</th><td>${['3','2'].map(v=>`<button class="ck r${S.rule===v?' on':''}" data-act="rule" data-v="${v}"><i>${S.rule===v?'●':''}</i>${RV[v].no} (${RV[v].date.slice(5)})</button>`).join('')}<div class="sub">한 장만 가져갈 수 있습니다. 어느 판이 맞는지는 회사도 모릅니다.</div></td></tr>`:''}
         <tr><th>컨디션</th><td><div class="g2" style="gap:14px">${gauges()}</div></td></tr>
       </table>
-      <div class="ff"><p class="pledge">규칙서가 틀렸더라도 회사에 책임을 묻지 않습니다.</p><button class="btn pri" data-act="depart"${S.stamping||!leftToday('explore')?' disabled':''}>도장 찍고 내려가기 · ${freeEx('explore') ? '관리자는 횟수 제한 없음' : `오늘 ${leftToday('explore')}번 남음`}</button></div>
+      <button class="xf-pl${S.pledge?' on':''}" data-act="pledge"><i>${S.pledge?'✓':''}</i><span>위 내용을 확인했고, 규칙서가 틀렸더라도 회사에 책임을 묻지 않습니다.</span></button>
+      <div class="ff"><p class="pledge">${!can ? '오늘은 더 내려갈 수 없어요.' : S.pledge ? '이제 신청 칸에 도장을 찍으면 출발해요.' : '서약에 체크하면 도장을 찍을 수 있어요.'}</p><button class="btn pri" data-act="depart"${rdy?'':' disabled'}>도장 찍고 내려가기 · ${freeEx('explore') ? '관리자는 횟수 제한 없음' : `오늘 ${leftToday('explore')}번 남음`}</button></div></div>
     </div>`;
   return frame({ sub:'self', tabbed:true,
     bar: `<span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span>`,
-    left: sec('어디로 내려갈까요','단잠층 아래층 10곳',`<div class="dests">${dests}</div>`) + form,
+    left: form,
     tabs:[['rule','규칙서',()=>lawtag(i)+memos(i)],['cr','여기 사는 것',()=>sec(m.f+' 크리처',`${m.cr.length}`,m.cr.map(crRow).join(''))]] });
 }
 const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?'<span class="ht">손전등</span>':''}`; };
@@ -4004,9 +4054,13 @@ const ACT = {
   rule(el){ S.rule = el.dataset.v; render(); },
   torch(){ S.takeTorch = !S.takeTorch; render(); },
   gtab(el){ S.gtab = el.dataset.v; if(cur!=='gate') go('gate'); else render(); },
-  dest(el){ S.dest = +el.dataset.v; render(); },
+  dest(el){ S.dest = +el.dataset.v; S.destOpen = false; render(); },
+  destopen(){ S.destOpen = !S.destOpen; render(); if(S.destOpen){ const q = document.querySelector('[data-destq]'); if(q && isWide()) q.focus(); } },
+  destg(el){ el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); destFilter(); },
+  exwhy(el){ S.exWhy = +el.dataset.v; render(); },
+  pledge(){ S.pledge = !S.pledge; render(); },
   godest(el){ S.dest = +el.dataset.v; S.gtab = 'self'; go('gate'); },
-  depart(){ if(S.stamping || S.ex) return; if(locked(MAPS[S.dest])){ toast(lockMsg(MAPS[S.dest])); return; } S.stamping = true; render(); setTimeout(() => { S.stamping = false; startEx(S.dest); }, 800); },
+  depart(){ if(S.stamping || S.ex) return; if(locked(MAPS[S.dest])){ toast(lockMsg(MAPS[S.dest])); return; } if(!leftToday('explore')){ toast('오늘은 더 내려갈 수 없어요.'); return; } if(!S.pledge){ toast('서약에 먼저 체크해 주세요.'); return; } S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
   back(){ S.ex = null; go('office'); },
   again(){ S.ex = null; render(); },
   toarchive(){ const g = S.ex && S.ex.got[0]; if(g) S.arc = g[0]; S.ex = null; (S.ftab||(S.ftab={})).archive = 'doc'; go('archive'); },
