@@ -2793,7 +2793,7 @@ Object.assign(NAVI, {
 function elevHTML(){
   if(isWide()) return `<div class="nv w"><span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
     <button class="nv-brand" data-go="office" aria-label="로비로">ONBAM<small id="ck3">${now()}</small></button>
-    <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span>${CL.admin?`<button class="out${cur==='admin'?' on':''}" data-go="admin" style="margin-right:6px">관리자실</button>`:''}<button class="out" data-act="logout">퇴근</button></div></div>`;
+    <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="out" data-act="logout">퇴근</button></div></div>`;
   const isF = FLOORS.some(x=>x.id===cur), nav = (on,label,attr) => `<button class="${on?'on':''}" ${attr}>${label}</button>`;
   return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM</button>
     <span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
@@ -2817,7 +2817,7 @@ const railHTML = () => { if(!isWide()) return ''; const tk = tasks(), left = tk.
     <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
     <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div><button class="btn sm" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>`; };
 function dockHTML(){
-  if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']];
+  if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
     return `<div class="dk-m">${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
   return `<span class="ds6">체력 <span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span> ${S.hp}</span>
     <span class="ds6">침식도 <span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span> ${S.ero}</span>
