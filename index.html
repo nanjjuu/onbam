@@ -1649,6 +1649,7 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .edb.on{background:#111;color:#E9E7E2;font-weight:700}
 .edh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F4F3EF;border-bottom:1.500px solid #111;padding:8px 0;margin-bottom:12px} .edh>div{flex:1;min-width:140px} .edh b{font-size:18px} .edh small{display:block;font-size:12px;color:#666}
 .edst{font-size:12.500px;color:#B3261E}
+.edgh{font-size:15px;font-weight:800;margin:14px 0 2px;padding-bottom:5px;border-bottom:1.500px solid #111;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .edgh span{font-family:var(--m6);font-weight:400;font-size:12px;color:#777} .edgh small{font-weight:400;font-size:12px;color:#666;margin-left:auto}
 .edp input,.edp textarea,.edp select{width:100%;min-width:0;border:1px solid #111;background:#fff;color:#111;padding:6px 8px;font:inherit;font-size:14px;border-radius:0} .edp input.num{width:110px} .edp input[type=checkbox]{width:auto}
 .edp textarea{resize:vertical;line-height:1.5}
 .edo{display:flex;flex-direction:column;gap:8px} .edl{display:flex;flex-direction:column;gap:6px;align-items:flex-start} .edl>*{width:100%} .edl>.btn{width:auto}
@@ -3201,7 +3202,7 @@ V.store = () => ttl('2F','비품실') + frame({ main:'배급 · 매점',
   left: `<div class="lbl k hd6">;RATION 이번 주 배급 <span>${S.ration?'이번 주는 받았습니다':'받을 수 있음 · 1인 1회'}</span></div>
     <div class="rat6">${[['can',2],['water',2],['calm',1]].map(([k,n])=>`<div class="rb">${pix(k,40)}<div><span>${ITEMS[k].n}</span><b>×${n}</b></div></div>`).join('')}<button class="rgo" data-act="ration"${S.ration?' disabled':''}><b>${S.ration?'받았음':'받아 가기'}</b><small>사번 ${P.id} 확인됨</small></button></div>
     <div class="lbl k hd6" style="margin-top:34px">;SHOP 매점 <span>잠열로 결제 · 환불 안 됨</span><span class="r">잔액 <b>${S.zz.toLocaleString()} Zz</b></span></div>
-    <div class="shop6">${['can','water','calm','torch'].map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${ITEMS[k].d}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span><button class="btn sm" data-act="buy" data-k="${k}"${S.zz<ITEMS[k].price?' disabled':''}>사기</button></div>`).join('')}</div>
+    <div class="shop6">${Object.keys(ITEMS).filter(k=>ITEMS[k].price > 0).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${ITEMS[k].d}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span><button class="btn sm" data-act="buy" data-k="${k}"${S.zz<ITEMS[k].price?' disabled':''}>사기</button></div>`).join('')}</div>
     <p class="fine6">* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`,
   tabs:[['bag',`가방 ${bagCount()}`,()=>sec('가방','',bagList())],['ret','반납함',retTab],['gacha','뽑기',gachaSec],['craft','제작',()=>craftSec('make')],['gear','장비',gearSec]] });
 
@@ -3549,7 +3550,7 @@ const ED = {
   LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], RV:['B12 규칙서 판본','', RV], FOE:['8호 크리처','', FOE], NARR:['제압 중계 문구','', NARR],
   ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
 };
-const EDK = {n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
+const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'빌려 쓸 그림 (예: can)',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'크리처',
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',sn:'스탯 이름',dur:'걸리는 시간',
@@ -3564,7 +3565,8 @@ const EDDEF = {}; Object.keys(ED).forEach(k => { EDDEF[k] = JSON.stringify(ED[k]
 function edApply(k, v){ const e = ED[k]; if(!e || v == null || Array.isArray(v) !== Array.isArray(e[2]) || typeof v !== 'object') return;
   if(k==='MAPS'){ const def = JSON.parse(EDDEF.MAPS); v = v.map((m,i) => ({...m, map:(def.find(d=>d.id===m.id)||def[i]||def[0]).map, start:(def.find(d=>d.id===m.id)||def[i]||def[0]).start})).filter(m => m.id && Array.isArray(m.ev)); if(!v.length) return; }
   edSet(e[2], edClean(v)); edAfter(); }
-function edAfter(){ MAPS.forEach(m => { m.w = Math.max(...m.map.map(r=>r.length)); m.h = m.map.length; ['items','fails','rules','memo','ev','cr'].forEach(a => { if(!Array.isArray(m[a])) m[a] = []; }); m.items = m.items.filter(k => ITEMS[k]); if(!m.items.length) m.items = ['can']; });
+function edAfter(){ Object.entries(ITEMS).forEach(([k,v]) => { (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x => x.id === String(f).trim().toUpperCase()); if(m && Array.isArray(m.items) && !m.items.includes(k)) m.items.push(k); }); });
+  MAPS.forEach(m => { m.w = Math.max(...m.map.map(r=>r.length)); m.h = m.map.length; ['items','fails','rules','memo','ev','cr'].forEach(a => { if(!Array.isArray(m[a])) m[a] = []; }); m.items = m.items.filter(k => ITEMS[k]); if(!m.items.length) m.items = ['can']; });
   CREATURES.forEach(c => { if(!S.docs[c.id]) S.docs[c.id] = {a:false,b:false,c:false}; }); GEN.k = ''; Object.keys(urlCache).forEach(k => delete urlCache[k]); }
 async function pullContent(){ if(!sb || /[?&]safe\b/.test(location.search)) return; try{ const {data} = await sb.from('content').select('key,value'); CL.content = {}; (data||[]).forEach(r => { CL.content[r.key] = 1; try{ edApply(r.key, r.value); }catch(e){ console.warn('content', r.key, e); } }); }catch(e){} }
 /* 편집 화면: 값의 모양을 보고 칸을 만든다 */
@@ -3582,6 +3584,10 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
       : `<details class="edd" data-op='${esc(JSON.stringify(p.concat(i)))}'${CL.ed.open[JSON.stringify(p.concat(i))]?' open':''}><summary>${esc(edTitle(x,i))}<span class="edt">${i>0?`<button class="edx" data-act="edup" data-p='${ps}' data-k="${i}" aria-label="위로">↑</button>`:''}${rm(i)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(i))] ? edNode(x, p.concat(i)) : ''}</details>`).join('');
     return `<div class="edl">${rows}<button class="btn sm" data-act="edadd" data-p='${ps}'>＋ ${flat?'줄':'묶음'} 추가</button></div>`; }
   const ks = Object.keys(v).filter(k => !EDHIDE.includes(k)), dict = ks.length && ks.every(k => v[k] && typeof v[k] === 'object' && !Array.isArray(v[k])) && p.length <= 1;
+  const one = k => { const x = v[k]; return `<details class="edd" data-op='${esc(JSON.stringify(p.concat(k)))}'${CL.ed.open[JSON.stringify(p.concat(k))]?' open':''}><summary>${esc(edTitle(x,k))}<span class="edt">${rm(k)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(k))] ? edNode(x, p.concat(k)) : ''}</details>`; };
+  if(dict && CL.ed.k==='ITEMS' && !p.length){ const crop = CROPS.map(c=>c.k), made = RECIPES.map(r=>r.out), G = [['shop','매점에서 파는 것','가격(price)이 1 이상이면 2F 매점에 진열돼요'],['loot','조사에서 줍는 것','주울 수 있는 층(floors)에 적힌 층에서 나와요'],['farm','농장에서 거두는 것',''],['made','주방 · 제작으로 만드는 것','']];
+    const cat = k => v[k].price > 0 ? 'shop' : crop.includes(k) ? 'farm' : made.includes(k) ? 'made' : 'loot';
+    return `<div class="edo"><div class="edn" style="border:0;padding:0"><input data-nk='${ps}' placeholder="새 아이템 영문 이름 (예: gum)" aria-label="새 아이템 이름"><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1" data-kind="shop">＋ 매점 아이템</button><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1" data-kind="loot">＋ 조사 아이템</button></div>${G.map(([g,t,h]) => { const l = ks.filter(k => cat(k)===g); return `<h3 class="edgh">${t}<span>${l.length}</span>${h?`<small>${h}</small>`:''}</h3>${l.map(one).join('') || '<p class="gc-n">없음</p>'}`; }).join('')}</div>`; }
   const rows = ks.map(k => { const x = v[k], big = x && typeof x === 'object';
     return dict ? `<details class="edd" data-op='${esc(JSON.stringify(p.concat(k)))}'${CL.ed.open[JSON.stringify(p.concat(k))]?' open':''}><summary>${esc(edTitle(x,k))}<span class="edt">${rm(k)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(k))] ? edNode(x, p.concat(k)) : ''}</details>`
       : `<div class="edf${big?' big':''}"><label>${esc(EDK[k]||k)}<small>${EDK[k]?esc(k):''}</small>${rm(k)}</label>${edNode(x, p.concat(k))}</div>`; }).join('');
@@ -3615,7 +3621,8 @@ const ACT = {
   edadd(el){ const p = JSON.parse(el.dataset.p), o = edAt(p); o.push(o.length ? edBlank(o[o.length-1]) : ''); if(typeof o[o.length-1] === 'object') CL.ed.open[JSON.stringify(p.concat(o.length-1))] = 1; edPaint(); },
   edkey(el){ const p = JSON.parse(el.dataset.p), o = edAt(p), inp = document.querySelector(`[data-nk='${el.dataset.p}']`), sel = document.querySelector(`[data-nt='${el.dataset.p}']`), k = (inp && inp.value || '').trim().replace(/[^\w가-힣-]/g,'');
     if(!k || k in o){ toast(k ? '이미 있는 이름입니다.' : '이름을 적어 주세요.'); return; }
-    if(+el.dataset.dict){ const f = Object.values(o)[0]; o[k] = f ? edBlank(f) : {n:''}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; } else o[k] = sel && sel.value==='n' ? 0 : sel && sel.value==='l' ? [''] : '';
+    if(el.dataset.kind){ o[k] = el.dataset.kind==='shop' ? {n:'새 아이템', d:'', price:100, hp:0, icon:'can'} : {n:'새 아이템', d:'', sell:50, floors:['B3'], icon:'can'}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; }
+    else if(+el.dataset.dict){ const f = Object.values(o)[0]; o[k] = f ? edBlank(f) : {n:''}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; } else o[k] = sel && sel.value==='n' ? 0 : sel && sel.value==='l' ? [''] : '';
     edPaint(); },
   login(){ if(!CL.loaded) return; S.in = true; showNotices(); post('work',{sys:1,t:P.name+' 사원이 출근했습니다.'}); S.rooms.work.un = Math.max(0,S.rooms.work.un-1); go('office'); },
   logout(){ S.in = false; S.msg.open = false; go('login'); cloudPush(); },
