@@ -1828,6 +1828,16 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .pad{display:flex;align-items:center;justify-content:flex-end;gap:22px} .pad .keys{order:1;margin-right:auto;text-align:left} .pad .dpad{order:2} .pad .ab{order:3}
 .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:3px} .dpad button{font-size:16px}
 .ab button{width:64px;height:64px;font-size:20px} .ab [data-pad=a]{margin-top:0}
+/* 위쪽 띠 오른쪽 끝: 오늘의 업무 느낌표 단추 + 팝업 */
+.tkw{position:relative;margin-left:auto;flex:none}
+.tkb{position:relative;width:44px;height:44px;border:1.500px solid #111;background:#F4F3EF;display:grid;place-items:center} .tkb b{font-family:'Anton',sans-serif;font-weight:400;font-size:24px;line-height:1}
+.tkb.has{background:#111;color:#F4F3EF} .tkb:hover,.tkb.on{background:#B3261E;color:#fff;border-color:#B3261E}
+.tkb u{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#B3261E;color:#fff;font-size:11.5px;font-weight:800;text-decoration:none;display:grid;place-items:center;padding:0 5px;border:1.500px solid #F4F3EF}
+.tkp{position:absolute;right:0;top:calc(100% + 12px);width:320px;max-width:calc(100vw - 40px);z-index:70;border:1.500px solid #111;background:#F4F3EF;box-shadow:8px 8px 0 #111;animation:tkin .14s ease-out}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tkp .h{display:flex;align-items:center;gap:10px;background:#111;color:#E9E7E2;padding:9px 12px;font-family:var(--m6);font-size:12.5px} .tkp .h em{font-style:normal;margin-left:auto;opacity:.75} .tkp .h button{color:#E9E7E2;font-size:16px;line-height:1;padding:0 2px}
+.tkp .b{padding:10px 14px 12px} .tkp .b p{font-size:13.5px;color:#555;padding-top:6px}
+body.wide6 .rail:has(> .sbox[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))} .rail .sbox[hidden]{display:none}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2409,7 +2419,7 @@ const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에
 const eroTier = () => S.ero>=80 ? 3 : S.ero>=60 ? 2 : S.ero>=40 ? 1 : 0;
 /* 파견지 위험 등급은 날짜로 정해져 날마다 바뀝니다 */
 function rollDisp(k){ DISP.forEach((d,i) => { let h = i*7 + 3; for(const ch of k) h = (h*31 + ch.charCodeAt(0)) % 9973; d.g = h % 4; }); }
-const TRANSIENT = ['in','busy','busyId','modal','stamping','note','pledge','destOpen'];
+const TRANSIENT = ['tkOpen','in','busy','busyId','modal','stamping','note','pledge','destOpen'];
 function save(){ if(noSave || !CL.loaded) return; try{ const o = {}; for(const k in S) if(!TRANSIENT.includes(k)) o[k] = S[k];
   if(S.ex) o.ex = {...S.ex, dlg:null, encId:null, roll:0};
   o.msg = {...S.msg, open:false};
@@ -3204,13 +3214,16 @@ function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('
       <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
         <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
       <div class="sts">${[['vit','체력'],['str','근력'],['agi','민첩'],['men','정신력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-      `; }
+      ${tkBtn()}`; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
     `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
 }
+const tkList = tk => tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('');
+function tkBtn(){ const tk = tasks(), left = tk.filter(x=>!x[5]).length;
+  return `<div class="tkw"><button class="tkb${left?' has':''}${S.tkOpen?' on':''}" data-act="tkpop" aria-expanded="${!!S.tkOpen}" aria-label="오늘의 업무, 남은 것 ${left}건"><b>!</b>${left?`<u>${left}</u>`:''}</button>${S.tkOpen ? `<div class="tkp" role="dialog" aria-label="오늘의 업무"><div class="h"><span>;TODAY 오늘의 업무</span><em>남은 것 ${left}건</em><button data-act="tkpop" aria-label="닫기">×</button></div><div class="b">${tkList(tk)}${left ? '' : '<p>오늘 업무를 다 끝냈어요.</p>'}</div></div>` : ''}</div>`; }
 const railHTML = () => { if(!isWide()) return ''; const tk = tasks(), left = tk.filter(x=>!x[5]).length;
-  return `<section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
+  return `<section class="sbox"${cur==='office'?'':' hidden'}><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
     <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
     <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div><button class="btn sm" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>`; };
 function dockHTML(){
@@ -4293,6 +4306,7 @@ const ACT = {
   bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; B.edit = null; B.del = null; paintBoard(true); },
   bdedit(el){ CL.bd.edit = el.dataset.id ? +el.dataset.id : null; CL.bd.del = null; paintBoard(true); },
   bddel(el){ const B = CL.bd, id = +el.dataset.id; if(B.del !== id){ B.del = id; paintBoard(true); return; } B.del = null; if(B.open === id) B.open = null; bdRun(sb.from('board').delete().eq('id', id), '지우지 못했어요.'); },
+  tkpop(){ S.tkOpen = !S.tkOpen; $('#lrail').innerHTML = lrailHTML(); },
   notedel(el){ delRow('notes', +el.dataset.id).then(pullNotes).then(refreshSide); },
   admsel(el){ CL.adm.sel = el.dataset.v; render(); },
   admdel(el){ if(!el.dataset.sure){ el.dataset.sure = 1; el.textContent = '한 번 더'; return; } admDel(el.dataset.t, el.dataset.id, el.dataset.id2); },
@@ -4488,6 +4502,7 @@ document.addEventListener('input', e => {
   const k = t.dataset.pf; if(!k) return; P[k] = t.value || (k==='name'?'사원':''); save();
   const c = $('#pfcard'); if(c) c.innerHTML = idcard();
 });
+document.addEventListener('click', e => { if(!S.tkOpen || (e.target.closest && e.target.closest('.tkw') && !e.target.closest('.todo'))) return; S.tkOpen = false; const w = document.querySelector('.tkw'); if(w) w.outerHTML = tkBtn(); }, true);
 document.addEventListener('submit', e => {
   e.preventDefault();
   if(e.target.id === 'memoform'){ const i = $('#memoin'), v = i.value; i.value = ''; postMemo(e.target.dataset.m, v); return; }
