@@ -1876,6 +1876,27 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .cfw .segc{display:flex;gap:0;flex-wrap:wrap} .cfw .segc>button{padding:5px 12px;border:1.500px solid #111;font-size:13px;margin-left:-1.5px} .cfw .segc>button.on{background:#111;color:#F4F3EF}
 .pfc{display:inline-block;font-size:10.5px;border:1px solid currentColor;padding:0 5px;margin-left:4px;line-height:1.5;opacity:.8}
 @media (max-width:900px){ .cf-g{grid-template-columns:minmax(0,1fr)} .cfw{padding:14px} }
+/* 팝업 · 여러 개 사기 · 장비 강화 · 아이콘 단추 · 임직원 */
+#popx{position:fixed;inset:0;z-index:400;background:rgba(17,17,17,.55);display:grid;place-items:center;padding:20px}
+#popx[hidden]{display:none}
+.popx-c{background:#F4F3EF;color:#111;border:2px solid #111;box-shadow:6px 6px 0 #111;max-width:360px;width:100%;padding:20px 20px 16px;text-align:center}
+.popx-c>b{display:block;font-family:var(--fs);font-size:20px;font-weight:400;margin-bottom:8px}
+.popx-c p{font-size:14.5px;line-height:1.7;margin:0 0 14px;word-break:keep-all}
+.popx-c .btn{min-width:110px}
+.buyq{display:inline-flex;gap:6px;align-items:center}
+.buyq input{width:52px;height:32px;border:1.5px solid #111;background:#fff;color:#111;font:700 14px var(--fm);text-align:center;padding:0 2px}
+.gearl .gbtn{display:flex;flex-direction:column;gap:6px;align-self:center}
+.glv{font-style:normal;font-family:var(--fm);font-size:13px;color:var(--rib);margin-left:4px}
+.gbar{display:flex;gap:3px;margin:8px 0 2px}.gbar i{width:14px;height:7px;border:1px solid #111;background:transparent}.gbar i.on{background:#111}
+.nv-me .out.ic{position:relative;width:36px;height:36px;padding:0;display:inline-grid;place-items:center;margin-left:6px}
+.nv-me .out.ic.on{background:#111;color:#F4F3EF}
+.nv-me .out.ic .nb{position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;border-radius:9px;background:var(--rib);color:#fff;font:700 10.5px/17px var(--fm);font-style:normal;text-align:center;padding:0 4px}
+.nv-me .out.ic[data-tipb]:hover::after,.nv-me .out.ic[data-tipb]:focus-visible::after{content:attr(data-tipb);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#111;color:#F4F3EF;font:700 11.5px var(--f);padding:3px 7px;white-space:nowrap;z-index:50;pointer-events:none}
+.onf{justify-content:space-between;margin-bottom:10px}
+.npcp{display:block;width:64px;height:64px;margin:6px auto}.npcp img{width:100%;height:100%}
+.f-fig .npcp{width:112px;height:112px;margin:0}
+.arcg{align-items:start}
+@media (max-width:720px){ .nv-me .out.ic{width:30px;height:30px;margin-left:3px} .buyq input{width:44px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -1991,7 +2012,8 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 /* ───────── 내용: 여기 있는 글과 숫자만 고치면 화면이 바뀝니다 ───────── */
 const GRADES = ['졸음','선잠','악몽','가위','흉몽'];
 const GC = ['green','amber','red','red','red'];
-const TEAMS = ['몽귀관리 1팀','몽귀관리 2팀','탐사팀','제압팀','구조팀','농장팀','시설팀','인사팀'];
+const TEAMNEW = ['현장탐사팀','제압팀','구조팀','생활개선팀','인사팀'], TEAMOLD = {'몽귀관리 1팀':'현장탐사팀','몽귀관리 2팀':'현장탐사팀','탐사팀':'현장탐사팀','농장팀':'생활개선팀','시설팀':'생활개선팀','문서고':'인사팀'};
+const TEAMS = TEAMNEW.slice(), TM = t => { const b = String(t||'').split(' · ')[0]; return TEAMS.includes(b) ? t : TEAMOLD[b] ? String(t).replace(b, TEAMOLD[b]) : t; };
 /* 흑백 도트라 머리·근무복 색도 회색 단계로 고릅니다 */
 const HAIRS = ['#0E0C0D','#3A3034','#8C7276','#C9C4B0','#6B4A3A','#A6442E','#D9B25A','#4F6B5A','#4A5878','#B98BA6'];
 const SKINS = ['#E8DED6','#F3D9C4','#DDB692','#B08060','#7A5440','#CBD3C6'];
@@ -2002,18 +2024,27 @@ const FLOORS = [
   {id:'store',code:'2F',name:'비품실',dc:'#4FB5AE'},{id:'gate',code:'1F',name:'출입구',dc:'#86A86E'},{id:'farm',code:'B1',name:'농장',dc:'#A8C25A'},{id:'ward',code:'B2',name:'관리동',dc:'#D9523F'},
 ];
 const PEOPLE = [
-  {n:'정아린',team:'몽귀관리 2팀',at:'4F 사무실',st:'근무 중',hair:'#3A3034',cloth:'#5F645E',motto:'커피는 탕비실 두 번째 칸.'},
+  {n:'정아린',team:'현장탐사팀',at:'4F 사무실',st:'근무 중',hair:'#3A3034',cloth:'#5F645E',motto:'커피는 탕비실 두 번째 칸.'},
   {n:'윤도현',team:'제압팀 · 팀장',at:'B2 관리동',st:'근무 중',hair:'#0E0C0D',cloth:'#26292A',motto:'8호는 제가 봅니다.'},
-  {n:'이강',team:'문서고',at:'3F 문서고',st:'근무 중',hair:'#C9C4B0',cloth:'#3A3034',motto:'문서는 고쳐 쓰는 것.'},
-  {n:'한소윤',team:'농장팀',at:'B1 농장',st:'근무 중',hair:'#8C7276',cloth:'#5F645E',motto:'상추 필요하면 말씀하세요.'},
-  {n:'최태오',team:'탐사팀',at:'지하 12층',st:'탐사 중',hair:'#0E0C0D',cloth:'#8C7276',motto:'13번까지만 셉니다.'},
-  {n:'박은솔',team:'탐사팀',at:'지하 12층',st:'탐사 중',hair:'#3A3034',cloth:'#26292A',motto:'기록은 연필로.'},
-  {n:'김민재',team:'몽귀관리 1팀',at:'5F 기숙사',st:'휴직 2일째',hair:'#8C7276',cloth:'#3A3034',motto:'잠깐 쉽니다.'},
+  {n:'이강',team:'인사팀',at:'3F 문서고',st:'근무 중',hair:'#C9C4B0',cloth:'#3A3034',motto:'문서는 고쳐 쓰는 것.'},
+  {n:'한소윤',team:'생활개선팀',at:'B1 농장',st:'근무 중',hair:'#8C7276',cloth:'#5F645E',motto:'상추 필요하면 말씀하세요.'},
+  {n:'최태오',team:'현장탐사팀',at:'지하 12층',st:'탐사 중',hair:'#0E0C0D',cloth:'#8C7276',motto:'13번까지만 셉니다.'},
+  {n:'박은솔',team:'현장탐사팀',at:'지하 12층',st:'탐사 중',hair:'#3A3034',cloth:'#26292A',motto:'기록은 연필로.'},
+  {n:'김민재',team:'현장탐사팀',at:'5F 기숙사',st:'휴직 2일째',hair:'#8C7276',cloth:'#3A3034',motto:'잠깐 쉽니다.'},
+];
+const NPCS = [
+  {n:'도해찬',rank:'사원',team:'현장탐사팀',at:'1F 출입구',hair:'#8C7276',cloth:'#5F645E',motto:'규칙서에 형광펜 칠하다가 다 칠했습니다.',d:'입사 3주 차 막내. 규칙서를 통째로 외우려다 전부 형광펜으로 칠해 버려서, 이제 뭐가 중요한 줄인지 본인도 모른다. 탐사 나갈 때마다 유서 대신 점심 메뉴를 적어 두고 간다.',q:['선배, 이거 세면 안 되는 거 맞죠? 벌써 넷까지 셌는데요.','저 오늘 처음으로 안 울고 올라왔어요!']},
+  {n:'모라희',rank:'주임',team:'생활개선팀',at:'B1 농장',hair:'#3A3034',cloth:'#8C7276',motto:'부탁은 들어 드려요. 장부에도 적어 드리고요.',d:'탕비실 원두와 농장 상추가 누구 손을 거치는지 아는 사람은 다 안다. 웃으면서 뭐든 구해 주지만, 받은 사람 이름은 작은 수첩에 꼬박꼬박 적힌다. 수첩이 몇 권째인지는 아무도 못 물어봤다.',q:['상추 두 장 더요? 그럼 지난번 생수는 언제 갚으실 거예요.','필요한 건 말만 하세요. 공짜라고는 안 했어요.']},
+  {n:'견우진',rank:'대리',team:'구조팀',at:'1F 출입구',hair:'#0E0C0D',cloth:'#B3261E',motto:'들것은 제가 들게요. 농담은 덤입니다.',d:'쓰러진 사원을 발견하면 맥박보다 먼저 농담부터 건넨다. 웃음이 나오면 아직 살 만하다는 게 본인 지론. 들것 드는 속도는 사내 1위인데, 길을 자주 잃어서 도착 순위는 3위쯤 된다.',q:['정신 드세요? 좋아요, 그럼 제 얘기 하나 들으실 차례예요.','이번엔 계단 안 헷갈렸어요. 거의요.']},
+  {n:'석지오',rank:'과장',team:'제압팀',at:'B2 관리동',hair:'#26292A',cloth:'#26292A',motto:'(무전) 8호 이상 없음. 반복한다, 지금은 없음.',d:'8호 앞 근무표를 직접 짜고, 제일 긴 칸에 자기 이름을 넣는다. 코앞에 있는 사람한테도 무전기로 말하는 버릇이 있다. 회식 자리에서도 마찬가지라 옆자리가 늘 시끄럽다.',q:['(치직) 바로 옆입니다. 소금 좀 건네주십시오. 이상.','제압은 3초 안에 끝냅니다. 보고서는 사흘 걸립니다.']},
+  {n:'반세령',rank:'차장',team:'인사팀',at:'4F 사무실',hair:'#C9C4B0',cloth:'#3A3034',motto:'사번만 대세요. 나머지는 제가 압니다.',d:'전 사원의 사번과 생일, 커피 취향까지 외우고 다닌다. 지나가다 "오늘 생일이죠?" 하고 초코파이를 쥐여 주는 게 낙. 정작 본인 인사기록에는 생일 칸이 비어 있고, 물으면 화제를 기가 막히게 돌린다.',q:['어머, 사번 끝자리 바뀌셨네요? 저한테는 말하고 바꾸셔야죠.','제 생일이요? 그보다 연차가 이틀 남으셨던데요.']},
+  {n:'여태묵',rank:'부장',team:'현장탐사팀',at:'3F 문서고',hair:'#5F645E',cloth:'#0E0C0D',motto:'회의는 짧게. 나는 좀 잘게.',d:'B30까지 걸어서 다녀온 유일한 부장. 회의만 시작하면 조는데, 졸면서 중얼거린 말이 나중에 보면 전부 맞아서 다들 받아 적는다. 깨어 있을 때 하는 말은 주로 점심 얘기다.',q:['음… 왼쪽 문은 열지 마… 아, 내가 뭐라고 했나?','보고서는 됐고, 오늘 구내식당 뭐 나오나.']},
+  {n:'온유담',rank:'이사',team:'인사팀',at:'임원실',hair:'#0E0C0D',cloth:'#C9C4B0',motto:'결재는 올려 두세요. 밤에 봅니다.',d:'얼굴을 직접 본 사원이 손에 꼽는다. 올린 서류는 꼭 새벽 4시 44분에 결재가 나서 돌아오고, 여백에는 손글씨로 "푹 자요"가 적혀 있다. 다정한 건지 지시인 건지 의견이 갈린다.',q:['(결재 서류 여백) 반려. 사유: 당신 어제 세 시간 잤어요.','(메모) 야근 금지. 어기면 내가 압니다.']},
 ];
 const REPLY = ['네, 확인했어요.','지금 손이 바빠서 이따 답할게요.','그건 회사도 모른대요.','탕비실에서 얘기해요.','(읽음)','오늘 8호 근처는 피하세요.'];
 const ITEMS = {
   can:{n:'통조림',d:'체력 +10',price:120,hp:10}, water:{n:'생수',d:'체력 +3',price:40,hp:3},
-  calm:{n:'진정제',d:'침식도 −20',price:300,ero:-20}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
+  calm:{n:'진정제',d:'침식도 −10',price:300,ero:-10,v10:1}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
   lettuce:{n:'상추',d:'체력 +6',sell:60,hp:6}, potato:{n:'감자',d:'체력 +12',sell:90,hp:12}, bean:{n:'콩',d:'체력 +9',sell:80,hp:9},
   towel:{n:'마른 수건',d:'B12 14번 사물함',sell:400}, card:{n:'복사된 사원증',d:'사진이 조금 다름',sell:300},
   pticket:{n:'주차권',d:'입차 시각이 내일',sell:50}, chalk:{n:'분필',d:'B16 교구장',sell:50},
@@ -2293,7 +2324,7 @@ const SPACES = [['LS-01','단잠층','한국','우리 회사가 있는 곳. 아�
 const STATS = [['체력','var(--hp)','0이 되면 행동불능. 구조팀이 데려와 체력 1, 침식도 30으로 되살림. 최대치는 체력 스탯 1마다 5%씩 늘어남'],['침식도','var(--ero)','최대 100. 추출하거나 규칙을 어기면 오름. 진정제로만 내림. 100이면 제압팀이 제압하고 30으로 되살림'],['근력','var(--str)','힘을 쓰는 판정. 제압, 무거운 것 옮기기, 수확량'],['민첩','var(--agi)','피하고 도망치는 판정. 치명타, 도주'],['정신력','var(--men)','참고 버티는 판정. 추출 성공률과 양, 침식 저항']];
 
 /* ───────── 상태 ───────── */
-const P = { name:'서하람', id:'ON-0017', team:'몽귀관리 2팀', rank:'사원', motto:'오늘도 무탈주.', hair:HAIRS[0], cloth:CLOTHES[1] };
+const P = { name:'서하람', id:'ON-0017', team:'현장탐사팀', rank:'사원', motto:'오늘도 무탈주.', hair:HAIRS[0], cloth:CLOTHES[1] };
 const S = { in:false, at:'desk', hp:72, ero:34, eroLock:0, mood:30, gave:0, gear:{}, gearOn:{}, notes:[], pet:null, petLove:0, eroTier:0, lastGacha:null, cap:{}, raid:{}, barr:0, wins:0, str:4, agi:5, men:6, vit:5, sp:0, statLock:false, zz:1240, quota:12480, day:{k:'',sleep:0,extract:0,explore:0}, wk:-1,
   breach:100, breachDone:false, bt:{n:0,last:null,log:[]}, room:'3', lastEx:null, wardLog:[], busy:null,
   didExtract:false, didExplore:false, didWater:false, ration:false, rule:'3', takeTorch:true, ex:null, modal:null, note:'',
@@ -2373,13 +2404,21 @@ function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] 
   checkPromo();
   return true; }
 const bagCount = () => Object.values(S.bag).reduce((a,b)=>a+b,0);
-const give = (k,n=1) => { S.bag[k] = (S.bag[k]||0)+n; if(S.bag[k]<=0) delete S.bag[k]; };
+const BAGMAX = 99, roomFor = k => BAGMAX - (S.bag[k]||0);
+function popup(t){ let el = document.getElementById('popx'); if(!el){ el = document.createElement('div'); el.id = 'popx'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="popx-c" role="alertdialog" aria-live="assertive"><b>잠깐만요</b><p>${t}</p><button class="btn pri" data-act="popx">확인</button></div>`; el.hidden = false; }
+const fullMsg = k => `<b>${esc(josa((ITEMS[k]||{}).n||'이 물건','은','는'))}</b> 한 사람이 ${BAGMAX}개까지만 지닐 수 있어요. 더는 가방에 들어가지 않아요.`;
+const give = (k,n=1) => { let v = (S.bag[k]||0) + n, over = 0; if(n > 0 && v > BAGMAX){ over = v - BAGMAX; v = BAGMAX; popup(fullMsg(k) + (over < n ? `<br>넘치는 ${over}개는 받지 못했어요.` : '')); }
+  S.bag[k] = v; if(S.bag[k] <= 0) delete S.bag[k]; return n - over; };
 const torchOn = () => !!(S.bag.torch && S.takeTorch);
 const autoRate = () => { const d=MAPS[S.autoDest], pl=PLANS[S.autoPlan]; return Math.max(10, Math.min(95, Math.round(60 + S[pl.stat]*0.8 - d.g*10 + (torchOn()?2:0)))); };
 const tDur = () => S.torchDur == null ? 100 : Math.max(0, Math.min(100, S.torchDur|0));
 function torchWear(n){ if(!S.bag.torch) return; S.torchDur = Math.max(0, tDur() - n); if(S.torchDur > 0) return;
   give('torch', -1); S.torchDur = 100; if(!S.bag.torch) S.takeTorch = false; if(S.ex) S.ex.torch = false;
   toast('손전등이 다 닳아 부서졌습니다.'); post('work',{sys:1,t:`${P.name} 사원의 손전등이 내구도 0으로 부서졌습니다.${S.bag.torch ? ' 남은 손전등 '+S.bag.torch+'개.' : ' 2F 비품실에서 다시 살 수 있습니다.'}`}); }
+const SLEEP_MS = 600000, sleepLeft = () => { const t = Math.max(0, Math.ceil((S.sleepEnd - Date.now())/1000)); return `일어나기까지 ${Math.floor(t/60)}분 ${String(t%60).padStart(2,'0')}초`; };
+function sleepTick(){ if(!S.sleepEnd) return false; if(Date.now() < S.sleepEnd){ document.querySelectorAll('[data-sleep]').forEach(e => { e.textContent = sleepLeft(); }); return false; }
+  const h = Math.min(maxHp(), S.hp + 30 + petBonus()) - S.hp; S.hp += h; S.sleepEnd = 0; S.note = `체력 +${h}`; save(); toast(`잘 잤어요. 체력 +${h}`); if(typeof SND !== 'undefined') SND.ok(); return true; }
 const prog = k => S[k] ? Math.min(100, (Date.now()-S[k].start)/S[k].dur*100) : 0;
 const leftTxt = k => { if(!S[k]) return ''; const s = Math.max(0, Math.ceil((S[k].start+S[k].dur-Date.now())/1000)); return k==='disp' ? `${Math.min(S.disp.days, Math.floor((Date.now()-S.disp.start)/DAY)+1)}일째 · 복귀까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}` : `돌아오기까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}`; };
 const away = () => !!(S.ex || S.auto || S.disp);
@@ -2430,7 +2469,7 @@ const RECIPES = [
   {kind:'make', out:'calm', need:{lettuce:2,water:1}}, {kind:'make', out:'torch', need:{fuse:1,can:1}}, {kind:'make', out:'tonic', need:{potato:2,bean:2,calm:1}},
 ];
 const canMake = r => Object.entries(r.need).every(([k,n]) => (S.bag[k]||0) >= n);
-function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>r.kind!==kind?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${ITEMS[r.out].d}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
+function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>r.kind!==kind?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${itD(ITEMS[r.out])}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 const GP = 100;
@@ -2448,7 +2487,12 @@ const itFx = it => [it.hp ? `체력 ${sgn(it.hp)}` : '', it.ero ? `침식도 ${s
 const itD = it => { const fx = itFx(it), d = String(it.d||'').replace(/(체력|침식도|능력치 점수)\s*[+−-]\s*\d+/g, '').replace(/^[\s·,.]+|[\s·,.]+$/g, '').replace(/\s*·\s*·\s*/g, ' · '); return [esc(d), fx].filter(Boolean).join(' · '); };
 const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
-function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${g.from && !S.gear[k] ? `<span class="nozz">${esc((CR(g.from)||{}).name||'추출실 몽귀')} 선물</span>` : !S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
+function gearSec(){ return sec('장비 매점','산 장비는 5F 기숙사 가방에서 착용하고 강화해요 · 종류마다 1개', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'가방에 있음':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${g.from && !S.gear[k] ? `<span class="nozz">${esc((CR(g.from)||{}).name||'추출실 몽귀')} 선물</span>` : !S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${S.gear[k]?'보유 중':'사기'}</button>`}</div>`; }).join('')); }
+const GMAX = 10, gLv = k => Math.max(0, Math.min(GMAX, (S.gearLv||{})[k]|0)), gAmtL = (g,k,lv) => Math.round(gAmt(g) * (1 + (lv == null ? gLv(k) : lv)/10)), gUpCost = lv => 200 * (lv + 1);
+function gearBag(){ const ks = Object.keys(GEAR).filter(k => S.gear[k]);
+  return sec('장비', `가진 것 ${ks.length}개 · 착용하는 동안만 스탯이 바뀌어요`, !ks.length ? '<p class="xp">아직 가진 장비가 없어요. 2F 비품실 장비 매점에서 사거나, 관리동 몽귀에게 선물로 받을 수 있어요.</p>' :
+    `<p class="gearh">강화는 <b>+${GMAX}</b>까지. 한 단계마다 원래 능력의 10%씩 붙어서, 끝까지 올리면 처음의 두 배가 돼요. 스탯은 정수로 반올림해서 붙어요.</p>` + ks.map(k => { const g = GEAR[k], on = S.gearOn[k], lv = gLv(k), a = gAmtL(g,k), pe = gPen(g), nx = lv < GMAX ? gAmtL(g,k,lv+1) : a, c = gUpCost(lv);
+      return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}${lv?` <em class="glv">+${lv}</em>`:''}</b><span class="tg ${on?'amber':''}">${on?'착용 중':'보관'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(Math.round(gAmt(g)*(1+lv/10)*8))}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div><div class="gbar" aria-label="강화 ${lv} / ${GMAX}">${Array.from({length:GMAX},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div><p class="gu">${lv < GMAX ? `다음 단계 +${lv+1} · ${SN[g.stat]||g.stat} ${sgn(nx)} · ${c.toLocaleString()} Zz` : '끝까지 강화했어요.'}</p></div><div class="gbtn"><button class="btn sm" data-act="gearon" data-k="${k}">${on?'벗기':'착용'}</button><button class="btn sm" data-act="gearup" data-k="${k}"${lv >= GMAX ? ' disabled' : ''}>${lv >= GMAX ? '최대' : '강화'}</button></div></div>`; }).join('')); }
 const PETS = {
   'C-0301':{n:'마네킹',food:'lettuce',pat:['이불을 끌어다 덮어 줬더니 손가락이 조금 펴졌다.','머리를 쓸어 주자 손목의 가격표가 살짝 흔들렸다.'],play:['숨바꼭질을 했다. 눈을 떠 보니 옆 침대에 누워 있다.','베개 싸움을 걸었다. 반응은 없는데 베개가 하나 줄었다.'],talk:['"잘 잤어?" 하고 묻자 고개가 1도쯤 돌아갔다.','오늘 있었던 일을 들려줬다. 끝까지 누워서 들어 줬다.']},
   'C-0322':{n:'주전자',food:'potato',pat:['뚜껑을 쓰다듬자 김이 동그랗게 올랐다.','손잡이를 닦아 줬다. 끓는 소리가 한 톤 낮아졌다.'],play:['컵을 일렬로 세워 줬더니 차례로 한 잔씩 따라 놓았다.','뚜껑으로 박자를 맞춰 줬다. 딸깍, 딸깍.'],talk:['"오늘은 그만 끓여도 돼." 잠깐 조용해졌다가 다시 끓는다.','야근 얘기를 꺼냈더니 물이 넘쳤다. 화난 것 같다.']},
@@ -2472,7 +2516,7 @@ function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
     ${S.petSay ? `<p class="petsay">${esc(S.petSay)}</p>` : ''}
     <div class="rowx petbt" style="margin-top:10px">${PETDO.map(([k,l]) => `<button class="btn sm" data-act="petdo" data-k="${k}"${S.day['pet_'+k] && !noLim() ? ' disabled' : ''}>${S.day['pet_'+k] && !noLim() ? l+' · 오늘 함' : l}</button>`).join('')}<button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div><p class="hint" style="margin-top:8px">쓰다듬기, 놀아 주기, 말 걸기는 하루에 한 번씩 할 수 있고 할 때마다 친밀도가 1 올라요.</p>`); }
 function noteSec(){ const cl = ['ny','np','ng'];
-  return sec('포스트잇 게시판','하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${CL.notes.length ? CL.notes.map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.body)}<small>${esc(n.who)}, ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기" style="font-weight:900;padding:0 4px">×</button>`:''}</small></div>`).join('') : '<p class="xp">아직 아무도 붙이지 않았습니다.</p>'}</div><p class="hint" style="margin-top:10px">모든 사원이 같이 보는 게시판입니다.</p>`); }
+  return sec('포스트잇 게시판','매일 자정에 싹 떼요 · 하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${CL.notes.length ? CL.notes.map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.body)}<small>${esc(n.who)}, ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기" style="font-weight:900;padding:0 4px">×</button>`:''}</small></div>`).join('') : '<p class="xp">오늘은 아직 아무도 붙이지 않았습니다.</p>'}</div><p class="hint" style="margin-top:10px">모든 사원이 같이 보는 게시판입니다. <b>자정이 지나면 전날 포스트잇은 전부 떼어 내요.</b> 오래 남길 말은 왼쪽 게시판에 적어 주세요.</p>`); }
 const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에서 베개 솜 같은 것이 묻어납니다.', '거울 속 얼굴이 한 박자 늦게 따라옵니다.'];
 const eroTier = () => S.ero>=80 ? 3 : S.ero>=60 ? 2 : S.ero>=40 ? 1 : 0;
 /* 파견지 위험 등급은 날짜로 정해져 날마다 바뀝니다 */
@@ -2618,7 +2662,7 @@ const chatRows = () => { const C = CL.chat; if(C.off) return `<p class="gc-n">${
 const chatForm = () => `<form class="inp" id="gcform"><input id="gcin" maxlength="300" autocomplete="off" placeholder="모두에게 한마디" aria-label="전체 채팅 메시지"><button class="btn sm" type="submit">보내기</button></form>`;
 const gchatHTML = () => `<section class="gc" aria-label="전체 채팅"><h2>전체 채팅<small>접속한 사원 모두에게 보여요</small></h2><div class="chat" id="gcl">${chatRows()}</div>${chatForm()}</section>`;
 function paintChat(){ const el = $('#gcl'); if(el){ const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80; el.innerHTML = chatRows(); if(near) el.scrollTop = el.scrollHeight; CL.chat.un = 0; } else paintMsgr(); }
-async function pullNotes(){ const {data} = await sb.from('notes').select('id,user_id,who,body,created_at').order('created_at',{ascending:false}).limit(12); if(data) CL.notes = data; }
+async function pullNotes(){ const {data} = await sb.from('notes').select('id,user_id,who,body,created_at').order('created_at',{ascending:false}).limit(12); if(data){ const d0 = new Date(); d0.setHours(0,0,0,0); CL.notes = data.filter(n => new Date(n.created_at) >= d0); } }
 async function postNote(v){
   const {error} = await sb.from('notes').insert({who:P.name, body:v}); if(error){ toast('포스트잇을 붙이지 못했습니다.'); return; }
   S.day.note = (S.day.note||0) + 1; if(S.day.note === 1){ S.zz += 30; toast('오늘의 첫 포스트잇. 30 Zz'); }
@@ -2646,11 +2690,12 @@ async function pullGrants(){
 /* 사원 명부 */
 async function pullRoster(){ const {data} = await sb.from('employees').select('user_id,emp_no,name,team,rank,motto,hair,cloth,snap,seen_at,created_at').order('emp_no'); if(data) CL.roster = data.map(e => ({...e, team:KW(e.team)})); }
 const seenTxt = iso => { const m = Math.floor((Date.now()-new Date(iso))/60000); return m < 3 ? '근무 중' : m < 60 ? m+'분 전' : m < 1440 ? Math.floor(m/60)+'시간 전' : Math.floor(m/1440)+'일 전'; };
-const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(e.team||'')}${e.motto?' · '+esc(e.motto):''}${prefChips(e)}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
-const vRoster = () => { const r = CL.roster, on = r.filter(e=>Date.now()-new Date(e.seen_at)<180000).length;
+const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(TM(e.team||''))}${e.motto?' · '+esc(e.motto):''}${prefChips(e)}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
+const isOn = e => Date.now()-new Date(e.seen_at)<180000;
+const vRoster = () => { const r = CL.roster, on = r.filter(isOn).length, list = CL.onOnly ? r.filter(isOn) : r;
   return ttl('STAFF','사원 명부') + frame({ main:'명부',
-    left: sec('온밤 사원', `${r.length}명 · 근무 중 ${on}명`, r.length ? r.map(e=>rosterRow(e)).join('') : '<p class="xp">명부를 불러오는 중입니다…</p>'),
-    aside: ()=>sec('부서별 인원','', TEAMS.map(t=>`<div class="ln"><span></span><div><b>${t}</b></div><span>${r.filter(e=>e.team===t).length}명</span></div>`).join('') + '<p class="hint" style="margin-top:8px">마지막으로 접속한 시각은 3분 안이면 근무 중으로 표시됩니다.</p>'), tabs:[] }); };
+    left: sec('온밤 사원', `${r.length}명 · 근무 중 ${on}명`, `<div class="rowx onf"><button class="btn sm${CL.onOnly?' pri':''}" data-act="ononly" aria-pressed="${!!CL.onOnly}">${CL.onOnly?'모두 보기':'접속 중인 사원만 보기'}</button><span class="hint">${CL.onOnly?`접속 중 ${on}명만 보는 중`:`모두 ${r.length}명`}</span></div>` + (!r.length ? '<p class="xp">명부를 불러오는 중입니다…</p>' : list.length ? list.map(e=>rosterRow(e)).join('') : '<p class="xp">지금 접속한 사원이 없어요.</p>')),
+    aside: ()=>sec('부서별 인원','', TEAMS.map(t=>`<div class="ln"><span></span><div><b>${t}</b></div><span>${r.filter(e=>TM(e.team)===t).length}명</span></div>`).join('') + '<p class="hint" style="margin-top:8px">마지막으로 접속한 시각은 3분 안이면 근무 중으로 표시됩니다.</p>'), tabs:[] }); };
 /* 관리자실 */
 async function admLoad(){ const A = CL.adm; if(A.loading) return; A.loading = true;
   const [e,f,g,a] = await Promise.all([sb.from('employees').select('*').order('emp_no'), sb.from('doc_fills').select('*').order('created_at',{ascending:false}).limit(200), sb.from('grants').select('*').order('id',{ascending:false}).limit(30), sb.from('admins').select('user_id')]);
@@ -2760,7 +2805,11 @@ const SP = {
   sprout:['................','................','................','................','................','....kk...kk.....','...kllk.kllk....','....kllkllk.....','.....kkmkk......','.......mk.......','.......mk.......','......kmmk......','....kkddddkk....','................','................','................'],
 };
 SP.card = SP['C-0356'];
-Object.assign(SP, { ssam:SP.lettuce, jorim:SP.potato, kong:SP.bean, tonic:SP.calm });
+Object.assign(SP, {
+  ssam:['................','................','................','.....kkkkkk.....','....kmllllmk....','...kmlkkkklmk...','...klkddddklk...','...kmlkkkklmk...','....kmllllmk....','..kkkkkkkkkkkk..','.kllllllllllllk.','..kddddddddddk..','...kkkkkkkkkk...','................','................','................'],
+  jorim:['................','................','.....k....k.....','....k....k......','.....k....k.....','................','.kkkkkkkkkkkkkk.','.klmmdmmmmdmmlk.','.kmmmmmdmmmmmmk.','..kdddddddddddk.','..kddddddddddk..','...kddddddddk...','....kkkkkkkk....','................','................','................'],
+  kong:['................','................','......k..k......','.....k..k.......','......k..k......','................','...kkkkkkkkkk...','...kllllllllkkk.','...kllllllllk.k.','...kllllllllk.k.','...kllllllllkkk.','...kmmmmmmmmk...','....kkkkkkkk....','..kkkkkkkkkkkk..','................','................'],
+  tonic:['................','......kkkk......','......kmmk......','......kkkk......','.....kllllk.....','....kllllllk....','....kddddddk....','....kdlkkldk....','....kdkllkdk....','....kdlkkldk....','....kddddddk....','....kllllllk....','....kllllllk....','....kkkkkkkk....','................','................'] });
 { const E = '................';
   SP.spark = [E,E,E,E,E,'.......l........','......lml.......','.....lmkml......','......lml.......','.......l........',E,E,E,E,E,E];
   SP.crate = [E,E,E,E,'..kkkkkkkkkkkk..','..kmmmmmmmmmmk..','..kmkkkkkkkkmk..','..kmmmmmmmmmmk..','..kmmmmmmmmmmk..','..kmkkkkkkkkmk..','..kmmmmmmmmmmk..','..kkkkkkkkkkkk..',E,E,E,E]; }
@@ -3266,15 +3315,18 @@ Object.assign(NAVI, {
   store:'<path d="M4 9h18v13H4zM4 9l2-5h14l2 5M10 13h6"/>',
   archive:'<path d="M5 3h13v20H5zM9 8h5M9 12h5M18 7h3M18 12h3"/>',
   desk:'<path d="M4 5h18v12H4zM9 22h8M13 17v5"/>'});
+const NVI = {mail:'<path d="M3 6h18v13H3z"/><path d="M3 7l9 7 9-7"/>', set:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>', out:'<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>'};
+const nvBtn = (ic, label, attr, on, badge) => `<button class="out ic${on?' on':''}" ${attr} aria-label="${label}" data-tipb="${label}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">${NVI[ic]}</svg>${badge?`<i class="nb">${badge}</i>`:''}</button>`;
+const nvBtns = () => nvBtn('mail','우편','data-act="gomail"', cur==='dorm' && (S.ftab||{}).dorm==='mail', typeof mailNew === 'function' ? mailNew() : 0) + nvBtn('set','설정','data-go="settings"', cur==='settings') + nvBtn('out','퇴근','data-act="logout"');
 function elevHTML(){
   if(isWide()) return `<div class="nv w"><span class="nv-tag">단잠침대 사내망<br>ZZ DIV. / v.6</span>
     <button class="nv-brand" data-go="office" aria-label="로비로">ONBAM<small id="ck3">${now()}</small></button>
-    <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="out cfg${cur==='settings'?' on':''}" data-go="settings">설정</button><button class="out" data-act="logout">퇴근</button></div></div>`;
+    <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span>${nvBtns()}</div></div>`;
   const isF = FLOORS.some(x=>x.id===cur), nav = (on,label,attr) => `<button class="${on?'on':''}" ${attr}>${label}</button>`;
   return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM</button>
     <span class="nv-tag">단잠침대 사내망<br>ZZ DIV. / v.6</span>
     <nav class="nv-links">${nav(cur==='office','로비','data-go="office"')}${nav(isF,'층 안내',`data-go="${S.at&&FLOORS.some(x=>x.id===S.at)?S.at:'dorm'}"`)}${nav(cur==='roster','사원 명부','data-go="roster"')}${nav(false,'메신저','data-act="msgr"')}${nav(cur==='guide','안내','data-go="guide"')}${nav(cur==='settings','설정','data-go="settings"')}${CL.admin?nav(cur==='admin','관리자실','data-go="admin"'):''}</nav>
-    <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${myAva()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
+    <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${myAva()}</button>${nvBtns()}</div></div>`;
 }
 function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('#lrail'); if(lr){ lr.hidden = false; lr.classList.toggle('bnrail', bnTop); } }
   if(bnTop) return bannerHTML();
@@ -3491,7 +3543,7 @@ function landing(hero, inn, gone){
 }
 const BARC = (()=>{ let x=0, o=''; for(const w of [3,1.5,4,1.5,2,5,1.5,3,1.5,6,2,1.5,4,2,1.5,5,2,3,1.5,6,2,1.5,4,3,1.5,2,5,1.5,3,2,6,1.5,3,2,1.5,4,2,5,1.5,3]){ o += `<rect x="${x}" y="0" width="${w}" height="40"/>`; x += w+3.5; } return `<svg class="barc" viewBox="0 0 240 54" aria-hidden="true"><g fill="#111">${o}</g><text x="0" y="53" font-family="IBM Plex Mono" font-size="10" fill="#111">091127-300106-ONB</text></svg>`; })();
 const FIG1 = `<svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" role="img" aria-label="망점으로 찍은 끝없는 복도. 저 끝 문 앞에 누군가 서 있다"><defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#E9E7E2"/></pattern><pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.500" cy="2.500" r=".9" fill="#E9E7E2"/></pattern></defs><path d="M0 0 L600 0 L380 150 L220 150 Z" fill="url(#ht2)"/><path d="M0 410 L220 250 L380 250 L600 410 Z" fill="url(#ht)"/><path d="M0 0 L220 150 L220 250 L0 410Z" fill="url(#ht2)" opacity=".55"/><path d="M600 0 L380 150 L380 250 L600 410Z" fill="url(#ht2)" opacity=".55"/><rect x="220" y="150" width="160" height="100" fill="#000"/><rect x="280" y="180" width="40" height="70" fill="#E9E7E2" opacity=".9"/><g fill="#E9E7E2"><rect x="60" y="30" width="120" height="8"/><rect x="420" y="30" width="120" height="8"/><rect x="250" y="120" width="100" height="5"/></g><path d="M300 214 l-6 36 M300 214 l6 36 M300 196 v18" stroke="#111" stroke-width="5"/><circle cx="300" cy="192" r="6" fill="#111"/><text x="16" y="396" font-family="IBM Plex Mono" font-size="11" fill="#E9E7E2">FIG.001 — B5 끝없는 탕비실 입구, 02:47</text></svg>`;
-const nu = () => CL.nu || (CL.nu = {team:TEAMS[1], motto:'', hair:HAIRS[0], cloth:CLOTHES[1]});
+const nu = () => CL.nu || (CL.nu = {team:TEAMS[0], motto:'', hair:HAIRS[0], cloth:CLOTHES[1]});
 const nuPrev = () => { const n = nu(); return `<div class="ph">${portrait(n.hair, n.cloth)}</div>`; };
 const nuWalk = () => { const n = nu(); return ['pd','ps','pu'].map(k=>pix(k,48,{h:n.hair,c:n.cloth})).join(''); };
 function nuSync(){ const g = (id,d) => { const e = $('#'+id); return e ? e.value : d; }, n = nu();
@@ -3659,13 +3711,13 @@ const CAM3 = `<svg viewBox="0 0 484 200" preserveAspectRatio="xMidYMid slice" ar
     <g fill="#E9E7E2"><rect x="196" y="150" width="8" height="8"/><rect x="226" y="154" width="8" height="8"/><rect x="256" y="152" width="8" height="8"/></g>
     <text x="14" y="22" font-family="IBM Plex Mono" font-size="10.5" fill="#9A9890">CAM 03 · 베개를 들추면 없음</text></svg>`;
 V.dorm = () => ttl('5F','기숙사') + frame({ main:'침대',
-  left: `<div class="scn fig6" id="scn"><span class="cap">FIG.503 — 3번 침대. 베개 밑에 뭔가 있다.</span>${S.busy==='sleep'?'<div class="ov dark"><b>Zz</b></div>':''}${S.note&&!S.busy?'<span class="zz">Zz</span>':''}${BEDFIG}<span class="cap b">오늘 남은 잠 ${leftToday('sleep')}번</span></div>`,
+  left: `<div class="scn fig6" id="scn"><span class="cap">FIG.503 — 3번 침대. 베개 밑에 뭔가 있다.</span>${S.sleepEnd?'<div class="ov dark"><b>Zz</b></div>':''}${S.note&&!S.busy?'<span class="zz">Zz</span>':''}${BEDFIG}<span class="cap b">오늘 남은 잠 ${leftToday('sleep')}번</span></div>`,
   aside: () => `<div class="lbl k"><i class=shp></i>CONDITION 잠들기 전에</div>
     <dl class="kv6"><div><dt>체력 회복</dt><dd>+${30+petBonus()}</dd></div><div><dt>지금 체력</dt><dd>${S.hp} / ${maxHp()}</dd></div><div><dt>침식도</dt><dd>${S.ero} → ${S.ero}</dd></div><div><dt>머리맡</dt><dd>${S.pet&&CR(S.pet)?esc(CR(S.pet).name):'비어 있음'}</dd></div></dl>
-    <button class="go6" data-act="sleep"${S.busy||!leftToday('sleep')?' disabled':''}><b>잠들기</b><small>잠들면 출근이다 · 오늘 ${leftToday('sleep')}번 남음</small></button>
+    <button class="go6" data-act="sleep"${S.busy||S.sleepEnd||!leftToday('sleep')?' disabled':''}><b>${S.sleepEnd?'자는 중':'잠들기'}</b><small data-sleep>${S.sleepEnd ? sleepLeft() : `10분 자고 나면 회복 · 오늘 ${leftToday('sleep')}번 남음`}</small></button>
     ${S.note?`<p class="xok">${S.note}</p>`:''}
-    <p class="fine6">* 침식도는 잠으로 내려가지 않습니다.<br>* 침대 밑을 보지 마세요. 보더라도 아무 말 하지 마세요.<br>* 룸메이트가 둘로 보이면 관리동에 신고.</p>`,
-  tabs:[['bag',`머리맡 서랍 ${bagCount()}`,()=>sec('가방','먹거나 쓰기',bagList())],['cook','공용 주방',()=>craftSec('cook')],['pet','반려 몽귀',petSec],['mail',`우편함${mailNew() ? ' '+mailNew() : ''}`,mailSec]] });
+    <p class="fine6">* 한숨 자는 데 10분이 걸려요. 자는 동안 다른 층에 다녀와도 됩니다.<br>* 침식도는 잠으로 내려가지 않습니다.<br>* 침대 밑을 보지 마세요. 보더라도 아무 말 하지 마세요.<br>* 룸메이트가 둘로 보이면 관리동에 신고.</p>`,
+  tabs:[['bag',`가방 ${bagCount()}`,()=>sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag()],['cook','공용 주방',()=>craftSec('cook')],['pet','반려 몽귀',petSec],['mail',`우편함${mailNew() ? ' '+mailNew() : ''}`,mailSec]] });
 
 const POSTS = [
   ['공지','amber','4분기 잠열 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신력이 높은 사원에게 먼저 배정합니다.','12.01'],
@@ -3688,10 +3740,17 @@ function crDoc(){
       ${Array.isArray(c.s) && c.s.filter(Boolean).length ? `<div class="f-k"><i class=shp></i>뒷이야기 <small>조사 칸을 채울 때마다 한 줄씩 열려요 · ${Math.min(n, c.s.length)}/${c.s.length}</small></div><ol class="f-s">${c.s.map((t,i) => i < n ? `<li>${esc(fill(t))}</li>` : `<li class="lk"><span class="redact">조사 칸 ${i+1}개를 채우면 열립니다</span></li>`).join('')}</ol>` : ''}
       ${n===3 ? capSec(c) : mi>=0 ? `<button class="btn pri" data-act="godest" data-v="${mi}">탐사 신청 → ${MAPS[mi].f} ${MAPS[mi].n}</button>` : '<p class="xp">해외 파견에서 더 알아 올 수 있습니다.</p>'}</div></div>`;
 }
-V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0);
-  return ttl('3F','문서고') + frame({ main:`몽귀 ${CREATURES.length}`,
-    left: `<div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}"><span class="id">${c.id}</span>${dots3(docN(c.id))}${crPix(c.id,64)}<b>${knows(c.id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]}</small></button>`).join('')}</div><p class="fine6">가려진 칸 ${hid} · 문서를 누르면 오른쪽에 펼쳐집니다.</p>`,
-    aside: crDoc, tabs:[] }); };
+function npcDoc(){ const L = NPCS.filter(x => x && x.n), c = L[S.npc|0] || L[0]; if(!c) return '<p class="xp">등록된 임직원이 없어요.</p>';
+  return `<div class="fl6"><div class="f-h"><span>STAFF FILE</span><span>${esc(c.rank||'')}</span></div>
+    <div class="f-b"><h3>${esc(c.n)}</h3><p class="at">${esc(TM(c.team||''))} · ${esc(c.at||'')}</p>
+      <div class="f-fig"><div class="pho npcp">${portrait(c.hair,c.cloth)}</div><p>「${esc(c.motto||'')}」</p></div>
+      <div class="f-k"><i class=shp></i>인물 소개</div><p>${esc(fill(c.d||''))}</p>
+      ${Array.isArray(c.q) && c.q.filter(Boolean).length ? `<div class="f-k"><i class=shp></i>자주 하는 말</div><ol class="f-s">${c.q.filter(Boolean).map(t => `<li>${esc(fill(t))}</li>`).join('')}</ol>` : ''}</div></div>`; }
+V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), fs = S.ftab || (S.ftab = {}), L = NPCS.filter(x => x && x.n); if(fs.archive !== '_' && fs.archive !== 'cr') fs.archive = 'cr';
+  return ttl('3F','문서고') + frame({ main:`임직원 ${L.length}`,
+    left: `<div class="crgrid">${L.map((c,i)=>`<button class="crt npct${(S.npc|0)===i?' on':''}" data-act="npc" data-v="${i}"><span class="id">${esc(c.rank||'')}</span><span class="pho npcp">${portrait(c.hair,c.cloth)}</span><b>${esc(c.n)}</b><small>${esc(TM(c.team||''))}</small></button>`).join('')}</div><p class="fine6">직급마다 한 사람씩 · 누르면 오른쪽에 인사 기록이 펼쳐집니다.</p>`,
+    aside: npcDoc,
+    tabs:[['cr',`몽귀 ${CREATURES.length}`, () => `<div class="xgrid arcg"><div class="xmain"><div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}"><span class="id">${c.id}</span>${dots3(docN(c.id))}${crPix(c.id,64)}<b>${knows(c.id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]}</small></button>`).join('')}</div><p class="fine6">가려진 칸 ${hid} · 문서를 누르면 오른쪽에 펼쳐집니다.</p></div><div class="xside">${crDoc()}</div></div>`]] }); };
 
 const retTab = () => { const ks = Object.keys(S.bag).filter(k=>ITEMS[k].sell);
   return sec('반납할 수 있는 것','눌러서 반납', ks.length ? `<div class="items">${ks.map(k=>`<button class="it" data-act="sell" data-k="${k}">${pix(k,40)}<b>${ITEMS[k].n}</b><small>× ${S.bag[k]}</small><span class="pr">개당 ${ITEMS[k].sell} Zz</span></button>`).join('')}</div>` : '<p class="xp">반납할 물건이 없습니다. 농장에서 거두거나 탐사에서 주워 오십시오.</p>'); };
@@ -3699,9 +3758,9 @@ V.store = () => ttl('2F','비품실') + frame({ main:'배급 · 매점',
   left: `<div class="lbl k hd6"><i class=shp></i>RATION 이번 주 배급 <span>${S.ration?'이번 주는 받았습니다':'받을 수 있음 · 1인 1회'}</span></div>
     <div class="rat6">${[['can',2],['water',2],['calm',1]].map(([k,n])=>`<div class="rb">${pix(k,40)}<div><span>${ITEMS[k].n}</span><b>×${n}</b></div></div>`).join('')}<button class="rgo" data-act="ration"${S.ration?' disabled':''}><b>${S.ration?'받았음':'받아 가기'}</b><small>사번 ${P.id} 확인됨</small></button></div>
     <div class="lbl k hd6" style="margin-top:34px"><i class=shp></i>SHOP 매점 <span>잠열로 결제 · 환불 안 됨</span><span class="r">잔액 <b>${S.zz.toLocaleString()} Zz</b></span></div>
-    <div class="shop6">${Object.keys(ITEMS).filter(inShop).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${itD(ITEMS[k])}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span>${S.zz<ITEMS[k].price ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="buy" data-k="${k}">사기</button>`}</div>`).join('')}</div>
-    <p class="fine6">* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`,
-  tabs:[['bag',`가방 ${bagCount()}`,()=>sec('가방','',bagList())],['ret','반납함',retTab],['gacha','뽑기',gachaSec],['craft','제작',()=>craftSec('make')],['gear','장비',gearSec]] });
+    <div class="shop6">${Object.keys(ITEMS).filter(inShop).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${itD(ITEMS[k])}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span>${S.zz<ITEMS[k].price ? `<span class="nozz">${NOZZ}</span>` : `<span class="buyq"><input type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(ITEMS[k].n)} 살 개수" data-q="${k}"><button class="btn sm" data-act="buy" data-k="${k}">사기</button></span>`}</div>`).join('')}</div>
+    <p class="fine6">* 개수를 적고 사면 한 번에 여러 개를 살 수 있어요. 소모품은 종류마다 ${BAGMAX}개까지 지닐 수 있어요.<br>* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`,
+  tabs:[['ret','반납함',retTab],['gacha','뽑기',gachaSec],['craft','제작',()=>craftSec('make')],['gear','장비',gearSec]] });
 
 /* ───────── 걸어 다니는 농장 ─────────
    밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
@@ -4056,7 +4115,8 @@ async function mailSend(){ const M = CL.mbx; mailKeep(); if(M.busy) return; cons
   let err = null; try{ const r = await sb.from('mail').insert({to_user:to, from_who:bdWho(), to_who:String(e.name||'').slice(0,12), body, items, zz}); err = r.error; }catch(x){ err = x; }
   M.busy = false; if(err){ S.zz += zz; Object.entries(items).forEach(([k,n]) => give(k, n)); save(); toast(M.off ? '우편 표가 아직 준비되지 않았어요.' : '부치지 못했어요. 붙인 것은 돌려놨어요.'); render(); return; }
   M.d = {to, b:'', z:''}; M.att = {}; toast(`${e.name} 님에게 우편을 부쳤어요.`); await pullMail(); render(); }
-async function mailGet(id){ const M = CL.mbx, r = M.list.find(x => x.id === id); if(!r || r.claimed_at || M.busy) return; M.busy = true; let rows = null;
+async function mailGet(id){ const M = CL.mbx, r = M.list.find(x => x.id === id); if(!r || r.claimed_at || M.busy) return; { const ov = r.items && typeof r.items === 'object' ? Object.entries(r.items).find(([k,n]) => ITEMS[k] && n > 0 && roomFor(k) < (n|0)) : null; if(ov){ popup(fullMsg(ov[0]) + '<br>가방을 조금 비우고 다시 받아 주세요. 우편은 그대로 남아 있어요.'); return; } }
+  M.busy = true; let rows = null;
   try{ const q = await sb.from('mail').update({claimed_at:new Date().toISOString()}).eq('id', id).is('claimed_at', null).select(); rows = q.error ? null : q.data; }catch(e){}
   M.busy = false; if(!rows || !rows.length){ toast('이미 받았거나 받지 못했어요.'); await pullMail(); render(); return; }
   if(r.items && typeof r.items === 'object') Object.entries(r.items).forEach(([k,n]) => { if(ITEMS[k] && n > 0) give(k, n|0); }); if(r.zz > 0) S.zz += Math.floor(+r.zz);
@@ -4234,7 +4294,8 @@ function paintMsgr(){
   const g1 = $('#gcin'); if(g1){ if(gv) g1.value = gv; if(gf) g1.focus(); } const gl1 = $('#gcl'); if(gl1) gl1.scrollTop = gnear ? gl1.scrollHeight : gtop;
   const c = $('#chat'); if(c) c.scrollTop = c.scrollHeight; else if($('#mbody')) $('#mbody').scrollTop = top;
 }
-function render(){
+function teamFix(){ if(!S.in) return; if(!S.teamV){ S.teamV = 1; if(P.name === '듀디') P.team = '인사팀'; else if(P.name === '밤손님') P.team = '현장탐사팀'; } if(!TEAMS.includes(P.team)) P.team = TEAMOLD[P.team] || TEAMS[0]; }
+function render(){ teamFix();
   const ae = document.activeElement, aid = ae && ae.id, sel = ae && 'selectionStart' in ae ? ae.selectionStart : null;
   const login = cur==='login';
   $('#top').hidden = login; $('#tube').hidden = login; $('#hub').hidden = login; $('#loginview').hidden = !login;
@@ -4314,7 +4375,7 @@ const ED = {
   CROPS:['농장 작물','g는 다 자라는 시간(시간)', CROPS], RECIPES:['주방·제작 조합','need는 재료와 개수', RECIPES], GACHA:['자판기 뽑기','[아이템, 나올 비중]', GACHA],
   GEAR:['장비','', GEAR], JUNK:['반납함에 넣는 잡동사니','', JUNK], PLANS:['자동조사 방식','dur은 걸리는 시간(밀리초)', PLANS],
   DISP:['해외 파견지','', DISP], DISP_FILL:['파견 일지 빈칸 문구','', DISP_FILL], MISSIONS:['파견 임무','', MISSIONS],
-  PEOPLE:['로비에 나오는 가상 사원','로비의 "나가 있는 사람"에만 나와요', PEOPLE], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
+  PEOPLE:['로비에 나오는 가상 사원','로비의 "나가 있는 사람"에만 나와요', PEOPLE], NPCS:['임직원 (NPC)','3F 문서고 임직원 탭에 나와요. q는 한마디', NPCS], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
   LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], BANNERS:['로비 배너','위쪽 검은 띠에 흐르는 문구, 로비 배너 이미지, 8호 경보 문구와 안정 문구', BANNERS], ABOUT:['로비 회사 소개','로비 첫 화면의 회사 소개 제목(h)과 글(p)', ABOUT], RV:['B12 규칙서 판본','', RV], FOE:['8호 몽귀','', FOE], PETS:['반려 몽귀','머리맡에 두는 몽귀마다 좋아하는 먹이와 반응 대사', PETS], WARD:['추출실 몽귀와 선물','방마다 넣을 몽귀, 좋아하는 행동과 싫어하는 행동, 호감도가 차면 주는 아이템', WARD], CARE:['추출실 돌보기 행동','이름과 안정도 변화. stat을 넣으면 그 스탯 판정에 실패할 때 효과가 없어요', CARE], NARR:['제압 중계 문구','', NARR],
   ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
 };
@@ -4325,7 +4386,7 @@ const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐�
   room:'추출실 호수',food:'좋아하는 먹이',pat:'쓰다듬을 때 반응',play:'놀아 줄 때 반응',talk:'말 걸 때 반응',gear:'전용 장비 (처음 한 번)',from:'주는 몽귀',s:'뒷이야기 (조사 칸 1·2·3개째에 한 줄씩 열림)',adm:'관리자 전용 직급',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
 const EDCAT = [['아이템 · 몽귀',['ITEMS','CREATURES','PETS','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
-  ['회사 · 사원',['BANNERS','ABOUT','LB_SAY','TEAMS','POSTS','RS_WHY','PEOPLE']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','SPACES','STATS']]];
+  ['회사 · 사원',['BANNERS','ABOUT','LB_SAY','TEAMS','POSTS','RS_WHY','PEOPLE','NPCS']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','SPACES','STATS']]];
 const edSet = (dst, src) => { if(Array.isArray(dst)){ dst.length = 0; dst.push(...src); } else { Object.keys(dst).forEach(k => delete dst[k]); Object.assign(dst, src); } };
 const edClean = v => typeof v === 'string' ? v.replace(/</g,'‹').replace(/>/g,'›') : Array.isArray(v) ? v.map(edClean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k.replace(/[<>"'&]/g,''), edClean(x)])) : v;
 const edCopy = v => JSON.parse(JSON.stringify(v));
@@ -4339,6 +4400,8 @@ function edAfter(){ { const D = k => { try{ return JSON.parse(EDDEF[k]); }catch(
     Object.entries(D('GEAR')||{}).forEach(([k,g]) => { if(g.from && !GEAR[k]) GEAR[k] = g; });
     (D('WARD')||[]).forEach(d => { const x = WARD.find(q => q.cr === d.cr); if(x && x.gear === undefined && d.gear) x.gear = d.gear; });
     (D('MAPS')||[]).forEach(d => { if(d.id === 'B44' && !MAPS.some(m => m.id === 'B44')) MAPS.push(d); });
+    if(ITEMS.calm && !ITEMS.calm.v10){ ITEMS.calm.ero = -10; ITEMS.calm.d = '침식도 −10'; ITEMS.calm.v10 = 1; }
+    if(TEAMS.some(t => TEAMOLD[t])){ TEAMS.splice(0, TEAMS.length, ...TEAMNEW); }
     if(ITEMS.torch && /\+10%/.test(ITEMS.torch.d||'')) ITEMS.torch.d = '판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; }
   Object.entries(ITEMS).forEach(([k,v]) => { (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x => x.id === String(f).trim().toUpperCase()); if(m && Array.isArray(m.items) && !m.items.includes(k)) m.items.push(k); }); });
   MAPS.forEach(m => { m.w = Math.max(...m.map.map(r=>r.length)); m.h = m.map.length; ['items','fails','rules','memo','ev','cr'].forEach(a => { if(!Array.isArray(m[a])) m[a] = []; }); m.items = m.items.filter(k => ITEMS[k]); if(!m.items.length) m.items = ['can']; });
@@ -4474,8 +4537,7 @@ const ACT = {
   skinv(el){ const r = document.documentElement; if(el.dataset.v==='light') r.dataset.skin = 'light'; else delete r.dataset.skin; save(); render(); },
   async reset(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
   async rehire(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
-  sleep(){ if(S.busy) return; if(!leftToday('sleep')){ toast('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.busy = 'sleep'; S.note = ''; render();
-    setTimeout(() => { const h = Math.min(maxHp(),S.hp+30+petBonus())-S.hp; S.hp += h; S.busy = null; S.note = `체력 +${h}`; render(); floatTxt(`체력 +${h}`,'ok'); }, 1500); },
+  sleep(){ if(S.busy || S.sleepEnd) return; if(!leftToday('sleep')){ toast('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.sleepEnd = Date.now() + SLEEP_MS; S.note = ''; save(); render(); toast('잠들었어요. 10분 뒤에 회복돼요.'); },
   use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return;
     if(it.respec){ const bon = {}; Object.values(S.gearOn||{}).forEach(o => { if(o && typeof o === 'object' && STK.includes(o.stat)) bon[o.stat] = (bon[o.stat]||0) + (+o.amt||0); });
       let back = 0; STK.forEach(s => { const base = S[s] - (bon[s]||0); if(base > 1){ back += base - 1; S[s] = 1 + (bon[s]||0); } }); if(!back){ toast('돌려받을 능력치가 없어요.'); return; }
@@ -4483,7 +4545,13 @@ const ACT = {
     if(it.rename){ if(S.renameOk){ toast('이미 이름을 바꿀 수 있는 상태예요. 프로필에서 적어 주세요.'); return; } give(k,-1); S.renameOk = true; save(); go('profile'); toast('프로필에서 새 이름을 적고 확정해 주세요.'); return; }
     give(k,-1); if(it.sp){ S.sp += it.sp; render(); floatTxt('능력치 점수 +'+it.sp,'ok'); return; } if(it.hp) S.hp = Math.min(maxHp(),S.hp+it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0,S.ero+it.ero); render(); floatTxt(it.hp?`체력 +${it.hp}`:`침식도 ${it.ero}`, it.hp?'ok':'ex'); },
   ration(){ if(S.ration) return; S.ration = true; give('can',2); give('water',2); give('calm',1); render(); floatTxt('배급 +5','ok'); },
-  buy(el){ const k = el.dataset.k, it = ITEMS[k]; if(S.zz < it.price) return; S.zz -= it.price; give(k); render(); floatMany([[`+1 ${it.n}`,'ok'],[`−${it.price} Zz`,'']]); },
+  buy(el){ const k = el.dataset.k, it = ITEMS[k], q = document.querySelector(`[data-q="${k}"]`), n = Math.max(1, Math.min(99, parseInt(q && q.value, 10) || 1)), cost = it.price * n;
+    if(roomFor(k) < n){ popup(fullMsg(k) + (roomFor(k) > 0 ? `<br>지금은 ${roomFor(k)}개까지만 더 살 수 있어요.` : '')); return; }
+    if(S.zz < cost){ toast(`${cost.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= cost; give(k, n); render(); floatMany([[`+${n} ${it.n}`,'ok'],[`−${cost.toLocaleString()} Zz`,'']]); },
+  gomail(){ (S.ftab || (S.ftab = {})).dorm = 'mail'; go('dorm'); },
+  ononly(){ CL.onOnly = !CL.onOnly; render(); },
+  npc(el){ S.npc = +el.dataset.v || 0; render(); },
+  popx(){ const el = document.getElementById('popx'); if(el) el.hidden = true; },
   sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
   room(el){ S.room = el.dataset.v; render(); },
   extract(el){ const id = (el && el.dataset && el.dataset.id) || 'C-0417', x = wardOf(id); if(S.busy || !x) return; const w = wd(id), g = WG(id); if(w.out) return;
@@ -4536,8 +4604,8 @@ const ACT = {
   depart(){ if(S.stamping || S.ex) return; if(locked(MAPS[S.dest])){ toast(lockMsg(MAPS[S.dest])); return; } if(!leftToday('explore')){ toast('오늘은 더 내려갈 수 없어요.'); return; } if(!S.pledge){ toast('서약에 먼저 체크해 주세요.'); return; } S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
   back(){ S.ex = null; go('office'); },
   again(){ S.ex = null; render(); },
-  toarchive(){ const g = S.ex && S.ex.got[0]; if(g) S.arc = g[0]; S.ex = null; (S.ftab||(S.ftab={})).archive = 'doc'; go('archive'); },
-  arc(el){ S.arc = el.dataset.v; (S.ftab||(S.ftab={})).archive = 'doc'; render(); },
+  toarchive(){ const g = S.ex && S.ex.got[0]; if(g) S.arc = g[0]; S.ex = null; (S.ftab||(S.ftab={})).archive = 'cr'; go('archive'); },
+  arc(el){ S.arc = el.dataset.v; (S.ftab||(S.ftab={})).archive = 'cr'; render(); },
   post(el){ const v = +el.dataset.v; S.post = S.post===v ? -1 : v; render(); },
   expop(el){ S.exPop = S.exPop===el.dataset.v ? '' : el.dataset.v; render(); },
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
@@ -4574,14 +4642,20 @@ const ACT = {
   async admrank(){ const A = CL.adm, i = +($('#ar-rank')||{}).value; if(!A.sel || !RANKS[i]) return; const {error} = await sb.from('grants').insert({user_id:A.sel, kind:'rank', amount:i, memo:'직급 변경'}); toast(error ? '바꾸지 못했습니다.' : `${RANKS[i].n}(으)로 바꿨습니다. 그 사원이 접속하면 바로 반영됩니다.`); if(A.sel === CL.user.id) await pullGrants(); admLoad(); },
   renameok(){ const v = (($('#pf-name')||{}).value||'').trim().slice(0,8); if(!v){ toast('이름을 적어 주세요.'); return; } const old = P.name; P.name = v; S.renameOk = false; save(); render(); toast(old === v ? '이름을 그대로 뒀어요.' : `이름을 ${v}(으)로 바꿨어요.`); if(old !== v) post('work',{sys:1,t:`${old} 사원이 ${v}(으)로 이름을 바꿨습니다.`}); },
   mates(){ go('roster'); },
-  craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
+  craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; if(roomFor(r.out) < 1){ popup(fullMsg(r.out)); return; } Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
   gacha(el){ const n = +el.dataset.n === 10 ? 10 : 1; if(S.zz < GP*n) return; S.zz -= GP*n; const out = [];
     for(let i = 0; i < n; i++){ let r = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(r <= w){ k = id; break; } r -= w; } if(!ITEMS[k]) k = 'water'; give(k); out.push(k); }
     S.lastGacha = out[out.length-1]; S.gachaRes = out; render(); floatTxt(n > 1 ? `비품 ${n}개 획득` : '+1 '+ITEMS[out[0]].n, 'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
-    if(!S.gear[k]){ if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); return; }
+    if(S.gear[k]){ popup(`<b>${esc(josa(g.n,'은','는'))}</b> 이미 갖고 있어요. 장비는 종류마다 1개만 지닐 수 있어요.<br>착용과 강화는 5F 기숙사 가방에서 해요.`); return; }
+    if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); toast('5F 기숙사 가방에서 착용할 수 있어요.'); },
+  gearup(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return; const lv = gLv(k); if(lv >= GMAX){ popup('이 장비는 더 강화할 수 없어요.'); return; } const c = gUpCost(lv);
+    if(S.zz < c){ toast(`${c.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= c; (S.gearLv || (S.gearLv = {}))[k] = lv + 1;
+    const o = S.gearOn[k]; if(o && typeof o === 'object'){ const na = gAmtL(g,k); if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat] + na - o.amt); o.amt = na; S.hp = Math.min(S.hp, maxHp()); }
+    save(); render(); floatMany([[`${g.n} +${lv+1}`,'ok'],[`−${c.toLocaleString()} Zz`,'']]); },
+  gearon(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return;
     if(S.gearOn[k]){ const o = typeof S.gearOn[k] === 'object' ? S.gearOn[k] : {stat:g.stat, amt:3, pen:10}; delete S.gearOn[k]; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]-o.amt); S.eroLock = Math.max(0, S.eroLock-o.pen); }
-    else { const o = {stat:g.stat, amt:gAmt(g), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
+    else { const o = {stat:g.stat, amt:gAmtL(g,k), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
     check(); render(); },
   pet(el){ S.pet = el.dataset.v || null; S.petLove = 0; render(); },
   feed(){ if(!S.pet) return; const pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] && S.bag[pf.food] ? pf.food : '', k = fav || ['lettuce','potato','bean'].find(x=>S.bag[x]); if(!k || !leftToday('feed')) return; const n = fav ? 2 : 1; give(k,-1); S.day.feed = 1; S.petLove += n; S.petSay = fav ? `${ITEMS[k].n}을 내밀자마자 가져갔다. 제일 좋아하는 먹이다.` : `${ITEMS[k].n}을 조금 먹었다.`; render(); floatTxt('친밀도 +'+n,'ok'); },
@@ -4705,7 +4779,7 @@ WIDE.addEventListener('change', () => render());
 const tick = () => { const t = now(); $('#clock').textContent = t; const c = $('#ck2'); if(c) c.textContent = t; const c3 = $('#ck3'); if(c3) c3.textContent = t; };
 /* 1초마다: 시계, 자동조사·파견 진행 막대, 끝나면 보고서 */
 setInterval(() => {
-  tick(); let need = rollDay(); if(farmTick() && cur==='office') need = true; if(cur==='farm') fBar(); save(); cloudTick();
+  tick(); let need = rollDay(); if(S.in && sleepTick()) need = true; if(farmTick() && cur==='office') need = true; if(cur==='farm') fBar(); save(); cloudTick();
   ['auto','disp'].forEach(k => { if(!S[k]) return; const p = prog(k);
     document.querySelectorAll(`[data-prog="${k}"]`).forEach(e => e.style.width = p+'%');
     document.querySelectorAll(`[data-left="${k}"]`).forEach(e => e.textContent = leftTxt(k));
