@@ -2007,6 +2007,8 @@ const pick = a => a[rnd(0,a.length-1)];
 const arr = v => Array.isArray(v) ? v : [v];
 const fill = s => String(s).replace(/\{name\}/g, P.name);
 const CR = id => CREATURES.find(c=>c.id===id);
+/* 매점 진열: 매점 가격 칸이 있으면(0이어도) 판다 */
+const inShop = (k, o) => { const it = (o && !Array.isArray(o) && typeof o === 'object' ? o : ITEMS)[k]; return !!it && it.price != null && it.price !== '' && Number(it.price) >= 0; };
 const now = () => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 const extractRate = () => Math.min(95, 60 + S.men + Math.floor((S.mood||0)/10));
 /* 규칙 숫자: 여기만 고치면 됩니다 */
@@ -3202,7 +3204,7 @@ V.store = () => ttl('2F','비품실') + frame({ main:'배급 · 매점',
   left: `<div class="lbl k hd6">;RATION 이번 주 배급 <span>${S.ration?'이번 주는 받았습니다':'받을 수 있음 · 1인 1회'}</span></div>
     <div class="rat6">${[['can',2],['water',2],['calm',1]].map(([k,n])=>`<div class="rb">${pix(k,40)}<div><span>${ITEMS[k].n}</span><b>×${n}</b></div></div>`).join('')}<button class="rgo" data-act="ration"${S.ration?' disabled':''}><b>${S.ration?'받았음':'받아 가기'}</b><small>사번 ${P.id} 확인됨</small></button></div>
     <div class="lbl k hd6" style="margin-top:34px">;SHOP 매점 <span>잠열로 결제 · 환불 안 됨</span><span class="r">잔액 <b>${S.zz.toLocaleString()} Zz</b></span></div>
-    <div class="shop6">${Object.keys(ITEMS).filter(k=>ITEMS[k].price > 0).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${ITEMS[k].d}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span><button class="btn sm" data-act="buy" data-k="${k}"${S.zz<ITEMS[k].price?' disabled':''}>사기</button></div>`).join('')}</div>
+    <div class="shop6">${Object.keys(ITEMS).filter(inShop).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${ITEMS[k].d}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span><button class="btn sm" data-act="buy" data-k="${k}"${S.zz<ITEMS[k].price?' disabled':''}>사기</button></div>`).join('')}</div>
     <p class="fine6">* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`,
   tabs:[['bag',`가방 ${bagCount()}`,()=>sec('가방','',bagList())],['ret','반납함',retTab],['gacha','뽑기',gachaSec],['craft','제작',()=>craftSec('make')],['gear','장비',gearSec]] });
 
@@ -3585,8 +3587,8 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
     return `<div class="edl">${rows}<button class="btn sm" data-act="edadd" data-p='${ps}'>＋ ${flat?'줄':'묶음'} 추가</button></div>`; }
   const ks = Object.keys(v).filter(k => !EDHIDE.includes(k)), dict = ks.length && ks.every(k => v[k] && typeof v[k] === 'object' && !Array.isArray(v[k])) && p.length <= 1;
   const one = k => { const x = v[k]; return `<details class="edd" data-op='${esc(JSON.stringify(p.concat(k)))}'${CL.ed.open[JSON.stringify(p.concat(k))]?' open':''}><summary>${esc(edTitle(x,k))}<span class="edt">${rm(k)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(k))] ? edNode(x, p.concat(k)) : ''}</details>`; };
-  if(dict && CL.ed.k==='ITEMS' && !p.length){ const crop = CROPS.map(c=>c.k), made = RECIPES.map(r=>r.out), G = [['shop','매점에서 파는 것','가격(price)이 1 이상이면 2F 매점에 진열돼요'],['loot','조사에서 줍는 것','주울 수 있는 층(floors)에 적힌 층에서 나와요'],['farm','농장에서 거두는 것',''],['made','주방 · 제작으로 만드는 것','']];
-    const cat = k => v[k].price > 0 ? 'shop' : crop.includes(k) ? 'farm' : made.includes(k) ? 'made' : 'loot';
+  if(dict && CL.ed.k==='ITEMS' && !p.length){ const crop = CROPS.map(c=>c.k), made = RECIPES.map(r=>r.out), G = [['shop','매점에서 파는 것','매점 가격(price) 칸이 있으면 2F 매점에 진열돼요. 0이면 공짜'],['loot','조사에서 줍는 것','주울 수 있는 층(floors)에 적힌 층에서 나와요'],['farm','농장에서 거두는 것',''],['made','주방 · 제작으로 만드는 것','']];
+    const cat = k => inShop(k, v) ? 'shop' : crop.includes(k) ? 'farm' : made.includes(k) ? 'made' : 'loot';
     return `<div class="edo"><div class="edn" style="border:0;padding:0"><input data-nk='${ps}' placeholder="새 아이템 영문 이름 (예: gum)" aria-label="새 아이템 이름"><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1" data-kind="shop">＋ 매점 아이템</button><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1" data-kind="loot">＋ 조사 아이템</button></div>${G.map(([g,t,h]) => { const l = ks.filter(k => cat(k)===g); return `<h3 class="edgh">${t}<span>${l.length}</span>${h?`<small>${h}</small>`:''}</h3>${l.map(one).join('') || '<p class="gc-n">없음</p>'}`; }).join('')}</div>`; }
   const rows = ks.map(k => { const x = v[k], big = x && typeof x === 'object';
     return dict ? `<details class="edd" data-op='${esc(JSON.stringify(p.concat(k)))}'${CL.ed.open[JSON.stringify(p.concat(k))]?' open':''}><summary>${esc(edTitle(x,k))}<span class="edt">${rm(k)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(k))] ? edNode(x, p.concat(k)) : ''}</details>`
