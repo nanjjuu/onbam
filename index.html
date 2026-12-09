@@ -1630,9 +1630,11 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 @media (max-width:900px){ .exs{grid-template-columns:minmax(0,1fr)} .exi{flex-direction:row} .exi button{flex:1;flex-direction:row;justify-content:center;width:auto;gap:6px} .expop{position:static;width:100%;max-height:none;box-shadow:5px 5px 0 #111;grid-row:2} .exi{grid-row:1} .exm{grid-row:3} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
-.edm{display:flex;flex-direction:column;gap:4px;max-height:76vh;overflow-y:auto;padding-right:4px}
-.edb{display:block;text-align:left;padding:8px 10px;border:1.500px solid #111;background:#F4F3EF;color:#111} .edb b{font-size:14px} .edb small{display:block;font-size:11.500px;color:#666;margin-top:2px} .edb i{float:right;font-style:normal;font-size:11px;background:#B3261E;color:#fff;padding:1px 5px}
-.edb.on{background:#111;color:#E9E7E2} .edb.on small{color:#bbb}
+.edm{display:flex;flex-direction:column;gap:6px}
+.edc{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 12px;border:1.500px solid #111;background:#F4F3EF;color:#111;font-weight:800;font-size:15px} .edc span{font-family:var(--m6);font-weight:400;font-size:12px;color:#777} .edc.on{background:#111;color:#E9E7E2} .edc.on span{color:#bbb}
+.edg{display:flex;flex-direction:column;gap:2px;margin:0 0 8px 12px;border-left:1.500px solid #111;padding-left:8px}
+.edb{display:block;text-align:left;padding:7px 10px;background:none;color:#111;font-size:14px;border:0} .edb:hover{background:#E4E2DC} .edb i{float:right;font-style:normal;font-size:11px;background:#B3261E;color:#fff;padding:1px 5px}
+.edb.on{background:#111;color:#E9E7E2;font-weight:700}
 .edh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F4F3EF;border-bottom:1.500px solid #111;padding:8px 0;margin-bottom:12px} .edh>div{flex:1;min-width:140px} .edh b{font-size:18px} .edh small{display:block;font-size:12px;color:#666}
 .edst{font-size:12.500px;color:#B3261E}
 .edp input,.edp textarea,.edp select{width:100%;min-width:0;border:1px solid #111;background:#fff;color:#111;padding:6px 8px;font:inherit;font-size:14px;border-radius:0} .edp input.num{width:110px} .edp input[type=checkbox]{width:auto}
@@ -1645,7 +1647,7 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 .edt{display:flex;gap:4px;flex:none}
 .edx{flex:none;width:26px;height:26px;border:1px solid currentColor;background:none;color:inherit;font-size:14px;line-height:1;opacity:.55} .edx:hover{opacity:1;background:#B3261E;color:#fff;border-color:#B3261E} .edf label .edx{width:18px;height:18px;font-size:11px;margin-left:auto;border:0}
 .edn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px dashed #999;padding-top:8px} .edn input{width:170px} .edn select{width:90px}
-@media (max-width:900px){ .edw{grid-template-columns:minmax(0,1fr)} .edm{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px} .edb{flex:none;width:150px} .edf{grid-template-columns:minmax(0,1fr);gap:2px} }
+@media (max-width:900px){ .edw{grid-template-columns:minmax(0,1fr)} .edf{grid-template-columns:minmax(0,1fr);gap:2px} }
 /* 모바일 여백: 양옆과 위를 비우고 덩어리 사이를 띄운다 */
 @media (max-width:700px){
   body .nv{padding:10px 26px 0}
@@ -3519,6 +3521,8 @@ const EDK = {n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'�
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',sn:'스탯 이름',dur:'걸리는 시간',
   cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
+const EDCAT = [['아이템 · 크리처',['ITEMS','CREATURES','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
+  ['회사 · 사원',['TEAMS','PEOPLE','REPLY','POSTS','LB_SAY','RS_WHY']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','SPACES','STATS']]];
 const edSet = (dst, src) => { if(Array.isArray(dst)){ dst.length = 0; dst.push(...src); } else { Object.keys(dst).forEach(k => delete dst[k]); Object.assign(dst, src); } };
 const edClean = v => typeof v === 'string' ? v.replace(/</g,'‹').replace(/>/g,'›') : Array.isArray(v) ? v.map(edClean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k.replace(/[<>"'&]/g,''), edClean(x)])) : v;
 const edCopy = v => JSON.parse(JSON.stringify(v));
@@ -3549,7 +3553,8 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
       : `<div class="edf${big?' big':''}"><label>${esc(EDK[k]||k)}<small>${EDK[k]?esc(k):''}</small>${rm(k)}</label>${edNode(x, p.concat(k))}</div>`; }).join('');
   return `<div class="edo">${rows}<div class="edn"><input data-nk='${ps}' placeholder="${dict?'새 영문 이름 (예: gum)':'칸 이름 (예: hp)'}" aria-label="새 칸 이름">${dict?'':`<select data-nt='${ps}' aria-label="칸 종류"><option value="s">글</option><option value="n">숫자</option><option value="l">여러 줄</option></select>`}<button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="${dict?1:0}">＋ ${dict?'새로 추가':'칸 추가'}</button></div></div>`; }
 function edView(){ const E = CL.ed;
-  const list = Object.entries(ED).map(([k,e]) => `<button class="edb${E.k===k?' on':''}" data-act="edopen" data-v="${k}"><b>${e[0]}</b>${CL.content && CL.content[k] ? '<i>고침</i>' : ''}<small>${e[1]}</small></button>`).join('');
+  const cat = E.cat || (E.k && (EDCAT.find(c => c[1].includes(E.k))||[])[0]) || EDCAT[0][0];
+  const list = EDCAT.map(([n,ks]) => `<button class="edc${cat===n?' on':''}" data-act="edcat" data-v="${n}">${n}<span>${ks.length}</span></button>${cat===n ? `<div class="edg">${ks.map(k => `<button class="edb${E.k===k?' on':''}" data-act="edopen" data-v="${k}">${ED[k][0]}${CL.content && CL.content[k] ? '<i>고침</i>' : ''}</button>`).join('')}</div>` : ''}`).join('');
   const body = !E.k ? '<p class="xp">왼쪽에서 고칠 목록을 고르세요. 저장하면 모든 사원 화면에 다음 접속부터 반영됩니다.</p>'
     : `<div class="edh"><div><b>${ED[E.k][0]}</b><small>${ED[E.k][1]}</small></div><span class="edst" id="edst">${E.msg||''}</span><button class="btn sm" data-act="edreset">기본값으로</button><button class="btn pri sm" data-act="edsave"${E.busy?' disabled':''}>저장</button></div>${edNode(E.draft, [])}`;
   return `<div class="edw"><nav class="edm">${list}</nav><div class="edp" id="edp">${body}</div></div>`; }
@@ -3568,7 +3573,8 @@ async function edReset(){ const E = CL.ed; if(!E.k || E.busy) return; if(E.arm !
 const BUSY = ['extract','fight','farm','sleep','ration','buy','sell','use','depart','autogo','dispgo'];
 const ACT = {
   admmode(el){ CL.adm.mode = el.dataset.v; render(); window.scrollTo(0,0); },
-  edopen(el){ const k = el.dataset.v; CL.ed = {k, draft:edCopy(ED[k][2]), open:{}, msg:'', busy:0, arm:''}; edPaint(); },
+  edopen(el){ const k = el.dataset.v; CL.ed = {k, cat:CL.ed.cat, draft:edCopy(ED[k][2]), open:{}, msg:'', busy:0, arm:''}; edPaint(); },
+  edcat(el){ CL.ed.cat = el.dataset.v; edPaint(); },
   edsave(){ edSave(); }, edreset(){ edReset(); },
   edrm(el){ const o = edAt(JSON.parse(el.dataset.p)), k = el.dataset.k; if(Array.isArray(o)) o.splice(+k,1); else delete o[k]; edPaint(); },
   edup(el){ const o = edAt(JSON.parse(el.dataset.p)), i = +el.dataset.k; if(i > 0){ [o[i-1],o[i]] = [o[i],o[i-1]]; } edPaint(); },
