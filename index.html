@@ -819,6 +819,71 @@ input,select,textarea{font-size:14px}
   .ml{right:12px;bottom:16px} .mw{left:8px;right:8px;bottom:80px} .toast{bottom:24px}
   input,select,textarea{font-size:16px}
 }
+
+/* ───────── 근무 책상 배치 ─────────
+   왼쪽: 사원증과 가방. 가운데: 지금 있는 층. 오른쪽: 진행 중과 오늘 업무. 아래: 엘리베이터 버튼판 */
+.hub{grid-template-columns:292px minmax(0,1fr) 300px}
+.nv{height:54px;border-bottom:0;padding:0 24px}
+.nv-brand{font-size:18px;margin-right:18px}
+.nv-clock{font-family:var(--fx);font-size:15px;color:var(--amber);letter-spacing:.06em}
+.nv-floor{font-size:12.5px;color:var(--ink-2);border-left:1px solid var(--rule);padding-left:14px;margin-left:4px}
+.nv-floor b{color:var(--ink);font-family:var(--fs);font-size:15px;margin-left:6px}
+.nv-zz{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.nv-zz b{font-family:var(--fs);font-size:18px;color:var(--ink);margin-left:6px}
+.lrail{border-right:1px solid var(--rule);position:sticky;top:55px;align-self:start;max-height:calc(100vh - 55px);overflow-y:auto;padding:26px 18px 120px;display:flex;flex-direction:column;gap:18px}
+.lrail .idc{box-shadow:none;border:1px solid #0E0C0D}
+.lrail .idc .sta{flex-wrap:wrap;gap:6px 10px}
+.lcard{border:1px solid var(--rule);background:var(--card);padding:14px 14px 16px}
+.lcard h2{font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--ink-2);margin-bottom:12px;display:flex}
+.lcard h2 small{margin-left:auto;letter-spacing:.04em;color:var(--ink-3)}
+.lbag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lbag div{aspect-ratio:1;border:1px solid var(--rule);background:var(--bodybg);display:grid;place-items:center;position:relative}
+.lbag .px{width:30px;height:30px}
+.lbag u{position:absolute;right:3px;bottom:0;text-decoration:none;font-size:10.5px;font-weight:800}
+.lq b{font-family:var(--fs);font-size:24px}
+.lq i{display:block;height:4px;background:var(--paper-2);margin:8px 0 10px;position:relative}
+.lq i u{position:absolute;inset:0 auto 0 0;background:var(--amber)}
+.rail{top:55px;max-height:calc(100vh - 55px);min-height:calc(100vh - 55px);padding-bottom:110px}
+.mainc{padding:22px 26px 130px;min-height:calc(100vh - 55px)}
+/* 엘리베이터 버튼판 */
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;display:flex;gap:4px;padding:8px 10px;background:#1A1517;border:1px solid var(--line);box-shadow:inset 0 0 0 3px #0E0C0D,0 14px 34px rgba(0,0,0,.6);max-width:calc(100vw - 16px)}
+:root[data-skin="light"] .dock{background:#2A2226}
+.dk{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:70px;padding:5px 0 3px;color:#C9AEAB;font-size:11.5px;font-weight:600;flex:none}
+.dk i{width:40px;height:40px;border-radius:50%;border:1.5px solid #0E0C0D;background:radial-gradient(circle at 35% 30%,#4A3C40,#2A2226);box-shadow:0 0 0 1px rgba(232,222,214,.3);display:grid;place-items:center;font-style:normal;font-family:var(--fx);font-size:12px;color:#E8DED6;transition:transform .08s}
+.dk:hover i{box-shadow:0 0 0 1px var(--amber)}
+.dk:active i{transform:scale(.9)}
+.dk.on{color:#E8D45A;font-weight:800}
+.dk.on i{background:#E8D45A;color:#0E0C0D;box-shadow:0 0 0 1px #E8D45A,0 0 16px rgba(232,212,90,.7)}
+.dk em{position:absolute;top:0;right:4px;font-style:normal;background:var(--red);color:#0E0C0D;font-size:9.5px;font-weight:800;padding:0 5px;line-height:1.6;border-radius:8px;white-space:nowrap}
+.dk-sep{width:1px;background:rgba(232,222,214,.2);margin:6px 4px}
+.only-m{display:none}
+.ml{right:16px;bottom:16px}
+.mw{bottom:86px}
+.toast{bottom:104px}
+/* 로비 */
+.stage.wide{aspect-ratio:auto;height:min(52vh,460px);min-height:300px;border:1px solid var(--rule)}
+.stage .now{position:absolute;left:26px;bottom:22px;max-width:46%}
+.stage .now small{display:block;font-size:11.5px;letter-spacing:.3em;color:var(--ink-2);margin-bottom:6px}
+.stage .now b{display:block;font-family:var(--fs);font-size:19px;line-height:1.5;color:#E8DED6}
+.stage .now span{display:block;font-size:12.5px;color:var(--amber);margin-top:4px}
+.stage .go{position:absolute;right:22px;bottom:22px;height:52px;padding:0 34px;background:#E8DED6;color:#0E0C0D;font-size:15.5px;font-weight:800;letter-spacing:.12em}
+.stage .go:hover{background:#fff}
+.places{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:10px}
+.place{background:var(--card)}
+@media (max-width:1320px){ .hub{grid-template-columns:262px minmax(0,1fr)} .rail{grid-column:1/-1;position:static;border-left:0;border-top:1px solid var(--rule);min-height:0;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding-bottom:110px} .rail section{border-right:1px solid var(--rule)} .mainc{padding-bottom:40px} }
+@media (max-width:900px){
+  .hub{grid-template-columns:minmax(0,1fr)}
+  .nv{height:48px;flex-wrap:nowrap;padding:0 12px;gap:8px} .nv-floor,.nvu[data-go]{display:none} .nv-brand{margin-right:0} .only-m{display:block} .nv-util{gap:8px}
+  .lrail{position:static;max-height:none;border-right:0;border-top:1px solid var(--rule);padding:26px 12px 18px;order:3}
+  .rail{order:4;padding-bottom:110px}
+  .mainc{padding:12px 12px 24px;min-height:0}
+  .stage.wide{height:auto;aspect-ratio:4/3;min-height:0} .stage .now{position:static;max-width:none;padding:0} .stage .go{right:12px;bottom:12px;height:46px;padding:0 22px}
+  .stage .now{display:none}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dock{left:0;right:0;bottom:0;transform:none;max-width:none;justify-content:space-between;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;border-width:1px 0 0;overflow-x:auto}
+  .dk{width:auto;flex:1 0 42px;font-size:10px} .dk i{width:34px;height:34px;font-size:10.5px} .dk-sep{display:none}
+  .ml{bottom:84px;right:10px} .mw{bottom:146px} .toast{bottom:92px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -833,9 +898,11 @@ input,select,textarea{font-size:14px}
 </header>
 <div class="tube" id="tube"></div>
 <div class="hub" id="hub">
-  <nav class="elev" id="elev" aria-label="엘리베이터"></nav>
+  <div class="elev" id="elev"></div>
+  <aside class="lrail" id="lrail" aria-label="내 정보"></aside>
   <main class="mainc" id="view"></main>
   <aside class="rail" id="rail" aria-label="진행 상황"></aside>
+  <nav class="dock" id="dock" aria-label="엘리베이터"></nav>
 </div>
 <main id="loginview"></main>
 <div id="msgr"></div>
@@ -1828,21 +1895,22 @@ Object.assign(NAVI, {
   archive:'<path d="M5 3h13v20H5zM9 8h5M9 12h5M18 7h3M18 12h3"/>',
   desk:'<path d="M4 5h18v12H4zM9 22h8M13 17v5"/>'});
 function elevHTML(){
-  const em = navEm(), T = [['office','홈'],['gate','탐사'],['ward','추출실'],['farm','농장'],['dorm','기숙사'],['store','비품실'],['archive','문서고'],['desk','사무실']];
-  const hpP = Math.round(S.hp/maxHp()*100);
-  return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="홈으로">ONBAM<small>단잠층 사내망</small></button>
-    <nav class="nv-tabs" aria-label="사옥 메뉴">${T.map(e=>`<button class="ef${cur===e[0]?' on':''}" data-go="${e[0]}"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${NAVI[e[0]]}</svg><span>${e[1]}</span>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</nav>
-    <div class="nv-util"><button class="nvu" data-go="roster">사원 명부</button><button class="nvu" data-go="guide">안내</button>${CL.admin?'<button class="nvu" data-go="admin">관리자실</button>':''}
-      <button class="nv-user" data-go="profile" aria-label="내 정보"><span class="pho">${portrait()}</span><span><b>${esc(P.name)}</b><small>${P.rank} · ${esc(P.team)}</small></span></button>
-      <button class="nvu" data-act="logout">퇴근</button></div></div>
-  <div class="stt">
-    <div class="gz"><span>체력 ${S.hp} / ${maxHp()}</span><i style="--c:var(--green)"><u style="width:${hpP}%"></u></i></div>
-    <div class="gz"><span>침식도 ${S.ero} / 100<small>${S.ero>=80?'위험':S.ero>=60?'주의':S.ero>=40?'조금 낯섦':'안정'}</small></span><i style="--c:var(--ero)"><u style="width:${S.ero}%"></u></i></div>
-    <span class="sp"></span>
-    <div class="num">보유 Zz <b>${S.zz.toLocaleString()}</b></div>
-    <div class="num">능력치 점수 <b>${S.sp}</b></div>
-    <span class="ckk" id="ck3">${now()}</span>
-  </div>`;
+  const f = FLOORS.find(x=>x.id===cur), nm = f ? [f.code, f.name] : cur==='office' ? ['L','로비'] : cur==='roster' ? ['','사원 명부'] : cur==='admin' ? ['','관리자실'] : cur==='guide' ? ['','안내'] : ['','인사'];
+  return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM<small>단잠층 사내망</small></button>
+    <span class="nv-clock" id="ck3">${now()}</span><span class="nv-floor">지금 있는 곳<b>${nm[0]} ${nm[1]}</b></span>
+    <div class="nv-util"><span class="nv-zz">보유<b>${S.zz.toLocaleString()} Zz</b></span><button class="nvu" data-go="roster">사원 명부</button><button class="nvu" data-go="guide">안내</button>${CL.admin?'<button class="nvu" data-go="admin">관리자실</button>':''}<button class="nvu" data-act="logout">퇴근</button></div></div>`;
+}
+function dockHTML(){
+  const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
+  return `<button class="dk${cur==='office'?' on':''}" data-go="office"><i>L</i><span>로비</span></button><span class="dk-sep"></span>` +
+    T.map(e=>`<button class="dk${cur===e[0]?' on':''}" data-go="${e[0]}"><i>${e[1]}</i><span>${e[2]}</span>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('');
+}
+function lrailHTML(){
+  const bag = Object.keys(S.bag), qp = Math.floor(S.quota/200);
+  return idcard() +
+    `<div class="lcard"><h2>가방<small>${bag.reduce((n,k)=>n+S.bag[k],0)}개</small></h2>${bag.length ? `<div class="lbag">${bag.map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('')}</div>` : '<p class="hint">비어 있습니다.</p>'}</div>
+    <div class="lcard lq"><h2>4분기 할당량<small>${qp}%</small></h2><b>${S.quota.toLocaleString()}</b> <span class="hint">/ 20,000 Zz</span><i><u style="width:${Math.min(100,qp)}%"></u></i><button class="btn sm" data-act="donate">100 Zz 넣기</button></div>
+    <div class="lcard only-m"><h2>더 보기</h2><div class="rowx"><button class="btn sm" data-go="roster">사원 명부</button><button class="btn sm" data-go="guide">안내</button>${CL.admin?'<button class="btn sm" data-go="admin">관리자실</button>':''}</div></div>`;
 }
 function railHTML(){
   const runs = [];
@@ -1852,7 +1920,7 @@ function railHTML(){
   const tk = tasks(), left = tk.filter(x=>!x[5]).length;
   return `<section><h2>진행 중</h2>${runs.join('') || '<p>지금 돌아가는 일이 없습니다. 탐사를 보내거나 농장에 물을 줘 보세요.</p>'}</section>
     <section><h2>오늘의 업무<small>남은 것 ${left}</small></h2>${tk.map(x=>`<button class="goal${x[5]?' dn':''}" data-go="${x[4]}"><b>${x[2]}</b><span${x[3]==='즉시'&&!x[5]?' class="now"':''}>${x[0]} · ${x[5]?'완료':x[3]}</span></button>`).join('')}</section>
-    <section>${promoSec()}</section>`;
+`;
 }
 
 /* ───────── 사내 메신저 ───────── */
@@ -1955,45 +2023,27 @@ const folderSvg = (c1,c2,c3) => `<svg viewBox="0 0 13 11" shape-rendering="crisp
 const appSvg = `<svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="11" height="11" fill="#0E0C0D"/><rect x="2" y="1" width="9" height="9" fill="#E8DED6"/><rect x="2" y="1" width="9" height="2" fill="#0E0C0D"/><rect x="3" y="4" width="5" height="1" fill="#B89A98"/><rect x="5" y="6" width="5" height="1" fill="#6E5560"/><rect x="3" y="8" width="3" height="1" fill="#B89A98"/></svg>`;
 const LB_SAY = ['오늘도 무탈하게.','복도 끝이 좀 멀어 보이는데.','커피부터 마시고 싶다.','8호 앞은 조용히 지나가자.','상추 물 줬던가.'];
 V.office = () => {
-  const em = navEm(), hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), tk = tasks().filter(x=>!x[5]), first = tk[0];
+  const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), tk = tasks().filter(x=>!x[5]), first = tk[0];
   const say = S.hp < maxHp()*0.3 ? '좀 쉬어야겠다…' : S.ero >= 60 ? '손끝이 낯설다.' : !S.breachDone ? '8호 쪽에서 소리가 난다.' : (P.motto || LB_SAY[new Date().getHours() % LB_SAY.length]);
-  const goSt = S.ex && !S.ex.fin ? '탐사 이어 가기' : S.disp ? '파견 상황 보기' : S.auto ? '자동조사 상황 보기' : '탐사 준비';
+  const goSt = S.ex && !S.ex.fin ? '탐사 이어 가기' : S.disp ? '파견 상황 보기' : S.auto ? '자동조사 상황 보기' : '탐사 나가기';
   const ripe = S.farm.filter(p=>p.s===3).length, dry = S.farm.filter(p=>(p.s===1||p.s===2)&&!p.u).length;
   const place = (id,spr,name,line,note,hot) => `<button class="place${hot?' hot':''}" data-go="${id}"><span class="th">${pix(spr,32)}</span><span><b>${name}</b><small>${line}</small>${note?`<em>${note}</em>`:''}</span></button>`;
-  const bag = Object.keys(S.bag).slice(0,5), qp = Math.floor(S.quota/200);
-  return `<div class="home">
-    <div class="hm-l">
-      <div class="stage"><div class="lb-bg">${HALL}</div><div class="lb-vig"></div>
-        <div class="where"><small>LS-01 · DANJAM FLOOR</small><b>단잠층 본사</b></div>
-        <div class="lb-say">${esc(say)}</div>
-        <div class="lb-me">${pix('pd',192,{h:P.hair,c:P.cloth})}<span>${esc(P.name)}</span></div>
-        ${S.pet && CR(S.pet) ? `<div class="lb-pet">${crPix(S.pet,96)}</div>` : ''}</div>
-      <div class="places">
-        ${place('ward','C-0417','추출실',`오늘 추출 ${leftToday('extract')}번 남음`, S.breachDone?'전부 안정':'8호 탈주 징후', !S.breachDone)}
-        ${place('farm','lettuce','농장',`열두 칸 가운데 ${S.farm.filter(p=>p.s).length}칸 심음`, ripe?`거둘 것 ${ripe}칸`:dry?`마른 흙 ${dry}칸`:'')}
-        ${place('dorm','pd','기숙사',`오늘 잠 ${leftToday('sleep')}번 남음`, S.hp<maxHp()?'자고 나면 회복':'')}
-        ${place('archive','?','문서고',`크리처 ${CREATURES.length}건`, hid?`가려진 칸 ${hid}`:'모두 채움')}
-        ${place('store','can','비품실','배급과 매점', S.ration?'':'이번 주 배급 있음')}
-        ${place('desk','face','사무실','게시판과 포스트잇','')}
-      </div>
+  return `<div class="stage wide"><div class="lb-bg">${HALL}</div><div class="lb-vig"></div>
+      <div class="where"><small>LS-01 · DANJAM FLOOR</small><b>단잠층 로비</b></div>
+      <div class="lb-say">${esc(say)}</div>
+      <div class="lb-me">${pix('pd',192,{h:P.hair,c:P.cloth})}<span>${esc(P.name)}</span></div>
+      ${S.pet && CR(S.pet) ? `<div class="lb-pet">${crPix(S.pet,96)}</div>` : ''}
+      <div class="now"><small>지금 급한 일</small><b>${first ? first[2] : '오늘 받은 업무를 모두 끝냈습니다'}</b>${first ? `<span>오늘 남은 업무 ${tk.length}건</span>` : ''}</div>
+      <button class="go" data-go="gate">${goSt}</button></div>
+    <div class="places">
+      ${place('ward','C-0417','관리동',`오늘 추출 ${leftToday('extract')}번 남음`, S.breachDone?'전부 안정':'8호 탈주 징후', !S.breachDone)}
+      ${place('farm','lettuce','농장',`열두 칸 가운데 ${S.farm.filter(p=>p.s).length}칸 심음`, ripe?`거둘 것 ${ripe}칸`:dry?`마른 흙 ${dry}칸`:'')}
+      ${place('dorm','pd','기숙사',`오늘 잠 ${leftToday('sleep')}번 남음`, S.hp<maxHp()?'자고 나면 회복':'')}
+      ${place('archive','?','문서고',`크리처 ${CREATURES.length}건`, hid?`가려진 칸 ${hid}`:'모두 채움')}
+      ${place('store','can','비품실','배급과 매점', S.ration?'':'이번 주 배급 있음')}
+      ${place('desk','face','사무실','게시판과 포스트잇','')}
     </div>
-    <div class="hm-r">
-      <span class="eyebrow">EMPLOYEE · ${P.id}</span>
-      <h2>${esc(P.name)} ${P.rank}</h2>
-      <p class="hm-note">${first ? `지금 가장 급한 일은 「${first[2]}」입니다. 오늘 남은 업무는 ${tk.length}건.` : '오늘 받은 업무를 모두 끝냈습니다.'}</p>
-      <div class="chips"><span class="w">${P.rank}</span><span>${esc(P.team)}</span>${S.breachDone?'':'<span class="r">8호 징후</span>'}${eroTier()?'<span class="r">침식 '+S.ero+'</span>':''}</div>
-      <dl class="hm-kv">
-        <dt>탐사</dt><dd>오늘 ${leftToday('explore')}번 남음 · 확인된 층 ${MAPS.length}곳</dd>
-        <dt>능력치</dt><dd>근력 ${S.str} · 민첩 ${S.agi} · 정신력 ${S.men} · 체력 ${S.vit}</dd>
-        <dt>문서</dt><dd>${cellsDone()}칸 기록 · 포획 ${capsDone()} · 제압 ${S.wins}</dd>
-        <dt>한마디</dt><dd>${esc(P.motto || '아직 적지 않음')}</dd>
-      </dl>
-      <div class="hm-bag"><h3>가방</h3><div class="row">${bag.length ? bag.map(k=>`<div class="it"><div>${pix(k,32)}<u>${S.bag[k]}</u></div>${ITEMS[k].n}</div>`).join('') : '<span class="hint">비어 있습니다.</span>'}</div></div>
-      <div class="hm-big"><small>4분기 REM 할당량</small><b>${qp}%</b></div>
-      <p class="sub">${S.quota.toLocaleString()} / 20,000 Zz · <button data-act="donate" style="text-decoration:underline;color:var(--ink-2)">100 Zz 넣기</button></p>
-      <button class="hm-cta" data-go="gate">${goSt}</button>
-    </div></div>
-  <div class="hm-more"><div>${idcard()}</div><div>${sec('나가 있는 사람', '', fieldBody() || '<p class="xp">지금 나가 있는 사람이 없습니다.</p>')}</div></div>`;
+    <div class="hm-more"><div>${sec('나가 있는 사람', '', fieldBody() || '<p class="xp">지금 나가 있는 사람이 없습니다.</p>')}</div><div>${promoSec()}</div></div>`;
 };
 
 V.dorm = () => ttl('5F','기숙사') + frame({
@@ -2064,7 +2114,7 @@ function fAct(){
   else if(p.s===3){ const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); p.s = 0; p.u = 0; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:performance.now(), n}; fSay(`${nm} +${n}`); }
   else if(p.u){ fSay(`자라는 중 · ${fmtLeft(p.u-Date.now())} 뒤에 다시 오자`); return; }
   else { p.u = Date.now() + cr.g*1800000; S.didWater = true; F.fx = {k:'water', x:tx, y:ty, t:performance.now()}; fSay('물을 줬다'); }
-  refreshSide(); $('#elev').innerHTML = elevHTML(); save();
+  refreshSide(); $('#dock').innerHTML = dockHTML(); $('#lrail').innerHTML = lrailHTML(); save();
 }
 function fInput(k, down){
   if(DIRV[k]){ if(down){ if(!F.held.includes(k)) F.held.push(k); } else F.held = F.held.filter(v=>v!==k); return; }
@@ -2295,7 +2345,7 @@ function render(){
   if(login){ document.body.classList.remove('lobbying'); $('#loginview').innerHTML = V.login(); }
   else {
     document.body.classList.toggle('lobbying', cur==='office');
-    $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
+    $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#lrail').innerHTML = lrailHTML(); $('#dock').innerHTML = dockHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
     if(cur==='farm'){ fBar(); if(!F.raf) F.raf = requestAnimationFrame(fLoop); }
