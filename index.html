@@ -1647,7 +1647,7 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .edi-n b{display:block;font-size:16px;line-height:1.25} .edi-n small{display:block;font-weight:400;font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .edi[open] .edi-n small{color:#bbb}
 .edi-s{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end} .edi-s i{font-style:normal;font-family:var(--m6);font-weight:400;font-size:12px;border:1px solid currentColor;padding:2px 7px;white-space:nowrap}
 .gearh{font-size:13.500px;line-height:1.6;color:#333;background:#E9E7E2;border-left:3px solid #111;padding:8px 12px;margin-bottom:8px}
-.gearl{align-items:center} .gpix{width:52px;height:52px;display:grid;place-items:center;border:1.500px solid #111;background:#F4F3EF;flex:none} .gpix .px{width:40px;height:40px;filter:grayscale(1)} .gearl small{display:block;margin-top:3px;line-height:1.5}
+.gearl{align-items:center} .gpix{width:52px;height:52px;display:grid;place-items:center;border:1.500px solid #111;background:#F4F3EF;flex:none} .gpix .px{width:40px;height:40px;filter:grayscale(1)} .gearl small{display:block;margin-top:3px;line-height:1.5} .gpen{color:#B3261E}
 @media (max-width:700px){ .edi>summary{grid-template-columns:40px minmax(0,1fr) auto} .edi-s{grid-column:2 / -1;justify-content:flex-start} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
@@ -2101,9 +2101,11 @@ function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', k
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 function gachaSec(){ return sec('비품 뽑기','한 번에 150 Zz', `<p class="xp">창고 구석 자판기입니다. 무엇이 나올지는 회사도 모릅니다.</p><div class="rowx" style="margin-top:10px"><button class="btn pri" data-act="gacha"${S.zz>=150?'':' disabled'}>뽑기</button>${S.lastGacha && ITEMS[S.lastGacha]?`<span class="rowx">${pix(S.lastGacha,32)}<b>${ITEMS[S.lastGacha].n}</b></span>`:''}</div>`); }
-const GEAR = {mask:{n:'수면 안대',stat:'men'}, boots:{n:'안전화',stat:'str'}, gloves:{n:'미끄럼 방지 장갑',stat:'agi'}};
-const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기) 성공률 +24%. 탐사 중에 덜 지쳐요', agi:'민첩 판정 성공률 +24%. 자동조사 "빠르게" 성공률도 올라요', men:'정신력 판정(돌아보기, 지켜보기, 자장가) 성공률 +24%', vit:'최대 체력 +15%. 자동조사 "신중하게" 성공률도 올라요'};
-function gearSec(){ return sec('장비','착용하는 동안만 스탯 +3 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 그래서 스탯 +3이면 그 스탯 판정이 24% 더 잘 붙어요. 대신 착용하는 동안 침식도 +10이 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>`<div class="ln gearl"><span class="gpix">${pix(k,40)}</span><div><b>${esc(g.n)}</b> <span class="tg ${S.gearOn[k]?'amber':''}">${S.gearOn[k]?'착용 중':S.gear[k]?'보관':'800 Zz'}</span><small><b>${SN[g.stat]||g.stat} +3</b> · ${STAT_USE[g.stat]||''}</small></div><button class="btn sm" data-act="gear" data-k="${k}"${!S.gear[k] && S.zz<800?' disabled':''}>${S.gearOn[k]?'벗기':S.gear[k]?'착용':'사기'}</button></div>`).join('')); }
+const GEAR = {mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800}};
+const gNum = (g,k,d) => Number.isFinite(+g[k]) && g[k] !== '' ? +g[k] : d, gAmt = g => gNum(g,'amt',3), gPen = g => Math.max(0, gNum(g,'pen',10)), gPrice = g => Math.max(0, gNum(g,'price',800));
+const sgn = n => (n>=0?'+':'')+n;
+const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
+function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(SP[k]?k:(g.icon&&SP[g.icon]?g.icon:'mask'),40)}</span><div><b>${esc(g.n)}</b> <span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span>${g.d?`<small>${esc(g.d)}</small>`:''}<small><b>${SN[g.stat]||g.stat} ${sgn(a)}</b> · 판정 성공률 ${sgn(a*8)}%${pe?` · <b class="gpen">침식도 +${pe}</b>`:''}</small><small>${STAT_USE[g.stat]||''}</small></div><button class="btn sm" data-act="gear" data-k="${k}"${!S.gear[k] && S.zz<pr?' disabled':''}>${on?'벗기':S.gear[k]?'착용':'사기'}</button></div>`; }).join('')); }
 const petBonus = () => S.pet ? Math.min(20, S.petLove*2) : 0;
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
@@ -3569,7 +3571,7 @@ const ED = {
 const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'빌려 쓸 그림 (예: can)',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'크리처',
-  g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',sn:'스탯 이름',dur:'걸리는 시간',
+  g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
   cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
 const EDCAT = [['아이템 · 크리처',['ITEMS','CREATURES','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
@@ -3624,10 +3626,11 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
   return `<div class="edo">${rows}${(() => { if(dict) return `<div class="edn"><input data-nk='${ps}' placeholder="새 영문 이름 (예: gum)" aria-label="새 이름"><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1">＋ 새로 추가</button></div>`;
     const c = edCand(p, v); return c.length ? `<div class="edn"><select data-nk='${ps}' aria-label="추가할 칸">${c.map(k => `<option value="${esc(k)}">${esc(EDK[k]||k)}</option>`).join('')}</select><button class="btn sm" data-act="edkey" data-p='${ps}' data-auto="1">＋ 칸 추가</button></div>` : ''; })()}</div>`; }
 /* 이 묶음에 더 넣을 수 있는 칸: 형제 묶음들이 가진 칸과, 종류별로 정해 둔 칸 */
-const EDDEFV = {price:100, sell:50, hp:0, ero:0, sp:0, floors:['B3'], icon:'can', once:1, keep:1, step:1, after:'', need:'water', use:'water', item:'can', doc:['C-0301','a'], chk:['men',40], dim:1, hpv:0, t:'', ch:[], r:{t:''}, ok:{t:''}, ng:{t:''}, dark:1, spr:'note', cr:'C-0301', stat:'men', d:'', n:'', motto:'', cells:0, wins:0, caps:0};
+const EDDEFV = {amt:3, pen:10, price:100, sell:50, hp:0, ero:0, sp:0, floors:['B3'], icon:'can', once:1, keep:1, step:1, after:'', need:'water', use:'water', item:'can', doc:['C-0301','a'], chk:['men',40], dim:1, hpv:0, t:'', ch:[], r:{t:''}, ok:{t:''}, ng:{t:''}, dark:1, spr:'note', cr:'C-0301', stat:'men', d:'', n:'', motto:'', cells:0, wins:0, caps:0};
 function edCand(p, v){ const have = Object.keys(v), out = []; const add = k => { if(!have.includes(k) && !out.includes(k) && !EDHIDE.includes(k)) out.push(k); };
   if(p.length){ const par = edAt(p.slice(0,-1)); Object.values(par).forEach(x => { if(x && typeof x === 'object' && !Array.isArray(x)) Object.keys(x).forEach(add); }); }
   const E = CL.ed.k, last = p[p.length-1], pk = p[p.length-2];
+  if(E==='GEAR' && p.length===1) ['d','stat','amt','pen','price','icon'].forEach(add);
   if(E==='ITEMS' && p.length===1) ['price','sell','hp','ero','sp','floors','icon'].forEach(add);
   if(pk==='ev' || E==='GSTEP' && p.length===1 || E==='GNPC' && p.length===1) ['once','after','step','spr','cr','ch'].forEach(add);
   if(pk==='ch') ['r','chk','ok','ng','need','keep'].forEach(add);
@@ -3753,9 +3756,9 @@ const ACT = {
   craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
   gacha(){ if(S.zz < 150) return; S.zz -= 150; let n = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(n <= w){ k = id; break; } n -= w; } give(k); S.lastGacha = k; render(); floatTxt('+1 '+ITEMS[k].n,'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
-    if(!S.gear[k]){ if(S.zz < 800) return; S.zz -= 800; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); return; }
-    if(S.gearOn[k]){ delete S.gearOn[k]; S[g.stat] = Math.max(1, S[g.stat]-3); S.eroLock = Math.max(0, S.eroLock-10); }
-    else { S.gearOn[k] = true; S[g.stat] += 3; S.eroLock += 10; S.ero += 10; }
+    if(!S.gear[k]){ const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); return; }
+    if(S.gearOn[k]){ const o = typeof S.gearOn[k] === 'object' ? S.gearOn[k] : {stat:g.stat, amt:3, pen:10}; delete S.gearOn[k]; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]-o.amt); S.eroLock = Math.max(0, S.eroLock-o.pen); }
+    else { const o = {stat:g.stat, amt:gAmt(g), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
     check(); render(); },
   pet(el){ S.pet = el.dataset.v || null; S.petLove = 0; render(); },
   feed(){ const k = ['lettuce','potato','bean'].find(x=>S.bag[x]); if(!S.pet || !k || !leftToday('feed')) return; give(k,-1); S.day.feed = 1; S.petLove++; render(); floatTxt('친밀도 +1','ok'); },
