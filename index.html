@@ -4400,6 +4400,7 @@ function edAfter(){ { const D = k => { try{ return JSON.parse(EDDEF[k]); }catch(
     Object.entries(D('GEAR')||{}).forEach(([k,g]) => { if(g.from && !GEAR[k]) GEAR[k] = g; });
     (D('WARD')||[]).forEach(d => { const x = WARD.find(q => q.cr === d.cr); if(x && x.gear === undefined && d.gear) x.gear = d.gear; });
     (D('MAPS')||[]).forEach(d => { if(d.id === 'B44' && !MAPS.some(m => m.id === 'B44')) MAPS.push(d); });
+    Object.entries(D('ITEMS')||{}).forEach(([k,v]) => { if(!ITEMS[k] && (v.respec || v.rename)) ITEMS[k] = v; });
     if(ITEMS.calm && !ITEMS.calm.v10){ ITEMS.calm.ero = -10; ITEMS.calm.d = '침식도 −10'; ITEMS.calm.v10 = 1; }
     if(TEAMS.some(t => TEAMOLD[t])){ TEAMS.splice(0, TEAMS.length, ...TEAMNEW); }
     if(ITEMS.torch && /\+10%/.test(ITEMS.torch.d||'')) ITEMS.torch.d = '판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; }
