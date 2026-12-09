@@ -911,7 +911,7 @@ b,strong{font-weight:700}
 [data-act=skinv],.mset:has([data-act=skinv]){display:none!important}
 /* 배치: 위 상태 줄, 가운데 한 장, 아래 엘리베이터 */
 .hub{display:block}
-.lrail,.rail{display:none!important}
+.lrail,.rail{display:none}
 .mainc{max-width:1120px;margin:0 auto;padding:26px 24px 150px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;gap:18px}
 .elev{position:sticky;top:0;z-index:40;background:#15110F;border:0;border-bottom:3px solid #15110F;box-shadow:0 2px 0 #4A3C36}
 .nv{max-width:1120px;margin:0 auto;height:62px;padding:0 24px;display:flex;align-items:center;gap:16px;border:0}
@@ -1058,6 +1058,26 @@ input,select,textarea{font-size:15px;font-family:var(--f)}
   .copy,.badge{position:relative;left:auto;right:auto;top:auto;width:auto;max-width:420px;margin:0 auto}
   .copy h1{font-size:40px} .copy p{font-size:15px}
   .badge{animation:none;width:100%} .badge .strap{height:44px}
+}
+/* 넓은 화면: 왼쪽 사원증과 가방, 가운데 지금 있는 층, 오른쪽 업무 */
+.lq-bar{height:10px;border:1.5px solid var(--bone);padding:1.5px} .lq-bar u{display:block;height:100%;background:var(--bone)}
+@media (min-width:1320px){
+  .hub{display:grid;grid-template-columns:316px minmax(0,1fr) 316px;max-width:1560px;margin:0 auto;align-items:start}
+  .elev{grid-column:1/-1} .nv{max-width:none}
+  .lrail,.rail{display:flex;flex-direction:column;gap:18px;position:sticky;top:65px;align-self:start;min-height:0;max-height:calc(100vh - 65px);overflow-y:auto;border:0;background:none;scrollbar-width:none}
+  .lrail{padding:30px 6px 150px 24px} .rail{padding:30px 24px 150px 6px}
+  .lrail::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+  .rail section{border:0;padding:20px 22px}
+  .rail h2{letter-spacing:0;font-size:16px;font-weight:900;color:var(--bone)} .rail h2 small{letter-spacing:0;font-size:13.500px}
+  .rail .goal{flex-wrap:wrap;gap:2px 10px} .rail .goal b{flex-basis:100%}
+  .lrail .idc{margin-top:14px}
+  .lrail .idc .sta{flex-wrap:wrap;gap:4px 10px}
+  .lbag div{border:1.500px solid #4A3C36;background:#221A18} .lbag u{font-size:12.500px}
+  .mainc{max-width:none;margin:0;padding:26px 18px 150px}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.lobbying .lob-b{display:none}
+  body.lobbying .curt{display:none}
+  .nv-util .md.hp,.nv-util .md.hp+.md{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2083,7 +2103,17 @@ function dockHTML(){
   return `<button class="dk${cur==='office'?' on':''}" data-go="office"><i>L</i><span>로비</span></button><span class="dk-sep"></span>` +
     T.map(e=>`<button class="dk${cur===e[0]?' on':''}" data-go="${e[0]}"><i>${e[1]}</i><span>${e[2]}</span>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('');
 }
-const lrailHTML = () => '', railHTML = () => '';
+function lrailHTML(){
+  const bag = Object.keys(S.bag), qp = Math.floor(S.quota/200);
+  return idcard() +
+    `<section class="lpan"><h2>가방<small>${bag.reduce((n,k)=>n+S.bag[k],0)}개</small></h2>${bag.length ? `<div class="lbag">${bag.map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('')}</div>` : '<p>비어 있습니다.</p>'}</section>
+    <section class="lpan"><h2>4분기 할당량<small>${qp}%</small></h2><div class="lq-bar"><u style="width:${Math.min(100,qp)}%"></u></div><div class="lq-row" style="border:0;margin-top:10px;padding:0"><span><b>${S.quota.toLocaleString()}</b> / 20,000 Zz</span><button class="btn sm" data-act="donate">100 Zz 넣기</button></div></section>`;
+}
+function railHTML(){
+  const tk = tasks(), left = tk.filter(x=>!x[5]).length;
+  return `<section class="lpan"><h2>오늘의 업무<small>남은 것 ${left}건</small></h2>${tk.map(x=>`<button class="goal${x[5]?' dn':''}" data-go="${x[4]}"><b>${x[2]}</b><span${x[3]==='즉시'&&!x[5]?' class="now"':''}>${x[5]?'완료':x[3]}</span></button>`).join('')}</section>
+    <section class="lpan"><h2>진행 중</h2>${runsHTML() || '<p>지금 돌아가는 일이 없습니다.</p>'}</section>`;
+}
 function runsHTML(){
   const runs = [];
   if(S.ex && !S.ex.fin) runs.push(`<div class="run"><b>${MAPS[S.ex.m].f} ${MAPS[S.ex.m].n} 탐사 중</b><small>출입구에서 이어서 진행</small></div>`);
