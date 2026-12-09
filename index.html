@@ -1606,7 +1606,7 @@ body.wide6 .hub{grid-template-columns:minmax(0,1fr);grid-template-rows:58px auto
 body.desk6 .hub{grid-template-columns:minmax(0,1fr) 312px}
 body.wide6 .elev{margin:0 -7vw} body.wide6 .nv{padding:0 7vw}
 body.wide6 .lrail,body.wide6.lobbying .lrail{grid-column:1;grid-row:2;position:static;height:auto;flex-direction:row;align-items:center;gap:16px;margin-top:6vh;padding:10px 16px;border:1.500px solid #111;background:#F4F3EF;overflow:visible;flex-wrap:wrap}
-.lrail>.ph{width:52px;height:52px;border:1.500px solid #111;background:#9A9890;flex:none;overflow:hidden} .lrail>.ph .px{width:100%;height:100%;display:block;filter:grayscale(1)}
+.lrail>.ph{width:52px;height:52px;border:1.500px solid #111;background:#9A9890;flex:none;overflow:hidden} .lrail>.ph .px{width:100%;height:100%;display:block}
 .lrail>.nm b{display:block;font-family:var(--fs);font-weight:400;font-size:22px;line-height:1.1} .lrail>.nm small{display:block;font-family:var(--m6);font-size:11.500px;color:#555;margin-top:3px;white-space:nowrap}
 .lrail>.gs{width:170px} .lrail>.gs .gg6{grid-template-columns:48px minmax(0,1fr) 28px;margin:4px 0}
 .lrail>.sts{display:grid;grid-template-columns:repeat(4,46px);border:1.500px solid #111} .lrail>.sts span{font-size:11.500px;text-align:center;padding:4px 0 2px;border-left:1px solid #111} .lrail>.sts span:first-child{border-left:0}
@@ -1828,6 +1828,23 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .pad{display:flex;align-items:center;justify-content:flex-end;gap:22px} .pad .keys{order:1;margin-right:auto;text-align:left} .pad .dpad{order:2} .pad .ab{order:3}
 .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:3px} .dpad button{font-size:16px}
 .ab button{width:64px;height:64px;font-size:20px} .ab [data-pad=a]{margin-top:0}
+/* 4F 사무실 게시판 · 탐사 메모 쓰기 */
+.bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
+.bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
+.bd-in{display:block;width:100%;border:1.500px solid #111;background:#fff;color:#111;font:inherit;font-size:14.5px;line-height:1.6;padding:8px 10px;resize:vertical} .bd-in:focus{outline:2px solid #111;outline-offset:1px}
+.bd-f{display:grid;gap:8px;padding:14px 0;border-bottom:1.500px solid #111} .bd-bt{display:flex;gap:6px;justify-content:flex-end}
+.bd-t{border-bottom:1px solid #111} .bd-th{display:flex;align-items:baseline;gap:12px;width:100%;padding:13px 2px;text-align:left} .bd-th b{font-size:15.5px;font-weight:700;flex:1;min-width:0;word-break:keep-all} .bd-th span{font-size:12px;color:#555;font-family:var(--m6);white-space:nowrap}
+.bd-t.on .bd-th{background:#111;color:#F4F3EF;padding:11px 12px} .bd-t.on .bd-th span{color:#C9C7C0}
+.bd-o{padding:4px 0 16px} .bd-p{padding:14px 12px;border-bottom:1px dashed #999} .bd-p.re{margin-left:22px;border-left:3px solid #111;background:#EFEDE8}
+.bd-m{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:6px} .bd-m b{font-size:14px} .bd-m em{font-style:normal;font-size:11px;border:1px solid #111;padding:0 5px} .bd-m span{color:#666;font-family:var(--m6);font-size:11.5px} .bd-m i{flex:1}
+.bd-m button{font-size:12px;text-decoration:underline;color:#333;padding:2px 4px} .bd-m button.x{color:#B3261E}
+.bd-p p{font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.bd-ef{display:grid;gap:8px} .bd-rf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:12px 0 0 22px}
+.bd-old{border-top:1.500px solid #111;margin-top:8px} .bd-old>summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:14px} .bd-old .bd6{border-top:1px solid #111}
+.memo-f{display:flex;gap:6px;margin-top:8px} .memo-f input{flex:1;min-width:0;border:1.500px solid #111;background:#fff;color:#111;font:inherit;font-size:14px;padding:6px 9px}
+@media (max-width:700px){ .bd-th{flex-direction:column;gap:3px} .bd-p.re,.bd-rf{margin-left:10px} .bd-h{flex-wrap:wrap} }
+/* 문서고 뒷이야기 */
+.f-s{margin:6px 0 14px;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.7} .f-s li.lk{list-style:none;margin-left:-20px} .f-k small{font-family:inherit;font-size:11.5px;opacity:.65;margin-left:6px;letter-spacing:0}
 /* 아이템 그림 이름표 · 방송 문장은 문장 단위로 줄바꿈 */
 .tipi{position:relative;display:inline-grid;place-items:center;cursor:help;outline:0}
 .rowx .tipi{width:44px;height:44px;border:1.500px solid #111;background:#F4F3EF} .rowx .tipi u{position:absolute;right:2px;bottom:0;font-size:11px;font-weight:800;text-decoration:none;font-family:var(--m6)}
@@ -1948,7 +1965,7 @@ const PEOPLE = [
 const REPLY = ['네, 확인했어요.','지금 손이 바빠서 이따 답할게요.','그건 회사도 모른대요.','탕비실에서 얘기해요.','(읽음)','오늘 8호 근처는 피하세요.'];
 const ITEMS = {
   can:{n:'통조림',d:'체력 +10',price:120,hp:10}, water:{n:'생수',d:'체력 +3',price:40,hp:3},
-  calm:{n:'진정제',d:'침식도 −20',price:300,ero:-20}, torch:{n:'손전등',d:'판정 +10% · 시야 넓게',price:250},
+  calm:{n:'진정제',d:'침식도 −20',price:300,ero:-20}, torch:{n:'손전등',d:'판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
   lettuce:{n:'상추',d:'체력 +6',sell:60,hp:6}, potato:{n:'감자',d:'체력 +12',sell:90,hp:12}, bean:{n:'콩',d:'체력 +9',sell:80,hp:9},
   towel:{n:'마른 수건',d:'B12 14번 사물함',sell:400}, card:{n:'복사된 사원증',d:'사진이 조금 다름',sell:300},
   pticket:{n:'주차권',d:'입차 시각이 내일',sell:50}, chalk:{n:'분필',d:'B16 교구장',sell:50},
@@ -1960,18 +1977,19 @@ const STAGE = ['빈 밭','심어 둠','자라는 중','수확할 때'];
 const FIELD = {a:'외형',b:'습성',c:'약점'};
 const SN = {vit:'체력',str:'근력',agi:'민첩',men:'정신력'};
 const CREATURES = [
-  {id:'C-0301',name:'누워 있는 마네킹',grade:0,at:'B3 침구 매장',a:'체험용 침대에 누운 마네킹. 얼굴에 베개 자국이 있음',b:'불이 꺼지면 자리를 옮김. 사람이 있는 쪽 침대로 옴',c:'이불을 덮어 주면 움직이지 않음'},
-  {id:'C-0322',name:'식지 않는 주전자',grade:0,at:'B5 끝없는 탕비실',a:'코드가 꽂혀 있지 않은데 늘 끓는 전기주전자',b:'따라 마신 사람 앞에 탕비실 문이 하나씩 늘어남',c:'찬물을 부으면 조용해짐'},
-  {id:'C-0356',name:'복사된 사원증',grade:1,at:'B7 복사기 사무실',a:'복사기에서 계속 나오는 사원증. 사진이 조금씩 다름',b:'주운 사람의 사번을 한 자리씩 가져감',c:'원본 사원증을 보여 주면 복사가 멈춤'},
-  {id:'C-0370',name:'한 박자 늦은 거울',grade:1,at:'B9 샤워실',a:'거울 속 사람이 한 박자 늦게 움직임',b:'등을 보이면 거울 속 사람이 먼저 움직임',c:'김이 서리면 아무것도 비치지 않음'},
-  {id:'C-0388',name:'수건을 건네는 것',grade:1,at:'B12 폐장한 수영장',a:'손목 아래만 보이는 손. 늘 젖은 수건을 들고 있음',b:'수건을 받으면 물러남. 수건에는 받는 사람의 사번이 수놓여 있음',c:'마른 수건을 싫어함. 14번 사물함에 한 장 있음'},
-  {id:'C-0391',name:'물속의 스피커',grade:1,at:'B12 폐장한 수영장',a:'수영장 바닥에 가라앉은 구내 스피커',b:'사원의 이름을 세 번 부름. 대답하지 않으면 멈춤',c:'물 밖으로 꺼내면 아무 말도 하지 않음'},
-  {id:'C-0395',name:'시동 걸린 빈 차',grade:2,at:'B14 주차장',a:'운전석이 빈 승용차. 전조등이 켜져 있음',b:'뒷문을 열어 둠. 타면 한 바퀴 돌고 같은 곳에 내려 줌',c:'주차권을 앞유리에 꽂으면 시동이 꺼짐'},
-  {id:'C-0399',name:'출석 부르는 교탁',grade:1,at:'B16 교실',a:'아무도 없는 교탁에서 출석부가 넘어감',b:'이름을 부르고 대답을 기다림. 대답하면 교실에 남게 됨',c:'분필로 이름에 줄을 그으면 다시 부르지 않음'},
-  {id:'C-0402',name:'복도 끝 발소리',grade:2,at:'B19 기숙사 · 지금은 추출실 8호',a:'소리와 발자국만 있고 모습은 기록된 적 없음',b:'침대를 천장에 붙여 놓음',c:'바닥에 침구를 깔면 그 위로는 걷지 않음'},
-  {id:'C-0410',name:'0번 번호표',grade:2,at:'B23 대기실',a:'0번만 나오는 번호표 기계',b:'0번을 부르면 대기실 의자가 하나 빔',c:'뽑은 번호표를 찢으면 부르지 않음'},
-  {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 잠열을 냄',c:'베개를 세워 두면 나오지 않음'},
-  {id:'C-0433',name:'없는 층 버튼',grade:3,at:'B30 기계실',a:'버튼판에 생긴 B13 버튼. 사진에 찍히지 않음',b:'누르면 아무 층도 아닌 곳에 문이 열림',c:'퓨즈를 빼면 불빛과 함께 사라짐'},
+  {id:'C-0301',name:'누워 있는 마네킹',grade:0,at:'B3 침구 매장',a:'체험용 침대에 누운 마네킹. 얼굴에 베개 자국이 있음',b:'불이 꺼지면 자리를 옮김. 사람이 있는 쪽 침대로 옴',c:'이불을 덮어 주면 움직이지 않음',s:['침구 매장이 문을 닫던 날, 체험 침대 하나가 반납되지 않았다는 기록이 있다.','매장 직원 명부에 이름이 한 줄 비어 있다. 마네킹 손목의 가격표에는 사번이 찍혀 있다.','이불을 덮어 주면 얌전해지는 건, 마지막으로 누군가 그렇게 해 줬기 때문이라고 한다.']},
+  {id:'C-0322',name:'식지 않는 주전자',grade:0,at:'B5 끝없는 탕비실',a:'코드가 꽂혀 있지 않은데 늘 끓는 전기주전자',b:'따라 마신 사람 앞에 탕비실 문이 하나씩 늘어남',c:'찬물을 부으면 조용해짐',s:['탕비실 비품 대장에 없는 물건이다. 누가 들여놨는지 아무도 모른다.','야근하던 사원이 "한 잔만 더"를 입에 달고 살았다는 증언이 있다. 그 사원의 퇴근 기록은 없다.','찬물을 부으면 조용해지는 까닭은 간단하다. 이제 그만 마셔도 된다는 뜻으로 알아듣는다.']},
+  {id:'C-0356',name:'복사된 사원증',grade:1,at:'B7 복사기 사무실',a:'복사기에서 계속 나오는 사원증. 사진이 조금씩 다름',b:'주운 사람의 사번을 한 자리씩 가져감',c:'원본 사원증을 보여 주면 복사가 멈춤',s:['처음 나온 사원증의 사진은 복사기를 마지막으로 고친 수리 기사였다.','복사본마다 사진이 조금씩 달라진다. 백 장째쯤 되면 주운 사람의 얼굴이 된다.','원본을 보여 주면 멈춘다. 자기가 누구를 베끼고 있었는지 그제야 떠올리는 것 같다.']},
+  {id:'C-0370',name:'한 박자 늦은 거울',grade:1,at:'B9 샤워실',a:'거울 속 사람이 한 박자 늦게 움직임',b:'등을 보이면 거울 속 사람이 먼저 움직임',c:'김이 서리면 아무것도 비치지 않음',s:['샤워실 거울은 원래 한 장이었다. 지금은 세어 볼 때마다 수가 다르다.','거울 속 사람은 따라 하는 게 아니라 배우는 중이다. 늦는 한 박자는 생각하는 시간이다.','김이 서리면 안 보이는 게 아니다. 저쪽에서도 이쪽이 안 보여서 쉬는 것이다.']},
+  {id:'C-0388',name:'수건을 건네는 것',grade:1,at:'B12 폐장한 수영장',a:'손목 아래만 보이는 손. 늘 젖은 수건을 들고 있음',b:'수건을 받으면 물러남. 수건에는 받는 사람의 사번이 수놓여 있음',c:'마른 수건을 싫어함. 14번 사물함에 한 장 있음',s:['수영장이 문 닫기 전, 수건을 나눠 주던 직원이 있었다. 손이 늘 젖어 있었다고 한다.','건네는 수건에는 받는 사람의 사번이 수놓여 있다. 그 사람이 입사하기 전에 놓은 자수다.','마른 수건을 싫어하는 건, 그걸 받으면 제 일이 끝나 버리기 때문이다.']},
+  {id:'C-0391',name:'물속의 스피커',grade:1,at:'B12 폐장한 수영장',a:'수영장 바닥에 가라앉은 구내 스피커',b:'사원의 이름을 세 번 부름. 대답하지 않으면 멈춤',c:'물 밖으로 꺼내면 아무 말도 하지 않음',s:['폐장 안내 방송을 하던 스피커다. 방송은 끝까지 나가지 못했다.','이름을 세 번 부르는 건 인원 점검이다. 대답한 사람은 아직 안에 있는 것으로 센다.','꺼내 놓으면 조용하다. 점검할 곳이 없어졌기 때문이다.']},
+  {id:'C-0395',name:'시동 걸린 빈 차',grade:2,at:'B14 주차장',a:'운전석이 빈 승용차. 전조등이 켜져 있음',b:'뒷문을 열어 둠. 타면 한 바퀴 돌고 같은 곳에 내려 줌',c:'주차권을 앞유리에 꽂으면 시동이 꺼짐',s:['주차장 출입 기록에 들어온 시각만 있고 나간 시각이 없는 차다.','한 바퀴 돌고 내려 주는 자리는 늘 같다. 운전자가 마지막으로 내린 자리다.','주차권을 꽂으면 시동이 꺼진다. 정산이 끝났다고 여기는 것이다.']},
+  {id:'C-0399',name:'출석 부르는 교탁',grade:1,at:'B16 교실',a:'아무도 없는 교탁에서 출석부가 넘어감',b:'이름을 부르고 대답을 기다림. 대답하면 교실에 남게 됨',c:'분필로 이름에 줄을 그으면 다시 부르지 않음',s:['출석부의 이름은 전부 사원 이름이다. 학생이었던 적 없는 사람도 적혀 있다.','대답한 사람은 교실에 남는다. 수업이 끝나는 종은 한 번도 울린 적이 없다.','줄을 그은 이름은 다시 부르지 않는다. 결석이 아니라 졸업으로 처리한다.']},
+  {id:'C-0402',name:'복도 끝 발소리',grade:2,at:'B19 기숙사 · 지금은 추출실 8호',a:'소리와 발자국만 있고 모습은 기록된 적 없음',b:'침대를 천장에 붙여 놓음',c:'바닥에 침구를 깔면 그 위로는 걷지 않음',s:['기숙사 B19에서 야간 순찰을 돌던 사원의 발소리와 박자가 같다.','침대를 천장에 붙이는 건 장난이 아니다. 걸을 자리가 필요해서 바닥을 비워 두는 것이다.','깔아 둔 침구는 밟지 않는다. 자는 사람을 깨우지 않는 게 순찰 규칙이었다.']},
+  {id:'C-0410',name:'0번 번호표',grade:2,at:'B23 대기실',a:'0번만 나오는 번호표 기계',b:'0번을 부르면 대기실 의자가 하나 빔',c:'뽑은 번호표를 찢으면 부르지 않음',s:['대기실 번호표 기계는 1번부터 찍히게 되어 있다. 0번은 설정에 없다.','0번을 부르면 의자가 하나 빈다. 불려 간 사람이 어디로 갔는지 창구는 대답하지 않는다.','번호표를 찢으면 부르지 않는다. 기다린 적 없는 사람은 부를 수 없다.']},
+  {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 잠열을 냄',c:'베개를 세워 두면 나오지 않음',s:['단잠침대가 처음으로 잠열을 뽑아낸 개체다. 회사는 이걸 발견했다고 쓰지 않고 주웠다고 적었다.','꿈을 받아먹는 대신 잠열을 낸다. 먹힌 꿈은 아침에 기억나지 않는다.','베개를 세워 두면 나오지 않는다. 누울 사람이 없다는 뜻으로 받아들인다.']},
+  {id:'C-0433',name:'없는 층 버튼',grade:3,at:'B30 기계실',a:'버튼판에 생긴 B13 버튼. 사진에 찍히지 않음',b:'누르면 아무 층도 아닌 곳에 문이 열림',c:'퓨즈를 빼면 불빛과 함께 사라짐',s:['B13은 설계 도면에 있었다가 지워진 층이다. 지운 사람의 서명도 지워져 있다.','문이 열리면 손을 흔드는 누군가가 있다. 내려오라는 손짓인지 가라는 손짓인지 기록이 엇갈린다.','퓨즈를 빼면 사라지지만 없어지는 건 아니다. 다음 버튼판을 찾아갈 뿐이다.']},
+  {id:'C-0444',name:'퇴근하지 않은 사람',grade:4,at:'B44 당직실',a:'당직실 책상에 앉은 뒷모습. 사원증 줄은 보이는데 사진 칸이 비어 있음',b:'마주친 사원의 이름으로 퇴근 카드를 대신 찍음. 찍힌 사원은 명부에서 한 줄씩 흐려짐',c:'당직 일지에 제 이름을 먼저 적은 사원은 건드리지 않음',s:['퇴근 인원이 출근 인원보다 한 명 많은 날이 있다. 그 한 명이다.','온밤이 이사 오던 날부터 당직실 불은 꺼진 적이 없다. 당직표에는 같은 필체의 서명만 이어진다.','일지에 이름을 적으면 건드리지 않는다. 다음 당직자가 정해졌다고 믿는 동안만.']},
 ];
 /* B12 규칙서는 판본마다 06조가 다릅니다 */
 const RV = { '3':{no:'제3판',date:'2026.11.19',six:'젖은 수건을 건네받으면 정중히 받습니다.',memo:'2판은 받지 말라고 함!'}, '2':{no:'제2판',date:'2026.10.28',six:'젖은 수건을 건네받으면 받지 않습니다.',memo:'3판은 받으라고 함!'} };
@@ -1982,7 +2000,7 @@ const RV = { '3':{no:'제3판',date:'2026.11.19',six:'젖은 수건을 건네받
               h 거울  s 샤워기  M 기계  V 카운터  k 검은 판  C 의자  b 버튼판
    ev: 그 자리에 있는 것. cr=몽귀, spr=그림, t=대사, ch=고르기, step=밟으면 일어남
    고르기 결과: t 글, hp 체력, ero 침식도, doc [번호,칸], item 얻음, use 써서 없앰, dim 어두워짐
-   chk:[스탯,기본%] 판정 = 기본 + 스탯×8 (+손전등 10), 최대 95 */
+   chk:[스탯,기본%] 판정 = 기본 + 스탯×8 (+손전등 2), 최대 95 */
 const MAPS = [
  {id:'B3',f:'B3',n:'침구 매장',g:0,dark:1,fl:'carpet',q:'불 꺼진 매장의 체험용 침대',intro:'불 꺼진 침구 매장. 침대마다 누군가 누웠던 자국이 있다.',start:[2,1,'right'],cr:['C-0301'],
   items:['can','water'],fails:['마네킹이 뒤를 밟음','불 꺼진 매장에서 길을 잃음'],
@@ -2175,6 +2193,26 @@ const MAPS = [
    {x:8,y:3,step:1,t:['발밑 배수구에서 엘리베이터 도착음이 난다. 띵.'],ch:[
      {l:'무시한다',r:{t:'소리가 한 번 더 난다. 띵.'}},{l:'배수구를 들여다본다',r:{t:'아래로 불 켜진 층이 보인다. 아래는 없다고 했다.',ero:12}}]},
   ]},
+ {id:'B44',f:'B44',n:'당직실',g:4,dark:1,fl:'asph',q:'불이 꺼지지 않는 방',intro:'당직실. 형광등 하나가 쉬지 않고 떤다.',start:[2,1,'right'],cr:['C-0444'],
+  items:['calm','fuse'],fails:['퇴근 카드가 대신 찍힘','뒷모습이 돌아봄'],
+  rules:['당직실에서는 누구의 이름도 부르지 않습니다.','퇴근 기록기 소리가 나도 돌아보지 않습니다.','당직 일지에는 자기 이름만 적습니다.','교대하러 왔다는 사람을 따라가지 않습니다.'],
+  memo:[['일지에 이름부터 적으세요. 순서 바꾸지 말고.','익명 · 12.01','ny'],['뒤에서 삑 소리 나도 돌아보지 마.','시설팀 · 12.03','np']],
+  look:{M:'꺼진 모니터가 줄지어 있다. 화면마다 뒷모습이 비친다.',P:'당직표가 붙은 기둥. 서명이 전부 같은 필체다.'},
+  map:['######################','#E...................#','#..MM....MM....MM....#','#....................#','#....P........P......#','#....................#','#..MM....MM....MM....#','#....................#','#....................#','######################'],
+  ev:[
+   {x:19,y:4,spr:'C-0444',cr:'C-0444',once:1,after:'의자가 비어 있다. 아직 따뜻하다.',t:['책상에 누가 앉아 있다. 뒷모습이다.','사원증 줄은 보이는데, 사진 칸이 비어 있다.'],ch:[
+     {l:'뒤에서 지켜본다',chk:['men',25],ok:{t:'끝까지 돌아보지 않았다. 생김새를 적어 둔다.',ero:8,doc:['C-0444','a']},ng:{t:'고개가 돌아가기 시작한다. 눈을 감았다. 그래도 적었다.',ero:22,hp:-8,doc:['C-0444','a']}},
+     {l:'이름을 불러 본다',r:{t:'"네." 대답은 내 목소리였다.',ero:25,hp:-10}}]},
+   {x:10,y:4,once:1,after:'퇴근 기록기가 조용하다.',t:['퇴근 기록기. 방금 누가 찍은 듯 불이 들어와 있다.','화면에 찍힌 이름은 {name}.'],ch:[
+     {l:'기록을 넘겨 본다',r:{t:'어제도, 그제도 {name}. 나는 찍은 적이 없다.',ero:15,doc:['C-0444','b']}},
+     {l:'전원을 뽑는다',chk:['str',20],ok:{t:'화면이 꺼졌다. 꺼진 화면에 뒷모습이 비친다.',ero:10,doc:['C-0444','b']},ng:{t:'플러그는 처음부터 꽂혀 있지 않았다.',ero:18,hp:-6,doc:['C-0444','b']}}]},
+   {x:4,y:7,once:1,after:'당직 일지가 덮여 있다.',t:['당직 일지. 같은 필체의 서명이 끝없이 이어진다.','오늘 날짜 칸만 비어 있다.'],ch:[
+     {l:'내 이름을 적는다',chk:['men',20],ok:{t:'적는 순간 등 뒤의 기척이 멎었다.',ero:6,doc:['C-0444','c']},ng:{t:'손이 떨려 이름이 번졌다. 그래도 기척은 멎었다.',ero:16,doc:['C-0444','c']}},
+     {l:'덮어 둔다',keep:1,r:{t:'비어 있는 칸이 자꾸 눈에 밟힌다.'}}]},
+   {x:16,y:8,spr:'note',t:['책상 유리 밑에 끼워 둔 쪽지.','「당직 교대는 없습니다. 교대하러 온 사람이 있어도.」']},
+   {x:8,y:1,step:1,t:['등 뒤에서 퇴근 카드 찍는 소리가 난다. 삑.'],ch:[
+     {l:'돌아보지 않는다',r:{t:'한 번 더 난다. 삑.'}},{l:'돌아본다',r:{t:'기록기 앞에 아무도 없다. 화면에는 내 이름.',ero:12}}]},
+  ]},
 ];
 const PLANS = {safe:{n:'신중하게',stat:'vit',sn:'체력',dur:1500000,d:'느리지만 덜 다침'}, fast:{n:'빠르게',stat:'agi',sn:'민첩',dur:600000,d:'빨리 오지만 더 다침'}};
 /* 파견: 다른 리미널 스페이스에 며칠 머뭅니다. 초안에서는 하루를 6초로 줄였습니다 */
@@ -2240,10 +2278,10 @@ const now = () => { const d=new Date(); return String(d.getHours()).padStart(2,'
 /* 추출실: 방마다 한 마리. 돌보면 호감도가 쌓이고, 싫어하는 걸 자꾸 하면 스트레스가 차서 빠져나갑니다 */
 const CARE = { bed:{n:'침구 갈아 주기', mood:15}, song:{n:'자장가 틀기', mood:30, stat:'men'}, talk:{n:'말 걸어 주기', mood:10}, dark:{n:'불 꺼 주기', mood:20} };
 const WARD = [
-  {room:'03', cr:'C-0417', like:'dark', hate:'talk', item:'calm', love:60, cnt:1},
-  {room:'04', cr:'C-0322', like:'song', hate:'bed', item:'water', love:40, cnt:2},
-  {room:'05', cr:'C-0370', like:'talk', hate:'dark', item:'torch', love:70, cnt:1},
-  {room:'06', cr:'C-0399', like:'bed', hate:'song', item:'chalk', love:50, cnt:1},
+  {room:'03', cr:'C-0417', like:'dark', hate:'talk', item:'calm', gear:'w_pillow', love:60, cnt:1},
+  {room:'04', cr:'C-0322', like:'song', hate:'bed', item:'water', gear:'w_thermos', love:40, cnt:2},
+  {room:'05', cr:'C-0370', like:'talk', hate:'dark', item:'torch', gear:'w_watch', love:70, cnt:1},
+  {room:'06', cr:'C-0399', like:'bed', hate:'song', item:'chalk', gear:'w_pen', love:50, cnt:1},
 ];
 const WG = id => { const c = CR(id); return c ? Math.max(0, c.grade|0) : 0; };
 const wEscHp = g => 60 + g*20, wFoe = g => 1 + g*2, wPay = g => 200 + g*100, wRateAdj = g => -5*g, wYield = g => 1 + g*0.25, wEroAdd = g => g, wHit = g => [8 + g*2, 14 + g*2];
@@ -2253,7 +2291,10 @@ function wd(id){ if(!S.wd || typeof S.wd !== 'object' || Array.isArray(S.wd)) S.
   if(!w.seen || typeof w.seen !== 'object') w.seen = {}; ['mood','love','stress','hp'].forEach(k => { w[k] = Math.max(0, Math.min(k==='hp' ? 999 : 100, +w[k]||0)); }); return w; }
 const josa = (word, a, b) => { const ch = String(word||'').trim().slice(-1).charCodeAt(0); return word + (ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? a : b); };
 const extractRate = id => { id = id || 'C-0417'; return Math.max(5, Math.min(95, 60 + S.men + Math.floor(wd(id).mood/10) + wRateAdj(WG(id)))); };
-function wGift(x, w, fx){ const need = Math.max(10, +x.love||50), it = ITEMS[x.item], c = CR(x.cr); if(w.love < need || !it || !c) return;
+function wGift(x, w, fx){ const need = Math.max(10, +x.love||50), it = ITEMS[x.item], c = CR(x.cr), sg = GEAR[x.gear]; if(w.love < need || !c) return;
+  if(sg && !S.gear[x.gear]){ S.gear[x.gear] = true; w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`전용 장비 · ${sg.n}`,'ex']); toast(`${sg.n} 획득`);
+    post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(sg.n,'이','가')} 밀려 나왔습니다. 이 몽귀만 주는 장비입니다. 2F 비품실 장비 칸에서 착용하세요.`}); return; }
+  if(!it) return;
   const n = Math.max(1, x.cnt|0); give(x.item, n); w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`선물 · ${it.n} +${n}`,'ex']);
   post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(it.n,'이','가')} 밀려 나왔습니다. 가방에 넣었습니다.`}); }
 function wEscape(x, w){ const c = CR(x.cr); w.out = true; w.hp = wEscHp(WG(x.cr)); w.n = 0; w.bt = null; S.wroom = x.room;
@@ -2263,7 +2304,7 @@ const wardOut = () => WARD.filter(x => CR(x.cr) && wd(x.cr).out);
 const LIM = {sleep:3, extract:5, explore:3, raid:3, care:8, feed:1};
 let noSave = false, farmSec = 0;
 const maxHp = () => Math.round(100*(1 + S.vit*0.05));
-const chkRate = (s,p,torch) => Math.max(5, Math.min(95, Math.round(p + S[s]*8 + (torch?10:0))));
+const chkRate = (s,p,torch) => Math.max(5, Math.min(95, Math.round(p + S[s]*8 + (torch?2:0))));
 const fightVal = k => Math.round(S[k]*0.6) + 1;
 const critRate = () => Math.min(60, 15 + S.agi*2);
 const freeEx = k => k==='explore' && CL.admin;
@@ -2285,7 +2326,11 @@ function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] 
 const bagCount = () => Object.values(S.bag).reduce((a,b)=>a+b,0);
 const give = (k,n=1) => { S.bag[k] = (S.bag[k]||0)+n; if(S.bag[k]<=0) delete S.bag[k]; };
 const torchOn = () => !!(S.bag.torch && S.takeTorch);
-const autoRate = () => { const d=MAPS[S.autoDest], pl=PLANS[S.autoPlan]; return Math.max(10, Math.min(95, Math.round(60 + S[pl.stat]*0.8 - d.g*10 + (torchOn()?10:0)))); };
+const autoRate = () => { const d=MAPS[S.autoDest], pl=PLANS[S.autoPlan]; return Math.max(10, Math.min(95, Math.round(60 + S[pl.stat]*0.8 - d.g*10 + (torchOn()?2:0)))); };
+const tDur = () => S.torchDur == null ? 100 : Math.max(0, Math.min(100, S.torchDur|0));
+function torchWear(n){ if(!S.bag.torch) return; S.torchDur = Math.max(0, tDur() - n); if(S.torchDur > 0) return;
+  give('torch', -1); S.torchDur = 100; if(!S.bag.torch) S.takeTorch = false; if(S.ex) S.ex.torch = false;
+  toast('손전등이 다 닳아 부서졌습니다.'); post('work',{sys:1,t:`${P.name} 사원의 손전등이 내구도 0으로 부서졌습니다.${S.bag.torch ? ' 남은 손전등 '+S.bag.torch+'개.' : ' 2F 비품실에서 다시 살 수 있습니다.'}`}); }
 const prog = k => S[k] ? Math.min(100, (Date.now()-S[k].start)/S[k].dur*100) : 0;
 const leftTxt = k => { if(!S[k]) return ''; const s = Math.max(0, Math.ceil((S[k].start+S[k].dur-Date.now())/1000)); return k==='disp' ? `${Math.min(S.disp.days, Math.floor((Date.now()-S.disp.start)/DAY)+1)}일째 · 복귀까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}` : `돌아오기까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}`; };
 const away = () => !!(S.ex || S.auto || S.disp);
@@ -2295,21 +2340,22 @@ const mapDone = m => m.cr.reduce((n,id)=>n+docN(id),0);
 /* 진행 상황 전체를 이 브라우저에 저장합니다. v는 저장 형식 번호 */
 /* ───────── 승진 · 포획 · 탈주 징후 ─────────
    승진 조건: cells 채운 문서 칸, wins 제압 횟수, caps 포획한 몽귀 수 */
-const RANKS = [{n:'사원'},{n:'주임',cells:10,wins:0,caps:0},{n:'대리',cells:20,wins:2,caps:0},{n:'과장',cells:30,wins:4,caps:2}];
+const RANKS = [{n:'사원'},{n:'주임',cells:10,wins:0,caps:0},{n:'대리',cells:20,wins:2,caps:0},{n:'과장',cells:30,wins:4,caps:2},{n:'차장',cells:36,wins:7,caps:4},{n:'부장',cells:42,wins:10,caps:6},{n:'이사',adm:1}];
 const rankIdx = () => Math.max(0, RANKS.findIndex(r=>r.n===P.rank));
 const cellsDone = () => CREATURES.reduce((n,c)=>n+docN(c.id),0);
 const capsDone = () => Object.keys(S.cap).length;
-const needRank = g => g>=4 ? 3 : g>=3 ? 2 : g>=2 ? 1 : 0;
+const needRank = g => g>=4 ? (RANKS.length > 4 && !RANKS[4].adm ? 4 : 3) : g>=3 ? 2 : g>=2 ? 1 : 0;
+function admRank(){ const top = RANKS.find(r => r.adm); if(!top) return; if(CL.admin) P.rank = top.n; else if(P.rank === top.n){ const i = RANKS.indexOf(top); P.rank = (RANKS[i-1]||RANKS[0]).n; } }
 const locked = m => rankIdx() < needRank(m.g);
 const lockMsg = m => `${GRADES[m.g]} 등급 층은 ${RANKS[needRank(m.g)].n}부터 내려갈 수 있습니다.`;
 function checkPromo(){ let up = false;
-  for(;;){ const nx = RANKS[rankIdx()+1]; if(!nx || cellsDone() < nx.cells || S.wins < nx.wins || capsDone() < nx.caps) break;
+  for(;;){ const nx = RANKS[rankIdx()+1]; if(!nx || nx.adm || cellsDone() < nx.cells || S.wins < nx.wins || capsDone() < nx.caps) break;
     P.rank = nx.n; S.sp += 2; up = true; post('work',{sys:1,t:`${P.name} 사원이 ${nx.n}(으)로 승진했습니다.`}); toast(`${nx.n} 승진. 능력치 점수 +2`); }
   return up; }
 function promoSec(){ const nx = RANKS[rankIdx()+1];
-  if(!nx) return sec('승진', esc(P.rank), '<p class="xp">지금은 과장이 가장 높은 직책입니다.</p>');
+  if(!nx || nx.adm) return sec('승진', esc(P.rank), `<p class="xp">${nx ? esc(P.rank)+' 위는 '+esc(nx.n)+'뿐인데, '+esc(nx.n)+'는 관리자만 맡습니다.' : '지금 직책이 가장 높은 자리입니다.'}</p>`);
   const row = (l,a,b) => b ? `<div class="g" style="grid-template-columns:76px 1fr 50px"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,a/b*100)}%;background:var(--amber)"></i></span><span class="v">${Math.min(a,b)}/${b}</span></div>` : '';
-  return sec('승진', `${esc(P.rank)} 다음은 ${nx.n}`, `<div class="col" style="gap:8px">${row('문서 칸',cellsDone(),nx.cells)}${row('제압',S.wins,nx.wins)}${row('포획',capsDone(),nx.caps)}</div><p class="hint" style="margin-top:8px">승진하면 능력치 점수 2점을 받습니다. 악몽 등급 층은 주임부터, 가위 등급 층은 대리부터 내려갑니다.</p>`); }
+  return sec('승진', `${esc(P.rank)} 다음은 ${nx.n}`, `<div class="col" style="gap:8px">${row('문서 칸',cellsDone(),nx.cells)}${row('제압',S.wins,nx.wins)}${row('포획',capsDone(),nx.caps)}</div><p class="hint" style="margin-top:8px">승진하면 능력치 점수 2점을 받습니다. 악몽 등급 층은 주임부터, 가위 등급 층은 대리부터, 흉몽 등급 층은 차장부터 내려갑니다.</p>`); }
 const capMax = c => 60 + c.grade*40;
 const capReady = id => docN(id)===3 && !S.cap[id] && MAPS.some(m=>m.cr.includes(id));
 function capSec(c){
@@ -2339,14 +2385,18 @@ function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', k
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 function gachaSec(){ return sec('비품 뽑기','한 번에 150 Zz', `<p class="xp">창고 구석 자판기입니다. 무엇이 나올지는 회사도 모릅니다.</p><div class="rowx" style="margin-top:10px"><button class="btn pri" data-act="gacha"${S.zz>=150?'':' disabled'}>뽑기</button>${S.lastGacha && ITEMS[S.lastGacha]?`<span class="rowx">${pix(S.lastGacha,32)}<b>${ITEMS[S.lastGacha].n}</b></span>`:''}</div>`); }
-const GEAR = {mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800,icon:'mask'}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800,icon:'boots'}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800,icon:'gloves'}};
+const GEAR = {mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800,icon:'mask'}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800,icon:'boots'}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800,icon:'gloves'},
+  w_pillow:{n:'눌린 자국 베개',d:'베개 밑의 것이 밀어 준 베개. 베고 있으면 머릿속이 조용해져요',stat:'men',amt:4,pen:6,price:0,icon:'g_pillow',from:'C-0417'},
+  w_thermos:{n:'식지 않는 보온병',d:'주전자가 따라 준 물이 그대로 들어 있어요. 며칠이 지나도 따뜻해요',stat:'vit',amt:4,pen:6,price:0,icon:'g_thermos',from:'C-0322'},
+  w_watch:{n:'한 박자 빠른 초시계',d:'거울 속 사람이 차고 있던 것. 바늘이 늘 한 박자 먼저 가요',stat:'agi',amt:4,pen:6,price:0,icon:'g_stopwatch',from:'C-0370'},
+  w_pen:{n:'출석부 빨간 펜',d:'교탁 위에 놓여 있던 펜. 이름에 줄을 그으면 아무도 다시 부르지 못해요',stat:'str',amt:4,pen:6,price:0,icon:'g_pen',from:'C-0399'}};
 const gNum = (g,k,d) => Number.isFinite(+g[k]) && g[k] !== '' ? +g[k] : d, gAmt = g => gNum(g,'amt',3), gPen = g => Math.max(0, gNum(g,'pen',10)), gPrice = g => Math.max(0, gNum(g,'price',800));
 const sgn = n => (n>=0?'+':'')+n;
 const itFx = it => [it.hp ? `체력 ${sgn(it.hp)}` : '', it.ero ? `침식도 ${sgn(it.ero)}` : '', it.sp ? `능력치 점수 +${it.sp}` : ''].filter(Boolean).join(' · ');
 const itD = it => { const fx = itFx(it), d = String(it.d||'').replace(/(체력|침식도|능력치 점수)\s*[+−-]\s*\d+/g, '').replace(/^[\s·,.]+|[\s·,.]+$/g, '').replace(/\s*·\s*·\s*/g, ' · '); return [esc(d), fx].filter(Boolean).join(' · '); };
 const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
-function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${!S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
+function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${g.from && !S.gear[k] ? `<span class="nozz">${esc((CR(g.from)||{}).name||'추출실 몽귀')} 선물</span>` : !S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
 const petBonus = () => S.pet ? Math.min(20, S.petLove*2) : 0;
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
@@ -2438,8 +2488,8 @@ async function enter(user){
   else { P.name = emp.name; load(null); }
   P.id = pad4(emp.emp_no); if(!d){ P.name = emp.name; if(emp.team) P.team = KW(emp.team); if(HAIRS.includes(emp.hair)) P.hair = emp.hair; if(CLOTHES.includes(emp.cloth)) P.cloth = emp.cloth; P.motto = emp.motto || ''; }
   CL.t = t; CL.loaded = true;
-  const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data;
-  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat()]);
+  const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data; admRank();
+  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat(), pullBoard(), pullMemos()]);
 }
 async function cloudPush(){
   if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
@@ -2454,6 +2504,8 @@ async function cloudPush(){
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
   if(isWide() && CL.sec % 60 === 1 && sb) pullRoster().then(paintMsgr);
   if(CL.sec % 5 === 0 && S.in && !document.hidden) pullChat();
+  if(S.in && !document.hidden && CL.sec % (cur==='desk' ? 15 : 60) === 0) pullBoard().then(() => paintBoard(false));
+  if(S.in && !document.hidden && CL.sec % 120 === 0) pullMemos();
   if(S.in && !document.hidden && CL.sec % (cur==='farm' ? 3 : 45) === 2) pullFarm();
   if(cur==='farm' && CL.sec % 2 === 0) farmSend('pos');
   if(cur==='farm' && CL.sec % 5 === 4 && fOn()) refreshSide();
@@ -2608,6 +2660,7 @@ const SP = {
   'C-0402':['........m...m...','.........m.m....','..........m.....','................','..........kk....','.........kllk...','.........kllk...','..........kk....','....kk..........','...kllk.........','...kllk.........','....kk......kk..','...........kllk.','...........kllk.','............kk..','................'],
   'C-0410':['................','...kkkkkkkkkk...','...kddddddddk...','...kdllkklldk...','...kdlkllkldk...','...kdllkklldk...','...kddddddddk...','...kdmmmmmmdk...','...kdmkkkkmdk...','...kdmmmmmmdk...','...kddddddddk...','...kkkklllkkk...','......klllk.....','......kllmk.....','...kkkkkkkkkk...','...kddddddddk...'],
   'C-0417':['................','................','................','..kkkkkkkkkkkk..','.kllllllllllllk.','kllllllllllllllk','kllmllllllllmllk','kllllllllllllllk','.kllllllllllllk.','..kkkkkkkkkkkk..','..kddddddddddk..','..kdlkddddkldk..','...kddddddddk...','....kkkkkkkk....','................','................'],
+  'C-0444':['................','.....kkkkkk.....','....kddddddk....','....kddddddk....','....kddddddk....','.....kddddk.....','...kkkkllkkkk...','..kmmmklmkmmmk..','..kmmmmllmmmmk..','..kmmmmmmmmmmk..','..kmmmmmmmmmmk..','.kkkkkkkkkkkkkk.','.kllllllllllllk.','.kkkkkkkkkkkkkk.','..kk........kk..','..kk........kk..'],
   'C-0433':['...kkkkkkkkkk...','...kmmmmmmmmk...','...kmkkmmkkmk...','...kmkkmmkkmk...','...kmmmmmmmmk...','...kmkkmmkkmk...','...kmkkmmkkmk...','...kmmmmmmmmk...','...kmmkllkmmk...','...kmkllllkmk...','...kmkllllkmk...','...kmmkllkmmk...','...kmmmmmmmmk...','...kkkkkkkkkk...','................','................'],
   '?':['................','................','.....kkkkkk.....','....kmmmmmmk....','...kmmmmmmmmk...','...kmkkmmkkmk...','...kmkkmmkkmk...','...kmmmmmmmmk...','...kmmmmmmmmk...','...kmmmkkmmmk...','...kmmmmmmmmk...','...kmmmmmmmmk...','...kmmkmmkmmk...','...kmk.kk.kmk...','...kk......kk...','................'],
   note:['................','................','................','...kkkkkkkk.....','...kllllllkk....','...klddddllk....','...kllllllllk...','...klddddddlk...','...kllllllllk...','...klddddlllk...','...kllllllllk...','...kkkkkkkkkk...','................','................','................','................'],
@@ -2875,7 +2928,7 @@ const blocked = (x,y) => SOLID.includes(tileAt(x,y)) || evAt(x,y) >= 0;
 const gBusy = () => { const ex = S.ex; return !ex || ex.dlg || ex.encId || ex.roll || ex.fin; };
 function startEx(i){
   S.ex = {m:i, seed:rnd(1,2147483646)}; const m = MM();
-  S.day.explore++; S.ex = {m:i, seed:S.ex.seed, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], torch:torchOn(), fin:0, dim:0, encId:null, roll:0};
+  S.day.explore++; S.ex = {m:i, seed:S.ex.seed, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], torch:torchOn(), fin:0, dim:0, encId:null, roll:0}; if(S.ex.torch) torchWear(5);
   G.held = []; G.mv = null; G.bumped = ''; randomizeEx(m);
   post('work',{sys:1,t:`${P.name} 사원이 ${m.f} ${m.n}(으)로 내려갔습니다.`});
   say([`엘리베이터 ▼ ${m.f}. 문이 열린다.`, m.intro]);
@@ -2964,7 +3017,7 @@ function choose(ci){
   if(c.fn) return c.fn();
   if(c.need && !S.bag[c.need]) return say([`${ITEMS[c.need].n}이(가) 없다.`, ITEMS[c.need].d+'에서 구할 수 있을지도.']);
   const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once) ex.done[src.i] = 1; if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
-  if(c.chk){ const [s,p] = c.chk, rate = chkRate(s, p, ex.torch), roll = rnd(1,100), ok = roll <= rate;
+  if(c.chk){ const [s,p] = c.chk, rate = chkRate(s, p, ex.torch), roll = rnd(1,100), ok = roll <= rate; if(ex.torch) torchWear(3);
     return startRoll(s, rate, roll, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
   mark(); apply(c.r || {});
 }
@@ -3151,7 +3204,7 @@ function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('
       <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
         <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
       <div class="sts">${[['vit','체력'],['str','근력'],['agi','민첩'],['men','정신력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-      <div class="bg"><span class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,6).map(k=>`<div class="tipi" tabindex="0" data-tip="${esc(ITEMS[k].n)} ×${S.bag[k]}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
+      `; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
     `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
@@ -3532,7 +3585,7 @@ const POSTS = [
   ['건의','','14번 사물함 치워 주세요','답변: 사물함은 13번까지입니다. — 안전관리팀','12.07'],
 ];
 V.desk = () => ttl('4F','사무실') + frame({ main:'게시판',
-  left: `<div class="bd6"><div class="bh6"><span>;TAG</span><span>;TITLE</span><span>;DATE</span></div>${POSTS.map((p,i)=>`<div class="post"><button data-act="post" data-v="${i}" aria-expanded="${S.post===i}"><span class="tg">${p[0]}</span><b>${p[2]}</b><span class="hint">${p[4]}</span></button>${S.post===i?`<p>${p[3]}</p>`:''}</div>`).join('')}</div><p class="fine6">총 ${POSTS.length}건 · 제목을 누르면 펼쳐집니다.</p>`,
+  left: `<div class="bdw" id="bdw">${bdHTML()}</div><details class="bd-old"${S.post>=0?' open':''}><summary>회사 공지 ${POSTS.length}건</summary><div class="bd6"><div class="bh6"><span>;TAG</span><span>;TITLE</span><span>;DATE</span></div>${POSTS.map((p,i)=>`<div class="post"><button data-act="post" data-v="${i}" aria-expanded="${S.post===i}"><span class="tg">${p[0]}</span><b>${p[2]}</b><span class="hint">${p[4]}</span></button>${S.post===i?`<p>${p[3]}</p>`:''}</div>`).join('')}</div><p class="fine6">총 ${POSTS.length}건 · 제목을 누르면 펼쳐집니다.</p></details>`,
   aside: noteSec, tabs:[] });
 
 function crDoc(){
@@ -3542,6 +3595,7 @@ function crDoc(){
     <div class="f-b"><h3>${knows(c.id,'a')?esc(c.name):'???'}</h3><p class="at">발견 ${esc(c.at)}</p>
       <div class="f-fig">${crPix(c.id,112)}<p>채운 칸 ${n} / 3${n===3?'<br>문서를 다 채웠습니다.':'<br>빈 칸은 현장에서 직접 보고 와야 채워집니다.'}</p></div>
       <div class="f-k">;외형</div><p>${f('a')}</p><div class="f-k">;습성</div><p>${f('b')}</p><div class="f-k">;약점</div><p>${f('c')}</p>
+      ${Array.isArray(c.s) && c.s.filter(Boolean).length ? `<div class="f-k">;뒷이야기 <small>조사 칸을 채울 때마다 한 줄씩 열려요 · ${Math.min(n, c.s.length)}/${c.s.length}</small></div><ol class="f-s">${c.s.map((t,i) => i < n ? `<li>${esc(fill(t))}</li>` : `<li class="lk"><span class="redact">조사 칸 ${i+1}개를 채우면 열립니다</span></li>`).join('')}</ol>` : ''}
       ${n===3 ? capSec(c) : mi>=0 ? `<button class="btn pri" data-act="godest" data-v="${mi}">탐사 신청 → ${MAPS[mi].f} ${MAPS[mi].n}</button>` : '<p class="xp">해외 파견에서 더 알아 올 수 있습니다.</p>'}</div></div>`;
 }
 V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0);
@@ -3786,7 +3840,7 @@ function wardCard(x){ const id = x.cr, c = CR(id); if(!c) return ''; const w = w
     <div class="w-b"><div class="gg6"><span>안정도</span><span class="bar"><i style="width:${w.mood}%"></i></span><span class="v">${w.mood}</span></div>
       <div class="gg6"><span>호감도</span><span class="bar"><i style="width:${Math.min(100, w.love/need*100)}%"></i></span><span class="v">${w.love}/${need}</span></div>
       <div class="gg6"><span>스트레스</span><span class="bar"><i class="hatch" style="width:${w.stress}%"></i></span><span class="v">${w.stress}</span></div>
-      <p class="wgift">${it ? `호감도 ${need}이 차면 <b>${esc(it.n)}${(x.cnt|0) > 1 ? ' '+(x.cnt|0)+'개' : ''}</b>를 줘요${w.gifts ? ` · 지금까지 ${w.gifts}번 받음` : ''}` : '선물이 정해지지 않았어요'} · 스트레스가 100이 되면 빠져나가요</p>
+      <p class="wgift">${GEAR[x.gear] && !S.gear[x.gear] ? `호감도 ${need}이 차면 전용 장비 <b>${esc(GEAR[x.gear].n)}</b>${josa(GEAR[x.gear].n,'을','를').slice(GEAR[x.gear].n.length)} 줘요` : GEAR[x.gear] ? `전용 장비 <b>${esc(GEAR[x.gear].n)}</b> 받음${it ? ` · 이제는 호감도 ${need}마다 ${esc(it.n)}${(x.cnt|0) > 1 ? ' '+(x.cnt|0)+'개' : ''}` : ''}` : it ? `호감도 ${need}이 차면 <b>${esc(it.n)}${(x.cnt|0) > 1 ? ' '+(x.cnt|0)+'개' : ''}</b>를 줘요${w.gifts ? ` · 지금까지 ${w.gifts}번 받음` : ''}` : '선물이 정해지지 않았어요'} · 스트레스가 100이 되면 빠져나가요</p>
       <div class="care4">${Object.entries(CARE).map(([k,a]) => `<button class="btn" data-act="care" data-id="${id}" data-k="${k}"${leftToday('care')?'':' disabled'}>${esc(a.n)}${tag(k)}</button>`).join('')}</div>
       <button class="wgo" data-act="extract" data-id="${id}"${S.busy||!leftToday('extract')?' disabled':''}>잠들어 연결하기 <b>${extractRate(id)}%</b></button>
       ${l?`<p class="narr">${l.ok?`추출 성공. <b>+${l.zz} Zz</b>`:'추출 실패. 꿈이 닿지 않았습니다.'} 침식도 +${l.up}.</p>`:''}
@@ -3817,12 +3871,49 @@ function lawtag(i){
     <ol>${m.rules.map((t,k)=>`<li><i>0${k+1}</i><span>${t===null?R.six+`<span class="memo">${R.memo}</span>`:t}</span></li>`).join('')}</ol>
     <div class="lt-f"><span>발행 안전관리팀</span><span class="sp"></span><span class="stamp sq">진위 미확인</span></div></div>`;
 }
-const memos = i => `<div><div class="nh">먼저 다녀온 사원들의 메모</div><div class="notes">${MAPS[i].memo.map(n=>`<div class="note ${n[2]}">${esc(fill(n[0]))}<small>${esc(fill(n[1]))}</small></div>`).join('')}</div></div>`;
+/* 탐사 메모: 누구나 층마다 한 줄씩 남긴다 (map_memos 표) */
+CL.memo = {list:[], off:0};
+async function pullMemos(){ if(!sb || !CL.user) return; try{ const {data, error} = await sb.from('map_memos').select('id,user_id,map,who,body,created_at').order('id',{ascending:false}).limit(300); if(error){ CL.memo.off = 1; return; } CL.memo.off = 0; CL.memo.list = data || []; }catch(e){ CL.memo.off = 1; } }
+async function postMemo(map, v){ v = v.trim().slice(0,60); if(!v || !sb) return; const {error} = await sb.from('map_memos').insert({map, who:(P.name||'사원').slice(0,12), body:v});
+  if(error){ toast(CL.memo.off ? '메모 표가 아직 준비되지 않았어요.' : '메모를 남기지 못했어요.'); return; } toast('메모를 붙였어요.'); await pullMemos(); refreshSide(); }
+const memoDate = iso => { const d = new Date(iso); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')}`; };
+function memos(i){ const m = MAPS[i], cl = ['ny','np','ng'], mine = CL.memo.list.filter(n => n.map === m.id);
+  return `<div><div class="nh">먼저 다녀온 사원들의 메모</div>
+    <form class="memo-f" id="memoform" data-m="${esc(m.id)}"><input id="memoin" maxlength="60" autocomplete="off" placeholder="${esc(m.f)}에 다녀온 사람으로서 한 줄" aria-label="메모 내용"><button class="btn sm" type="submit">붙이기</button></form>
+    ${CL.memo.off && CL.admin ? '<p class="hint">메모 표(map_memos)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.</p>' : ''}
+    <div class="notes">${mine.map((n,k) => `<div class="note ${cl[k%3]}">${esc(n.body)}<small>${esc(n.who)} · ${memoDate(n.created_at)}${n.user_id===CL.user.id||CL.admin ? ` <button data-act="memodel" data-id="${n.id}" aria-label="메모 떼기" style="font-weight:900;padding:0 4px">×</button>` : ''}</small></div>`).join('')}${m.memo.map(n=>`<div class="note ${n[2]}">${esc(fill(n[0]))}<small>${esc(fill(n[1]))}</small></div>`).join('')}</div></div>`; }
+
+/* 4F 사무실 게시판: 스레드를 세우고 답글을 이어 단다 (board 표) */
+CL.bd = {list:[], off:0, ready:0, open:null, edit:null, del:null, write:false, busy:false};
+async function pullBoard(){ if(!sb || !CL.user) return; const B = CL.bd;
+  try{ const {data, error} = await sb.from('board').select('id,parent,user_id,who,title,body,created_at,updated_at').order('id',{ascending:false}).limit(500);
+    if(error){ B.off = 1; B.ready = 1; return; } B.off = 0; B.ready = 1; B.list = (data||[]).slice().sort((a,b) => a.id - b.id); bdNotify(); }catch(e){ B.off = 1; B.ready = 1; } }
+function bdNotify(){ const B = CL.bd, me = CL.user.id; if(!S.bdSeen){ S.bdSeen = new Date().toISOString(); return; }
+  const mine = {}; B.list.forEach(r => { if(r.parent == null && r.user_id === me) mine[r.id] = r; });
+  const fresh = B.list.filter(r => r.parent != null && mine[r.parent] && r.user_id !== me && r.created_at > S.bdSeen); if(!fresh.length) return;
+  fresh.forEach(r => post('work',{sys:1,t:`내 스레드 「${mine[r.parent].title||'제목 없음'}」에 ${r.who} 님이 답글을 달았습니다. 4F 사무실 게시판에서 볼 수 있습니다.`}));
+  S.bdSeen = fresh.reduce((t,r) => r.created_at > t ? r.created_at : t, S.bdSeen); save(); if(typeof paintMsgr === 'function') paintMsgr(); }
+const bdWho = () => (P.name||'사원').slice(0,12);
+async function bdRun(q, bad){ const B = CL.bd; if(B.busy) return false; B.busy = true; let ok = true; try{ const {error} = await q; if(error){ ok = false; toast(B.off ? '게시판 표가 아직 준비되지 않았어요.' : bad); } }catch(e){ ok = false; toast(bad); } B.busy = false; if(ok) await pullBoard(); paintBoard(true); return ok; }
+const bdMine = r => r.user_id === CL.user.id;
+function bdPost(r, root){ const B = CL.bd, mine = bdMine(r), canDel = mine || CL.admin;
+  if(B.edit === r.id) return `<form class="bd-ef bd-p${root?'':' re'}" data-id="${r.id}">${root ? `<input class="bd-in" name="t" maxlength="40" value="${esc(r.title||'')}" aria-label="제목">` : ''}<textarea class="bd-in" name="b" maxlength="1000" rows="${root?5:3}" aria-label="내용">${esc(r.body)}</textarea><div class="bd-bt"><button class="btn sm pri" type="submit">고친 대로 저장</button><button class="btn sm" type="button" data-act="bdedit" data-id="">그만두기</button></div></form>`;
+  return `<div class="bd-p${root?'':' re'}"><div class="bd-m"><b>${esc(r.who)}</b>${root ? '<em>스레드 주인</em>' : ''}<span>${stamp(r.created_at)}${r.updated_at ? ' · 고침' : ''}</span><i></i>${mine ? `<button data-act="bdedit" data-id="${r.id}">수정</button>` : ''}${canDel ? `<button class="x" data-act="bddel" data-id="${r.id}">${B.del === r.id ? '정말 지우기' : root ? '스레드 삭제' : '삭제'}</button>` : ''}</div><p>${esc(r.body)}</p></div>`; }
+function bdHTML(){ const B = CL.bd; if(B.off) return `<div class="bd-h"><b>;THREAD 사무실 게시판</b></div><p class="bd-n">${CL.admin ? '게시판 표(board)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '게시판을 준비하고 있어요.'}</p>`;
+  const roots = B.list.filter(r => r.parent == null), kids = {}; B.list.forEach(r => { if(r.parent != null) (kids[r.parent] = kids[r.parent] || []).push(r); });
+  const last = r => (kids[r.id]||[]).reduce((t,k) => k.created_at > t ? k.created_at : t, r.created_at); roots.sort((a,b) => last(b) < last(a) ? -1 : 1);
+  return `<div class="bd-h"><b>;THREAD 사무실 게시판</b><span>캐릭터로 이야기 나누는 곳 · 스레드 ${roots.length}</span><button class="btn sm${B.write?'':' pri'}" data-act="bdnew">${B.write ? '닫기' : '새 스레드'}</button></div>
+    ${B.write ? `<form class="bd-f" id="bdform"><input class="bd-in" id="bd-t" maxlength="40" autocomplete="off" placeholder="스레드 제목" aria-label="스레드 제목"><textarea class="bd-in" id="bd-b" maxlength="1000" rows="5" placeholder="${esc(bdWho())}(으)로 쓰는 첫 글" aria-label="스레드 내용"></textarea><div class="bd-bt"><button class="btn sm pri" type="submit">스레드 세우기</button></div></form>` : ''}
+    ${roots.length ? roots.map(r => { const ks = kids[r.id] || [], on = B.open === r.id;
+      return `<article class="bd-t${on?' on':''}"><button class="bd-th" data-act="bdopen" data-id="${r.id}" aria-expanded="${on}"><b>${esc(r.title||'제목 없음')}</b><span>${esc(r.who)} · ${stamp(last(r))} · 답글 ${ks.length}</span></button>
+        ${on ? `<div class="bd-o">${bdPost(r, true)}${ks.map(k => bdPost(k, false)).join('')}<form class="bd-rf" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="${esc(bdWho())}(으)로 답글 달기" aria-label="답글"></textarea><button class="btn sm pri" type="submit">답글</button></form></div>` : ''}</article>`; }).join('') : `<p class="bd-n">${B.ready ? '아직 세워진 스레드가 없어요. 첫 스레드를 세워 볼래요?' : '불러오는 중…'}</p>`}`; }
+function paintBoard(force){ const el = $('#bdw'); if(!el) return; const a = document.activeElement; if(!force && a && el.contains(a) && /INPUT|TEXTAREA/.test(a.tagName) && a.value) return; const keep = {}; el.querySelectorAll('.bd-rf textarea, #bd-t, #bd-b').forEach(x => { if(x.value) keep[x.id || 'r'] = x.value; });
+  el.innerHTML = bdHTML(); if(!force) Object.entries(keep).forEach(([k,v]) => { const x = k === 'r' ? el.querySelector('.bd-rf textarea') : el.querySelector('#'+k); if(x) x.value = v; }); }
 const gtabs = () => `<div class="gtabs">${[['self','직접 탐사','지도를 걸어 다닙니다',S.ex?'탐사 중':''],['auto','자동조사','지시서만 내고 맡깁니다',S.auto?'진행 중':''],['disp','파견','다른 공간에 며칠 머뭅니다',S.disp?'파견 중':'']].map(t=>`<button class="${S.gtab===t[0]?'on':''}" data-act="gtab" data-v="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small>${t[3]?`<em>${t[3]}</em>`:''}</button>`).join('')}</div>`;
 const signBox = (a,b) => `<div class="sign"><div><div class="k">신청</div><div class="s">${a}</div></div><div><div class="k">팀장</div><div class="s">${b}</div></div></div>`;
 const stampYoon = '<span class="stamp" style="transform:rotate(7deg)">윤<br>도현</span>';
 const stampMe = (cls='') => `<span class="stamp ${cls}" style="transform:rotate(-6deg)">${esc(P.name.slice(0,3))}</span>`;
-const torchRow = () => S.bag.torch ? `<button class="ck${S.takeTorch?' on':''}" data-act="torch"><i>${S.takeTorch?'✓':''}</i>손전등 · 판정 +10%, 어두운 곳이 넓게 보임</button>` : '<span class="ck off"><i></i>손전등 없음 · 2F 매점에서 삽니다</span>';
+const torchRow = () => S.bag.torch ? `<button class="ck${S.takeTorch?' on':''}" data-act="torch"><i>${S.takeTorch?'✓':''}</i>손전등 · 판정 +2%, 어두운 곳이 넓게 보임 · 내구도 ${tDur()}/100</button>` : '<span class="ck off"><i></i>손전등 없음 · 2F 매점에서 삽니다</span>';
 const exNo = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return [`탐사-${d.getFullYear()}-${z(d.getMonth()+1)}${z(d.getDate())}`, `${d.getFullYear()}. ${z(d.getMonth()+1)}. ${z(d.getDate())}.`]; };
 const EX_WHY = ['정보수집','몽귀 조사','길 확인','그냥 궁금해서'];
 function destPanel(i){ const gs = [...new Set(MAPS.map(d => d.g))].sort();
@@ -3856,7 +3947,7 @@ function selfView(){
     left: form,
     tabs:[['rule','규칙서',()=>lawtag(i)+memos(i)],['cr','여기 사는 것',()=>sec(m.f+' 몽귀',`${m.cr.length}`,m.cr.map(crRow).join(''))]] });
 }
-const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?'<span class="ht">손전등</span>':''}`; };
+const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?`<span class="ht">손전등 ${tDur()}</span>`:''}`; };
 const paintHud = () => { const h = document.getElementById('hud'); if(h && S.ex) h.innerHTML = hudHTML(); };
 function finHTML(){ const ex = S.ex;
   return `<div class="gfin"><div class="fin-in"><small>엘리베이터 ▲ 1F</small><h3>복귀했습니다</h3>
@@ -3972,7 +4063,7 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
   aside: () => `<div class="lbl k hd6">;STATS 몸 상태와 능력치</div>${STATS.map((s,i)=>`<div class="s6"><i class="${i===1?'hatch':''}"></i><b>${s[0]}</b><p>${s[2]}</p></div>`).join('')}
     <div class="ctl6"><div class="lbl k">;CONTROLS 탐사 조작</div><p>←↑↓→ 이동 · Z 살피기(A)<br>X 취소(B) · 대화창 ▼ 다음</p></div>`,
   tabs:[['key','탐사 조작',()=>sec('직접 탐사','',`<table class="t"><tr><td class="nm">← ↑ ↓ → · WASD</td><td class="dim">한 칸씩 걷기. 누르고 있으면 계속 걷습니다</td></tr><tr><td class="nm">Z · Space · Enter</td><td class="dim">앞에 있는 것 살피기, 대화 넘기기, 고르기</td></tr><tr><td class="nm">X · Esc</td><td class="dim">고르기 창 닫기</td></tr><tr><td class="nm">엘리베이터</td><td class="dim">바라보고 살피면 1F로 복귀</td></tr></table>`)
-          + sec('판정','',`<p class="xp">「판정」이 붙은 고르기는 1~100을 굴립니다. <b>기본 확률 + 스탯 × 8</b> 이하면 성공, 손전등을 가져가면 +10. 최대 95. 고르기 옆에 성공 확률이 같이 나옵니다.</p>`)],
+          + sec('판정','',`<p class="xp">「판정」이 붙은 고르기는 1~100을 굴립니다. <b>기본 확률 + 스탯 × 8</b> 이하면 성공, 손전등을 가져가면 +2. 최대 95. 손전등은 내구도 100에서 시작해 탐사를 나설 때 5, 판정을 굴릴 때마다 3씩 닳고, 0이 되면 부서집니다. 고르기 옆에 성공 확률이 같이 나옵니다.</p>`)],
         ['ls','리미널 스페이스',()=>sec('확인된 공간','6',`<table class="t">${SPACES.map(s=>`<tr><td class="nm">${s[0]} ${s[1]}<br><span class="hint">${s[2]}</span></td><td class="dim">${s[3]}</td></tr>`).join('')}</table>`)]] });
 
 /* ───────── 그리기 ───────── */
@@ -4014,7 +4105,8 @@ function go(name){
   if((name==='roster' || name==='profile' || name==='farm') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
   if(name==='admin') admLoad();
   if(name==='farm') pullFarm();
-  if(name==='desk') pullNotes().then(()=>{ if(cur==='desk') refreshSide(); });
+  if(name==='desk'){ pullNotes().then(()=>{ if(cur==='desk') refreshSide(); }); pullBoard().then(() => paintBoard(false)); }
+  if(name==='gate') pullMemos();
   if(FLOORS.some(f=>f.id===name)) S.at = name;
   if(location.hash.slice(1) !== name){ try{ selfNav++; location.hash = name; }catch(e){ selfNav = 0; } }
   render(); window.scrollTo(0,0);
@@ -4075,7 +4167,7 @@ const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐�
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'몽귀',
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
-  room:'추출실 호수',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
+  room:'추출실 호수',gear:'전용 장비 (처음 한 번)',from:'주는 몽귀',s:'뒷이야기 (조사 칸 1·2·3개째에 한 줄씩 열림)',adm:'관리자 전용 직급',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
 const EDCAT = [['아이템 · 몽귀',['ITEMS','CREATURES','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
   ['회사 · 사원',['BANNERS','ABOUT','LB_SAY','TEAMS','POSTS','RS_WHY','PEOPLE']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','SPACES','STATS']]];
@@ -4086,7 +4178,14 @@ const EDDEF = {}; Object.keys(ED).forEach(k => { EDDEF[k] = JSON.stringify(ED[k]
 function edApply(k, v){ const e = ED[k]; if(!e || v == null || Array.isArray(v) !== Array.isArray(e[2]) || typeof v !== 'object') return;
   if(k==='MAPS'){ const def = JSON.parse(EDDEF.MAPS); v = v.map((m,i) => ({...m, map:(def.find(d=>d.id===m.id)||def[i]||def[0]).map, start:(def.find(d=>d.id===m.id)||def[i]||def[0]).start})).filter(m => m.id && Array.isArray(m.ev)); if(!v.length) return; }
   edSet(e[2], edClean(KW(v))); edAfter(); }
-function edAfter(){ Object.entries(ITEMS).forEach(([k,v]) => { (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x => x.id === String(f).trim().toUpperCase()); if(m && Array.isArray(m.items) && !m.items.includes(k)) m.items.push(k); }); });
+function edAfter(){ { const D = k => { try{ return JSON.parse(EDDEF[k]); }catch(e){ return null; } };
+    (D('CREATURES')||[]).forEach(d => { const c = CREATURES.find(x => x.id === d.id); if(!c) CREATURES.push(d); else if(!Array.isArray(c.s) && d.s) c.s = d.s; });
+    (D('RANKS')||[]).forEach(d => { if(!RANKS.some(r => r.n === d.n)) RANKS.push(d); });
+    Object.entries(D('GEAR')||{}).forEach(([k,g]) => { if(g.from && !GEAR[k]) GEAR[k] = g; });
+    (D('WARD')||[]).forEach(d => { const x = WARD.find(q => q.cr === d.cr); if(x && x.gear === undefined && d.gear) x.gear = d.gear; });
+    (D('MAPS')||[]).forEach(d => { if(d.id === 'B44' && !MAPS.some(m => m.id === 'B44')) MAPS.push(d); });
+    if(ITEMS.torch && /\+10%/.test(ITEMS.torch.d||'')) ITEMS.torch.d = '판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; }
+  Object.entries(ITEMS).forEach(([k,v]) => { (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x => x.id === String(f).trim().toUpperCase()); if(m && Array.isArray(m.items) && !m.items.includes(k)) m.items.push(k); }); });
   MAPS.forEach(m => { m.w = Math.max(...m.map.map(r=>r.length)); m.h = m.map.length; ['items','fails','rules','memo','ev','cr'].forEach(a => { if(!Array.isArray(m[a])) m[a] = []; }); m.items = m.items.filter(k => ITEMS[k]); if(!m.items.length) m.items = ['can']; });
   if(!GRADES.includes('흉몽') && GRADES.length < 5) GRADES.push('흉몽'); while(GC.length < GRADES.length) GC.push('red');
   CREATURES.forEach(c => { if(!S.docs[c.id]) S.docs[c.id] = {a:false,b:false,c:false}; }); GEN.k = ''; Object.keys(urlCache).forEach(k => delete urlCache[k]); }
@@ -4105,6 +4204,8 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
     if(key==='icon'){ const rawp = JSON.stringify(p), on = CL.ed.pick === rawp, nm = k => (GICON[k]||'').split(' ')[0] || (ITEMS[k] && ITEMS[k].n) || k;
       const list = Object.keys(GICON).map(k => [k, GICON[k]]).concat(Object.keys(ITEMS).filter(k => SP[k] && !GICON[k]).map(k => [k, ITEMS[k].n]));
       return `<div class="icp"><button type="button" class="icb" data-act="icpick" data-p='${ps}'><span>${pix(SP[v] ? v : '?', 32)}</span><b>${v && SP[v] ? esc(nm(v)) : '그림 고르기'}</b><i>${on?'닫기':'바꾸기'}</i></button>${on ? `<div class="icw"><input data-icq placeholder="검색 (예: 모자, 신발, 시계)" autocomplete="off"><div class="icg">${list.map(([k,n]) => `<button type="button" class="${k===v?'on':''}" data-act="icset" data-p='${ps}' data-v="${k}" data-s="${esc((n+' '+k).toLowerCase())}" title="${esc(n.split(' ')[0])}">${pix(k, 32)}<small>${esc(n.split(' ')[0])}</small></button>`).join('')}</div><p class="ice" hidden>맞는 그림이 없어요.</p></div>` : ''}</div>`; }
+    if(key==='gear') return sel([['','없음']].concat(Object.entries(GEAR).map(([k,g]) => [k, g.n])));
+    if(key==='from') return sel([['','비품실에서 판매']].concat(CREATURES.map(c => [c.id, `${c.name} (${c.id})`])));
     if(key==='like' || key==='hate') return sel(Object.entries(CARE).map(([k,a]) => [k, a.n]));
     if(key==='cr' || pk==='cr' || (pk==='doc' && key===0)) return sel(CREATURES.map(c => [c.id, `${c.name} (${c.id})`]));
     if(pk==='doc' && key===1) return sel(Object.entries(FIELD));
@@ -4187,6 +4288,11 @@ const ACT = {
   authmode(el){ CL.mode = el.dataset.v; CL.err = ''; const m = $('#au-mail'); if(m) CL.mail = m.value; render(); const l = $('#lp'); if(l) l.scrollTop = 0; },
   nulook(el){ nu()[el.dataset.k] = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===el)); if(el.dataset.k==='team'){ const h = $('#nu-team'), t = $('#nu-tm'); if(h) h.value = el.dataset.v; if(t) t.textContent = el.dataset.v; } const pv = $('#nu-prev'), wk = $('#nu-walk'); if(pv) pv.innerHTML = nuPrev(); if(wk) wk.innerHTML = nuWalk(); },
   async signout(){ await cloudPush(); try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); },
+  memodel(el){ delRow('map_memos', +el.dataset.id).then(pullMemos).then(refreshSide); },
+  bdnew(){ const B = CL.bd; B.write = !B.write; paintBoard(true); if(B.write){ const t = $('#bd-t'); if(t) t.focus(); } },
+  bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; B.edit = null; B.del = null; paintBoard(true); },
+  bdedit(el){ CL.bd.edit = el.dataset.id ? +el.dataset.id : null; CL.bd.del = null; paintBoard(true); },
+  bddel(el){ const B = CL.bd, id = +el.dataset.id; if(B.del !== id){ B.del = id; paintBoard(true); return; } B.del = null; if(B.open === id) B.open = null; bdRun(sb.from('board').delete().eq('id', id), '지우지 못했어요.'); },
   notedel(el){ delRow('notes', +el.dataset.id).then(pullNotes).then(refreshSide); },
   admsel(el){ CL.adm.sel = el.dataset.v; render(); },
   admdel(el){ if(!el.dataset.sure){ el.dataset.sure = 1; el.textContent = '한 번 더'; return; } admDel(el.dataset.t, el.dataset.id, el.dataset.id2); },
@@ -4260,7 +4366,7 @@ const ACT = {
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
   adest(el){ S.autoDest = +el.dataset.v; render(); },
   aplan(el){ S.autoPlan = el.dataset.v; render(); },
-  autogo(){ if(locked(MAPS[S.autoDest])){ toast(lockMsg(MAPS[S.autoDest])); return; } const d = MAPS[S.autoDest], rate = autoRate(), pend = new Set(), ev = [];
+  autogo(){ if(locked(MAPS[S.autoDest])){ toast(lockMsg(MAPS[S.autoDest])); return; } const d = MAPS[S.autoDest], rate = autoRate(), pend = new Set(), ev = []; if(torchOn()) torchWear(8);
     for(let i=0;i<3;i++){ const e = {at:(i+1)/3.2};
       if(Math.random()*100 < rate){
         const hid = d.cr.flatMap(id=>['a','b','c'].filter(k=>!S.docs[id][k] && !pend.has(id+k)).map(k=>[id,k]));
@@ -4291,7 +4397,7 @@ const ACT = {
   craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
   gacha(){ if(S.zz < 150) return; S.zz -= 150; let n = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(n <= w){ k = id; break; } n -= w; } give(k); S.lastGacha = k; render(); floatTxt('+1 '+ITEMS[k].n,'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
-    if(!S.gear[k]){ const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); return; }
+    if(!S.gear[k]){ if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); return; }
     if(S.gearOn[k]){ const o = typeof S.gearOn[k] === 'object' ? S.gearOn[k] : {stat:g.stat, amt:3, pen:10}; delete S.gearOn[k]; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]-o.amt); S.eroLock = Math.max(0, S.eroLock-o.pen); }
     else { const o = {stat:g.stat, amt:gAmt(g), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
     check(); render(); },
@@ -4384,6 +4490,12 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
+  if(e.target.id === 'memoform'){ const i = $('#memoin'), v = i.value; i.value = ''; postMemo(e.target.dataset.m, v); return; }
+  if(e.target.id === 'bdform'){ const t = $('#bd-t').value.trim().slice(0,40), b = $('#bd-b').value.trim().slice(0,1000); if(!t || !b){ toast('제목과 내용을 모두 적어 주세요.'); return; }
+    bdRun(sb.from('board').insert({who:bdWho(), title:t, body:b}), '스레드를 세우지 못했어요.').then(ok => { if(ok){ CL.bd.write = false; const me = CL.bd.list.filter(r => r.parent == null && bdMine(r)).pop(); if(me) CL.bd.open = me.id; paintBoard(true); } }); return; }
+  if(e.target.classList.contains('bd-rf')){ const b = e.target.querySelector('textarea').value.trim().slice(0,1000); if(!b) return; bdRun(sb.from('board').insert({parent:+e.target.dataset.id, who:bdWho(), body:b}), '답글을 달지 못했어요.'); return; }
+  if(e.target.classList.contains('bd-ef')){ const id = +e.target.dataset.id, r = CL.bd.list.find(x => x.id === id), b = e.target.querySelector('[name=b]').value.trim().slice(0,1000), ti = e.target.querySelector('[name=t]'); if(!r || !b) return;
+    const row = {body:b, updated_at:new Date().toISOString()}; if(ti){ const t = ti.value.trim().slice(0,40); if(!t) return; row.title = t; } CL.bd.edit = null; bdRun(sb.from('board').update(row).eq('id', id), '고치지 못했어요.'); return; }
   if(e.target.id === 'noteform'){ const v = $('#notein').value.trim(); if(v) postNote(v.slice(0,60)); return; }
   if(e.target.id === 'authform'){ authSubmit(); return; }
   if(e.target.id === 'admgrant'){ admGrant(); return; }
