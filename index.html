@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온밤 사내망</title>
-<meta name="claude:search" content="온밤 사내망 초안은 자캐 커뮤니티 웹게임의 눌러 볼 수 있는 시안입니다. 견본 사원으로 출근해 사옥 단면도에서 층을 옮겨 다니며 REM 추출과 주사위 합 제압, 농사, 비품실, 크리처 문서고를 시험합니다. 탐사는 단잠층 아래 10개 층(침구 매장, 끝없는 탕비실, 복사기 사무실, 샤워실, 수영장, 주차장, 교실, 기숙사, 대기실, 기계실) 가운데 골라 신청서에 도장을 찍고 내려가, 흑백 도트 지도를 화살표 키로 걸어 다니며 크리처를 조우하고 규칙서대로 선택해 문서 칸을 채우는 옛날 휴대용 게임 방식입니다. 크리처, 물건, 사원 얼굴, 추출실과 기숙사 장면은 모두 흑백 도트 그림입니다. 자동조사와 해외 파견, 사내 메신저, 사원증 프로필, 사직서도 있습니다.">
+<meta name="claude:search" content="온밤 사내망 초안은 자캐 커뮤니티 웹게임의 눌러 볼 수 있는 시안입니다. 견본 사원으로 출근해 사옥 단면도에서 층을 옮겨 다니며 잠열 추출과 주사위 합 제압, 농사, 비품실, 크리처 문서고를 시험합니다. 탐사는 단잠층 아래 10개 층(침구 매장, 끝없는 탕비실, 복사기 사무실, 샤워실, 수영장, 주차장, 교실, 기숙사, 대기실, 기계실) 가운데 골라 신청서에 도장을 찍고 내려가, 흑백 도트 지도를 화살표 키로 걸어 다니며 크리처를 조우하고 규칙서대로 선택해 문서 칸을 채우는 옛날 휴대용 게임 방식입니다. 크리처, 물건, 사원 얼굴, 추출실과 기숙사 장면은 모두 흑백 도트 그림입니다. 자동조사와 해외 파견, 사내 메신저, 사원증 프로필, 사직서도 있습니다.">
 <meta name="theme-color" content="#0E0C0D">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1649,6 +1649,32 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .gearh{font-size:13.500px;line-height:1.6;color:#333;background:#E9E7E2;border-left:3px solid #111;padding:8px 12px;margin-bottom:8px}
 .gearl{align-items:center} .gpix{width:52px;height:52px;display:grid;place-items:center;border:1.500px solid #111;background:#F4F3EF;flex:none} .gpix .px{width:40px;height:40px;filter:grayscale(1)} .gearl small{display:block;margin-top:3px;line-height:1.5} .gpen{color:#B3261E}
 @media (max-width:700px){ .edi>summary{grid-template-columns:40px minmax(0,1fr) auto} .edi-s{grid-column:2 / -1;justify-content:flex-start} }
+
+/* 프로필 사진 · 꾸미기 · 사원증 비율 · 그림 고르기 */
+.pho img.phi{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;image-rendering:auto;filter:none}
+.ph img.phi{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pf-ph .frm .in.hasph{background:#EEEDE9} .pf-ph .frm .in img.phi{width:100%;height:100%;object-fit:contain;display:block}
+.phup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .phup label{cursor:pointer}
+.chips6{display:flex;flex-wrap:wrap;gap:6px} .chip6{font:inherit;font-size:13px;font-weight:700;padding:5px 10px;border:1.500px solid #111;background:transparent;color:#111;cursor:pointer;min-height:30px} .chip6.on{background:#111;color:#F4F3EF}
+.pf6 .sws6{flex-wrap:wrap;row-gap:6px}
+.pfc2{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px 44px;align-items:start;padding-top:14px}
+#pfcard .idc{width:324px;aspect-ratio:54/86;display:flex;flex-direction:column;padding-bottom:16px}
+#pfcard .idc .rw{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px;padding-top:18px}
+#pfcard .idc .pho{width:132px;height:160px} #pfcard .idc .nm{justify-content:center;font-size:24px} #pfcard .idc .mt{min-height:1.4em}
+#pfcard .idc .gs{padding-top:16px} #pfcard .idc .sta{flex-wrap:wrap;gap:6px 12px} #pfcard .idc .sta span[style]{margin-left:0!important;flex-basis:100%}
+#pfcard .idc .fine{margin-top:auto;padding-top:12px;flex-wrap:wrap} #pfcard .idc .barcode{flex-basis:100%;min-height:18px}
+.pft .lbl.k{display:flex;justify-content:space-between;border-bottom:1.500px solid #111;padding-bottom:8px;margin-bottom:4px}
+.pft-t{padding:10px 0;border-bottom:1px solid rgba(17,17,17,.18)} .pft-t.none{opacity:.5}
+.pft-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px} .pft-h span{font-family:var(--m6);font-size:12.500px}
+.pft-m{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.pft-p{display:inline-flex;align-items:center;gap:6px;font-size:13.500px;font-weight:700} .pft-p small{font-weight:500;color:#5a5854} .pft-p .pho{width:28px;height:28px;border-width:1px;display:block} .pft-p .pho .px{width:100%;height:100%;display:block}
+.icp{flex:1;min-width:0} .icb{display:flex;align-items:center;gap:10px;width:100%;font:inherit;border:1.500px solid #111;background:#fff;padding:4px 10px 4px 4px;cursor:pointer;color:#111} .icb span{width:36px;height:36px;display:grid;place-items:center;background:#F4F3EF;border:1px solid #111} .icb .px{filter:grayscale(1)} .icb i{margin-left:auto;font-style:normal;font-size:12.500px;color:#5a5854}
+.icw{border:1.500px solid #111;border-top:0;background:#fff;padding:8px} .icw input{width:100%;font:inherit;border:1.500px solid #111;padding:7px 9px;background:#F4F3EF}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px;margin-top:8px;max-height:236px;overflow:auto}
+.icg button{font:inherit;border:1px solid transparent;background:transparent;padding:5px 2px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#111} .icg button[hidden]{display:none} .icg button:hover{border-color:#111} .icg button.on{background:#111;color:#F4F3EF} .icg button.on .px{filter:grayscale(1) invert(1)}
+.icg .px{width:32px;height:32px;filter:grayscale(1)} .icg small{font-size:10.500px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ice{font-size:13px;color:#5a5854;margin:8px 2px 0}
+@media (max-width:900px){ .pfc2{grid-template-columns:minmax(0,1fr)} #pfcard .idc{width:min(324px,100%);margin:0 auto} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -1712,8 +1738,10 @@ const GRADES = ['졸음','선잠','악몽','가위'];
 const GC = ['green','amber','red','red'];
 const TEAMS = ['크리처관리 1팀','크리처관리 2팀','탐사팀','제압팀','구조팀','농장팀','시설팀','인사팀'];
 /* 흑백 도트라 머리·근무복 색도 회색 단계로 고릅니다 */
-const HAIRS = ['#0E0C0D','#3A3034','#8C7276','#C9C4B0'];
-const CLOTHES = ['#26292A','#3A3034','#5F645E','#8C7276'];
+const HAIRS = ['#0E0C0D','#3A3034','#8C7276','#C9C4B0','#6B4A3A','#A6442E','#D9B25A','#4F6B5A','#4A5878','#B98BA6'];
+const SKINS = ['#E8DED6','#F3D9C4','#DDB692','#B08060','#7A5440','#CBD3C6'];
+const HSTY = ['기본','일자 앞머리','이마 드러냄','단발','긴 머리','양갈래','민머리'], EYES = ['기본','졸린 눈','감은 눈'], ACCS = ['없음','안경','머리핀','헤드폰','모자','볼터치'];
+const CLOTHES = ['#26292A','#3A3034','#5F645E','#8C7276','#7A2E2A','#2F4A6B','#C9C4B0','#6B5A2E'];
 const FLOORS = [
   {id:'dorm',code:'5F',name:'기숙사',dc:'#6C8CC0'},{id:'desk',code:'4F',name:'사무실',dc:'#E8B54A'},{id:'archive',code:'3F',name:'문서고',dc:'#9A7FC2'},
   {id:'store',code:'2F',name:'비품실',dc:'#4FB5AE'},{id:'gate',code:'1F',name:'출입구',dc:'#86A86E'},{id:'farm',code:'B1',name:'농장',dc:'#A8C25A'},{id:'ward',code:'B2',name:'관리동',dc:'#D9523F'},
@@ -1752,7 +1780,7 @@ const CREATURES = [
   {id:'C-0399',name:'출석 부르는 교탁',grade:1,at:'B16 교실',a:'아무도 없는 교탁에서 출석부가 넘어감',b:'이름을 부르고 대답을 기다림. 대답하면 교실에 남게 됨',c:'분필로 이름에 줄을 그으면 다시 부르지 않음'},
   {id:'C-0402',name:'복도 끝 발소리',grade:2,at:'B19 기숙사 · 지금은 추출실 8호',a:'소리와 발자국만 있고 모습은 기록된 적 없음',b:'침대를 천장에 붙여 놓음',c:'바닥에 침구를 깔면 그 위로는 걷지 않음'},
   {id:'C-0410',name:'0번 번호표',grade:2,at:'B23 대기실',a:'0번만 나오는 번호표 기계',b:'0번을 부르면 대기실 의자가 하나 빔',c:'뽑은 번호표를 찢으면 부르지 않음'},
-  {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 REM을 냄',c:'베개를 세워 두면 나오지 않음'},
+  {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 잠열을 냄',c:'베개를 세워 두면 나오지 않음'},
   {id:'C-0433',name:'없는 층 버튼',grade:3,at:'B30 기계실',a:'버튼판에 생긴 B13 버튼. 사진에 찍히지 않음',b:'누르면 아무 층도 아닌 곳에 문이 열림',c:'퓨즈를 빼면 불빛과 함께 사라짐'},
 ];
 /* B12 규칙서는 판본마다 06조가 다릅니다 */
@@ -1974,7 +2002,7 @@ const DISP = [
     log:['대합실 민간인 거처에 상추와 감자 전달','18번 객차 안내판을 사진으로 남김','역무원 복장의 무언가가 표를 검사함. 사원증을 보여 주자 지나감','민간인 아이들에게 침대 회사 시절 이야기를 해 줌']},
 ];
 const DISP_FILL = ['특이사항 없음. 현지 식사가 입에 맞지 않음','숙소 침대에서 잘 잠','본사 메신저가 잘 터지지 않음'];
-const MISSIONS = [['조사','현지 크리처 조사','머문 날만큼 문서 칸이 풀림'],['교류','기술 교류','REM 기여가 1.5배'],['지원','민간인 거처 지원','파견 수당이 많음']];
+const MISSIONS = [['조사','현지 크리처 조사','머문 날만큼 문서 칸이 풀림'],['교류','기술 교류','잠열 기여가 1.5배'],['지원','민간인 거처 지원','파견 수당이 많음']];
 const FOE = { name:'복도 끝 발소리', bonus:3 };
 const NARR = {
   win:['발소리가 한 걸음 물러납니다.','누른 자리에서 바닥이 울립니다. 소리가 멀어집니다.','밀어붙이자 침대가 천장에서 덜컹거립니다.'],
@@ -1984,7 +2012,7 @@ const NARR = {
   tie:['서로 밀려났습니다. 복도 한가운데서 숨을 고릅니다.'],
 };
 const RS_WHY = ['일신상의 사유','침식도 관리가 어려움','다른 공간으로 이직','기타'];
-const WORLD = [['지구가 수명을 다해 감','기후위기와 분쟁. 바깥은 유독성 물질로 가득함'],['백룸 같은 공간 발견','바깥과 분리된 쾌적한 환경, 끝을 알 수 없는 넓이, 미지의 생명체'],['단잠침대의 이사','가장 먼저 찾아낸 침대 회사가 통째로 옮김'],['REM 추출 성공','크리처에게서 순환형 에너지 매트릭스를 뽑는 기술 공표'],['온밤과 다른 공간들','비슷한 공간들이 리미널 스페이스로 명명됨. 회사는 온밤으로 개명']];
+const WORLD = [['지구가 수명을 다해 감','기후위기와 분쟁. 바깥은 유독성 물질로 가득함'],['백룸 같은 공간 발견','바깥과 분리된 쾌적한 환경, 끝을 알 수 없는 넓이, 미지의 생명체'],['단잠침대의 이사','가장 먼저 찾아낸 침대 회사가 통째로 옮김'],['잠열 추출 성공','크리처에게서 잠열을 뽑아내는 기술 공표'],['온밤과 다른 공간들','비슷한 공간들이 리미널 스페이스로 명명됨. 회사는 온밤으로 개명']];
 const SPACES = [['LS-01','단잠층','한국','우리 회사가 있는 곳. 아래층으로 내려갈수록 예측 못 하는 장소가 나옴'],['LS-02','에버애프터 랜드','미국','놀이공원 형태. 미국 회사 룰러바이 웍스가 있음'],['LS-03','만복마트','중국','대형 창고형 마트. 민간인이 식료품이 되는 일이 더 많음'],['LS-04','요나기 고등학교','일본','학교 형태. 자세한 내용 미정'],['LS-05','브리튼 박물관','영국','박물관 형태. 민간인들이 전시실을 거처로 삼음'],['LS-06','기차역','한국','경부선이 통째로 잡아먹힘. 민간인들이 거처로 삼음']];
 const STATS = [['체력','var(--hp)','0이 되면 행동불능. 구조팀이 데려와 체력 1, 침식도 30으로 되살림. 최대치는 체력 스탯 1마다 5%씩 늘어남'],['침식도','var(--ero)','최대 100. 추출하거나 규칙을 어기면 오름. 진정제로만 내림. 100이면 제압팀이 제압하고 30으로 되살림'],['근력','var(--str)','힘을 쓰는 판정. 제압, 무거운 것 옮기기, 수확량'],['민첩','var(--agi)','피하고 도망치는 판정. 치명타, 도주'],['정신력','var(--men)','참고 버티는 판정. 추출 성공률과 양, 침식 저항']];
 
@@ -2101,11 +2129,11 @@ function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', k
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 function gachaSec(){ return sec('비품 뽑기','한 번에 150 Zz', `<p class="xp">창고 구석 자판기입니다. 무엇이 나올지는 회사도 모릅니다.</p><div class="rowx" style="margin-top:10px"><button class="btn pri" data-act="gacha"${S.zz>=150?'':' disabled'}>뽑기</button>${S.lastGacha && ITEMS[S.lastGacha]?`<span class="rowx">${pix(S.lastGacha,32)}<b>${ITEMS[S.lastGacha].n}</b></span>`:''}</div>`); }
-const GEAR = {mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800}};
+const GEAR = {mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800,icon:'mask'}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800,icon:'boots'}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800,icon:'gloves'}};
 const gNum = (g,k,d) => Number.isFinite(+g[k]) && g[k] !== '' ? +g[k] : d, gAmt = g => gNum(g,'amt',3), gPen = g => Math.max(0, gNum(g,'pen',10)), gPrice = g => Math.max(0, gNum(g,'price',800));
 const sgn = n => (n>=0?'+':'')+n;
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
-function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(SP[k]?k:(g.icon&&SP[g.icon]?g.icon:'mask'),40)}</span><div><b>${esc(g.n)}</b> <span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span>${g.d?`<small>${esc(g.d)}</small>`:''}<small><b>${SN[g.stat]||g.stat} ${sgn(a)}</b> · 판정 성공률 ${sgn(a*8)}%${pe?` · <b class="gpen">침식도 +${pe}</b>`:''}</small><small>${STAT_USE[g.stat]||''}</small></div><button class="btn sm" data-act="gear" data-k="${k}"${!S.gear[k] && S.zz<pr?' disabled':''}>${on?'벗기':S.gear[k]?'착용':'사기'}</button></div>`; }).join('')); }
+function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div><b>${esc(g.n)}</b> <span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span>${g.d?`<small>${esc(g.d)}</small>`:''}<small><b>${SN[g.stat]||g.stat} ${sgn(a)}</b> · 판정 성공률 ${sgn(a*8)}%${pe?` · <b class="gpen">침식도 +${pe}</b>`:''}</small><small>${STAT_USE[g.stat]||''}</small></div><button class="btn sm" data-act="gear" data-k="${k}"${!S.gear[k] && S.zz<pr?' disabled':''}>${on?'벗기':S.gear[k]?'착용':'사기'}</button></div>`; }).join('')); }
 const petBonus = () => S.pet ? Math.min(20, S.petLove*2) : 0;
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
@@ -2135,7 +2163,7 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{});
       DISP.forEach(s => { if(S.docs[s.cr.id] && !CR(s.cr.id)) CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); }); }
     else if(d.set) Object.assign(S.set, d.set);
     if(d.skin==='light') document.documentElement.dataset.skin='light'; } }catch(e){}
-  if(!HAIRS.includes(P.hair)) P.hair = HAIRS[0]; if(!CLOTHES.includes(P.cloth)) P.cloth = CLOTHES[1];
+  if(!HAIRS.includes(P.hair)) P.hair = HAIRS[0]; if(!CLOTHES.includes(P.cloth)) P.cloth = CLOTHES[1]; lookFix(P);
   rollDay(); farmTick(); S.hp = Math.min(S.hp, maxHp()); }
 
 /* ───────── 서버 (Supabase) ─────────
@@ -2203,7 +2231,7 @@ async function cloudPush(){
     const {error} = await sb.from('saves').upsert({user_id:CL.user.id, data:d, updated_at:new Date().toISOString()});
     if(!error){ CL.pushed = body;
       sb.from('employees').update({name:(P.name||'사원').slice(0,12), team:P.team, rank:P.rank, motto:P.motto, hair:P.hair, cloth:P.cloth, seen_at:new Date().toISOString(),
-        snap:{hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, agi:S.agi, men:S.men, vit:S.vit, cells:cellsDone(), caps:capsDone(), at:S.at, st:S.set.status}}).eq('user_id', CL.user.id).then(()=>{}); }
+        snap:{hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, agi:S.agi, men:S.men, vit:S.vit, cells:cellsDone(), caps:capsDone(), at:S.at, st:S.set.status, lk:{s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, ph:okPhoto(P.ph)?P.ph:''}}).eq('user_id', CL.user.id).then(()=>{}); }
   }catch(e){} CL.pushing = false;
 }
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
@@ -2268,7 +2296,7 @@ async function pullGrants(){
 /* 사원 명부 */
 async function pullRoster(){ const {data} = await sb.from('employees').select('user_id,emp_no,name,team,rank,motto,hair,cloth,snap,seen_at,created_at').order('emp_no'); if(data) CL.roster = data; }
 const seenTxt = iso => { const m = Math.floor((Date.now()-new Date(iso))/60000); return m < 3 ? '근무 중' : m < 60 ? m+'분 전' : m < 1440 ? Math.floor(m/60)+'시간 전' : Math.floor(m/1440)+'일 전'; };
-const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${portrait(HAIRS.includes(e.hair)?e.hair:HAIRS[0], CLOTHES.includes(e.cloth)?e.cloth:CLOTHES[1])}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(e.team||'')}${e.motto?' · '+esc(e.motto):''}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
+const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(e.team||'')}${e.motto?' · '+esc(e.motto):''}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
 const vRoster = () => { const r = CL.roster, on = r.filter(e=>Date.now()-new Date(e.seen_at)<180000).length;
   return ttl('STAFF','사원 명부') + frame({ main:'명부',
     left: sec('온밤 사원', `${r.length}명 · 근무 중 ${on}명`, r.length ? r.map(e=>rosterRow(e)).join('') : '<p class="xp">명부를 불러오는 중입니다…</p>'),
@@ -2368,20 +2396,34 @@ const legs = (k,a,b) => { SP[k+'a'] = SP[k].slice(0,14).concat(a); SP[k+'b'] = S
 legs('pd',['....kddk.kdk....','....kkk..kk.....'],['....kdk.kddk....','.....kk..kkk....']);
 legs('pu',['....kddk.kdk....','....kkk..kk.....'],['....kdk.kddk....','.....kk..kkk....']);
 legs('ps',['....kdd.kddk....','....kk...kkk....'],['.....kddkdk.....','.....kkk.kk.....']);
+const LOOKOV = {"hs":{"1":{"face":{"4":"    HHHHHHHH    ","5":"    H      H    "},"pd":{"4":"     HHHHHH     "},"ps":{"4":"    HHHH        "}},"2":{"face":{"3":"     SSSSSS     ","4":"    SSSSSSSS    "},"pd":{"3":"      SSSS      ","4":"    SSSSSSSS    "},"ps":{"3":"    SSS         ","4":"    SSSSS       "}},"3":{"face":{"6":"   H        H   ","7":"   H        H   ","8":"   H        H   ","9":"  kH        Hk  ","10":"  kkk      kkk  "},"pd":{"5":"    H      H    ","6":"    H      H    ","7":"   kH      Hk   ","8":"   kkkkkkkkkk   "},"pu":{"7":"   kHHHHHHHHk   ","8":"    kkkkkkkk    "},"ps":{"6":"           Hk   ","7":"        HHHHk   ","8":"         kkk    "}},"4":{"face":{"6":"   H        H   ","7":"   H        H   ","8":"   H        H   ","9":"  kH        Hk  ","10":"  kHk      kHk  ","11":"  kHk      kHk  ","12":"  HH        HH  ","13":" kHH        HHk "},"pd":{"5":"    H      H    ","6":"    H      H    ","7":"   kH      Hk   ","8":"   kHkkkkkkHk   ","9":"   kH      Hk   ","10":"  kHH      HHk  ","11":"   kk      kk   "},"pu":{"7":"   kHHHHHHHHk   ","8":"   kHHHHHHHHk   ","9":"   kHHHHHHHHk   ","10":"   kHHHHHHHHk   ","11":"    kkkkkkkk    "},"ps":{"6":"           Hk   ","7":"        HHHHk   ","8":"         HHHk   ","9":"         HHHk   ","10":"          kk    "}},"5":{"face":{"3":"kk            kk","4":"kH            Hk","5":"kH            Hk","6":"kH            Hk","7":"kH            Hk","8":"kk            kk"},"pd":{"2":" kk          kk ","3":" kH          Hk ","4":" kH          Hk ","5":" kH          Hk ","6":" kk          kk "},"pu":{"2":" kk          kk ","3":" kH          Hk ","4":" kH          Hk ","5":" kH          Hk ","6":" kk          kk "},"ps":{"2":"             kk ","3":"             Hk ","4":"             Hk ","5":"             Hk ","6":"             kk "}}},"ey":{"1":{"face":{"6":"     d    d     "},"pd":{"5":"      d  d      "},"ps":{"5":"     d          "}},"2":{"face":{"6":"     S    S     ","7":"    kkk  kkk    "},"pd":{"5":"      S  S      ","6":"     kk  kk     "},"ps":{"5":"     S          ","6":"    kk          "}}},"ac":{"1":{"face":{"5":"    mmm  mmm    ","6":"    m mmmm m    ","7":"    m m  m m    ","8":"    mmm  mmm    "},"pd":{"5":"     m mm m     ","6":"     m mm m     "},"ps":{"5":"    m mmm       "}},"2":{"face":{"2":"          rr    ","3":"          rr    "},"pd":{"2":"         rr     "},"ps":{"2":"      rr        "}},"3":{"face":{"0":"    mmmmmmmm    ","5":" kk          kk ","6":" km          mk ","7":" km          mk ","8":" kk          kk "},"pd":{"0":"     mmmmmm     ","4":"  kk        kk  ","5":"  km        mk  ","6":"  km        mk  ","7":"  kk        kk  "},"pu":{"0":"     mmmmmm     ","4":"  kk        kk  ","5":"  km        mk  ","6":"  km        mk  ","7":"  kk        kk  "},"ps":{"1":"        m       ","2":"        m       ","3":"        m       ","4":"       kkk      ","5":"       kmk      ","6":"       kkk      "}},"4":{"face":{"1":"    dddddddd    ","2":"   dddddddddd   ","3":"   mmmmmmmmmm   ","4":" kkkkkkkkkkkkkk "},"pd":{"1":"     dddddd     ","2":"    dddddddd    ","3":"  kkkkkkkkkkkk  "},"pu":{"1":"     dddddd     ","2":"    dddddddd    ","3":"    mmmmmmmm    "},"ps":{"1":"     dddddd     ","2":"    dddddddd    ","3":" kkkkkkkkkkk    "}},"5":{"face":{"8":"   pp      pp   "},"pd":{"6":"    p      p    "},"ps":{"6":"    p           "}}}};
+const GICON = {"g_helmet":"헬멧 투구 머리","g_hardhat":"안전모 머리 공사","g_goggles":"고글 보안경 눈","g_glasses":"안경 눈","g_earmuff":"귀마개 귀도리 귀","g_headset":"헤드셋 헤드폰 귀 마이크","g_dustmask":"방진 마스크 입 얼굴","g_gasmask":"방독면 얼굴","g_scarf":"목도리 목 스카프","g_tie":"넥타이 목","g_bowtie":"나비넥타이 리본 목","g_nametag":"명찰 이름표 가슴","g_vest":"조끼 안전조끼 몸","g_hazmat":"방호복 몸 전신","g_coat":"가운 실험복 몸","g_shirt":"셔츠 티셔츠 몸 옷","g_jacket":"재킷 점퍼 몸 옷","g_belt":"벨트 허리띠 허리","g_pants":"바지 작업복 다리","g_kneepad":"무릎 보호대 다리","g_socks":"양말 발","g_slippers":"슬리퍼 실내화 발","g_sneakers":"운동화 신발 발","g_rainboots":"장화 고무장화 발","g_ring":"반지 손가락","g_necklace":"목걸이 펜던트 목","g_bracelet":"팔찌 손목","g_watch":"손목시계 시계 손목","g_armband":"완장 팔","g_backpack":"배낭 가방 등","g_waistbag":"허리가방 힙색 가방 허리","g_headlamp":"헤드랜턴 손전등 머리 불빛","g_lantern":"랜턴 등불 불빛","g_radio":"무전기 통신","g_whistle":"호루라기 호각","g_key":"열쇠 키","g_keycard":"카드키 출입증 카드","g_shield":"방패 방어","g_baton":"진압봉 곤봉 무기","g_net":"포획 그물 잠자리채","g_rope":"밧줄 로프 줄","g_hammer":"망치 공구 무기","g_wrench":"렌치 스패너 공구","g_screwdriver":"드라이버 공구","g_clipboard":"클립보드 서류판 문서","g_pen":"펜 볼펜 필기","g_pillow":"베개 잠","g_blanket":"담요 이불 잠","g_nightcap":"수면 모자 잠 머리","g_alarm":"알람시계 자명종 시계","g_charm":"부적 종이","g_candle":"양초 초 불빛","g_mug":"머그컵 컵 커피","g_umbrella":"우산 비","g_badge":"배지 별 훈장 가슴","g_headband":"머리띠 리본 머리","g_bandage":"붕대 치료","g_firstaid":"구급함 구급상자 치료","g_bell":"방울 종 소리","g_thermos":"보온병 텀블러 물통","g_bracer":"팔 보호대 토시 팔","g_earring":"귀걸이 귀","g_stopwatch":"초시계 스톱워치 시계"};
+Object.assign(SP, {"g_helmet":["................","................","................",".....kkkkkk.....","...kklllmmmkk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..",".kddddddddddddk.",".kddddddddddddk.","..kkkkkkkkkkkk..","................","................","................","................"],"g_hardhat":["................","................",".......kk.......",".....kkmmkk.....","....kllmmllk....","...klllmmlllk...","..kllllmmllllk..","..kllllmmllllk..",".kkllllmmllllkk.","kmmmmmmmmmmmmmmk",".kkkkkkkkkkkkkk.","................","................","................","................","................"],"g_goggles":["................","................","................","................","..kkkkkkkkkkkk..",".kddddddddddddk.",".kdllllddlllldk.","kmdllllddlllldmk",".kdllllddlllldk.",".kddddddddddddk.","..kkkkkkkkkkkk..","................","................","................","................","................"],"g_glasses":["................","................","................","................","................","..kkkkk..kkkkk..",".kdddddkkdddddk.",".kdlllddddllldk.",".kdllldkkdllldk.",".kdddddkkdddddk.","..kkkkk..kkkkk..","................","................","................","................","................"],"g_earmuff":["................","....kkkkkkkk....","...kddddddddk...","..kdkkkkkkkkdk..","..kdk......kdk..","..kdk......kdk..","..kdk......kdk..","...kk......kk...","..kmmk....kmmk..",".kmmmmk..kmmmmk.",".kmmmmk..kmmmmk.",".kmmmmk..kmmmmk.","..kmmk....kmmk..","...kk......kk...","................","................"],"g_headset":["................","....kkkkkkkk....","...kmmmmmmmmk...","..kmkkkkkkkkmk..","..kmk......kmk..","..kmk......kmk..",".kdddk....kdddk.",".kdldk....kdddk.",".kdldk....kdddk.",".kdldk....kdddk.",".kdddk....kdddk.","..kkkkk.kk.kkk..","...kmmmkllk.....","....kkkmllk.....",".......kkk......","................"],"g_dustmask":["................","................","................","................",".k....kkkk....k.","kdk.kkllllkk.kdk",".kdkllllllllkkdk",".kdlllllllllldk.","..klllmmmmlllk..","..kllllllllllk..","..klllmmmmlllk..","...kllllllllk...","....kkllllkk....","......kkkk......","................","................"],"g_gasmask":["................","......kkkk......","....kkddddkk....","...kddddddddk...","...kddddddddk...","..kdlllddllldk..","..kdlllddllldk..","..kddddddddddk..","..kddddddddddk..","...kddddddddk...","...kddmmmmddk...","....kkmddmkk....",".....kmddmk.....",".....kmmmmk.....","......kkkk......","................"],"g_scarf":["................","................","...kkkkkkkkkk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kddddddddddk..","..kmmmmmmmmmmk..","...kkkkkkmmdmk..","........kmmdmk..","........kmmdmk..","........kmmdmk..","........kmmdmk..","........kllllk..",".........kkkk...","................","................"],"g_tie":["......kkkk......",".....kddddk.....",".....kddddk.....",".....kddddk.....",".....kmmmmk.....",".....klmmmk.....","....kmmlmmmk....","....kmmmlmmk....","....kmmmmlmk....",".....kmmmmk.....",".....kmmmmk.....",".....kmmmmk.....","......kmmk......","......kmmk......",".......kk.......","................"],"g_bowtie":["................","................","................","................","..kkkk....kkkk..",".kmmmmk..kmmmmk.",".kmlmmkkkkmmlmk.",".kmlmmddddmmlmk.",".kmlmmddddmmlmk.",".kmlmmkkkkmmlmk.",".kmmmmk..kmmmmk.","..kkkk....kkkk..","................","................","................","................"],"g_nametag":[".......kk.......","......kddk......","......kddk......","...kkkkddkkkk...","..kllllllllllk..","..kllllllllllk..","..klmmmlddddlk..","..klmmmllllllk..","..klmmmlddddlk..","..kllllllllllk..","..klddddddddlk..","..kllllllllllk..","..kllllllllllk..","...kkkkkkkkkk...","................","................"],"g_vest":["................","...kkk....kkk...","..kmmmk..kmmmk..","..kmmmk..kmmmk..","..kmmmk..kmmmk..","..kmmmk..kmmmk..","..kmmmmkkmmmmk..","..kmmmmdmmmmmk..","..kmmmmdmmmmmk..","..klllldlllllk..","..klllldlllllk..","..kmmmmdmmmmmk..","..kmmmmdmmmmmk..","..kmmmmdmmmmmk..","...kkkkkkkkkk...","................"],"g_hazmat":[".......kk.......","......kllk......",".....kllllk.....","....klddddlk....","....klddddlk....","..kkkkllllkkkk..",".kllllllllllllk.",".klllllmmlllllk.",".klllllmmlllllk.",".klllllmmlllllk.",".kllllllllllllk.","..kklllkklllkk..","...klllkklllk...","...klllkklllk...","....kkk..kkk....","................"],"g_coat":["................","....kkkkkkkk....","..kklllmmlllkk..",".klllllmmlllllk.",".klllllmmlllllk.",".klllllmllllllk.",".klllllmllllllk.",".klllllmllllllk.",".klllllmllllllk.",".klllmlmlmmlllk.",".klllllmllllllk.","..kklllmllllkk..","...klllmllllk...","...klllmllllk...","....kkkkkkkk....","................"],"g_shirt":["................","................",".kkkkk....kkkkk.","kmmmmmkkkkmmmmmk","kmmmmmmllmmmmmmk","kmmmmmmmmmmmmmmk","kmmmmmmmmmmmmmmk",".kkkmmmmmmmmkkk.","...kmmmmmmmmk...","...kmmmmmmmmk...","...kmmmmmmmmk...","...kmmmmmmmmk...","...kmmmmmmmmk...","...kmmmmmmmmk...","....kkkkkkkk....","................"],"g_jacket":["................","....kkkkkkkk....","..kkdddmmdddkk..",".kdddddmmdddddk.",".kdddddlddddddk.",".kdddddlddddddk.",".kdddddlddddddk.",".kdddddlddddddk.",".kdddddldmmdddk.",".kdddddlddddddk.",".kdddddlddddddk.",".kdddddlddddddk.","..kkmmmmmmmmkk..","...kmmmmmmmmk...","....kkkkkkkk....","................"],"g_belt":["................","................","................","................","......kkkk......",".kkkkkllllkkkkk.","kdddddlllldddddk","kdmdddlddlddmddk","kdmdddlddlddmddk","kdddddlllldddddk",".kkkkkllllkkkkk.","......kkkk......","................","................","................","................"],"g_pants":["................","....kkkkkkkk....","...kmmmmmmmmk...","...kddddddddk...","...kdmmddmmdk...","...kddddddddk...","...kddddddddk...","...kdddkkdddk...","...kdddkkdddk...","...kdddkkdddk...","...kdddkkdddk...","...kdddkkdddk...","...kdddkkdddk...","...kdddkkdddk...","....kkk..kkk....","................"],"g_kneepad":["................","...kkkkkkkkkk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","...kkddddddkk...","...kddddddddk...","...kddmllmddk...","...kddmmmmddk...","...kddmmmmddk...","...kddmmmmddk...","...kddddddddk...","...kkddddddkk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","...kkkkkkkkkk...","................"],"g_socks":["......kkkk......",".....kmmmmk.....",".....kmmmmk.....",".....kllllk.....",".....kllllk.....",".....kllllk.....",".....kllllk.....",".....kllllk.....",".....kllllkkk...",".....kmmlllmmk..",".....kmmlllmmk..",".....klllllmmk..",".....klllllmmk..","......kkkkkkk...","................","................"],"g_slippers":["................","................","....kk....kk....","..kkmmkkkkmmkk..",".kllllllllllllk.",".kllllllllllllk.",".klddddllddddlk.",".kllllllllllllk.",".kmmmmmmmmmmmmk.",".kmmmmmmmmmmmmk.","..kmmmmkkmmmmk..","..kmmmmkkmmmmk..","..kmmmmkkmmmmk..","...kmmk..kmmk...","....kk....kk....","................"],"g_sneakers":["................","................","................","..kkkkk.........",".kmmmmmk........",".klllllk........",".klllllk........",".klllllkkkkkkk..",".klllllmllllllk.",".klllllllmllllk.",".kllllllllllllk.",".kllllllllllllk.",".kddddddddddddk.","..kkkkkkkkkkkk..","................","................"],"g_rainboots":["....kkkkk.......","...klllllk......","...klllllk......","...kmmmmmk......","...kmmmmmk......","...kmlmmmk......","...kmlmmmk......","...kmlmmmk......","...kmlmmmkkkk...","...kmmmmmmmmmk..","...kmmmmmmmmmk..","...kmmmmmmmmmk..","...kmmmmmmmmmk..","...kdddddddddk..","....kkkkkkkkk...","................"],"g_ring":["................","......kkkk......",".....kllllk.....",".....klmllk.....",".....kllllk.....",".....kllllk.....",".....kmmmmk.....","....kmmmmmmk....","...kmmmkkmmmk...","...kmmk..kmmk...","...kmmk..kmmk...","...kmmmkkmmmk...","....kmmmmmmk....",".....kmmmmk.....","......kkkk......","................"],"g_necklace":["...k........k...","..kdk......kdk..","..kdk......kdk..","...kdk....kdk...","...kdk....kdk...","...kdk...kdk....","....kdk..kdk....","....kdk..kdk....",".....kdkkdk.....",".....kllllk.....",".....klmmlk.....",".....klmmlk.....",".....kllllk.....","......kllk......",".......kk.......","................"],"g_bracelet":["................","................",".......kk.......","....kkkllkkk....","...kmmmmmmmmk...","..kmmmmmmmmmmk..",".kmmmkkkkkkmmmk.",".klmk......kmlk.",".klmk......kmlk.",".kmmmkkkkkkmmmk.","..kmmmmmmmmmmk..","...kmmmllmmmk...","....kkkkkkkk....","................","................","................"],"g_watch":["......kkkk......",".....kddddk.....",".....kddddk.....","....kkddddkk....","...kmmmmmmmmk...","...kmllllllmk...","...kmllklllmk...","...kmllklllmk...","...kmllkkklmk...","...kmllllllmk...","...kmllllllmk...","...kmmmmmmmmk...","....kkddddkk....",".....kddddk.....","......kkkk......","................"],"g_armband":["................","................","...kkkkkkkkkk...","..kddddddddddk..","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kllllllllllk..","..klllddddlllk..","..klllddddlllk..","..kllllllllllk..","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kddddddddddk..","...kkkkkkkkkk...","................","................"],"g_backpack":["......kkkk......",".....kddddk.....","....kkdkkdkk....","...kddddddddk...","...kdlllllldk...","..kmddddddddmk..","..kmddddddddmk..","..kmddddddddmk..","..kmdmmmmmmdmk..","..kmdmmmmmmdmk..","..kmdmmllmmdmk..","...kdmmmmmmdk...","...kdmmmmmmdk...","...kddddddddk...","....kkkkkkkk....","................"],"g_waistbag":["................","................","................","................",".kkkkkkkkkkkkkk.","kddddddddddddddk","kddmmmmmmmmmmddk",".kkmmmmmmmmmmkk.","..kmllllllllmk..","..kmmmmddmmmmk..","..kmmmmddmmmmk..","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","...kkkkkkkkkk...","................","................"],"g_headlamp":["................","................","................","......kkkk......",".....kmmmmk.....",".kkkkmmmmmmkkkk.","kdddmmllllmmdddk","kmmdmmllllmmdmmk","kmmdmmllllmmdmmk","kdddmmllllmmdddk",".kkkkmmmmmmkkkk.",".....kmmmmk.....","......kkkk......","................","................","................"],"g_lantern":["......kkkk......",".....kddddk.....",".....kdkkdk.....","....kddddddk....","....kddddddk....","....kllllllk....","....kllllllk....","....kllmmllk....","....kllmmllk....","....kllmmllk....","....kllllllk....","...kddddddddk...","...kdmmmmmmdk...","...kddddddddk...","....kkkkkkkk....","................"],"g_radio":["..........k.....",".........kdk....",".........kdk....",".....kkkkkdk....","....kdddddddk...","....kdllllldk...","....kdlmmlldk...","....kdllllldk...","....kdddddddk...","....kdmmmmmdk...","....kdddddddk...","....kdmmmmmdk...","....kdddddddk...","....kdddddddk...",".....kkkkkkk....","................"],"g_whistle":["................","...........kk...","..........kddk..",".........kdkddk.","..........kddk..","....kkkkkkkkkk..","...kmmmmmmmmllk.","..kmmmmmmmmmmmk.",".kmmmmmmmmmmmmk.",".kmmmddmmmkkkk..",".kmmmddmmmk.....",".kmmmmmmmmk.....","..kmmmmmmk......","...kmmmmk.......","....kkkk........","................"],"g_key":["................","...kkkk.........","..kmmmmk........",".kmmmmmmk.......",".kmmkkmmk.......",".kmmkkmmk.......",".kmmmmmmk.......","..kmmmmmmk......","...kkkkmmmk.....",".......kmmmkk...","........kmmllk..",".........kmmmk..","........kllmmmk.",".........kkkmmk.","............kk..","................"],"g_keycard":["................","................","..kkkkkkkkkkkk..",".kllllllllllllk.",".kllllllllllllk.",".kddddddddddddk.",".kddddddddddddk.",".kllllllllllllk.",".kllllllllllllk.",".kllmmmllmmmmlk.",".kllmmmlllllllk.",".klllllllmmmllk.",".kllllllllllllk.","..kkkkkkkkkkkk..","................","................"],"g_shield":["................","...kkkkkkkkkk...","..kmmmmmmmmmmk..","..kmmmmllmmmmk..","..kmmmmllmmmmk..","..kmllllllllmk..","..kmllllllllmk..","..kmmmmllmmmmk..","..kmmmmllmmmmk..","...kmmmllmmmk...","...kmmmllmmmk...","....kmmllmmk....",".....kmmmmk.....","......kmmk......",".......kk.......","................"],"g_baton":["................","............kk..","...........kllk.","..........kdllk.","......kk.kdddk..",".....kddkdddk...",".....kdddddk....",".....kddddk.....",".....kdddk......","....kdddk.......","..kkdddk........",".kmmmdk.........",".kmmmk..........",".kmmmk..........","..kkk...........","................"],"g_net":["................",".......kkkkkk...","......kllllllk..",".....kllmlmmllk.",".....klmlmlmmlk.",".....klmmmmmmlk.",".....klmmlmlmlk.",".....klmlmlmmlk.",".....kllmmmmllk.","....kddllllllk..","...kddkkkkkkk...","..kddk..........",".kddk...........",".kdk............","..k.............","................"],"g_rope":["................","......kkkk......","....kkmmmmkk....","...kmmmddmmmk...","..kmmddddddmmk..","..kmddmmmmddmk..",".kmmdmmkkmmdmmk.",".kmddmk..kmddmk.",".kmddmk..kmddmk.",".kmmdmmkkmmdmmk.","..kmddmmmmddmk..","..kmmddddddmmmk.","...kmmmddmmmmmk.","....kkmmmmkmmlk.","......kkkk.kkk..","................"],"g_hammer":["................","...kkkkkkkkkk...","..kllddddddddk..","..kllddddddddk..","..kllddddddddk..","..kllddddddddk..","...kkkkmmkkkk...","......kmmk......","......kmmk......","......kmmk......","......kmmk......","......kmmk......","......kddk......","......kddk......",".......kk.......","................"],"g_wrench":["................",".....kk..kk.....","....kmmkkmmk....","....kmmkkmmk....","...kmmmmmmmmk...","....kmmmmmmk....","....kmmmmmmk....",".....kkmmkk.....","......kddk......","......kmmk......","......kmmk......","......kmmk......","......kllk......","......kmmk......",".......kk.......","................"],"g_screwdriver":[".....kkkkk......","....kmmmmmk.....","....kmlmmmk.....","....kmlmmmk.....","....kmlmmmk.....","....kmlmmmk.....","....kmmmmmk.....",".....kdddk......",".....kdddk......","......klk.......","......klk.......","......klk.......","......klk.......","......klk.......",".......k........","................"],"g_clipboard":["......kkkk......",".....kddddk.....","...kkkddddkkk...","..kmmmddddmmmk..","..kmmmmmmmmmmk..","..kmllllllllmk..","..kmllllllllmk..","..kmlddddddlmk..","..kmllllllllmk..","..kmlddddddlmk..","..kmllllllllmk..","..kmlddddlllmk..","..kmllllllllmk..","..kmmmmmmmmmmk..","...kkkkkkkkkk...","................"],"g_pen":["................","...........kkk..","..........kmmmk.",".........kdmmmk.","........kddmmmk.",".......kdddddk..","......kdddmdk...",".....kdddmdk....","....kdddmdk.....","...kdddmdk......","...kddmdk.......","..kkdddk........",".kllkkk.........",".kllk...........","..kk............","................"],"g_pillow":["................","................","................",".....kkkkkk.....",".kkkkllllllkkkk.","kllllllllllllllk","kllllllllllllllk",".klllmmmmmmlllk.","kllllllllllllllk","klllllmmmmlllllk","kllllllllllllllk",".kkllllllllllkk.","...kkllllllkk...",".....kkkkkk.....","................","................"],"g_blanket":["................","................","..kkkkkkkkkkkk..",".kllllllllldddk.",".kllllllllldddk.",".kllllllllldddk.",".kmmmmmmmmmmmmk.",".kmmmmmmmmmmmmk.",".kddddddddddddk.",".kmmmmmmmmmmmmk.",".kmmmmmmmmmmmmk.",".kddddddddddddk.",".kmmmmmmmmmmmmk.","..kkkkkkkkkkkk..","................","................"],"g_nightcap":["................","............kk..",".........kkkllk.","........kmmllllk",".......kmmmllllk","......kmddmkllk.",".....kmmmmmkkk..","....kddmmmmmk...","...kmmmmmmmmk...","..kmmmmmmmmmmk..",".klllllllllllk..",".klllllllllllk..",".klllllllllllk..","..kkkkkkkkkkk...","................","................"],"g_alarm":["................","...kk......kk...","..kddk....kddk..",".kddddkkkkddddk.","..kddkmmmmkddk..","...kmmmmmmmmk...","...kmmlkllmmk...","..kmmllklllmmk..","..kmmllkkklmmk..","..kmmllllllmmk..","..kmmllllllmmk..","...kmmllllmmk...","...kmmmmmmmmk...","..kddkmmmmkddk..","...kk.kkkk.kk...","................"],"g_charm":["....kkkkkkkk....","...kmmmmmmmmk...","...kmmmmmmmmk...","...kllllllllk...","...klllddlllk...","...klllddlllk...","...klddddddlk...","...klllddlllk...","...klllddlllk...","...klddddddlk...","...klllddlllk...","...klllddlllk...","...klmmmmmmlk...","...kllllllllk...","....kkkkkkkk....","................"],"g_candle":[".......kk.......","......kmmk......","......kmmk......",".....kmlmmk.....","......kmmk......","......kmmk......",".....kmlllk.....",".....kmlllk.....",".....kmlllk.....",".....kllllk.....",".....kllllk.....",".....kllllk.....","....kkllllkk....","...kddddddddk...","....kkkkkkkk....","................"],"g_mug":["........k.......",".....k.kdk......","....kdkkdk......","....kdkkdk......","...kkkkkkkk.....","..kmmmmmmmmk....","..kmmmmmmmmkkk..","..kllllllllmmmk.","..kllllllllkkmk.","..kllllllllkkmk.","..kllllllllkkmk.","..kllllllllmmmk.","..kllllllllkkk..","..kllllllllk....","...kkkkkkkk.....","................"],"g_umbrella":["................","................","....kkkkkkkk....","...klmmmmmdmk...","..kmlmmmmmdmmk..",".kmmlmmmmmdmmmk.",".kmmlmmmmmdmmmk.",".kmmlmmmmmdmmmk.","..kkkkkdkkkkkk..","......kdk.......","......kdk.......","......kdk.k.....","......kdkkdk....",".......kddk.....","........kk......","................"],"g_badge":["................","......kkkk......","....kkmmmmkk....","...kmmmllmmmk...","..kmmmmllmmmmk..","..kmmmmllmmmmk..",".kmllllllllllmk.",".kmllllddllllmk.",".kmmmllllllmmmk.",".kmmmllllllmmmk.","..kmllmllmllmk..","..kmllmllmllmk..","...kmmmmmmmmk...","....kkmmmmkk....","......kkkk......","................"],"g_headband":["................",".........kkkk...",".....kkkkllllk..","...kkmmmmlddlk..","..kmmmkkkllllk..","..kmmk...kkmmk..",".kmmk......kmmk.",".kmmk......kmmk.",".kmk........kmk.","kmmk........kmmk",".kmk........kmk.","..k..........k..","................","................","................","................"],"g_bandage":["................","................","................","....kkkk........","...kllllk.......","..kllllllk......",".kllllllllk.....",".klllmmlllk.....",".klllmmlllkkkk..",".kllllllllllmmk.","..kllllmmmmmmmk.","...kllllllllmmk.","....kkkkkkkkkk..","................","................","................"],"g_firstaid":["................","......kkkk......",".....kddddk.....","..kkkkdkkdkkkk..",".kmmmmmmmmmmmmk.",".kllllllllllllk.",".klllllmmlllllk.",".klllllmmlllllk.",".klllmmmmmmlllk.",".klllmmmmmmlllk.",".klllllmmlllllk.",".klllllmmlllllk.",".kllllllllllllk.",".kllllllllllllk.","..kkkkkkkkkkkk..","................"],"g_bell":[".......kk.......","......kddk......","......kddk......",".....kkkkkk.....","....kmmmmmmk....","...kmllmmmmmk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","..kddddddddddk..","..kmmmmddmmmmk..","..kmmmmddmmmmk..","...kmmmddmmmk...","....kmmmmmmk....",".....kkkkkk.....","................","................"],"g_thermos":["......kkkk......",".....kddddk.....",".....kddddk.....",".....kddddk.....","....kmmmmmmk....","....kmmmmmmk....","....kllllllk....","....kmmmmmmk....","....kmlmmmmk....","....kmlmmmmk....","....kmlmmmmk....","....kmlmmmmk....","....kmmmmmmk....","....kddddddk....",".....kkkkkk.....","................"],"g_bracer":["................","....kkkkkkkk....","...kddddddddk...","...kddddddddk...","...kllllllllk...","...kdddmmdddk...","...kdddmmdddk...","...kdddmmdddk...","...kllllllllk...","...kddddddddk...","...kddddddddk...","...kddddddddk...","..kmmmmmmmmmmk..","..kmmmmmmmmmmk..","...kkkkkkkkkk...","................"],"g_earring":["................",".......kk.......","......kmmk......",".....kmkmmk.....",".....kmmmmk.....","......kmmk......","......kddk......","......kddk......",".....kllllk.....",".....klmllk.....","....kllmlllk....","....kllllllk....",".....kllllk.....",".....kllllk.....","......kkkk......","................"],"g_stopwatch":[".......kk.......","......kddk......","......kddk.kk...",".....kkkkkkddk..","....kddddddddk..","...kddlkllddk...","..kddllkllmddk..","..kdlllklmlldk..","..kdlllkmllldk..","..kdlllllllldk..","..kdlllllllldk..","..kddllllllddk..","...kddllllddk...","....kddddddk....",".....kkkkkk.....","................"]});
+Object.assign(GICON, {mask:'수면 안대 눈 잠', boots:'안전화 신발 발', gloves:'장갑 손'});
+const okPhoto = u => typeof u === 'string' && u.length < 400000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);
+const lookN = (v, n) => Number.isInteger(v) && v >= 0 && v < n ? v : 0;
+function lookFix(o){ if(!SKINS.includes(o.skin)) o.skin = SKINS[0]; o.hs = lookN(o.hs, HSTY.length); o.ey = lookN(o.ey, EYES.length); o.ac = lookN(o.ac, ACCS.length); if(o.photo && !okPhoto(o.photo)){ o.photo = ''; o.ph = ''; } return o; }
+const LK = (x) => Object.assign({h:P.hair, c:P.cloth, s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, x||{});
+const lookOf = e => { const k = (e.snap && e.snap.lk) || {}; return {h:HAIRS.includes(e.hair)?e.hair:HAIRS[0], c:CLOTHES.includes(e.cloth)?e.cloth:CLOTHES[1], s:SKINS.includes(k.s)?k.s:SKINS[0], hs:lookN(k.hs,HSTY.length), ey:lookN(k.ey,EYES.length), ac:lookN(k.ac,ACCS.length)}; };
 const spCache = {}, urlCache = {};
 function spCanvas(key, o={}){
-  const ck = key+'|'+(o.h||'')+'|'+(o.c||'')+'|'+(o.sil?1:0)+'|'+(o.flip?1:0);
+  const ck = key+'|'+(o.h||'')+'|'+(o.c||'')+'|'+(o.sil?1:0)+'|'+(o.flip?1:0)+'|'+(o.s||'')+(o.hs|0)+(o.ey|0)+(o.ac|0);
   if(spCache[ck]) return spCache[ck];
-  const alt = !SP[key] && ((ITEMS[key]||{}).icon || (CREATURES.find(c=>c.id===key)||{}).icon), rows = SP[key] || SP[alt] || SP['?'], cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d');
+  const alt = !SP[key] && ((ITEMS[key]||{}).icon || (CREATURES.find(c=>c.id===key)||{}).icon), pb = key==='face' ? 'face' : /^p[dus][ab]?$/.test(key) ? key.slice(0,2) : '', cv = document.createElement('canvas'); let rows = SP[key] || SP[alt] || SP['?'];
+  if(pb){ const skin = o.s || PX.l; [['hs',o.hs|0],['ey',o.ey|0],['ac',o.ac|0]].forEach(([t,i]) => { const ov = LOOKOV[t][i] && LOOKOV[t][i][pb]; if(!ov) return; rows = rows.map((r,y) => ov[y] ? r.split('').map((ch,i2) => ov[y][i2] && ov[y][i2] !== ' ' ? ov[y][i2] : ch).join('') : r); }); PX.S = skin; PX.r = '#B3261E'; PX.p = '#E3A29C'; } cv.width = cv.height = 16; const x = cv.getContext('2d');
   rows.forEach((r,y) => { for(let i=0;i<r.length && i<16;i++){ const ch = r[i]; if(ch==='.'||ch===' ') continue;
-    let col = ch==='H' ? (o.h||PX.d) : ch==='C' ? (o.c||PX.d) : PX[ch]; if(!col) continue;
+    let col = ch==='H' ? (pb && (o.hs|0)===6 ? PX.S : (o.h||PX.d)) : ch==='C' ? (o.c||PX.d) : pb && ch==='l' ? PX.S : PX[ch]; if(!col) continue;
     if(o.sil) col = ch==='k' ? '#000000' : '#26292A';
     x.fillStyle = col; x.fillRect(o.flip ? 15-i : i, y, 1, 1); } });
   return spCache[ck] = cv;
 }
 function pix(key, sz=32, o={}, cls=''){ const ck = key+JSON.stringify(o); const u = urlCache[ck] || (urlCache[ck] = spCanvas(key,o).toDataURL()); return `<img class="px ${cls}" src="${u}" width="${sz}" height="${sz}" alt="">`; }
 const crPix = (id, sz) => { const c = CR(id), known = knows(id,'a'); return pix(c && SP[id] ? id : '?', sz, known ? {} : {sil:1}); };
-function portrait(h=P.hair, c=P.cloth){ return pix('face', 64, {h, c}); }
+function portrait(a, c){ return pix('face', 64, a == null ? LK() : typeof a === 'string' ? {h:a, c} : a); }
+const phImg = u => `<img class="phi" src="${u}" alt="">`;
+const myAva = () => okPhoto(P.ph) ? phImg(P.ph) : portrait();
+const myPhoto = () => okPhoto(P.photo) ? phImg(P.photo) : portrait();
+const ava = e => { const u = e.snap && e.snap.ph; return okPhoto(u) && u.length < 60000 ? phImg(u) : portrait(lookOf(e)); };
 
 /* ───────── 바닥 타일 (16×16) ───────── */
 const TS = 16, tcache = {};
@@ -2442,7 +2484,7 @@ function paintScenes(){
   document.querySelectorAll('canvas[data-scn]').forEach(cv => {
     const key = cv.dataset.scn, m = SCN[key], x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
     for(let ty=0;ty<m.h;ty++) for(let tx=0;tx<m.w;tx++) x.drawImage(tileImg(m,tx,ty,0), tx*16, ty*16);
-    const me = o => spCanvas(o.k||'pd', {h:P.hair, c:P.cloth, flip:o.flip});
+    const me = o => spCanvas(o.k||'pd', {...LK(), flip:o.flip});
     const put = (img,tx,ty,dy=0) => x.drawImage(img, tx*16, ty*16+dy);
     if(key==='dorm'){ if(S.note){ x.save(); x.translate(7*16+16, 2*16); x.rotate(Math.PI/2); x.drawImage(me({}),0,0); x.restore(); } else put(me({}),7,3); }
     if(key==='ward3'){ if(S.busy==='extract'){ x.save(); x.translate(7*16+16, 3*16); x.rotate(Math.PI/2); x.drawImage(me({}),0,0); x.restore(); put(spCanvas('C-0417'),7,2,4); }
@@ -2734,7 +2776,7 @@ function gDraw(ts){
   const wf = G.mv && G.mv.p < .55 ? (G.steps % 2 ? 'a' : 'b') : '';
   const base = {down:'pd', up:'pu', left:'ps', right:'ps'}[ex.dir];
   G.sx = Math.round(px-cx); G.sy = Math.round(py-cy);
-  x.drawImage(spCanvas(base+wf, {h:P.hair, c:P.cloth, flip:ex.dir==='right'}), G.sx, G.sy - (wf ? 1 : 0));
+  x.drawImage(spCanvas(base+wf, {...LK(), flip:ex.dir==='right'}), G.sx, G.sy - (wf ? 1 : 0));
   if(m.dark || ex.dim){ const r = ex.dim ? 24 : ex.torch ? 58 : 36; x.drawImage(darkMask(r), G.sx+8-VW, G.sy+8-VH); }
   /* 바라보는 칸에 살필 것이 있으면 작은 화살표 */
   if(!gBusy() && !G.mv){ const [dx,dy] = DIRV[ex.dir], i = evAt(ex.x+dx, ex.y+dy), t = tileAt(ex.x+dx, ex.y+dy);
@@ -2762,13 +2804,13 @@ const dots3 = n => `<span class="prog">${[0,1,2].map(i=>`<i class="${i<n?'f':''}
 function idcard(){
   return `<div class="idc doc" id="idcard"><div class="strap"></div><div class="slot"></div>
     <div class="bh"><span class="brand">ONBAM</span><b style="font-size:13px">사원증</b><span class="eid">EMPLOYEE ID</span></div>
-    <div class="rw"><div class="pho">${portrait()}</div><div><div class="nm">${esc(P.name)}<small>${P.id}</small></div><span class="tg amber">${P.rank}</span> <span class="tg">${esc(P.team)}</span><div class="mt">${esc(P.motto)}</div></div></div>
+    <div class="rw"><div class="pho">${myAva()}</div><div><div class="nm">${esc(P.name)}<small>${P.id}</small></div><span class="tg amber">${P.rank}</span> <span class="tg">${esc(P.team)}</span><div class="mt">${esc(P.motto)}</div></div></div>
     <div class="gs">${gauges()}${eroTier()?`<span class="hint" style="color:var(--ero)">${ERO_HINT[eroTier()]}</span>`:''}</div>
     <div class="sta">${statline()}<span style="margin-left:auto">보유<b>${S.zz.toLocaleString()} Zz</b></span></div>
     <div class="fine"><button class="btn sm" data-go="profile">프로필 설정</button><button class="btn sm" data-act="mates">동료 현황</button><span class="barcode"></span></div></div>`;
 }
 function tasks(){ return [
-  ['관리','ex','추출실 3호 REM 추출 차례','18:00','ward',S.didExtract],
+  ['관리','ex','추출실 3호 잠열 추출 차례','18:00','ward',S.didExtract],
   ['제압','fill red','추출실 8호 탈주 징후','즉시','ward',S.breachDone],
   ['탐사','navy','아래층 정보수집','오늘','gate',S.didExplore],
   ['농사','green','밭에 물 주기','오늘','farm',S.didWater],
@@ -2840,18 +2882,18 @@ Object.assign(NAVI, {
   archive:'<path d="M5 3h13v20H5zM9 8h5M9 12h5M18 7h3M18 12h3"/>',
   desk:'<path d="M4 5h18v12H4zM9 22h8M13 17v5"/>'});
 function elevHTML(){
-  if(isWide()) return `<div class="nv w"><span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
+  if(isWide()) return `<div class="nv w"><span class="nv-tag">단잠침대 사내망<br>ZZ DIV. / v.6</span>
     <button class="nv-brand" data-go="office" aria-label="로비로">ONBAM<small id="ck3">${now()}</small></button>
     <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="out" data-act="logout">퇴근</button></div></div>`;
   const isF = FLOORS.some(x=>x.id===cur), nav = (on,label,attr) => `<button class="${on?'on':''}" ${attr}>${label}</button>`;
   return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM</button>
-    <span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
+    <span class="nv-tag">단잠침대 사내망<br>ZZ DIV. / v.6</span>
     <nav class="nv-links">${nav(cur==='office','로비','data-go="office"')}${nav(isF,'층 안내',`data-go="${S.at&&FLOORS.some(x=>x.id===S.at)?S.at:'dorm'}"`)}${nav(cur==='roster','사원 명부','data-go="roster"')}${nav(false,'메신저','data-act="msgr"')}${nav(cur==='guide','안내','data-go="guide"')}${CL.admin?nav(cur==='admin','관리자실','data-go="admin"'):''}</nav>
-    <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${portrait()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
+    <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${myAva()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
 }
 function lrailHTML(){
   if(isWide()){ const bag = Object.keys(S.bag);
-    return `<button class="ph" data-go="profile" aria-label="내 프로필">${portrait()}</button>
+    return `<button class="ph" data-go="profile" aria-label="내 프로필">${myAva()}</button>
       <div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank} · ${P.id}</small></div>
       <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
         <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
@@ -2898,10 +2940,10 @@ function msgrHTML(){
   if(wide && M.room==='all'){ M.room = null; }
   let body = '', thread = false;
   if(M.tab==='me'){
-    body = `<div class="mcard mme"><div class="pho">${portrait()}</div><div><b>${esc(P.name)}</b> <span class="tg amber">${P.rank}</span><small>${esc(P.team)} · ${P.id}</small><p>${esc(P.motto)}</p><span class="mst"><span class="lamp" style="--c:${stc(S.set.status)}"></span>${S.set.status}</span></div></div>
+    body = `<div class="mcard mme"><div class="pho">${myAva()}</div><div><b>${esc(P.name)}</b> <span class="tg amber">${P.rank}</span><small>${esc(P.team)} · ${P.id}</small><p>${esc(P.motto)}</p><span class="mst"><span class="lamp" style="--c:${stc(S.set.status)}"></span>${S.set.status}</span></div></div>
       <div class="rowx" style="margin-top:8px"><button class="btn sm" data-go="profile">프로필 설정</button><button class="btn sm" data-act="mtab" data-v="set">상태 바꾸기</button></div>
       <div class="mlh" style="margin-top:16px">동료 <span>${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).length}</span></div>
-      ${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).map(e=>{ const on = Date.now()-new Date(e.seen_at) < 180000; return `<div class="mp"><div class="pho">${portrait(HAIRS.includes(e.hair)?e.hair:HAIRS[0], CLOTHES.includes(e.cloth)?e.cloth:CLOTHES[1])}</div><div><b>${esc(e.name)}</b> <span class="hint">${esc(e.team||'')}</span><small><span class="lamp" style="--c:${on?'#B7C596':'#6B5E49'}"></span>${on?'접속 중':'자리 비움'} · ${esc(e.rank||'사원')}</small></div></div>`; }).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
+      ${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).map(e=>{ const on = Date.now()-new Date(e.seen_at) < 180000; return `<div class="mp"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${esc(e.team||'')}</span><small><span class="lamp" style="--c:${on?'#B7C596':'#6B5E49'}"></span>${on?'접속 중':'자리 비움'} · ${esc(e.rank||'사원')}</small></div></div>`; }).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
   } else if(M.tab==='msg' && !M.room){
     const keys = Object.keys(S.rooms);
     const row = k => { const r = S.rooms[k], l = r.list[r.list.length-1], who = r.dm ? PEOPLE.find(p=>p.n===r.n) : null;
@@ -3092,7 +3134,7 @@ V.login = () => {
   if(up && !inn && sb && CL.ready) return signupPage();
   let body;
   if(!CL.ready) body = `<div class="c-b"><p class="wait">사내망에 연결하는 중입니다…</p></div>`;
-  else if(inn) body = `<div class="c-b"><div class="c-ph"><div class="ph">${portrait()}</div></div>
+  else if(inn) body = `<div class="c-b"><div class="c-ph"><div class="ph">${myAva()}</div></div>
       <div class="c-f"><div class="lbl">;NAME 이름</div><div class="ul6">${esc(P.name)}</div><div class="lbl">;NO 사번</div><div class="ul6">${P.id}</div><div class="lbl">;DEPT 부서</div><div class="ul6">${esc(P.team)} · ${P.rank}</div></div></div>
     ${BARC}
     <div class="c-btn">${gone?'<button class="b6" data-act="rehire">다시 입사하기 →</button>':'<button class="b6" data-act="login">출근하기 →</button>'}<button class="g6" data-act="signout">다른 계정</button></div>
@@ -3190,7 +3232,7 @@ V.dorm = () => ttl('5F','기숙사') + frame({ main:'침대',
   tabs:[['bag',`머리맡 서랍 ${bagCount()}`,()=>sec('가방','먹거나 쓰기',bagList())],['cook','공용 주방',()=>craftSec('cook')],['pet','반려 크리처',petSec]] });
 
 const POSTS = [
-  ['공지','amber','4분기 REM 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신력이 높은 사원에게 먼저 배정합니다.','12.01'],
+  ['공지','amber','4분기 잠열 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신력이 높은 사원에게 먼저 배정합니다.','12.01'],
   ['공지','amber','아래층 현장 규칙서 10곳 공개','B3부터 B30까지 규칙서를 출입구 창구에 걸었습니다. 규칙서가 틀렸더라도 회사는 책임지지 않습니다.','12.06'],
   ['자유','','8호 근처 복도에서 발소리 들으신 분','윤도현: 세지 마세요. 세면 따라옵니다. (댓글 11)','오늘'],
   ['자유','','탕비실 원두 바꾼 분 누구세요','정아린: 산미 있는 걸로 바꿨어요. 이강 씨 미안해요. (댓글 6)','오늘'],
@@ -3284,7 +3326,7 @@ function fDraw(ts){
   let px = F.x*16, py = F.y*16;
   if(F.mv){ px = (F.mv.fx + (F.mv.tx-F.mv.fx)*F.mv.p)*16; py = (F.mv.fy + (F.mv.ty-F.mv.fy)*F.mv.p)*16; }
   const wf = F.mv && F.mv.p < .55 ? (F.steps % 2 ? 'a' : 'b') : '';
-  x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[F.dir]+wf, {h:P.hair, c:P.cloth, flip:F.dir==='right'}), Math.round(px), Math.round(py) - (wf ? 1 : 0));
+  x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[F.dir]+wf, {...LK(), flip:F.dir==='right'}), Math.round(px), Math.round(py) - (wf ? 1 : 0));
   /* 바라보는 밭 칸에 모서리 표시 */
   if(!F.mv){ const [tx,ty] = fFace(); if(fIdx(tx,ty) >= 0){ const a = tx*16, b = ty*16; x.fillStyle = PX.l;
     [[0,0],[13,0],[0,13],[13,13]].forEach(([u,v]) => { x.fillRect(a+u, b+(v?15:0), 3, 1); x.fillRect(a+(u?15:0), b+v, 1, 3); }); } }
@@ -3424,33 +3466,38 @@ function dispView(){
       <div class="fh"><div><div class="dt">파견명령서</div><div class="no">파견-2026-1208-${s.ls.slice(3)} · 대외협력팀</div></div>${signBox(D?stampMe():'<span class="hole">도장</span>',stampYoon)}</div>
       <table class="f">
         <tr><th>파견지</th><td><b>${s.ls} ${s.n}</b> (${s.c}) <span class="tg ${GC[s.g]}">${GRADES[s.g]}</span></td></tr>
-        <tr><th>기간</th><td>${[3,7,14].map(n=>`<button class="ck r${days===n?' on':''}" data-act="ddays" data-v="${n}"${D?' disabled':''}><i>${days===n?'●':''}</i>${n}일</button>`).join('')}<div class="sub">파견지의 하루는 여기 시간으로 ${DAY/60000}분입니다. 자기 전에 보내 두면 좋습니다. 위험 등급은 날마다 바뀌고, 높을수록 REM을 더 받습니다.</div></td></tr>
+        <tr><th>기간</th><td>${[3,7,14].map(n=>`<button class="ck r${days===n?' on':''}" data-act="ddays" data-v="${n}"${D?' disabled':''}><i>${days===n?'●':''}</i>${n}일</button>`).join('')}<div class="sub">파견지의 하루는 여기 시간으로 ${DAY/60000}분입니다. 자기 전에 보내 두면 좋습니다. 위험 등급은 날마다 바뀌고, 높을수록 잠열을 더 받습니다.</div></td></tr>
         <tr><th>임무</th><td>${MISSIONS.map((m,i)=>`<button class="ck r${mi===i?' on':''}" data-act="dmis" data-v="${i}"${D?' disabled':''}><i>${mi===i?'●':''}</i>${m[1]}</button>`).join('')}<div class="sub">${mis[2]}</div></td></tr>
-        <tr><th>예상 정산</th><td>REM ${Math.round(days*(mis[0]==='교류'?150:100)*(1+s.g*.25)).toLocaleString()} Zz · 수당 ${days*(mis[0]==='지원'?350:200)} Zz · 침식도 +${days}</td></tr>
+        <tr><th>예상 정산</th><td>잠열 ${Math.round(days*(mis[0]==='교류'?150:100)*(1+s.g*.25)).toLocaleString()} Zz · 수당 ${days*(mis[0]==='지원'?350:200)} Zz · 침식도 +${days}</td></tr>
       </table>
       <div class="ff"><p class="pledge">파견 중에는 본사 근무를 할 수 없습니다.</p>${D?'':'<button class="btn pri" data-act="dispgo">도장 찍고 파견 가기</button>'}</div>
     </div>` });
 }
 V.gate = () => S.ex ? exploreView() : ttl('1F','출입구') + gtabs() + (S.gtab==='auto'?autoView():S.gtab==='disp'?dispView():selfView());
 
+const lookSw = (k,l,arr) => `<span class="lbl">${l}</span><div class="sws6">${arr.map(c=>`<button class="sw6${P[k]===c?' on':''}" style="background:${c}" data-act="look" data-k="${k}" data-v="${c}" aria-label="${l} ${c}"></button>`).join('')}</div>`;
+const lookChips = (k,l,arr) => `<span class="lbl">${l}</span><div class="chips6">${arr.map((n,i)=>`<button class="chip6${(P[k]|0)===i?' on':''}" data-act="look" data-k="${k}" data-v="${i}" data-n="1">${n}</button>`).join('')}</div>`;
+function teamSec(){ const r = (CL.roster && CL.roster.length) ? CL.roster : [{name:P.name, team:P.team, rank:P.rank, seen_at:new Date().toISOString(), me:1}];
+  return `<div class="pft"><div class="lbl k">;부서별 현황 <span>모두 <b>${r.length}</b>명</span></div>${TEAMS.map(t => { const m = r.filter(e => e.team===t); return `<div class="pft-t${m.length?'':' none'}"><div class="pft-h"><b>${esc(t)}</b><span>${m.length}명</span></div>${m.length ? `<div class="pft-m">${m.map(e => `<span class="pft-p"><i class="pho">${e.me ? myAva() : ava(e)}</i>${esc(e.name)}<small>${esc(e.rank||'사원')}</small>${Date.now()-new Date(e.seen_at)<180000?'<em class="lamp" style="--c:#8FCB74"></em>':''}</span>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`; }
 V.profile = () => {
   const sp = (k,l) => `<div class="st6"><b>${l}</b><span class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<Math.min(10,S[k])?'f':''}"></i>`).join('')}</span><button data-act="stat" data-k="${k}" data-d="-1" aria-label="${l} 내리기">−</button><em>${S[k]}</em><button data-act="stat" data-k="${k}" data-d="1" aria-label="${l} 올리기">+</button></div>`;
   const filled = CREATURES.reduce((n,c)=>n+docN(c.id),0);
   return ttl('PROFILE','내 프로필',`<span class="m6">사번 ${P.id}<br>${esc(P.team)} · ${P.rank}</span>`) + frame({ main:'인적 사항',
-    left: `<div class="pf6"><div class="pf-ph"><div class="frm"><div class="in">${portrait()}</div><span>자캐 사진 · 흑백 복사 처리</span></div>
-        <div class="lbl" style="margin-top:18px">;WALK 걷는 모습</div><div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,{h:P.hair,c:P.cloth})).join('')}</div></div>
+    left: `<div class="pf6"><div class="pf-ph"><div class="frm"><div class="in${okPhoto(P.photo)?' hasph':''}">${myPhoto()}</div><span>${okPhoto(P.photo)?'자캐 사진':'자캐 사진 · 흑백 복사 처리'}</span></div>
+        <div class="phup"><label class="btn sm">사진 올리기<input type="file" id="pf-photo" accept="image/png,image/webp,image/jpeg" hidden></label>${okPhoto(P.photo)?'<button class="btn sm" data-act="phdel">도트로 돌아가기</button>':''}</div>
+        <p class="fine6">* 배경을 투명하게 뺀 PNG로 올려 주세요. 정사각형에 가까울수록 예쁘게 들어가요.<br>* 사진이 없으면 아래에서 꾸민 도트 캐릭터가 대신 나와요.</p>
+        <div class="lbl" style="margin-top:18px">;WALK 걷는 모습</div><div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div></div>
       <div class="pf-a"><div class="lbl k">;A. 인적 사항</div>
         <div class="fr6"><label class="lbl" for="pf-name">이름</label><input class="ul6" type="text" id="pf-name" data-pf="name" maxlength="8" value="${esc(P.name)}">
           <label class="lbl" for="pf-team">부서</label><select class="ul6" id="pf-team" data-pf="team">${TEAMS.map(t=>`<option${t===P.team?' selected':''}>${t}</option>`).join('')}</select>
           <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}">
-          <span class="lbl">머리</span><div class="sws6">${HAIRS.map(c=>`<button class="sw6${P.hair===c?' on':''}" style="background:${c}" data-act="look" data-k="hair" data-v="${c}" aria-label="머리 ${c}"></button>`).join('')}</div>
-          <span class="lbl">근무복</span><div class="sws6">${CLOTHES.map(c=>`<button class="sw6${P.cloth===c?' on':''}" style="background:${c}" data-act="look" data-k="cloth" data-v="${c}" aria-label="근무복 ${c}"></button>`).join('')}</div></div>
+          ${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div>
         <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
       <div class="pf-b"><div class="lbl k">;B. 능력치 <span>남은 포인트 <b>${S.sp}</b></span></div>
         ${sp('str','근력')}${sp('agi','민첩')}${sp('men','정신력')}${sp('vit','체력')}
         ${S.statLock ? '<p class="fine6">* 확정된 능력치입니다. 크리처 문서 한 건을 다 채울 때마다 1점을 받고, 합계는 100까지 올릴 수 있습니다.</p>' : '<button class="btn pri wide6" data-act="statlock">이대로 확정</button><p class="fine6">* 처음 20점은 확정하기 전까지 자유롭게 나눕니다. 체력 1점마다 최대 체력이 5% 늘어납니다. 확정하면 다시 내릴 수 없습니다.</p>'}</div>
       <div class="pf-n"><div><small>;문서 채운 칸</small><b>${filled}/${CREATURES.length*3}</b></div><div><small>;포획</small><b>${capsDone()}</b></div><div><small>;보유 잠열</small><b>${S.zz.toLocaleString()}</b></div><div><small>;할당량 기여</small><b>${S.quota.toLocaleString()}</b></div></div></div>`,
-    tabs:[['card','사원증',()=>`<div id="pfcard">${idcard()}</div>`],
+    tabs:[['card','사원증',()=>`<div class="pfc2"><div id="pfcard">${idcard()}</div>${teamSec()}</div>`],
           ['promo','승진',promoSec],['etc','기타',()=>sec('초기화','',`<button class="btn" data-act="reset">처음 상태로 되돌리기</button>`)+sec('탈퇴','',`<button class="btn" data-go="resign" style="color:var(--red)">사직서 쓰기 (회원 탈퇴)</button>`)]] });
 };
 V.resign = () => {
@@ -3477,7 +3524,7 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
 /* ───────── 그리기 ───────── */
 function paintModal(){
   const m = S.modal;
-  $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="box" role="alertdialog" aria-label="${m.h}"><div class="mscn">${pix('pd',112,{h:P.hair,c:P.cloth},m.img==='down'?'down':'')}</div>
+  $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="box" role="alertdialog" aria-label="${m.h}"><div class="mscn">${pix('pd',112,LK(),m.img==='down'?'down':'')}</div>
     <h2>${m.h}</h2><ol>${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><button class="btn pri" data-act="close" id="mok">확인</button></div></div>`;
   if(m) $('#mok').focus();
 }
@@ -3509,7 +3556,7 @@ function go(name){
   if(S.ex && !S.ex.fin && !['gate','office','login'].includes(name)){ toast('탐사 중입니다. 엘리베이터로 돌아가야 다른 층에 갈 수 있어요.'); name = 'gate'; }
   cur = name; S.note = ''; G.held = [];
   if(name==='admin' && !CL.admin){ cur = name = 'office'; }
-  if(name==='roster') pullRoster().then(()=>{ if(cur==='roster') render(); });
+  if((name==='roster' || name==='profile') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
   if(name==='admin') admLoad();
   if(name==='desk') pullNotes().then(()=>{ if(cur==='desk') refreshSide(); });
   if(FLOORS.some(f=>f.id===name)) S.at = name;
@@ -3542,7 +3589,7 @@ function finishDisp(early){
   const days = early ? Math.max(0, Math.min(D.days, Math.floor((Date.now()-D.start)/DAY))) : D.days;
   const zz = Math.round(days*(m==='교류'?150:100)*(1+s.g*.25)), pay = days*(m==='지원'?350:200);
   S.zz += zz + pay; S.ero += days;
-  const lines = [`${days}일 머묾${early?' (조기 복귀)':''} · ${MISSIONS[D.mis][1]}`, `REM +${zz} Zz · 수당 +${pay} Zz · 침식도 +${days}`];
+  const lines = [`${days}일 머묾${early?' (조기 복귀)':''} · ${MISSIONS[D.mis][1]}`, `잠열 +${zz} Zz · 수당 +${pay} Zz · 침식도 +${days}`];
   if(days > 0){
     if(!CREATURES.some(c=>c.id===s.cr.id)){ CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); S.docs[s.cr.id] = {a:false,b:false,c:false}; }
     const dd = S.docs[s.cr.id]; docFill(s.cr.id,'a'); if(m==='조사' && days>=7) docFill(s.cr.id,'b'); if(m==='조사' && days>=14) docFill(s.cr.id,'c');
@@ -3568,7 +3615,7 @@ const ED = {
   LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], RV:['B12 규칙서 판본','', RV], FOE:['8호 크리처','', FOE], NARR:['제압 중계 문구','', NARR],
   ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
 };
-const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'빌려 쓸 그림 (예: can)',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
+const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'크리처',
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
@@ -3597,7 +3644,9 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
   if(typeof v === 'string' || v == null){
     if(key==='stat' || (pk==='chk' && key===0)) return sel(Object.entries(SN));
     if(['need','use','item','out','k'].includes(key) || pk==='items' || (CL.ed.k==='JUNK' && p.length===1) || (CL.ed.k==='GACHA' && key===0)) return sel(itemOpts());
-    if(key==='icon') return sel(Object.keys(ITEMS).filter(k => SP[k]).map(k => [k, `${ITEMS[k].n} 그림`]).concat(Object.keys(GEAR).filter(k => SP[k]).map(k => [k, `${GEAR[k].n} 그림`])));
+    if(key==='icon'){ const rawp = JSON.stringify(p), on = CL.ed.pick === rawp, nm = k => (GICON[k]||'').split(' ')[0] || (ITEMS[k] && ITEMS[k].n) || k;
+      const list = Object.keys(GICON).map(k => [k, GICON[k]]).concat(Object.keys(ITEMS).filter(k => SP[k] && !GICON[k]).map(k => [k, ITEMS[k].n]));
+      return `<div class="icp"><button type="button" class="icb" data-act="icpick" data-p='${ps}'><span>${pix(SP[v] ? v : '?', 32)}</span><b>${v && SP[v] ? esc(nm(v)) : '그림 고르기'}</b><i>${on?'닫기':'바꾸기'}</i></button>${on ? `<div class="icw"><input data-icq placeholder="검색 (예: 모자, 신발, 시계)" autocomplete="off"><div class="icg">${list.map(([k,n]) => `<button type="button" class="${k===v?'on':''}" data-act="icset" data-p='${ps}' data-v="${k}" data-s="${esc((n+' '+k).toLowerCase())}" title="${esc(n.split(' ')[0])}">${pix(k, 32)}<small>${esc(n.split(' ')[0])}</small></button>`).join('')}</div><p class="ice" hidden>맞는 그림이 없어요.</p></div>` : ''}</div>`; }
     if(key==='cr' || pk==='cr' || (pk==='doc' && key===0)) return sel(CREATURES.map(c => [c.id, `${c.name} (${c.id})`]));
     if(pk==='doc' && key===1) return sel(Object.entries(FIELD));
     if(key==='fl') return sel([['tile','타일'],['carpet','카펫'],['asph','아스팔트']]);
@@ -3669,6 +3718,7 @@ const ACT = {
     if(!k || k in o){ toast(k ? '이미 있는 이름입니다.' : '이름을 적어 주세요.'); return; }
     if(el.dataset.auto){ o[k] = edDefV(p, k); if(o[k] && typeof o[k] === 'object') CL.ed.open[JSON.stringify(p.concat(k))] = 1; }
     else if(el.dataset.kind){ o[k] = el.dataset.kind==='shop' ? {n:'새 아이템', d:'', price:100, hp:0, icon:'can'} : {n:'새 아이템', d:'', sell:50, floors:['B3'], icon:'can'}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; }
+    else if(CL.ed.k==='GEAR' && p.length===0){ o[k] = {n:'새 장비', d:'', stat:'men', amt:3, pen:10, price:800, icon:'g_helmet'}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; }
     else if(+el.dataset.dict){ const f = Object.values(o)[0]; o[k] = f ? edBlank(f) : {n:''}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; } else o[k] = sel && sel.value==='n' ? 0 : sel && sel.value==='l' ? [''] : '';
     edPaint(); },
   login(){ if(!CL.loaded) return; S.in = true; showNotices(); post('work',{sys:1,t:P.name+' 사원이 출근했습니다.'}); S.rooms.work.un = Math.max(0,S.rooms.work.un-1); go('office'); },
@@ -3746,7 +3796,10 @@ const ACT = {
   dispgo(){ const s = DISP[S.dispTo]; S.disp = {i:S.dispTo, days:S.dispDays, mis:S.dispMis, start:Date.now(), dur:S.dispDays*DAY, shown:0};
     post('work',{sys:1,t:`${P.name} 사원이 ${s.n}(${s.c})에 ${S.dispDays}일 파견됩니다.`}); render(); },
   dispback(){ if(S.disp){ finishDisp(true); render(); } },
-  look(el){ P[el.dataset.k] = el.dataset.v; save(); render(); },
+  look(el){ P[el.dataset.k] = el.dataset.n ? +el.dataset.v : el.dataset.v; lookFix(P); save(); render(); },
+  phdel(){ P.photo = ''; P.ph = ''; save(); render(); },
+  icpick(el){ CL.ed.pick = CL.ed.pick === el.dataset.p ? null : el.dataset.p; edPaint(); const q = document.querySelector('[data-icq]'); if(q) q.focus(); },
+  icset(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = el.dataset.v; CL.ed.pick = null; const st = $('#edst'); edPaint(); const s2 = $('#edst'); if(s2) s2.textContent = '저장 안 한 변경이 있습니다'; },
   stat(el){ const k = el.dataset.k, d = +el.dataset.d;
     if(d < 0){ if(S.statLock){ toast('확정한 능력치는 내릴 수 없습니다.'); return; } if(S[k] <= 1) return; S[k]--; S.sp++; }
     else { if(S.sp <= 0){ toast(S.statLock ? '남은 점수가 없습니다. 크리처 문서 한 건을 다 채우면 1점을 받습니다.' : '남은 점수가 없습니다. 다른 능력치를 먼저 내려 주세요.'); return; } S[k]++; S.sp--; }
@@ -3765,7 +3818,7 @@ const ACT = {
   care(el){ if(!leftToday('care')) return; S.day.care = (S.day.care||0) + 1;
     if(el.dataset.k==='bed'){ S.mood = Math.min(100, S.mood+15); render(); floatTxt('안정도 +15','ex'); return; }
     if(rnd(1,100) <= chkRate('men',40)){ S.mood = Math.min(100, S.mood+30); render(); floatTxt('안정도 +30','ex'); } else { S.ero += 3; check(); render(); floatTxt('침식도 +3','bad'); } },
-  donate(){ if(S.zz < 100){ toast('보유 REM이 100 Zz보다 적습니다.'); return; } S.zz -= 100; S.quota += 100; S.gave += 100; render(); floatTxt('할당량 +100 Zz','ex'); },
+  donate(){ if(S.zz < 100){ toast('보유 잠열이 100 Zz보다 적습니다.'); return; } S.zz -= 100; S.quota += 100; S.gave += 100; render(); floatTxt('할당량 +100 Zz','ex'); },
   callteam(){ if(S.breachDone || S.quota < 1000) return; S.quota -= 1000; S.breachDone = true; S.breach = 0; post('work',{sys:1,t:'제압팀이 추출실 8호를 격리했습니다. 할당량에서 1,000 Zz를 썼습니다.'}); render(); },
   barr(){ const k = JUNK.find(x=>S.bag[x]); if(!k || S.barr >= 4) return; give(k,-1); S.barr++; render(); floatTxt('바리케이드 +1','ok'); },
   raid(el){ const c = CR(S.arc); if(!c || !capReady(c.id)) return; if(!leftToday('raid')){ toast('오늘 포획 시도를 다 썼습니다. 자정에 다시 열립니다.'); return; }
@@ -3813,8 +3866,19 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if(k && DIRV[k]) gInput(k, false); });
 window.addEventListener('blur', () => { G.held = []; F.held = []; });
+function photoIn(file){ if(!file) return; if(!/^image\/(png|webp|jpeg)$/.test(file.type)){ toast('PNG, WEBP, JPG만 올릴 수 있어요.'); return; } if(file.size > 8e6){ toast('8MB보다 작은 파일로 올려 주세요.'); return; }
+  const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
+    const fit = (sz) => { const cv = document.createElement('canvas'), k = Math.min(1, sz/Math.max(im.width, im.height)); cv.width = Math.max(1, Math.round(im.width*k)); cv.height = Math.max(1, Math.round(im.height*k)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL('image/png'); };
+    let big = fit(256); if(big.length > 150000) big = fit(192); if(big.length > 150000) big = fit(128);
+    let sm = fit(96); if(sm.length > 50000) sm = fit(64); if(sm.length > 50000) sm = fit(48);
+    if(!okPhoto(big) || !okPhoto(sm)){ toast('이 사진은 넣을 수 없어요. 다른 파일로 해 주세요.'); return; }
+    P.photo = big; P.ph = sm; save(); render(); toast('사진을 바꿨어요.'); };
+    im.onerror = () => toast('사진을 읽지 못했어요.'); im.src = fr.result; }; fr.readAsDataURL(file); }
+document.addEventListener('change', e => { if(e.target.id === 'pf-photo') photoIn(e.target.files && e.target.files[0]); });
 document.addEventListener('input', e => {
   const t = e.target;
+  if(t.id === 'pf-photo') return;
+  if(t.dataset.icq != null){ const q = t.value.trim().toLowerCase(); let n = 0; t.parentNode.querySelectorAll('.icg button').forEach(b => { const hit = !q || b.dataset.s.includes(q); b.hidden = !hit; if(hit) n++; }); const em = t.parentNode.querySelector('.ice'); if(em) em.hidden = n > 0; return; }
   if(t.dataset.ep){ const p = JSON.parse(t.dataset.ep), k = p.pop(), o = edAt(p); o[k] = t.dataset.bool ? t.checked : t.dataset.num ? (t.value==='' ? 0 : +t.value) : t.value; const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; return; }
   if(t.dataset.nk) return;
   if(t.id==='rs-name' || t.id==='rs-note'){ if(t.id==='rs-name') S.rsName = t.value.trim(); else S.rsNote = t.value;
