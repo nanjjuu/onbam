@@ -1828,7 +1828,43 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .pad{display:flex;align-items:center;justify-content:flex-end;gap:22px} .pad .keys{order:1;margin-right:auto;text-align:left} .pad .dpad{order:2} .pad .ab{order:3}
 .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:3px} .dpad button{font-size:16px}
 .ab button{width:64px;height:64px;font-size:20px} .ab [data-pad=a]{margin-top:0}
+/* 아이템 그림 이름표 · 방송 문장은 문장 단위로 줄바꿈 */
+.tipi{position:relative;display:inline-grid;place-items:center;cursor:help;outline:0}
+.rowx .tipi{width:44px;height:44px;border:1.500px solid #111;background:#F4F3EF} .rowx .tipi u{position:absolute;right:2px;bottom:0;font-size:11px;font-weight:800;text-decoration:none;font-family:var(--m6)}
+.tipi::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);background:#111;color:#F4F3EF;font-size:12.5px;font-weight:700;line-height:1;padding:7px 9px;white-space:nowrap;z-index:60;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.tipi:hover::after,.tipi:focus::after{opacity:1;visibility:visible}
+.rowx .tipi:first-child::after{left:0;transform:none}
+.lbag6 .tipi:last-child::after,.lbag6 .tipi:nth-last-child(2)::after{left:auto;right:0;transform:none}
+[data-say]{word-break:keep-all} [data-say] .sy{display:inline-block}
+/* 단추가 화면에 붙지 않게 사이를 띄우고, 그만큼 화면 높이를 덜 쓴다 */
+.pad{margin-top:18px}
+@media (min-width:701px){
+  .gwrap,.pad{max-width:calc((100vh - 330px)*15/11)}
+  .exw .gwrap,.exw .pad{max-width:calc((100vh - 408px)*15/11)}
+  body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 450px)*15/11)}
+}
+/* 넓은 화면 탐사: 단추를 화면 오른쪽 옆에 세워서 화면도 아래 메뉴도 가리지 않게 */
+@media (min-width:1280px){
+  body.exing .exm{display:grid;grid-template-columns:minmax(0,calc(max(100vh - 400px,300px)*15/11)) auto;justify-content:center;column-gap:22px;row-gap:10px}
+  body.exing .exm .gwrap{grid-area:1/1;max-width:none;margin:0}
+  body.exing .exm .pad{display:contents}
+  body.exing .exm .pad .keys{grid-area:2/1/3/3;margin:0;text-align:left}
+  body.exing .exm .pad .dpad{grid-area:1/2;align-self:end;justify-self:center;margin-bottom:84px}
+  body.exing .exm .pad .ab{grid-area:1/2;align-self:end;justify-self:center}
+  body.exing .mainc{padding-bottom:84px}
+}
 @media (max-width:700px){ .pad{justify-content:center;gap:28px} .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,44px)} }
+
+/* 첫 화면: 가운데로 모으고, 아래로 이어진다는 띠 */
+.lg6{min-height:calc(100vh - 34px)}
+.lg-in{align-content:center;align-items:center;padding-top:26px;padding-bottom:34px}
+.lg-fig{height:min(520px,40vh)} .lg-r{padding-top:0}
+.lg-more{display:flex;align-items:center;justify-content:center;gap:26px;height:54px;background:#111;color:#E9E7E2;text-decoration:none;font-family:var(--fm);font-size:13px;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.lg-more b{font-family:'IBM Plex Sans KR',sans-serif;font-size:15px;font-weight:800;letter-spacing:0} .lg-more span{opacity:.75} .lg-more em{font-style:normal;margin-right:6px;opacity:.6}
+.lg-more i{font-style:normal;font-size:18px;animation:lgdn 1.2s ease-in-out infinite} @keyframes lgdn{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+.lg-more:hover{background:#B3261E;color:#fff} .lg-more:hover span{opacity:1}
+@media (max-width:900px){ .lg-more{gap:14px} .lg-more span{display:none} .lg-in{align-content:start;align-items:start} }
+@media (prefers-reduced-motion:reduce){ .lg-more i{animation:none} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -2870,7 +2906,7 @@ function arrive(){
   if(ex.walk % (8 + Math.floor(S.str/3)) === 0){ S.hp -= 1; paintHud(); if(check()){ G.held = []; G.mv = null; render(); return; } }
   const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y);
   if(li >= 0){ const l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
-    if(!l.heavy){ apply({t:`바닥에 ${nm}이(가) 떨어져 있다.`, item:l.k}); return; }
+    if(!l.heavy){ apply({t:`바닥에 ${josa(nm,'이','가')} 떨어져 있다.`, item:l.k}); return; }
     say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${nm}이(가) 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
   const i = m.ev.findIndex((e,k)=>e.step && e.x===ex.x && e.y===ex.y && !ex.done[k]);
   if(i >= 0){ ex.done[i] = 1; G.held = []; const e = m.ev[i]; say(arr(e.t).map(fill), e.ch ? {ch:e.ch, src:{k:'ev', i}} : null); return; }
@@ -2939,7 +2975,7 @@ function apply(r){
   if(r.ero){ S.ero = Math.max(0, S.ero + r.ero); sys.push(`침식도 +${r.ero}`); }
   if(sys.length) lines.push(sys.join(' · '));
   if(r.use) give(r.use, -1);
-  if(r.item){ give(r.item); ex.items.push(r.item); lines.push(`▶ ${ITEMS[r.item].n}을(를) 얻었다!`); banner(pix(r.item,32), ITEMS[r.item].n, '가방에 넣었다'); }
+  if(r.item){ give(r.item); ex.items.push(r.item); lines.push(`▶ ${josa(ITEMS[r.item].n,'을','를')} 얻었다!`); banner(pix(r.item,32), ITEMS[r.item].n, '가방에 넣었다'); }
   if(r.doc){ const [id,k] = r.doc; if(docFill(id,k)){ ex.got.push(r.doc); lines.push(`▶ ${id}의 ${FIELD[k]} 칸을 채웠다!`); banner(pix(id,32), `${id} · ${FIELD[k]}`, '문서고에 기록했다'); } }
   if(r.dim) ex.dim = 1;
   if(r.t) ex.log.unshift({t:fill(r.t), bad:(r.hp||0) < 0});
@@ -3115,7 +3151,7 @@ function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('
       <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
         <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
       <div class="sts">${[['vit','체력'],['str','근력'],['agi','민첩'],['men','정신력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-      <div class="bg"><span class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,6).map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
+      <div class="bg"><span class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,6).map(k=>`<div class="tipi" tabindex="0" data-tip="${esc(ITEMS[k].n)} ×${S.bag[k]}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
     `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
@@ -3145,8 +3181,9 @@ const SVGI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" s
 const IC = { chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>' };
 const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches, exing = () => cur==='gate' && !!S.ex, deskOn = () => isWide() && !exing();
 const SAY_MS = 20*60*1000, lbSay = () => LB_SAY.length ? LB_SAY[Math.floor(Date.now()/SAY_MS) % LB_SAY.length] : '';
-const sayHTML = () => `<div class="sbox saybox"><div class="lbl k">;ON AIR 사내 방송</div><p data-say>${esc(lbSay())}</p></div>`;
-setInterval(() => { const t = lbSay(); document.querySelectorAll('[data-say]').forEach(n => { if(n.textContent !== t) n.textContent = t; }); }, 20000);
+const sayH = t => String(t).split(/(?<=[.!?…])\s+/).map(x => `<span class="sy">${esc(x)}</span>`).join(' ');
+const sayHTML = () => `<div class="sbox saybox"><div class="lbl k">;ON AIR 사내 방송</div><p data-say="${esc(lbSay())}">${sayH(lbSay())}</p></div>`;
+setInterval(() => { const t = lbSay(); document.querySelectorAll('[data-say]').forEach(n => { if(n.dataset.say !== t){ n.dataset.say = t; n.innerHTML = sayH(t); } }); }, 20000);
 function onlineHTML(){
   const r = CL.roster || [], live = e => Date.now()-new Date(e.seen_at) < 180000, on = r.filter(live);
   const list = r.slice().sort((a,b)=>live(b)-live(a)).slice(0,30);
@@ -3373,8 +3410,8 @@ V.login = () => {
     <div class="lg-in"><div class="lg-l"><div class="lg-on">ONBAM</div>
         <p class="lg-lead">바깥 공기는 이제 못 마셔요. 대신 끝없이 넓고, 이상하게 쾌적한 곳이 있죠.<br>단잠침대는 거기로 통째로 이사했고, 우리는 <b>자면서 일합니다.</b></p>
         <div class="lg-fig">${FIG1}</div><div class="lg-foot">잠들면 출근이다. <span id="ck2">${now()}</span></div></div>
-      <div class="lg-r"><div class="card6"><div class="c-h"><b>DANJAM</b><span>EMPLOYEE ID<br>사원증 · 출입 겸용</span><i>No. ${inn?P.id:'______'}</i></div>${body}</div>
-        <a class="lp-down" href="#lp-ed">;NOTICE — 아래로 내리면 회사 소개가 있습니다 ↓</a></div></div></section>`;
+      <div class="lg-r"><div class="card6"><div class="c-h"><b>DANJAM</b><span>EMPLOYEE ID<br>사원증 · 출입 겸용</span><i>No. ${inn?P.id:'______'}</i></div>${body}</div></div></div>
+    <a class="lg-more" href="#lp-ed" aria-label="아래로 내려 회사 소개 보기"><i>↓</i><b>아래로 이어집니다</b><span><em>01</em>회사 소개</span><span><em>02</em>세계관</span><span><em>03</em>층 안내</span><span><em>04</em>목격 기록</span><i>↓</i></a></section>`;
   return landing(hero, inn, gone);
 };
 
@@ -3428,7 +3465,7 @@ V.office = () => {
       ${isWide() ? '' : bannerHTML()}
       <div class="lbl lob-lbl">;LOBBY — ${now()} / 단잠층</div>
       <div class="lob2"><aside class="lob-me">
-          ${isWide() ? lobMe() : `<div class="quo"><span>“</span><p><span data-say>${esc(say)}</span><br><small>— 사내 방송</small></p></div>`}
+          ${isWide() ? lobMe() : `<div class="quo"><span>“</span><p><span data-say="${esc(say)}">${sayH(say)}</span><br><small>— 사내 방송</small></p></div>`}
         </aside>
         <div class="lob-main">
 ${isWide() ? '' : firstTask(tk)}
@@ -3728,7 +3765,7 @@ const farmSide = () => { const my = fMyLot(), mine = Object.entries(FP).filter((
     + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
 V.farm = () => { farmTick(); if(F.room && !fLots().includes(F.room)) F.room = 0; if(fSolid(F.x,F.y)){ if(F.room){ F.x = 5; F.y = 8; } else { F.x = 16; F.y = 3; } } farmJoin(); const v = fView();
   return ttl('B1','농장') + frame({
-  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 350px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]}" height="${v[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
+  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 440px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]}" height="${v[1]}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기), 온실 문 열기 &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
       <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
@@ -3828,7 +3865,7 @@ function finHTML(){ const ex = S.ex;
     <div class="rowx"><button class="btn pri" data-act="back">사옥으로</button><button class="btn" data-act="toarchive">문서고에서 보기</button><button class="btn" data-act="again">다른 층 고르기</button></div></div></div>`; }
 const exRec = () => { const ex = S.ex, m = MAPS[ex.m];
   return sec('이 층 몽귀', `이번에 채운 칸 ${ex.got.length}`, m.cr.map(crRow).join(''))
-    + sec('주운 것', '', ex.items.length ? `<div class="rowx">${ex.items.map(k=>pix(k,32)).join('')}</div>` : '<p class="xp">아직 없음</p>')
+    + sec('주운 것', '', ex.items.length ? `<div class="rowx">${Object.entries(ex.items.reduce((m,k)=>(m[k]=(m[k]||0)+1,m),{})).map(([k,n])=>`<span class="tipi" tabindex="0" data-tip="${esc((ITEMS[k]||{}).n||k)}${n>1?' ×'+n:''}">${pix(k,32)}${n>1?`<u>${n}</u>`:''}</span>`).join('')}</div>` : '<p class="xp">아직 없음</p>')
     + sec('지나온 일', '', ex.log.length ? `<ul class="exlog">${ex.log.slice(0,8).map(l=>`<li><span class="lamp" style="--c:${l.bad?'var(--red)':'var(--ink-3)'}"></span>${esc(l.t)}</li>`).join('')}</ul>` : '<p class="xp">아직 없음</p>'); };
 function exploreView(){
   const ex = S.ex, m = MAPS[ex.m];
