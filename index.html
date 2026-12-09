@@ -3718,7 +3718,7 @@ V.profile = () => {
   return ttl('PROFILE','내 프로필',`<span class="m6">사번 ${P.id}<br>${esc(P.team)} · ${P.rank}</span>`) + frame({ main:'인적 사항',
     left: `<div class="pf6"><div class="pf-ph"><div class="frm"><div class="in${okPhoto(P.photo)?' hasph':''}">${myPhoto()}</div><span>${okPhoto(P.photo)?'자캐 사진':'자캐 사진 · 흑백 복사 처리'}</span></div>
         <div class="phup"><label class="btn sm">사진 올리기<input type="file" id="pf-photo" accept="image/png,image/webp,image/jpeg" hidden></label>${okPhoto(P.photo)?'<button class="btn sm" data-act="phdel">도트로 돌아가기</button>':''}</div>
-        <p class="fine6">* 배경을 투명하게 뺀 PNG로 올려 주세요. 정사각형에 가까울수록 예쁘게 들어가요.<br>* 사진이 없으면 아래에서 꾸민 도트 캐릭터가 대신 나와요.</p>
+        <p class="fine6">* 추천 규격: 가로 500 × 세로 600px (5:6 세로형), 배경을 투명하게 뺀 PNG, 8MB 이하<br>* 사원증 사진 칸이 세로로 길어서 얼굴이 위쪽 가운데에 오게 잘라 주면 딱 맞아요. 큰 사진은 알아서 줄여서 저장해요.<br>* 사진이 없으면 아래에서 꾸민 도트 캐릭터가 대신 나와요.</p>
         <div class="lbl" style="margin-top:18px">;WALK 걷는 모습</div><div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div></div>
       <div class="pf-a"><div class="lbl k">;A. 인적 사항</div>
         <div class="fr6"><label class="lbl" for="pf-name">이름</label><input class="ul6" type="text" id="pf-name" data-pf="name" maxlength="8" value="${esc(P.name)}">
