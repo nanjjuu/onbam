@@ -1844,6 +1844,24 @@ body.wide6 .lrail,body.wide6.lobbying .lrail,body.wide6 .lrail.bnrail,body.wide6
 .tkp .h{display:flex;align-items:center;gap:10px;background:#111;color:#E9E7E2;padding:9px 12px;font-family:var(--m6);font-size:12.5px} .tkp .h em{font-style:normal;margin-left:auto;opacity:.75} .tkp .h button{color:#E9E7E2;font-size:16px;line-height:1;padding:0 2px}
 .tkp .b{padding:10px 14px 12px} .tkp .b p{font-size:13.5px;color:#555;padding-top:6px}
 body.wide6 .rail:has(> .sbox[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))} .rail .sbox[hidden]{display:none}
+/* 알림 카드 · 게시판 그림 · 1:1 · 우편함 · 능력치 임시값 */
+#alst{position:fixed;right:16px;top:72px;z-index:90;display:grid;gap:8px;width:min(320px,calc(100vw - 32px));pointer-events:none}
+.alc{pointer-events:auto;display:flex;align-items:stretch;border:1.500px solid #111;background:#111;color:#F4F3EF;box-shadow:6px 6px 0 rgba(0,0,0,.28);animation:tkin .16s ease-out}
+.alc .g{flex:1;min-width:0;text-align:left;padding:9px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:inherit;border-left:5px solid #B3261E} .alc .g small{font-family:var(--m6);font-size:11px;opacity:.75} .alc .g b{font-size:13.5px;line-height:1.45;word-break:keep-all} .alc .g i{font-style:normal;font-size:11.5px;opacity:.7}
+.alc .g:hover b{text-decoration:underline} .alc .x{width:34px;color:#F4F3EF;font-size:16px;border-left:1px solid #444} .alc .x:hover{background:#B3261E}
+.bd-av{width:28px;height:28px;flex:none;border:1.500px solid #111;background:#9A9890;overflow:hidden;display:block} .bd-av .px,.bd-av img{width:100%;height:100%;display:block;object-fit:cover}
+.bd-th{align-items:center} .bd-t.on .bd-av{border-color:#F4F3EF} .bd-p.re{margin-left:0;margin-top:0} .bd-rf{margin-left:0} .bd-rf.in{margin:10px 0 0}
+.bd-p{transition:background .2s}
+.mpb{display:flex;align-items:center;gap:10px;width:100%;text-align:left} .mpb:hover{background:rgba(0,0,0,.05)} .mpd{margin-left:auto;font-family:var(--m6);font-size:11px;border:1px solid currentColor;padding:2px 7px;position:relative;flex:none} .mpd em{position:absolute;right:-8px;top:-8px;min-width:17px;height:17px;border-radius:9px;background:#B3261E;color:#fff;font-style:normal;font-size:10.5px;display:grid;place-items:center;padding:0 4px}
+.ml-f{display:grid;gap:10px} .ml-f label{display:grid;gap:4px;font-size:12.5px;font-weight:700} .ml-f label small,.ml-a small{font-weight:400;color:#666;margin-left:4px} .ml-a{display:grid;gap:6px;font-size:12.5px;font-weight:700}
+.ml-bag{display:flex;flex-wrap:wrap;gap:5px} .ml-bag button{position:relative;width:40px;height:40px;border:1.500px solid #111;background:#F4F3EF;display:grid;place-items:center} .ml-bag button:hover{background:#E0DED7} .ml-bag u{position:absolute;right:2px;bottom:0;font-size:10.5px;text-decoration:none;font-family:var(--m6);font-weight:700}
+.ml-at{display:flex;flex-wrap:wrap;gap:5px} .ml-at button{border:1.500px solid #111;background:#111;color:#F4F3EF;font-size:12.5px;padding:3px 8px} .ml-at button b{margin-left:4px}
+.ml-r{border:1.500px solid #111;padding:10px 12px;margin-top:8px;background:#F4F3EF} .ml-r.new{box-shadow:4px 4px 0 #B3261E} .ml-r .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px} .ml-r .h span{font-family:var(--m6);font-size:11.5px;color:#666}
+.ml-r p{font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:4px} .ml-r .a{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed #999;margin-top:8px;padding-top:8px;font-size:13px;font-weight:700} .ml-r .a em{font-style:normal;font-size:12px;color:#666;font-weight:400}
+.st6.pd em{color:#B3261E} .st6 em small{font-size:.6em;margin-left:2px;font-family:var(--m6)} .st6 .pips i.n{background:#B3261E;border-color:#B3261E} .st-bt{display:flex;gap:6px;margin-top:10px} .st-bt .btn.pri{flex:1} .st-w{color:#B3261E}
+.nm-ed{display:grid;gap:4px;grid-template-columns:minmax(0,1fr) auto;align-items:center} .nm-ed small{grid-column:1/-1;font-size:11.5px;color:#666} .nm-ed input[readonly]{color:#555;border-bottom-style:dashed}
+.petsay{margin-top:10px;padding:10px 12px;border-left:4px solid #111;background:#EFEDE8;font-size:14px;line-height:1.6} .petbt{flex-wrap:wrap}
+.shp{display:inline-block;vertical-align:-2px;margin-right:6px;image-rendering:pixelated}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -1981,7 +1999,7 @@ const PEOPLE = [
 const REPLY = ['네, 확인했어요.','지금 손이 바빠서 이따 답할게요.','그건 회사도 모른대요.','탕비실에서 얘기해요.','(읽음)','오늘 8호 근처는 피하세요.'];
 const ITEMS = {
   can:{n:'통조림',d:'체력 +10',price:120,hp:10}, water:{n:'생수',d:'체력 +3',price:40,hp:3},
-  calm:{n:'진정제',d:'침식도 −20',price:300,ero:-20}, torch:{n:'손전등',d:'판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
+  calm:{n:'진정제',d:'침식도 −20',price:300,ero:-20}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 +2% · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
   lettuce:{n:'상추',d:'체력 +6',sell:60,hp:6}, potato:{n:'감자',d:'체력 +12',sell:90,hp:12}, bean:{n:'콩',d:'체력 +9',sell:80,hp:9},
   towel:{n:'마른 수건',d:'B12 14번 사물함',sell:400}, card:{n:'복사된 사원증',d:'사진이 조금 다름',sell:300},
   pticket:{n:'주차권',d:'입차 시각이 내일',sell:50}, chalk:{n:'분필',d:'B16 교구장',sell:50},
@@ -2413,19 +2431,38 @@ const itD = it => { const fx = itFx(it), d = String(it.d||'').replace(/(체력|�
 const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)에 붙어요. 탐사 중에 덜 지쳐요', agi:'민첩 판정에 붙어요. 자동조사 "빠르게" 성공률도 같이 움직여요', men:'정신력 판정(돌아보기, 지켜보기, 자장가)에 붙어요', vit:'최대 체력이 같이 움직여요. 자동조사 "신중하게" 성공률도요'};
 function gearSec(){ return sec('장비','착용하는 동안만 스탯이 바뀌어요 · 벗으면 돌아와요', `<p class="gearh">판정은 <b>기본 확률 + 스탯 × 8</b>로 굴려요. 스탯이 1 오르면 그 스탯 판정 성공률이 8% 올라요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'보관':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${g.from && !S.gear[k] ? `<span class="nozz">${esc((CR(g.from)||{}).name||'추출실 몽귀')} 선물</span>` : !S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${on?'벗기':S.gear[k]?'착용':'사기'}</button>`}</div>`; }).join('')); }
+const PETS = {
+  'C-0301':{n:'마네킹',food:'lettuce',pat:['이불을 끌어다 덮어 줬더니 손가락이 조금 펴졌다.','머리를 쓸어 주자 손목의 가격표가 살짝 흔들렸다.'],play:['숨바꼭질을 했다. 눈을 떠 보니 옆 침대에 누워 있다.','베개 싸움을 걸었다. 반응은 없는데 베개가 하나 줄었다.'],talk:['"잘 잤어?" 하고 묻자 고개가 1도쯤 돌아갔다.','오늘 있었던 일을 들려줬다. 끝까지 누워서 들어 줬다.']},
+  'C-0322':{n:'주전자',food:'potato',pat:['뚜껑을 쓰다듬자 김이 동그랗게 올랐다.','손잡이를 닦아 줬다. 끓는 소리가 한 톤 낮아졌다.'],play:['컵을 일렬로 세워 줬더니 차례로 한 잔씩 따라 놓았다.','뚜껑으로 박자를 맞춰 줬다. 딸깍, 딸깍.'],talk:['"오늘은 그만 끓여도 돼." 잠깐 조용해졌다가 다시 끓는다.','야근 얘기를 꺼냈더니 물이 넘쳤다. 화난 것 같다.']},
+  'C-0356':{n:'사원증',food:'bean',pat:['사진 칸을 문질러 줬다. 사진이 살짝 웃는 얼굴로 바뀌었다.','목줄을 가지런히 감아 줬다. 바코드가 반듯해졌다.'],play:['틀린 그림 찾기를 했다. 볼 때마다 답이 달라져서 졌다.','사원증끼리 줄 세우기를 했다. 한 장이 더 늘어 있다.'],talk:['내 사번을 불러 줬더니 끝자리를 따라 읽는다.','"너는 누구 거야?" 사진이 잠깐 내 얼굴이 됐다.']},
+  'C-0370':{n:'거울',food:'lettuce',pat:['유리를 닦아 줬다. 저쪽에서도 같이 닦는다. 한 박자 늦게.','테두리를 쓸어 주자 거울 속 내가 먼저 웃었다.'],play:['가위바위보를 했다. 한 박자 늦게 내면서 계속 이긴다.','흉내 내기를 했다. 이번엔 내가 따라 하는 쪽이었다.'],talk:['안부를 물었다. 입 모양만 보이는데 "너는?" 같았다.','오늘 표정이 어땠는지 물어봤다. 대신 지어 보여 줬다.']},
+  'C-0388':{n:'수건 손',food:'potato',pat:['손등을 토닥여 줬다. 수건을 한 번 더 개어 내민다.','손가락을 하나씩 펴 줬다. 엄지를 세웠다.'],play:['수건 돌리기를 했다. 어느새 내 등 뒤에 놓여 있다.','수건 접기 내기를 했다. 각이 칼같다. 졌다.'],talk:['"수건은 괜찮아." 했더니 한참 들고 서 있다가 내려놓았다.','사번을 어떻게 알았냐고 물었다. 수건을 뒤집어 보여 준다.']},
+  'C-0391':{n:'스피커',food:'bean',pat:['먼지를 털어 줬다. 지직거리던 소리가 맑아졌다.','그릴을 쓰다듬자 낮게 웅 하고 울렸다.'],play:['끝말잇기를 했다. 내 이름으로만 받아친다.','볼륨 맞히기를 했다. 속삭임인데도 방 전체가 들었다.'],talk:['이름을 한 번만 불러 달라고 했다. 두 번 부르고 참는 게 보였다.','"수고했어." 하니까 종료 안내 멘트를 끝까지 읽어 줬다.']},
+  'C-0399':{n:'교탁',food:'lettuce',pat:['상판을 쓸어 줬다. 분필 가루가 손에 이름 모양으로 묻었다.','서랍을 살살 닫아 줬다. 출석부가 한 장 넘어갔다.'],play:['받아쓰기를 했다. 빨간 펜으로 동그라미를 쳐 준다.','자리 바꾸기를 했다. 내 자리는 늘 맨 앞이다.'],talk:['"오늘은 결석 없어." 했더니 출석부가 덮였다.','졸업은 언제냐고 물었다. 종 치는 시늉만 한다.']},
+  'C-0417':{n:'베개 밑',food:'bean',pat:['베개를 토닥였다. 안에서 같은 박자로 토닥인다.','베갯잇을 반듯하게 펴 줬다. 뒤통수가 따뜻해졌다.'],play:['까꿍 놀이를 했다. 베개를 들추면 없고, 덮으면 있다.','꿈 맞히기를 했다. 어젯밤 꿈을 나보다 잘 안다.'],talk:['자장가를 불러 줬다. 2절부터는 같이 흥얼거린다.','"오늘 꿈은 남겨 줘." 했더니 베개가 살짝 꺼졌다.']},
+};
+const PETDEF = {n:'', food:'', pat:['가만히 쓰다듬었다. 싫지는 않은 눈치다.'], play:['한참 놀아 줬다. 조금 가까워진 것 같다.'], talk:['말을 걸었다. 듣고는 있는 것 같다.']};
+const PETDO = [['pat','쓰다듬기'],['play','놀아 주기'],['talk','말 걸기']];
+const petOf = id => { const d = PETS[id] || {}, o = {}; Object.keys(PETDEF).forEach(k => { o[k] = Array.isArray(PETDEF[k]) ? (Array.isArray(d[k]) && d[k].filter(Boolean).length ? d[k].filter(Boolean) : PETDEF[k]) : (d[k] || PETDEF[k]); }); return o; };
+const petMood = () => S.petLove >= 10 ? '단짝' : S.petLove >= 5 ? '익숙해짐' : '낯가리는 중';
 const petBonus = () => S.pet ? Math.min(20, S.petLove*2) : 0;
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
   if(!S.pet) return sec('반려 몽귀','', cand.length ? `<p class="xp">포획한 몽귀 가운데 얌전한 것을 머리맡에 둘 수 있습니다.</p><div class="rowx" style="margin-top:10px">${cand.map(id=>`<button class="btn sm" data-act="pet" data-v="${id}">${esc(CR(id).name)}</button>`).join('')}</div>` : '<p class="xp">졸음이나 선잠 등급 몽귀를 포획하면 머리맡에 둘 수 있습니다.</p>');
-  const c = CR(S.pet), food = ['lettuce','potato','bean'].find(k=>S.bag[k]);
-  return sec('반려 몽귀', `친밀도 ${S.petLove}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">잠들 때 체력을 ${petBonus()} 더 회복합니다. 친밀도 1마다 2, 최대 20.</div></div></div><div class="rowx" style="margin-top:10px"><button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div>`); }
+  const c = CR(S.pet), pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] ? pf.food : '', food = (fav && S.bag[fav]) ? fav : ['lettuce','potato','bean'].find(k=>S.bag[k]);
+  return sec('반려 몽귀', `친밀도 ${S.petLove} · ${petMood()}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">잠들 때 체력을 ${petBonus()} 더 회복합니다. 친밀도 1마다 2, 최대 20.${fav ? ` 좋아하는 먹이는 ${esc(ITEMS[fav].n)}, 주면 친밀도가 2 올라요.` : ''}</div></div></div>
+    ${S.petSay ? `<p class="petsay">${esc(S.petSay)}</p>` : ''}
+    <div class="rowx petbt" style="margin-top:10px">${PETDO.map(([k,l]) => `<button class="btn sm" data-act="petdo" data-k="${k}"${S.day['pet_'+k] ? ' disabled' : ''}>${S.day['pet_'+k] ? l+' · 오늘 함' : l}</button>`).join('')}<button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div><p class="hint" style="margin-top:8px">쓰다듬기, 놀아 주기, 말 걸기는 하루에 한 번씩 할 수 있고 할 때마다 친밀도가 1 올라요.</p>`); }
 function noteSec(){ const cl = ['ny','np','ng'];
   return sec('포스트잇 게시판','하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${CL.notes.length ? CL.notes.map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.body)}<small>${esc(n.who)}, ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기" style="font-weight:900;padding:0 4px">×</button>`:''}</small></div>`).join('') : '<p class="xp">아직 아무도 붙이지 않았습니다.</p>'}</div><p class="hint" style="margin-top:10px">모든 사원이 같이 보는 게시판입니다.</p>`); }
 const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에서 베개 솜 같은 것이 묻어납니다.', '거울 속 얼굴이 한 박자 늦게 따라옵니다.'];
 const eroTier = () => S.ero>=80 ? 3 : S.ero>=60 ? 2 : S.ero>=40 ? 1 : 0;
 /* 파견지 위험 등급은 날짜로 정해져 날마다 바뀝니다 */
 function rollDisp(k){ DISP.forEach((d,i) => { let h = i*7 + 3; for(const ch of k) h = (h*31 + ch.charCodeAt(0)) % 9973; d.g = h % 4; }); }
-const TRANSIENT = ['tkOpen','in','busy','busyId','modal','stamping','note','pledge','destOpen'];
+const SHEEP = (() => { const R = ['..XXXXXX....','.XooooooXXX.','XooooooooXXX','XoooooooXXXX','XooooooooXX.','.XooooooX...','..XXXXXX....','..X....X....','..X....X....'], C = {X:'#111', o:'#F4F3EF'}; let g = ''; R.forEach((r,y) => [...r].forEach((c,x) => { if(C[c]) g += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[c]}"/>`; })); return `<svg class="shp" viewBox="0 0 12 9" width="20" height="15" aria-hidden="true" shape-rendering="crispEdges">${g}</svg>`; })();
+const STK = ['vit','str','agi','men'];
+const stPend = () => { if(!S.stPend || typeof S.stPend !== 'object') S.stPend = {}; STK.forEach(k => { S.stPend[k] = S.stPend[k]|0; }); return S.stPend; }, stPendN = () => { const p = stPend(); return STK.reduce((n,k) => n + p[k], 0); };
+const TRANSIENT = ['stPend','petSay','tkOpen','in','busy','busyId','modal','stamping','note','pledge','destOpen'];
 function save(){ if(noSave || !CL.loaded) return; try{ const o = {}; for(const k in S) if(!TRANSIENT.includes(k)) o[k] = S[k];
   if(S.ex) o.ex = {...S.ex, dlg:null, encId:null, roll:0};
   o.msg = {...S.msg, open:false};
@@ -2494,7 +2531,11 @@ async function enter(user){
   if(error) throw {message:'사원 정보를 불러오지 못했습니다. 데이터베이스 준비가 끝났는지 확인해 주세요.'};
   if(!emp){ const nm = (CL.name || (user.user_metadata && user.user_metadata.name) || '사원').slice(0,8);
     const n0 = CL.nu || {};
-    const r = await sb.from('employees').insert({name:nm, team:n0.team||P.team, rank:P.rank, motto:(n0.motto||'').trim(), hair:n0.hair||P.hair, cloth:n0.cloth||P.cloth}).select().single();
+    const base = {name:nm, team:n0.team||P.team, rank:P.rank, motto:(n0.motto||'').trim(), hair:n0.hair||P.hair, cloth:n0.cloth||P.cloth}, want = parseInt(CL.no, 10), dup = e => /23505|duplicate|unique/i.test(String(e.code||'')+' '+String(e.message||''));
+    const tryNo = no => sb.from('employees').insert({...base, emp_no:no}).select().single(); let r = null;
+    if(want >= 1 && want <= 9999){ r = await tryNo(want); if(r.error && dup(r.error)) throw {message:`사번 ${pad4(want)}번은 이미 쓰는 사원이 있어요. 다른 숫자를 적거나 비워 두고 다시 눌러 주세요.`}; }
+    else { for(let i = 0; i < 6 && (!r || (r.error && dup(r.error))); i++) r = await tryNo(rnd(1, 9999)); }
+    if(!r || r.error) r = await sb.from('employees').insert(base).select().single();
     if(r.error) throw {message:'사원 등록에 실패했습니다. 잠시 뒤에 다시 해 주세요.'}; emp = r.data; P.motto = ''; }
   CL.emp = emp;
   const sv = await sb.from('saves').select('data').eq('user_id', user.id).maybeSingle();
@@ -2505,7 +2546,7 @@ async function enter(user){
   P.id = pad4(emp.emp_no); if(!d){ P.name = emp.name; if(emp.team) P.team = KW(emp.team); if(HAIRS.includes(emp.hair)) P.hair = emp.hair; if(CLOTHES.includes(emp.cloth)) P.cloth = emp.cloth; P.motto = emp.motto || ''; }
   CL.t = t; CL.loaded = true;
   const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data; admRank();
-  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat(), pullBoard(), pullMemos()]);
+  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat(), pullBoard(), pullMemos(), pullRoster(), pullDM(), pullMail()]);
 }
 async function cloudPush(){
   if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
@@ -2522,6 +2563,8 @@ function cloudTick(){ if(!CL.loaded) return; CL.sec++;
   if(CL.sec % 5 === 0 && S.in && !document.hidden) pullChat();
   if(S.in && !document.hidden && CL.sec % (cur==='desk' ? 15 : 60) === 0) pullBoard().then(() => paintBoard(false));
   if(S.in && !document.hidden && CL.sec % 120 === 0) pullMemos();
+  if(S.in && !document.hidden && CL.sec % 5 === 2) pullDM();
+  if(S.in && !document.hidden && CL.sec % 45 === 7) pullMail().then(() => { if(cur === 'dorm' && (S.ftab||{}).dorm === 'mail' && !$('#mailform:focus-within')) refreshSide(); });
   if(S.in && !document.hidden && CL.sec % (cur==='farm' ? 3 : 45) === 2) pullFarm();
   if(cur==='farm' && CL.sec % 2 === 0) farmSend('pos');
   if(cur==='farm' && CL.sec % 5 === 4 && fOn()) refreshSide();
@@ -2630,6 +2673,7 @@ const vAdmin = () => { if(CL.adm.mode==='grade') return ttl('管','관리자실'
     <form id="admgrant" class="rowx" style="flex-wrap:wrap;gap:6px;margin-top:10px"><select id="ag-kind" style="${IN}" aria-label="조정 항목" onchange="document.getElementById('ag-amt').hidden=this.value==='rank';document.getElementById('ag-rank').hidden=this.value!=='rank'">${Object.entries(GK).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
       <input id="ag-amt" type="number" placeholder="+100 또는 -50" style="${IN};width:120px" aria-label="수치"><select id="ag-rank" hidden style="${IN}" aria-label="직급">${RANKS.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
       <input id="ag-memo" maxlength="40" placeholder="사유 (사원에게 보임)" style="${IN};flex:1" aria-label="사유"><button class="btn sm" type="submit">보내기</button></form>
+    <div class="rowx adm-rk" style="margin-top:10px;gap:6px;align-items:center"><b style="font-size:13.5px">직급 바꾸기</b><span class="hint">지금 ${esc(sel.rank||'사원')}</span><select id="ar-rank" style="${IN}" aria-label="바꿀 직급">${RANKS.map((r,i)=>`<option value="${i}"${r.n===sel.rank?' selected':''}>${r.n}</option>`).join('')}</select><button class="btn sm pri" data-act="admrank">이 직급으로 바꾸기</button></div>
     <div class="rowx" style="margin-top:10px;gap:6px">${sel.user_id===CL.user.id ? '<span class="hint">내 계정입니다.</span>' : `<button class="btn sm" data-act="admrole" data-v="${sel.user_id}" data-on="${A.admins.includes(sel.user_id)?0:1}">${A.admins.includes(sel.user_id)?'관리자에서 빼기':'관리자로 지정'}</button><button class="btn sm red" data-act="admdel" data-t="employees" data-id="${sel.user_id}">명부에서 지우기</button>`}</div>
     <p class="hint" style="margin-top:8px">명부에서 지우면 사원 정보와 저장이 사라집니다. 계정 자체를 없애려면 Supabase의 Authentication 화면에서 지워야 합니다.</p>`;
   return ttl('管','관리자실') + admTabs('') + frame({ noMe:true,
@@ -2657,6 +2701,7 @@ function floatMany(list){ list.forEach((x,i)=>setTimeout(()=>floatTxt(x[0], x[1]
    H 머리, C 옷 (사원마다 회색 단계가 다름) */
 const PX = {k:'#0E0C0D', d:'#3A3034', m:'#8C7276', l:'#E8DED6'};
 const HEAD = ['.....kkkkkk.....','....kHHHHHHk....','...kHHHHHHHHk...','...kHHHHHHHHk...'];
+const SP_ALIAS = {respec:'note', rename:'note'};
 const SP = {
   mask:['................','................','................','................','..kkkkk..kkkkk..','.kmmmmmkkmmmmmk.','kkmdddmmmmdddmkk','k.mdddmmmmdddm.k','k.kmmmmkkmmmmk.k','...kkkk..kkkk...','................','................','................','................','................','................'],
   boots:['................','................','....kkkkk.......','....kmmmk.......','....kmllk.......','....kmmmk.......','....kmllk.......','....kmmmkk......','....kmmmmmkkk...','....kmmmmmmmmk..','....kmmmmmlllk..','....kddddddddk..','....kkkkkkkkkk..','................','................','................'],
@@ -3149,7 +3194,7 @@ function fieldBody(){
 function bagList(){
   const ks = Object.keys(S.bag);
   if(!ks.length) return '<p class="xp">가방이 비었습니다.</p>';
-  return `<div class="bagl">${ks.map(k=>{const it=ITEMS[k], can=it.hp||it.ero||it.sp; return `<div class="ln">${pix(k,32)}<div><b>${it.n}</b> × ${S.bag[k]}<small>${itD(it)}</small></div>${can?`<button class="btn sm" data-act="use" data-k="${k}">쓰기</button>`:'<span class="hint">지님</span>'}</div>`;}).join('')}</div>`;
+  return `<div class="bagl">${ks.map(k=>{const it=ITEMS[k], can=it.hp||it.ero||it.sp||it.respec||it.rename; return `<div class="ln">${pix(k,32)}<div><b>${it.n}</b> × ${S.bag[k]}<small>${itD(it)}</small></div>${can?`<button class="btn sm" data-act="use" data-k="${k}">쓰기</button>`:'<span class="hint">지님</span>'}</div>`;}).join('')}</div>`;
 }
 const crRow = id => { const c = CR(id), n = docN(id), k = knows(id,'a');
   return `<div class="crow">${crPix(id,48)}<div><div class="rowx" style="justify-content:space-between"><b>${id} ${k?'「'+esc(c.name)+'」':'「???」'}</b><span class="tg ${n===3?'green':GC[c.grade]}">${n===3?'완료':GRADES[c.grade]}</span></div>${dots3(n)}</div></div>`; };
@@ -3262,7 +3307,7 @@ function onlineHTML(){
   return `<section class="onl" aria-label="접속 사원"><h2>접속 사원<small>${on.length}명 · 모두 ${r.length}명</small></h2><div class="onl-l">${list.length ? list.map(e=>`<div class="${live(e)?'':'off'}"><span class="lamp" style="--c:${live(e)?'#B7C596':'#6B5E49'}"></span><b>${esc(e.name)}</b><small>${esc(e.team||'')}</small></div>`).join('') : '<p>명부를 불러오는 중입니다…</p>'}</div><button class="btn sm" data-go="roster">사원 명부 보기</button></section>`;
 }
 function msgrHTML(){
-  const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un);
+  const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un) + dmUnAll();
   const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}${M.open?'':`<span class="qchip" aria-label="4분기 할당량"><i>;QUOTA 4분기 할당량</i><u>${Math.floor(S.quota/200)}%</u><span>${S.quota.toLocaleString()} / 20,000 Zz</span><b class="qadd" role="button" tabindex="0" data-act="donate" aria-label="할당량에 100 Zz 넣기">+100 Zz 넣기</b></span>`}</button>`;
   const side = wide ? sayHTML() + onlineHTML() + gchatHTML() : '';
   if(!M.open) return side + launcher;
@@ -3272,13 +3317,19 @@ function msgrHTML(){
     body = `<div class="mcard mme"><div class="pho">${myAva()}</div><div><b>${esc(P.name)}</b> <span class="tg amber">${P.rank}</span><small>${esc(P.team)} · ${P.id}</small><p>${esc(P.motto)}</p><span class="mst"><span class="lamp" style="--c:${stc(S.set.status)}"></span>${S.set.status}</span></div></div>
       <div class="rowx" style="margin-top:8px"><button class="btn sm" data-go="profile">프로필 설정</button><button class="btn sm" data-act="mtab" data-v="set">상태 바꾸기</button></div>
       <div class="mlh" style="margin-top:16px">동료 <span>${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).length}</span></div>
-      ${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).map(e=>{ const on = Date.now()-new Date(e.seen_at) < 180000; return `<div class="mp"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${esc(e.team||'')}</span><small><span class="lamp" style="--c:${on?'#B7C596':'#6B5E49'}"></span>${on?'접속 중':'자리 비움'} · ${esc(e.rank||'사원')}</small></div></div>`; }).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
+      ${(CL.roster||[]).filter(e=>!CL.user || e.user_id!==CL.user.id).map(e=>{ const on = Date.now()-new Date(e.seen_at) < 180000; return `<button class="mp mpb" data-act="mdm" data-v="${e.user_id}" aria-label="${esc(e.name)} 님과 1:1 대화"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${esc(e.team||'')}</span><small><span class="lamp" style="--c:${on?'#B7C596':'#6B5E49'}"></span>${on?'접속 중':'자리 비움'} · ${esc(e.rank||'사원')}</small></div><span class="mpd">1:1${dmUn(e.user_id) ? `<em>${dmUn(e.user_id)}</em>` : ''}</span></button>`; }).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
   } else if(M.tab==='msg' && !M.room){
     const keys = Object.keys(S.rooms);
     const row = k => { const r = S.rooms[k], l = r.list[r.list.length-1], who = r.dm ? PEOPLE.find(p=>p.n===r.n) : null;
       return `<button class="mr" data-act="mroom" data-v="${k}">${who?`<div class="pho">${portrait(who.hair,who.cloth)}</div>`:'<span class="mic">#</span>'}<div><b>${r.dm?esc(r.n):'# '+r.n}</b><small>${l?esc(l.sys?l.t:(l.me?'나':l.who)+': '+l.t):'대화가 없습니다'}</small></div><span class="rt">${l&&l.tm?l.tm:''}${r.un?`<em>${r.un}</em>`:''}</span></button>`; };
     const lc = CL.chat.list[CL.chat.list.length-1], all = wide ? '' : `<button class="mr" data-act="mroom" data-v="all"><span class="mic">@</span><div><b>전체 채팅</b><small>${lc ? esc(lc.who+': '+lc.body) : '접속한 사원 모두와'}</small></div><span class="rt">${CL.chat.un?`<em>${CL.chat.un}</em>`:''}</span></button>`;
-    body = `<div class="mlh">채널</div>${all}${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}`;
+    const peers = (CL.roster||[]).filter(e => CL.user && e.user_id !== CL.user.id).map(e => { const L = dmWith(e.user_id), l = L[L.length-1]; return [e, l]; }).sort((a,b) => ((b[1]||{}).id||0) - ((a[1]||{}).id||0));
+    body = `<div class="mlh">채널</div>${all}${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}<div class="mlh" style="margin-top:16px">1:1 <span>${peers.length}</span></div>${CL.dm.off && CL.admin ? '<p class="gc-n">1:1 대화 표(dm)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.</p>' : ''}${peers.map(([e,l]) => `<button class="mr" data-act="mroom" data-v="u:${e.user_id}"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b><small>${l ? esc((l.from_user === CL.user.id ? '나' : l.from_who)+': '+l.body) : '아직 나눈 대화가 없어요'}</small></div><span class="rt">${l ? stamp(l.created_at) : ''}${dmUn(e.user_id) ? `<em>${dmUn(e.user_id)}</em>` : ''}</span></button>`).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
+  } else if(M.tab==='msg' && String(M.room).startsWith('u:')){
+    thread = true; const pid = M.room.slice(2), pe = (CL.roster||[]).find(e => e.user_id === pid), L = dmWith(pid); if(L.length){ (S.dmRead || (S.dmRead = {}))[pid] = Math.max(S.dmRead[pid]||0, L[L.length-1].id); S.alerts = (S.alerts||[]).filter(a => a.k !== 'dm:'+pid); }
+    body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>${esc(pe ? pe.name : '사원')}</b><small>둘만 보는 1:1 대화</small></div>
+      <div class="chat" id="chat">${L.length ? L.map(m => `<div class="msg${m.from_user === CL.user.id ? ' me' : ''}"><span class="who">${esc(m.from_user === CL.user.id ? P.name : m.from_who)}<span class="t">${stamp(m.created_at)}</span></span>${esc(m.body)}</div>`).join('') : `<div class="sys">${CL.dm.off ? '1:1 대화를 준비하고 있어요.' : '첫마디를 건네 보세요.'}</div>`}</div>
+      <form class="inp" id="dmform" data-to="${esc(pid)}"><input id="say" maxlength="500" autocomplete="off" placeholder="${esc(pe ? pe.name : '사원')} 님에게" aria-label="1:1 메시지"><button class="btn sm" type="submit">보내기</button></form>`;
   } else if(M.tab==='msg' && M.room==='all'){
     thread = true; CL.chat.un = 0;
     body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>전체 채팅</b><small>접속한 사원 모두에게 보여요</small></div><div class="chat" id="gcl">${chatRows()}</div>${chatForm()}`;
@@ -3425,7 +3476,7 @@ const nu = () => CL.nu || (CL.nu = {team:TEAMS[1], motto:'', hair:HAIRS[0], clot
 const nuPrev = () => { const n = nu(); return `<div class="ph">${portrait(n.hair, n.cloth)}</div>`; };
 const nuWalk = () => { const n = nu(); return ['pd','ps','pu'].map(k=>pix(k,48,{h:n.hair,c:n.cloth})).join(''); };
 function nuSync(){ const g = (id,d) => { const e = $('#'+id); return e ? e.value : d; }, n = nu();
-  CL.name = g('au-name', CL.name||''); CL.mail = g('au-mail', CL.mail||''); n.team = g('nu-team', n.team); n.motto = g('nu-motto', n.motto);
+  CL.name = g('au-name', CL.name||''); CL.no = g('au-no', CL.no||'').replace(/\D/g,'').slice(0,4); CL.mail = g('au-mail', CL.mail||''); n.team = g('nu-team', n.team); n.motto = g('nu-motto', n.motto);
   const set = (id,t) => { const e = $('#'+id); if(e) e.textContent = t; };
   set('nu-nm', CL.name.trim() || '이름 없음'); set('nu-tm', n.team); set('nu-mt', n.motto.trim() || '한마디 없음'); set('nu-sg', CL.name.trim()); }
 function signupPage(){
@@ -3441,6 +3492,7 @@ function signupPage(){
       <div class="tb6 two"><label for="au-mail">메일</label><input id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}"><label for="au-pw">암호 6자+</label><input id="au-pw" type="password" autocomplete="new-password" required minlength="6"></div>
       <div class="lbl k">;2. 사원 만들기 — 오른쪽 사원증에 바로 찍혀요</div>
       <div class="fr6"><label class="lbl" for="au-name">이름 (8자)</label><input class="ul6" id="au-name" type="text" maxlength="8" required value="${esc(CL.name||'')}">
+        <label class="lbl" for="au-no">사번</label><input class="ul6" id="au-no" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{1,4}" placeholder="1~9999 · 비우면 랜덤" value="${esc(CL.no||'')}">
         <label class="lbl" for="nu-motto">한마디</label><input class="ul6" id="nu-motto" type="text" maxlength="24" placeholder="비워도 됩니다" value="${esc(n.motto)}">
         <span class="lbl tp6">부서</span><div class="chips6">${TEAMS.map(t=>`<button type="button" class="${t===n.team?'on':''}" data-act="nulook" data-k="team" data-v="${t}">${t}</button>`).join('')}<input type="hidden" id="nu-team" value="${esc(n.team)}"></div>
         ${sw('hair',HAIRS,'머리')}${sw('cloth',CLOTHES,'근무복')}</div>
@@ -3545,7 +3597,7 @@ ${isWide() ? '' : firstTask(tk)}
           <section class="aboutbox"><div class="lbl">;ABOUT 온밤 </div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p></section>
           ${isWide() ? firstTask(tk) : ''}
         </div></div>
-      <div class="lhead"><span class="lbl k">;GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
+      <div class="lhead"><span class="lbl k">${SHEEP}GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
       <div class="ggrid">
         ${box('gate','1F','출입구',goSt)}
         ${box('ward','B2','관리동', !S.breachDone ? '8호 탈주 징후' : wardOut().length ? `${wardOut()[0].room}호 탈출 · 격리 필요` : `오늘 추출 ${leftToday('extract')}번 남음`, !S.breachDone || wardOut().length > 0)}
@@ -3594,7 +3646,7 @@ V.dorm = () => ttl('5F','기숙사') + frame({ main:'침대',
     <button class="go6" data-act="sleep"${S.busy||!leftToday('sleep')?' disabled':''}><b>잠들기</b><small>잠들면 출근이다 · 오늘 ${leftToday('sleep')}번 남음</small></button>
     ${S.note?`<p class="xok">${S.note}</p>`:''}
     <p class="fine6">* 침식도는 잠으로 내려가지 않습니다.<br>* 침대 밑을 보지 마세요. 보더라도 아무 말 하지 마세요.<br>* 룸메이트가 둘로 보이면 관리동에 신고.</p>`,
-  tabs:[['bag',`머리맡 서랍 ${bagCount()}`,()=>sec('가방','먹거나 쓰기',bagList())],['cook','공용 주방',()=>craftSec('cook')],['pet','반려 몽귀',petSec]] });
+  tabs:[['bag',`머리맡 서랍 ${bagCount()}`,()=>sec('가방','먹거나 쓰기',bagList())],['cook','공용 주방',()=>craftSec('cook')],['pet','반려 몽귀',petSec],['mail',`우편함${mailNew() ? ' '+mailNew() : ''}`,mailSec]] });
 
 const POSTS = [
   ['공지','amber','4분기 잠열 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신력이 높은 사원에게 먼저 배정합니다.','12.01'],
@@ -3852,7 +3904,7 @@ function wardCard(x){ const id = x.cr, c = CR(id); if(!c) return ''; const w = w
         <div class="scn dice6"><p class="narr">${w.bt ? w.bt : `스트레스가 한계를 넘었습니다. ${esc(josa(c.name,'이','가'))} 추출실 ${esc(x.room)}호를 빠져나갔습니다. 다시 넣어야 추출할 수 있어요.`}</p></div>
         <div class="gg6"><span>버티는 힘</span><span class="bar"><i style="width:${Math.min(100, w.hp/wEscHp(g)*100)}%"></i></span><span class="v">${w.hp}</span></div>
         <div class="opts6"><button data-act="wfight" data-id="${id}" data-k="str"><span class="n">1.</span><b>정면으로 누른다</b><small>근력 +${fightVal('str')}</small></button><button data-act="wfight" data-id="${id}" data-k="agi"><span class="n">2.</span><b>빈틈을 노린다</b><small>민첩 +${fightVal('agi')} · 치명타 ${critRate()}%</small></button><button data-act="wfight" data-id="${id}" data-k="guard"><span class="n">3.</span><b>매트리스로 버틴다</b><small>합 +3 · 피해 절반</small></button></div>
-        <button class="call6" data-act="wcall" data-id="${id}"${S.quota>=500?'':' disabled'}><span><b>제압팀 부르기</b><small>할당량에서 차감 · 직접 막으면 수당 ${wPay(g)} Zz</small></span><span class="amt">500<small>Zz</small></span></button></div></div>`;
+        <button class="call6" data-act="wcall" data-id="${id}"${S.quota>=5000?'':' disabled'}><span><b>제압팀 부르기</b><small>할당량에서 차감 · 직접 막으면 수당 ${wPay(g)} Zz</small></span><span class="amt">5,000<small>Zz</small></span></button></div></div>`;
   const tag = k => w.seen[k]==='like' ? '<em class="lk">좋아함</em>' : w.seen[k]==='hate' ? '<em class="ht">싫어함</em>' : '';
   return `<div class="wc6" id="wsel">${head(`${GRADES[g]||''} · ${leftToday('extract')?'추출 가능':'오늘은 끝'}`)}
     <div class="scn cam6" id="scn">${busy?'<div class="ov ring"><i></i></div>':''}${l&&l.ok&&!S.busy?`<span class="zz">+${l.zz} Zz</span>`:''}${id==='C-0417' ? CAM3 : `<div class="wpix">${crPix(id,112)}</div>`}</div>
@@ -3875,7 +3927,7 @@ V.ward = () => {
         <div class="scn dice6"${f8?' id="scn"':''}>${f8?'<div class="dice"><b id="d1">?</b><span>VS</span><b id="d2">?</b></div>':r?hapHTML(r):'<p class="narr">8호 침대가 천장에 붙어 있습니다. 복도 끝에서 발소리가 다가옵니다.</p>'}</div>
         <div class="gg6"><span>버티는 힘</span><span class="bar"><i style="width:${S.breach}%"></i></span><span class="v">${S.breach}</span></div>
         <div class="opts6"><button data-act="fight" data-k="str"${dis}><span class="n">1.</span><b>정면으로 누른다</b><small>근력 +${fightVal('str')}</small></button><button data-act="fight" data-k="agi"${dis}><span class="n">2.</span><b>빈틈을 노린다</b><small>민첩 +${fightVal('agi')} · 치명타 ${critRate()}%</small></button><button data-act="fight" data-k="guard"${dis}><span class="n">3.</span><b>매트리스로 버틴다</b><small>합 +3 · 피해 절반</small></button></div>
-        <button class="call6" data-act="callteam"${S.quota>=1000?'':' disabled'}><span><b>제압팀 부르기</b><small>할당량에서 차감 · 직접 막으면 수당 600 Zz</small></span><span class="amt">1,000<small>Zz</small></span></button></div></div>`;
+        <button class="call6" data-act="callteam"${S.quota>=5000?'':' disabled'}><span><b>제압팀 부르기</b><small>할당량에서 차감 · 직접 막으면 수당 600 Zz</small></span><span class="amt">5,000<small>Zz</small></span></button></div></div>`;
   const logTab = () => sec('추출 기록','최근 5번',S.wardLog.length?`<ul class="logl">${S.wardLog.slice(0,5).map(x=>`<li class="${x.ok?'':'bad'}"><b>${x.ok?'성공 · +'+x.zz+' Zz':'실패'}</b>${x.id && CR(x.id) ? ' · '+esc(CR(x.id).name) : ''} · 침식도 +${x.up}</li>`).join('')}</ul>`:'<p class="xp">아직 기록이 없습니다.</p>')
     + sec('8호 지난 합','',S.bt.log.length?`<ul class="logl">${S.bt.log.slice(0,8).map(x=>`<li class="${x.res==='lose'?'bad':''}"><b>${x.n}합</b> ${x.mine} 대 ${x.foe} · ${x.res==='win'?(x.crit?'치명타 ':'')+x.dmg+' 눌렀음':x.res==='lose'?'체력 −'+x.hit:'비김'}</li>`).join('')}</ul>`:'<p class="xp">주사위를 굴려 높은 쪽이 이깁니다.</p>');
   const x = WARD.find(q => q.room === sel);
@@ -3902,32 +3954,93 @@ function memos(i){ const m = MAPS[i], cl = ['ny','np','ng'], mine = CL.memo.list
     ${CL.memo.off && CL.admin ? '<p class="hint">메모 표(map_memos)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.</p>' : ''}
     <div class="notes">${mine.map((n,k) => `<div class="note ${cl[k%3]}">${esc(n.body)}<small>${esc(n.who)} · ${memoDate(n.created_at)}${n.user_id===CL.user.id||CL.admin ? ` <button data-act="memodel" data-id="${n.id}" aria-label="메모 떼기" style="font-weight:900;padding:0 4px">×</button>` : ''}</small></div>`).join('')}${m.memo.map(n=>`<div class="note ${n[2]}">${esc(fill(n[0]))}<small>${esc(fill(n[1]))}</small></div>`).join('')}</div></div>`; }
 
-/* 4F 사무실 게시판: 스레드를 세우고 답글을 이어 단다 (board 표) */
-CL.bd = {list:[], off:0, ready:0, open:null, edit:null, del:null, write:false, busy:false};
+/* 눌러서 가는 알림 카드 (게시판 답글 · 우편 · 1:1) */
+function alertAdd(a){ S.alerts = (S.alerts||[]).filter(x => x.k !== a.k); S.alerts.push(a); if(S.alerts.length > 6) S.alerts.shift(); paintAlerts(); }
+function paintAlerts(){ let el = $('#alst'); if(!el){ el = document.createElement('div'); el.id = 'alst'; el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+  const L = S.in && CL.user ? (S.alerts||[]) : []; el.innerHTML = L.map((a,i) => `<div class="alc"><button class="g" data-act="algo" data-i="${i}"><small>${esc(a.h)}</small><b>${esc(a.t)}</b><i>눌러서 보러 가기 →</i></button><button class="x" data-act="alx" data-i="${i}" aria-label="알림 닫기">×</button></div>`).join(''); }
+
+/* 4F 사무실 게시판: 스레드를 세우고, 답글에 또 답글을 이어 단다 (board 표) */
+CL.bd = {list:[], off:0, ready:0, open:null, edit:null, del:null, re:null, write:false, busy:false};
 async function pullBoard(){ if(!sb || !CL.user) return; const B = CL.bd;
-  try{ const {data, error} = await sb.from('board').select('id,parent,user_id,who,title,body,created_at,updated_at').order('id',{ascending:false}).limit(500);
+  try{ const {data, error} = await sb.from('board').select('id,parent,user_id,who,title,body,created_at,updated_at').order('id',{ascending:false}).limit(800);
     if(error){ B.off = 1; B.ready = 1; return; } B.off = 0; B.ready = 1; B.list = (data||[]).slice().sort((a,b) => a.id - b.id); bdNotify(); }catch(e){ B.off = 1; B.ready = 1; } }
-function bdNotify(){ const B = CL.bd, me = CL.user.id; if(!S.bdSeen){ S.bdSeen = new Date().toISOString(); return; }
-  const mine = {}; B.list.forEach(r => { if(r.parent == null && r.user_id === me) mine[r.id] = r; });
-  const fresh = B.list.filter(r => r.parent != null && mine[r.parent] && r.user_id !== me && r.created_at > S.bdSeen); if(!fresh.length) return;
-  fresh.forEach(r => post('work',{sys:1,t:`내 스레드 「${mine[r.parent].title||'제목 없음'}」에 ${r.who} 님이 답글을 달았습니다. 4F 사무실 게시판에서 볼 수 있습니다.`}));
+const bdMap = () => { const m = {}; CL.bd.list.forEach(r => { m[r.id] = r; }); return m; };
+const bdRoot = (r, m) => { let g = 0; while(r && r.parent != null && m[r.parent] && g++ < 60) r = m[r.parent]; return r; };
+function bdNotify(){ const B = CL.bd, me = CL.user.id; if(!S.bdSeen){ S.bdSeen = new Date().toISOString(); return; } const m = bdMap();
+  const fresh = B.list.filter(r => r.parent != null && r.user_id !== me && r.created_at > S.bdSeen && ((m[r.parent] && m[r.parent].user_id === me) || (bdRoot(r,m)||{}).user_id === me)); if(!fresh.length) return;
+  fresh.forEach(r => { const root = bdRoot(r,m) || r, t = `${r.who} 님이 ${m[r.parent] && m[r.parent].user_id === me && m[r.parent] !== root ? '내 답글' : '내 스레드'}에 답글을 달았어요 · 「${root.title||'제목 없음'}」`;
+    post('work',{sys:1,t:t+' · 4F 사무실 게시판'}); alertAdd({k:'bd:'+r.id, h:'4F 게시판 · 새 답글', t, a:'bd', v:root.id}); });
   S.bdSeen = fresh.reduce((t,r) => r.created_at > t ? r.created_at : t, S.bdSeen); save(); if(typeof paintMsgr === 'function') paintMsgr(); }
 const bdWho = () => (P.name||'사원').slice(0,12);
 async function bdRun(q, bad){ const B = CL.bd; if(B.busy) return false; B.busy = true; let ok = true; try{ const {error} = await q; if(error){ ok = false; toast(B.off ? '게시판 표가 아직 준비되지 않았어요.' : bad); } }catch(e){ ok = false; toast(bad); } B.busy = false; if(ok) await pullBoard(); paintBoard(true); return ok; }
 const bdMine = r => r.user_id === CL.user.id;
-function bdPost(r, root){ const B = CL.bd, mine = bdMine(r), canDel = mine || CL.admin;
-  if(B.edit === r.id) return `<form class="bd-ef bd-p${root?'':' re'}" data-id="${r.id}">${root ? `<input class="bd-in" name="t" maxlength="40" value="${esc(r.title||'')}" aria-label="제목">` : ''}<textarea class="bd-in" name="b" maxlength="1000" rows="${root?5:3}" aria-label="내용">${esc(r.body)}</textarea><div class="bd-bt"><button class="btn sm pri" type="submit">고친 대로 저장</button><button class="btn sm" type="button" data-act="bdedit" data-id="">그만두기</button></div></form>`;
-  return `<div class="bd-p${root?'':' re'}"><div class="bd-m"><b>${esc(r.who)}</b>${root ? '<em>스레드 주인</em>' : ''}<span>${stamp(r.created_at)}${r.updated_at ? ' · 고침' : ''}</span><i></i>${mine ? `<button data-act="bdedit" data-id="${r.id}">수정</button>` : ''}${canDel ? `<button class="x" data-act="bddel" data-id="${r.id}">${B.del === r.id ? '정말 지우기' : root ? '스레드 삭제' : '삭제'}</button>` : ''}</div><p>${esc(r.body)}</p></div>`; }
+const bdAva = r => { if(bdMine(r)) return myAva(); const e = (CL.roster||[]).find(x => x.user_id === r.user_id); return e ? ava(e) : ''; };
+function bdPost(r, root, depth){ const B = CL.bd, mine = bdMine(r), canDel = mine || CL.admin, isRoot = r === root, ind = Math.min(depth, 5) * 20;
+  const head = `<span class="bd-av">${bdAva(r)}</span>`;
+  if(B.edit === r.id) return `<form class="bd-ef bd-p${isRoot?'':' re'}" data-id="${r.id}" style="margin-left:${ind}px">${isRoot ? `<input class="bd-in" name="t" maxlength="40" value="${esc(r.title||'')}" aria-label="제목">` : ''}<textarea class="bd-in" name="b" maxlength="1000" rows="${isRoot?5:3}" aria-label="내용">${esc(r.body)}</textarea><div class="bd-bt"><button class="btn sm pri" type="submit">고친 대로 저장</button><button class="btn sm" type="button" data-act="bdedit" data-id="">그만두기</button></div></form>`;
+  return `<div class="bd-p${isRoot?'':' re'}" id="bdp-${r.id}" style="margin-left:${ind}px"><div class="bd-m">${head}<b>${esc(r.who)}</b>${r.user_id === root.user_id ? '<em>스레드 주인</em>' : ''}<span>${stamp(r.created_at)}${r.updated_at ? ' · 고침' : ''}</span><i></i><button data-act="bdre" data-id="${r.id}">${B.re === r.id ? '답글 닫기' : '답글'}</button>${mine ? `<button data-act="bdedit" data-id="${r.id}">수정</button>` : ''}${canDel ? `<button class="x" data-act="bddel" data-id="${r.id}">${B.del === r.id ? '정말 지우기' : isRoot ? '스레드 삭제' : '삭제'}</button>` : ''}</div><p>${esc(r.body)}</p>
+    ${B.re === r.id ? `<form class="bd-rf in" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="${esc(r.who)} 님 글에 ${esc(bdWho())}(으)로 답글" aria-label="답글"></textarea><button class="btn sm pri" type="submit">답글</button></form>` : ''}</div>`; }
 function bdHTML(){ const B = CL.bd; if(B.off) return `<div class="bd-h"><b>;THREAD 사무실 게시판</b></div><p class="bd-n">${CL.admin ? '게시판 표(board)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '게시판을 준비하고 있어요.'}</p>`;
-  const roots = B.list.filter(r => r.parent == null), kids = {}; B.list.forEach(r => { if(r.parent != null) (kids[r.parent] = kids[r.parent] || []).push(r); });
-  const last = r => (kids[r.id]||[]).reduce((t,k) => k.created_at > t ? k.created_at : t, r.created_at); roots.sort((a,b) => last(b) < last(a) ? -1 : 1);
+  const m = bdMap(), roots = B.list.filter(r => r.parent == null), kids = {}, cnt = {}, last = {};
+  B.list.forEach(r => { if(r.parent != null && m[r.parent]){ (kids[r.parent] = kids[r.parent] || []).push(r); const g = bdRoot(r, m); cnt[g.id] = (cnt[g.id]||0) + 1; if(!last[g.id] || r.created_at > last[g.id]) last[g.id] = r.created_at; } });
+  const lt = r => last[r.id] && last[r.id] > r.created_at ? last[r.id] : r.created_at; roots.sort((a,b) => lt(b) < lt(a) ? -1 : 1);
+  const tree = (r, root, d) => bdPost(r, root, d) + (kids[r.id]||[]).map(k => tree(k, root, d+1)).join('');
   return `<div class="bd-h"><b>;THREAD 사무실 게시판</b><span>캐릭터로 이야기 나누는 곳 · 스레드 ${roots.length}</span><button class="btn sm${B.write?'':' pri'}" data-act="bdnew">${B.write ? '닫기' : '새 스레드'}</button></div>
     ${B.write ? `<form class="bd-f" id="bdform"><input class="bd-in" id="bd-t" maxlength="40" autocomplete="off" placeholder="스레드 제목" aria-label="스레드 제목"><textarea class="bd-in" id="bd-b" maxlength="1000" rows="5" placeholder="${esc(bdWho())}(으)로 쓰는 첫 글" aria-label="스레드 내용"></textarea><div class="bd-bt"><button class="btn sm pri" type="submit">스레드 세우기</button></div></form>` : ''}
-    ${roots.length ? roots.map(r => { const ks = kids[r.id] || [], on = B.open === r.id;
-      return `<article class="bd-t${on?' on':''}"><button class="bd-th" data-act="bdopen" data-id="${r.id}" aria-expanded="${on}"><b>${esc(r.title||'제목 없음')}</b><span>${esc(r.who)} · ${stamp(last(r))} · 답글 ${ks.length}</span></button>
-        ${on ? `<div class="bd-o">${bdPost(r, true)}${ks.map(k => bdPost(k, false)).join('')}<form class="bd-rf" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="${esc(bdWho())}(으)로 답글 달기" aria-label="답글"></textarea><button class="btn sm pri" type="submit">답글</button></form></div>` : ''}</article>`; }).join('') : `<p class="bd-n">${B.ready ? '아직 세워진 스레드가 없어요. 첫 스레드를 세워 볼래요?' : '불러오는 중…'}</p>`}`; }
-function paintBoard(force){ const el = $('#bdw'); if(!el) return; const a = document.activeElement; if(!force && a && el.contains(a) && /INPUT|TEXTAREA/.test(a.tagName) && a.value) return; const keep = {}; el.querySelectorAll('.bd-rf textarea, #bd-t, #bd-b').forEach(x => { if(x.value) keep[x.id || 'r'] = x.value; });
-  el.innerHTML = bdHTML(); if(!force) Object.entries(keep).forEach(([k,v]) => { const x = k === 'r' ? el.querySelector('.bd-rf textarea') : el.querySelector('#'+k); if(x) x.value = v; }); }
+    ${roots.length ? roots.map(r => { const on = B.open === r.id;
+      return `<article class="bd-t${on?' on':''}" id="bdt-${r.id}"><button class="bd-th" data-act="bdopen" data-id="${r.id}" aria-expanded="${on}"><span class="bd-av">${bdAva(r)}</span><b>${esc(r.title||'제목 없음')}</b><span>${esc(r.who)} · ${stamp(lt(r))} · 답글 ${cnt[r.id]||0}</span></button>
+        ${on ? `<div class="bd-o">${tree(r, r, 0)}<form class="bd-rf" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="이 스레드에 ${esc(bdWho())}(으)로 답글 달기" aria-label="스레드에 답글"></textarea><button class="btn sm pri" type="submit">답글</button></form></div>` : ''}</article>`; }).join('') : `<p class="bd-n">${B.ready ? '아직 세워진 스레드가 없어요. 첫 스레드를 세워 볼래요?' : '불러오는 중…'}</p>`}`; }
+function paintBoard(force){ const el = $('#bdw'); if(!el) return; const a = document.activeElement; if(!force && a && el.contains(a) && /INPUT|TEXTAREA/.test(a.tagName)) return; if(!force && [...el.querySelectorAll('input,textarea')].some(x => x.value && !x.closest('.bd-ef'))) return; el.innerHTML = bdHTML(); }
+
+/* 메신저 1:1 (dm 표) */
+CL.dm = {list:[], off:0};
+const dmPeer = r => r.from_user === CL.user.id ? r.to_user : r.from_user;
+const dmWith = id => CL.dm.list.filter(r => dmPeer(r) === id);
+const dmUn = id => { const seen = (S.dmRead||{})[id] || 0; return CL.dm.list.filter(r => r.from_user === id && r.id > seen).length; };
+const dmUnAll = () => { const me = CL.user && CL.user.id, R = S.dmRead || {}; return CL.dm.list.filter(r => r.to_user === me && r.id > (R[r.from_user]||0)).length; };
+async function pullDM(){ if(!sb || !CL.user) return; const D = CL.dm, me = CL.user.id;
+  try{ const {data, error} = await sb.from('dm').select('id,from_user,to_user,from_who,body,created_at').order('id',{ascending:false}).limit(400); if(error){ D.off = 1; return; }
+    const rows = (data||[]).filter(r => r.from_user === me || r.to_user === me).sort((a,b) => a.id - b.id), top = rows.length ? rows[rows.length-1].id : 0, was = D.list.length ? D.list[D.list.length-1].id : 0; D.off = 0;
+    if(S.dmLast == null){ S.dmLast = top; S.dmRead = S.dmRead || {}; rows.forEach(r => { if(r.to_user === me) S.dmRead[r.from_user] = Math.max(S.dmRead[r.from_user]||0, r.id); }); }
+    const seeing = id => S.msg.open && S.msg.tab === 'msg' && S.msg.room === 'u:'+id;
+    rows.filter(r => r.to_user === me && r.id > S.dmLast).forEach(r => { if(!seeing(r.from_user) && S.set.dm !== false) alertAdd({k:'dm:'+r.from_user, h:'메신저 · 1:1', t:`${r.from_who}: ${String(r.body).slice(0,36)}`, a:'dm', v:r.from_user}); });
+    if(top > S.dmLast) S.dmLast = top; if(top !== was || rows.length !== D.list.length){ D.list = rows; if(typeof paintMsgr === 'function') paintMsgr(); } }catch(e){ D.off = 1; } }
+async function sendDM(to, t){ t = String(t||'').trim().slice(0,500); if(!t || !sb || !to) return; const {error} = await sb.from('dm').insert({to_user:to, from_who:bdWho(), body:t}); if(error){ toast(CL.dm.off ? '1:1 대화 표가 아직 준비되지 않았어요.' : '보내지 못했어요.'); return; } await pullDM(); paintMsgr(); }
+
+/* 5F 우편함 (mail 표): 편지에 아이템과 잠열을 붙여 보낸다 */
+CL.mbx = {list:[], off:0, busy:false, d:{to:'', b:'', z:''}, att:{}};
+async function pullMail(){ if(!sb || !CL.user) return; const M = CL.mbx, me = CL.user.id;
+  try{ const {data, error} = await sb.from('mail').select('id,from_user,to_user,from_who,to_who,body,items,zz,claimed_at,created_at').order('id',{ascending:false}).limit(120); if(error){ M.off = 1; return; } M.off = 0;
+    M.list = (data||[]).filter(r => r.from_user === me || r.to_user === me); const top = M.list.length ? M.list[0].id : 0; if(S.mailLast == null) S.mailLast = 0;
+    M.list.filter(r => r.to_user === me && !r.claimed_at && r.id > S.mailLast).forEach(r => alertAdd({k:'mail:'+r.id, h:'5F 우편함 · 새 우편', t:`${r.from_who} 님이 우편을 보냈어요`, a:'mail'}));
+    if(top > S.mailLast){ S.mailLast = top; save(); } }catch(e){ M.off = 1; } }
+const mailAttTxt = r => { const it = r.items && typeof r.items === 'object' ? Object.entries(r.items).filter(([k,n]) => ITEMS[k] && n > 0).map(([k,n]) => `${ITEMS[k].n} ×${n}`) : []; if(r.zz > 0) it.push(`${(+r.zz).toLocaleString()} Zz`); return it.join(', '); };
+const mailNew = () => CL.user ? CL.mbx.list.filter(r => r.to_user === CL.user.id && !r.claimed_at).length : 0;
+function mailKeep(){ const M = CL.mbx, g = id => { const e = $('#'+id); return e ? e.value : null; }; ['to','b','z'].forEach(k => { const v = g('ml-'+k); if(v != null) M.d[k] = v; }); }
+function mailSec(){ const M = CL.mbx, me = CL.user.id, others = (CL.roster||[]).filter(e => e.user_id !== me), bag = Object.keys(S.bag).filter(k => ITEMS[k] && S.bag[k] > 0), att = Object.entries(M.att).filter(([k,n]) => n > 0 && S.bag[k]);
+  if(M.off) return sec('우편함','', `<p class="xp">${CL.admin ? '우편 표(mail)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '우편함을 준비하고 있어요.'}</p>`);
+  const inbox = M.list.filter(r => r.to_user === me), sent = M.list.filter(r => r.from_user === me).slice(0, 6);
+  return sec('우편 보내기', '편지 · 아이템 · 잠열', `<form class="ml-f" id="mailform">
+      <label>받는 사람<select id="ml-to" class="bd-in">${others.length ? others.map(e => `<option value="${e.user_id}"${M.d.to === e.user_id ? ' selected' : ''}>${esc(e.name)} · ${pad4(e.emp_no)}</option>`).join('') : '<option value="">아직 다른 사원이 없어요</option>'}</select></label>
+      <label>편지<textarea id="ml-b" class="bd-in" maxlength="300" rows="3" placeholder="짧게 한마디 (300자)">${esc(M.d.b)}</textarea></label>
+      <label>잠열 붙이기 <small>지금 ${S.zz.toLocaleString()} Zz</small><input id="ml-z" class="bd-in" type="number" min="0" max="${S.zz}" step="10" placeholder="0" value="${esc(M.d.z)}"></label>
+      <div class="ml-a"><span>아이템 붙이기 <small>가방에서 누르면 한 개씩 담겨요</small></span><div class="ml-bag">${bag.length ? bag.map(k => `<button type="button" class="tipi" data-act="mlatt" data-k="${k}" data-tip="${esc(ITEMS[k].n)} · 가방 ${S.bag[k]}">${pix(k,28)}<u>${S.bag[k] - (M.att[k]||0)}</u></button>`).join('') : '<small>가방이 비어 있어요</small>'}</div>
+        ${att.length ? `<div class="ml-at">${att.map(([k,n]) => `<button type="button" data-act="mlatt" data-k="${k}" data-d="-1">${esc(ITEMS[k].n)} ×${n} <b>−</b></button>`).join('')}</div>` : ''}</div>
+      <button class="btn pri" type="submit"${others.length && !M.busy ? '' : ' disabled'}>우편 부치기</button></form>`)
+    + sec('받은 우편', `${inbox.length}통${mailNew() ? ' · 안 받은 것 '+mailNew() : ''}`, inbox.length ? inbox.map(r => { const a = mailAttTxt(r); return `<div class="ml-r${r.claimed_at || !a ? '' : ' new'}"><div class="h"><b>${esc(r.from_who)}</b><span>${stamp(r.created_at)}</span></div>${r.body ? `<p>${esc(r.body)}</p>` : ''}${a ? `<div class="a"><span>${esc(a)}</span>${r.claimed_at ? '<em>받음</em>' : `<button class="btn sm pri" data-act="mlget" data-id="${r.id}">받기</button>`}</div>` : ''}</div>`; }).join('') : '<p class="xp">아직 받은 우편이 없어요.</p>')
+    + sec('보낸 우편', '최근 6통', sent.length ? sent.map(r => { const a = mailAttTxt(r); return `<div class="ml-r"><div class="h"><b>${esc(r.to_who||'')} 님에게</b><span>${stamp(r.created_at)}</span></div>${r.body ? `<p>${esc(r.body)}</p>` : ''}${a ? `<div class="a"><span>${esc(a)}</span><em>${r.claimed_at ? '받아 감' : '아직 안 받음'}</em></div>` : ''}</div>`; }).join('') : '<p class="xp">보낸 우편이 없어요.</p>'); }
+async function mailSend(){ const M = CL.mbx; mailKeep(); if(M.busy) return; const to = M.d.to || (($('#ml-to')||{}).value||''), e = (CL.roster||[]).find(x => x.user_id === to), body = String(M.d.b||'').trim().slice(0,300), zz = Math.max(0, Math.floor(+M.d.z||0)), items = {};
+  Object.entries(M.att).forEach(([k,n]) => { n = Math.min(n|0, S.bag[k]||0); if(n > 0 && ITEMS[k]) items[k] = n; });
+  if(!e){ toast('받는 사람을 골라 주세요.'); return; } if(!body && !zz && !Object.keys(items).length){ toast('편지를 적거나 붙일 것을 골라 주세요.'); return; } if(zz > S.zz){ toast('가진 잠열보다 많이 붙일 수 없어요.'); return; }
+  M.busy = true; S.zz -= zz; Object.entries(items).forEach(([k,n]) => give(k, -n)); save();
+  let err = null; try{ const r = await sb.from('mail').insert({to_user:to, from_who:bdWho(), to_who:String(e.name||'').slice(0,12), body, items, zz}); err = r.error; }catch(x){ err = x; }
+  M.busy = false; if(err){ S.zz += zz; Object.entries(items).forEach(([k,n]) => give(k, n)); save(); toast(M.off ? '우편 표가 아직 준비되지 않았어요.' : '부치지 못했어요. 붙인 것은 돌려놨어요.'); render(); return; }
+  M.d = {to, b:'', z:''}; M.att = {}; toast(`${e.name} 님에게 우편을 부쳤어요.`); await pullMail(); render(); }
+async function mailGet(id){ const M = CL.mbx, r = M.list.find(x => x.id === id); if(!r || r.claimed_at || M.busy) return; M.busy = true; let rows = null;
+  try{ const q = await sb.from('mail').update({claimed_at:new Date().toISOString()}).eq('id', id).is('claimed_at', null).select(); rows = q.error ? null : q.data; }catch(e){}
+  M.busy = false; if(!rows || !rows.length){ toast('이미 받았거나 받지 못했어요.'); await pullMail(); render(); return; }
+  if(r.items && typeof r.items === 'object') Object.entries(r.items).forEach(([k,n]) => { if(ITEMS[k] && n > 0) give(k, n|0); }); if(r.zz > 0) S.zz += Math.floor(+r.zz);
+  r.claimed_at = rows[0].claimed_at || new Date().toISOString(); S.alerts = (S.alerts||[]).filter(a => a.k !== 'mail:'+id); save(); render(); floatTxt('우편 받음 · '+mailAttTxt(r), 'ok'); }
 const gtabs = () => `<div class="gtabs">${[['self','직접 탐사','지도를 걸어 다닙니다',S.ex?'탐사 중':''],['auto','자동조사','지시서만 내고 맡깁니다',S.auto?'진행 중':''],['disp','파견','다른 공간에 며칠 머뭅니다',S.disp?'파견 중':'']].map(t=>`<button class="${S.gtab===t[0]?'on':''}" data-act="gtab" data-v="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small>${t[3]?`<em>${t[3]}</em>`:''}</button>`).join('')}</div>`;
 const signBox = (a,b) => `<div class="sign"><div><div class="k">신청</div><div class="s">${a}</div></div><div><div class="k">팀장</div><div class="s">${b}</div></div></div>`;
 const stampYoon = '<span class="stamp" style="transform:rotate(7deg)">윤<br>도현</span>';
@@ -4044,7 +4157,8 @@ const lookChips = (k,l,arr) => `<span class="lbl">${l}</span><div class="chips6"
 function teamSec(){ const r = (CL.roster && CL.roster.length) ? CL.roster : [{name:P.name, team:P.team, rank:P.rank, seen_at:new Date().toISOString(), me:1}];
   return `<div class="pft"><div class="lbl k">;부서별 현황 <span>모두 <b>${r.length}</b>명</span></div>${TEAMS.map(t => { const m = r.filter(e => e.team===t); return `<div class="pft-t${m.length?'':' none'}"><div class="pft-h"><b>${esc(t)}</b><span>${m.length}명</span></div>${m.length ? `<div class="pft-m">${m.map(e => `<span class="pft-p"><i class="pho">${e.me ? myAva() : ava(e)}</i>${esc(e.name)}<small>${esc(e.rank||'사원')}</small>${Date.now()-new Date(e.seen_at)<180000?'<em class="lamp" style="--c:#8FCB74"></em>':''}</span>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`; }
 V.profile = () => {
-  const sp = (k,l) => `<div class="st6"><b>${l}</b><span class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<Math.min(10,S[k])?'f':''}"></i>`).join('')}</span><button data-act="stat" data-k="${k}" data-d="-1" aria-label="${l} 내리기">−</button><em>${S[k]}</em><button data-act="stat" data-k="${k}" data-d="1" aria-label="${l} 올리기">+</button></div>`;
+  const pd = stPend(), pdN = stPendN(), pdAny = STK.some(k => pd[k]);
+  const sp = (k,l) => `<div class="st6${pd[k]?' pd':''}"><b>${l}</b><span class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<Math.min(10,S[k]+pd[k])?(i>=S[k]?'f n':'f'):''}"></i>`).join('')}</span><button data-act="stat" data-k="${k}" data-d="-1" aria-label="${l} 내리기">−</button><em>${S[k]+pd[k]}${pd[k]?`<small>${pd[k]>0?'+':''}${pd[k]}</small>`:''}</em><button data-act="stat" data-k="${k}" data-d="1" aria-label="${l} 올리기">+</button></div>`;
   const filled = CREATURES.reduce((n,c)=>n+docN(c.id),0);
   return ttl('PROFILE','내 프로필',`<span class="m6">사번 ${P.id}<br>${esc(P.team)} · ${P.rank}</span>`) + frame({ main:'인적 사항',
     left: `<div class="pf6"><div class="pf-ph"><div class="frm"><div class="in${okPhoto(P.photo)?' hasph':''}">${myPhoto()}</div><span>${okPhoto(P.photo)?'자캐 사진':'자캐 사진 · 흑백 복사 처리'}</span></div>
@@ -4052,14 +4166,15 @@ V.profile = () => {
         <p class="fine6">* 추천 규격: 가로 500 × 세로 600px (5:6 세로형), 배경을 투명하게 뺀 PNG, 8MB 이하<br>* 사원증 사진 칸이 세로로 길어서 얼굴이 위쪽 가운데에 오게 잘라 주면 딱 맞아요. 큰 사진은 알아서 줄여서 저장해요.<br>* 사진이 없으면 아래에서 꾸민 도트 캐릭터가 대신 나와요.</p>
         <div class="lbl" style="margin-top:18px">;WALK 걷는 모습</div><div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div></div>
       <div class="pf-a"><div class="lbl k">;A. 인적 사항</div>
-        <div class="fr6"><label class="lbl" for="pf-name">이름</label><input class="ul6" type="text" id="pf-name" data-pf="name" maxlength="8" value="${esc(P.name)}">
+        <div class="fr6"><label class="lbl" for="pf-name">이름</label>${S.renameOk ? `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" aria-label="새 이름"><button class="btn sm pri" data-act="renameok">이름 확정</button></span>` : `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" readonly aria-readonly="true"><small>이름은 2F 비품실의 개명 신청서로 바꿔요${S.bag.rename ? ' · 가방에 '+S.bag.rename+'장 있음' : ''}</small></span>`}
           <label class="lbl" for="pf-team">부서</label><select class="ul6" id="pf-team" data-pf="team">${TEAMS.map(t=>`<option${t===P.team?' selected':''}>${t}</option>`).join('')}</select>
           <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}">
           ${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div>
         <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
-      <div class="pf-b"><div class="lbl k">;B. 능력치 <span>남은 포인트 <b>${S.sp}</b></span></div>
+      <div class="pf-b"><div class="lbl k">;B. 능력치 <span>남은 포인트 <b>${S.sp - pdN}</b></span></div>
         ${sp('vit','체력')}${sp('str','근력')}${sp('agi','민첩')}${sp('men','정신력')}
-        ${S.statLock ? '<p class="fine6">* 확정된 능력치입니다. 몽귀 문서 한 건을 다 채울 때마다 1점을 받고, 합계는 100까지 올릴 수 있습니다.</p>' : '<button class="btn pri wide6" data-act="statlock">이대로 확정</button><p class="fine6">* 처음 20점은 확정하기 전까지 자유롭게 나눕니다. 체력 1점마다 최대 체력이 5% 늘어납니다. 확정하면 다시 내릴 수 없습니다.</p>'}</div>
+        ${pdAny || !S.statLock ? `<div class="st-bt"><button class="btn pri" data-act="statlock"${pdAny || !S.statLock ? '' : ' disabled'}>${pdAny ? '이대로 확정' : '지금 값으로 확정'}</button>${pdAny ? '<button class="btn" data-act="statundo">되돌리기</button>' : ''}</div>` : ''}
+        ${pdAny ? '<p class="fine6 st-w">* 아직 반영되지 않았어요. <b>확정</b>을 눌러야 능력치가 바뀝니다. 확정한 뒤에는 다시 내릴 수 없어요.</p>' : S.statLock ? '<p class="fine6">* 확정된 능력치입니다. 올릴 때마다 확정 단추를 다시 눌러야 반영돼요. 몽귀 문서 한 건을 다 채울 때마다 1점을 받고, 합계는 100까지 올릴 수 있습니다.</p>' : '<p class="fine6">* 처음 20점은 확정하기 전까지 자유롭게 나눕니다. 체력 1점마다 최대 체력이 5% 늘어납니다. 확정하면 다시 내릴 수 없습니다.</p>'}</div>
       <div class="pf-n"><div><small>;문서 채운 칸</small><b>${filled}/${CREATURES.length*3}</b></div><div><small>;포획</small><b>${capsDone()}</b></div><div><small>;보유 잠열</small><b>${S.zz.toLocaleString()}</b></div><div><small>;할당량 기여</small><b>${S.quota.toLocaleString()}</b></div></div></div>`,
     tabs:[['card','사원증',()=>`<div class="pfc2"><div id="pfcard">${idcard()}</div>${teamSec()}</div>`],
           ['promo','승진',promoSec],['etc','기타',()=>sec('초기화','',`<button class="btn" data-act="reset">처음 상태로 되돌리기</button>`)+sec('탈퇴','',`<button class="btn" data-go="resign" style="color:var(--red)">사직서 쓰기 (회원 탈퇴)</button>`)]] });
@@ -4106,7 +4221,7 @@ function render(){
   if(login){ document.body.classList.remove('lobbying','wide6','desk6','exing'); const lp0 = $('#lp'), st = lp0 ? lp0.scrollTop : 0; $('#loginview').innerHTML = V.login(); if($('#lp')) $('#lp').scrollTop = st; }
   else {
     document.body.classList.toggle('wide6', isWide()); document.body.classList.toggle('desk6', deskOn()); document.body.classList.toggle('exing', exing()); document.body.classList.toggle('lobbying', ['office','profile','resign','guide','roster','admin'].includes(cur));
-    $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#lrail').innerHTML = lrailHTML(); $('#dock').innerHTML = dockHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
+    $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#lrail').innerHTML = lrailHTML(); $('#dock').innerHTML = dockHTML(); paintAlerts(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
     if(cur==='farm'){ fBar(); if(!F.raf) F.raf = requestAnimationFrame(fLoop); }
@@ -4126,6 +4241,7 @@ function go(name){
   if(name==='farm') pullFarm();
   if(name==='desk'){ pullNotes().then(()=>{ if(cur==='desk') refreshSide(); }); pullBoard().then(() => paintBoard(false)); }
   if(name==='gate') pullMemos();
+  if(name==='dorm') pullMail().then(() => { if(cur === 'dorm' && (S.ftab||{}).dorm === 'mail' && !$('#mailform:focus-within')) refreshSide(); });
   if(FLOORS.some(f=>f.id===name)) S.at = name;
   if(location.hash.slice(1) !== name){ try{ selfNav++; location.hash = name; }catch(e){ selfNav = 0; } }
   render(); window.scrollTo(0,0);
@@ -4179,16 +4295,16 @@ const ED = {
   GEAR:['장비','', GEAR], JUNK:['반납함에 넣는 잡동사니','', JUNK], PLANS:['자동조사 방식','dur은 걸리는 시간(밀리초)', PLANS],
   DISP:['해외 파견지','', DISP], DISP_FILL:['파견 일지 빈칸 문구','', DISP_FILL], MISSIONS:['파견 임무','', MISSIONS],
   PEOPLE:['로비에 나오는 가상 사원','로비의 "나가 있는 사람"에만 나와요', PEOPLE], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
-  LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], BANNERS:['로비 배너','위쪽 검은 띠에 흐르는 문구, 로비 배너 이미지, 8호 경보 문구와 안정 문구', BANNERS], ABOUT:['로비 회사 소개','로비 첫 화면의 회사 소개 제목(h)과 글(p)', ABOUT], RV:['B12 규칙서 판본','', RV], FOE:['8호 몽귀','', FOE], WARD:['추출실 몽귀와 선물','방마다 넣을 몽귀, 좋아하는 행동과 싫어하는 행동, 호감도가 차면 주는 아이템', WARD], CARE:['추출실 돌보기 행동','이름과 안정도 변화. stat을 넣으면 그 스탯 판정에 실패할 때 효과가 없어요', CARE], NARR:['제압 중계 문구','', NARR],
+  LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], BANNERS:['로비 배너','위쪽 검은 띠에 흐르는 문구, 로비 배너 이미지, 8호 경보 문구와 안정 문구', BANNERS], ABOUT:['로비 회사 소개','로비 첫 화면의 회사 소개 제목(h)과 글(p)', ABOUT], RV:['B12 규칙서 판본','', RV], FOE:['8호 몽귀','', FOE], PETS:['반려 몽귀','머리맡에 두는 몽귀마다 좋아하는 먹이와 반응 대사', PETS], WARD:['추출실 몽귀와 선물','방마다 넣을 몽귀, 좋아하는 행동과 싫어하는 행동, 호감도가 차면 주는 아이템', WARD], CARE:['추출실 돌보기 행동','이름과 안정도 변화. stat을 넣으면 그 스탯 판정에 실패할 때 효과가 없어요', CARE], NARR:['제압 중계 문구','', NARR],
   ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
 };
 const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐르는 공지',img:'배너 이미지',alert:'8호 경보 문구',calm:'안정일 때 문구',p:'소개 글',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~4',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'몽귀',
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
-  room:'추출실 호수',gear:'전용 장비 (처음 한 번)',from:'주는 몽귀',s:'뒷이야기 (조사 칸 1·2·3개째에 한 줄씩 열림)',adm:'관리자 전용 직급',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
+  room:'추출실 호수',food:'좋아하는 먹이',pat:'쓰다듬을 때 반응',play:'놀아 줄 때 반응',talk:'말 걸 때 반응',gear:'전용 장비 (처음 한 번)',from:'주는 몽귀',s:'뒷이야기 (조사 칸 1·2·3개째에 한 줄씩 열림)',adm:'관리자 전용 직급',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
-const EDCAT = [['아이템 · 몽귀',['ITEMS','CREATURES','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
+const EDCAT = [['아이템 · 몽귀',['ITEMS','CREATURES','PETS','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
   ['회사 · 사원',['BANNERS','ABOUT','LB_SAY','TEAMS','POSTS','RS_WHY','PEOPLE']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','SPACES','STATS']]];
 const edSet = (dst, src) => { if(Array.isArray(dst)){ dst.length = 0; dst.push(...src); } else { Object.keys(dst).forEach(k => delete dst[k]); Object.assign(dst, src); } };
 const edClean = v => typeof v === 'string' ? v.replace(/</g,'‹').replace(/>/g,'›') : Array.isArray(v) ? v.map(edClean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k.replace(/[<>"'&]/g,''), edClean(x)])) : v;
@@ -4223,6 +4339,7 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
     if(key==='icon'){ const rawp = JSON.stringify(p), on = CL.ed.pick === rawp, nm = k => (GICON[k]||'').split(' ')[0] || (ITEMS[k] && ITEMS[k].n) || k;
       const list = Object.keys(GICON).map(k => [k, GICON[k]]).concat(Object.keys(ITEMS).filter(k => SP[k] && !GICON[k]).map(k => [k, ITEMS[k].n]));
       return `<div class="icp"><button type="button" class="icb" data-act="icpick" data-p='${ps}'><span>${pix(SP[v] ? v : '?', 32)}</span><b>${v && SP[v] ? esc(nm(v)) : '그림 고르기'}</b><i>${on?'닫기':'바꾸기'}</i></button>${on ? `<div class="icw"><input data-icq placeholder="검색 (예: 모자, 신발, 시계)" autocomplete="off"><div class="icg">${list.map(([k,n]) => `<button type="button" class="${k===v?'on':''}" data-act="icset" data-p='${ps}' data-v="${k}" data-s="${esc((n+' '+k).toLowerCase())}" title="${esc(n.split(' ')[0])}">${pix(k, 32)}<small>${esc(n.split(' ')[0])}</small></button>`).join('')}</div><p class="ice" hidden>맞는 그림이 없어요.</p></div>` : ''}</div>`; }
+    if(key==='food') return sel([['','없음']].concat(Object.keys(ITEMS).map(k => [k, ITEMS[k].n])));
     if(key==='gear') return sel([['','없음']].concat(Object.entries(GEAR).map(([k,g]) => [k, g.n])));
     if(key==='from') return sel([['','비품실에서 판매']].concat(CREATURES.map(c => [c.id, `${c.name} (${c.id})`])));
     if(key==='like' || key==='hate') return sel(Object.entries(CARE).map(([k,a]) => [k, a.n]));
@@ -4308,8 +4425,18 @@ const ACT = {
   nulook(el){ nu()[el.dataset.k] = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===el)); if(el.dataset.k==='team'){ const h = $('#nu-team'), t = $('#nu-tm'); if(h) h.value = el.dataset.v; if(t) t.textContent = el.dataset.v; } const pv = $('#nu-prev'), wk = $('#nu-walk'); if(pv) pv.innerHTML = nuPrev(); if(wk) wk.innerHTML = nuWalk(); },
   async signout(){ await cloudPush(); try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); },
   memodel(el){ delRow('map_memos', +el.dataset.id).then(pullMemos).then(refreshSide); },
+  bdre(el){ const B = CL.bd, id = +el.dataset.id; B.re = B.re === id ? null : id; B.edit = null; B.del = null; paintBoard(true); const t = document.querySelector('.bd-rf.in textarea'); if(t) t.focus(); },
+  algo(el){ const i = +el.dataset.i, a = (S.alerts||[])[i]; if(!a) return; S.alerts.splice(i, 1); save();
+    if(a.a === 'bd'){ CL.bd.open = a.v; CL.bd.write = false; if(cur === 'desk') render(); else go('desk'); setTimeout(() => { const t = $('#bdt-'+a.v); if(t) t.scrollIntoView({block:'start', behavior:'smooth'}); }, 120); }
+    else if(a.a === 'mail'){ (S.ftab || (S.ftab = {})).dorm = 'mail'; if(cur === 'dorm') render(); else go('dorm'); }
+    else if(a.a === 'dm'){ S.msg.open = true; S.msg.tab = 'msg'; S.msg.room = 'u:'+a.v; paintMsgr(); }
+    paintAlerts(); },
+  alx(el){ (S.alerts||[]).splice(+el.dataset.i, 1); save(); paintAlerts(); },
+  mdm(el){ S.msg.open = true; S.msg.tab = 'msg'; S.msg.room = 'u:'+el.dataset.v; paintMsgr(); const f = $('#say'); if(f) f.focus(); },
+  mlatt(el){ const M = CL.mbx, k = el.dataset.k, d = +el.dataset.d || 1; mailKeep(); M.att[k] = Math.max(0, Math.min(S.bag[k]||0, (M.att[k]||0) + d)); refreshSide(); },
+  mlget(el){ mailGet(+el.dataset.id); },
   bdnew(){ const B = CL.bd; B.write = !B.write; paintBoard(true); if(B.write){ const t = $('#bd-t'); if(t) t.focus(); } },
-  bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; B.edit = null; B.del = null; paintBoard(true); },
+  bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; B.edit = null; B.del = null; B.re = null; paintBoard(true); },
   bdedit(el){ CL.bd.edit = el.dataset.id ? +el.dataset.id : null; CL.bd.del = null; paintBoard(true); },
   bddel(el){ const B = CL.bd, id = +el.dataset.id; if(B.del !== id){ B.del = id; paintBoard(true); return; } B.del = null; if(B.open === id) B.open = null; bdRun(sb.from('board').delete().eq('id', id), '지우지 못했어요.'); },
   tkpop(){ S.tkOpen = !S.tkOpen; $('#lrail').innerHTML = lrailHTML(); },
@@ -4324,7 +4451,12 @@ const ACT = {
   async rehire(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
   sleep(){ if(S.busy) return; if(!leftToday('sleep')){ toast('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.busy = 'sleep'; S.note = ''; render();
     setTimeout(() => { const h = Math.min(maxHp(),S.hp+30+petBonus())-S.hp; S.hp += h; S.busy = null; S.note = `체력 +${h}`; render(); floatTxt(`체력 +${h}`,'ok'); }, 1500); },
-  use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return; give(k,-1); if(it.sp){ S.sp += it.sp; render(); floatTxt('능력치 점수 +'+it.sp,'ok'); return; } if(it.hp) S.hp = Math.min(maxHp(),S.hp+it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0,S.ero+it.ero); render(); floatTxt(it.hp?`체력 +${it.hp}`:`침식도 ${it.ero}`, it.hp?'ok':'ex'); },
+  use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return;
+    if(it.respec){ const bon = {}; Object.values(S.gearOn||{}).forEach(o => { if(o && typeof o === 'object' && STK.includes(o.stat)) bon[o.stat] = (bon[o.stat]||0) + (+o.amt||0); });
+      let back = 0; STK.forEach(s => { const base = S[s] - (bon[s]||0); if(base > 1){ back += base - 1; S[s] = 1 + (bon[s]||0); } }); if(!back){ toast('돌려받을 능력치가 없어요.'); return; }
+      give(k,-1); S.sp += back; S.stPend = null; S.statLock = false; S.hp = Math.min(S.hp, maxHp()); save(); go('profile'); toast(`능력치 ${back}점을 돌려받았어요. 다시 나누고 확정해 주세요.`); return; }
+    if(it.rename){ if(S.renameOk){ toast('이미 이름을 바꿀 수 있는 상태예요. 프로필에서 적어 주세요.'); return; } give(k,-1); S.renameOk = true; save(); go('profile'); toast('프로필에서 새 이름을 적고 확정해 주세요.'); return; }
+    give(k,-1); if(it.sp){ S.sp += it.sp; render(); floatTxt('능력치 점수 +'+it.sp,'ok'); return; } if(it.hp) S.hp = Math.min(maxHp(),S.hp+it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0,S.ero+it.ero); render(); floatTxt(it.hp?`체력 +${it.hp}`:`침식도 ${it.ero}`, it.hp?'ok':'ex'); },
   ration(){ if(S.ration) return; S.ration = true; give('can',2); give('water',2); give('calm',1); render(); floatTxt('배급 +5','ok'); },
   buy(el){ const k = el.dataset.k, it = ITEMS[k]; if(S.zz < it.price) return; S.zz -= it.price; give(k); render(); floatMany([[`+1 ${it.n}`,'ok'],[`−${it.price} Zz`,'']]); },
   sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
@@ -4348,8 +4480,8 @@ const ACT = {
       post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 격리 완료. 다시 추출할 수 있습니다.`}); toast(`${x.room}호 격리 완료 · 수당 ${pay} Zz`); }
     else w.bt = t;
     check(); render(); floatMany(fx); },
-  wcall(el){ const id = el.dataset.id, x = wardOf(id); if(!x || S.quota < 500) return; const w = wd(id), c = CR(id); if(!w.out) return; S.quota -= 500; w.out = false; w.hp = 0; w.stress = 30; w.bt = null; w.last = null;
-    post('work',{sys:1,t:`제압팀이 추출실 ${x.room}호 「${c ? c.name : id}」${c ? '' : ''}을 다시 넣었습니다. 할당량에서 500 Zz를 썼습니다.`}); render(); },
+  wcall(el){ const id = el.dataset.id, x = wardOf(id); if(!x) return; if(S.quota < 5000){ toast('할당량이 5,000 Zz보다 적어서 제압팀을 부를 수 없어요.'); return; } const w = wd(id), c = CR(id); if(!w.out) return; S.quota -= 5000; w.out = false; w.hp = 0; w.stress = 30; w.bt = null; w.last = null;
+    post('work',{sys:1,t:`제압팀이 추출실 ${x.room}호 「${c ? c.name : id}」${c ? '' : ''}을 다시 넣었습니다. 할당량에서 5,000 Zz를 썼습니다.`}); render(); },
   fight(el){ if(S.breachDone || S.busy) return; const kind = el.dataset.k; S.busy = 'fight'; render();
     const iv = setInterval(() => { const a = $('#d1'), b = $('#d2'); if(a) a.textContent = rnd(1,10); if(b) b.textContent = rnd(1,10); }, 60);
     setTimeout(() => { clearInterval(iv);
@@ -4408,11 +4540,14 @@ const ACT = {
   imgclr(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = ''; edPaint(); const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; },
   icpick(el){ CL.ed.pick = CL.ed.pick === el.dataset.p ? null : el.dataset.p; edPaint(); const q = document.querySelector('[data-icq]'); if(q) q.focus(); },
   icset(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = el.dataset.v; CL.ed.pick = null; const st = $('#edst'); edPaint(); const s2 = $('#edst'); if(s2) s2.textContent = '저장 안 한 변경이 있습니다'; },
-  stat(el){ const k = el.dataset.k, d = +el.dataset.d;
-    if(d < 0){ if(S.statLock){ toast('확정한 능력치는 내릴 수 없습니다.'); return; } if(S[k] <= 1) return; S[k]--; S.sp++; }
-    else { if(S.sp <= 0){ toast(S.statLock ? '남은 점수가 없습니다. 몽귀 문서 한 건을 다 채우면 1점을 받습니다.' : '남은 점수가 없습니다. 다른 능력치를 먼저 내려 주세요.'); return; } S[k]++; S.sp--; }
-    S.hp = Math.min(S.hp, maxHp()); save(); render(); },
-  statlock(){ S.statLock = true; save(); render(); toast('능력치를 확정했습니다.'); },
+  stat(el){ const k = el.dataset.k, d = +el.dataset.d, pd = stPend(); if(!STK.includes(k)) return;
+    if(d < 0){ if(pd[k] <= 0 && S.statLock){ toast('확정한 능력치는 내릴 수 없습니다.'); return; } if(S[k] + pd[k] <= 1) return; pd[k]--; }
+    else { if(S.sp - stPendN() <= 0){ toast(S.statLock ? '남은 점수가 없습니다. 몽귀 문서 한 건을 다 채우면 1점을 받습니다.' : '남은 점수가 없습니다. 다른 능력치를 먼저 내려 주세요.'); return; } pd[k]++; }
+    render(); },
+  statlock(){ const pd = stPend(), n = stPendN(); if(n > S.sp) return; STK.forEach(k => { S[k] = Math.max(1, S[k] + pd[k]); }); S.sp -= n; S.stPend = null; S.statLock = true; S.hp = Math.min(S.hp, maxHp()); save(); render(); toast('능력치를 확정했습니다.'); },
+  statundo(){ S.stPend = null; render(); },
+  async admrank(){ const A = CL.adm, i = +($('#ar-rank')||{}).value; if(!A.sel || !RANKS[i]) return; const {error} = await sb.from('grants').insert({user_id:A.sel, kind:'rank', amount:i, memo:'직급 변경'}); toast(error ? '바꾸지 못했습니다.' : `${RANKS[i].n}(으)로 바꿨습니다. 그 사원이 접속하면 바로 반영됩니다.`); if(A.sel === CL.user.id) await pullGrants(); admLoad(); },
+  renameok(){ const v = (($('#pf-name')||{}).value||'').trim().slice(0,8); if(!v){ toast('이름을 적어 주세요.'); return; } const old = P.name; P.name = v; S.renameOk = false; save(); render(); toast(old === v ? '이름을 그대로 뒀어요.' : `이름을 ${v}(으)로 바꿨어요.`); if(old !== v) post('work',{sys:1,t:`${old} 사원이 ${v}(으)로 이름을 바꿨습니다.`}); },
   mates(){ go('roster'); },
   craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
   gacha(){ if(S.zz < 150) return; S.zz -= 150; let n = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(n <= w){ k = id; break; } n -= w; } give(k); S.lastGacha = k; render(); floatTxt('+1 '+ITEMS[k].n,'ok'); },
@@ -4422,7 +4557,8 @@ const ACT = {
     else { const o = {stat:g.stat, amt:gAmt(g), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
     check(); render(); },
   pet(el){ S.pet = el.dataset.v || null; S.petLove = 0; render(); },
-  feed(){ const k = ['lettuce','potato','bean'].find(x=>S.bag[x]); if(!S.pet || !k || !leftToday('feed')) return; give(k,-1); S.day.feed = 1; S.petLove++; render(); floatTxt('친밀도 +1','ok'); },
+  feed(){ if(!S.pet) return; const pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] && S.bag[pf.food] ? pf.food : '', k = fav || ['lettuce','potato','bean'].find(x=>S.bag[x]); if(!k || !leftToday('feed')) return; const n = fav ? 2 : 1; give(k,-1); S.day.feed = 1; S.petLove += n; S.petSay = fav ? `${ITEMS[k].n}을 내밀자마자 가져갔다. 제일 좋아하는 먹이다.` : `${ITEMS[k].n}을 조금 먹었다.`; render(); floatTxt('친밀도 +'+n,'ok'); },
+  petdo(el){ const k = el.dataset.k; if(!S.pet || !PETDO.some(x => x[0] === k) || S.day['pet_'+k]) return; const L = petOf(S.pet)[k]; S.day['pet_'+k] = 1; S.petLove++; S.petSay = fill(L[rnd(0, L.length-1)]); render(); floatTxt('친밀도 +1','ok'); },
   care(el){ const id = el.dataset.id || 'C-0417', x = wardOf(id), k = el.dataset.k, a = CARE[k]; if(!x || !a) return; const w = wd(id); if(w.out) return;
     if(!leftToday('care')){ toast('오늘 돌보기 횟수를 다 썼어요.'); return; } S.day.care = (S.day.care||0) + 1;
     const fx = [], kind = x.like===k ? 'like' : x.hate===k ? 'hate' : 'ok'; w.seen[k] = kind;
@@ -4433,7 +4569,7 @@ const ACT = {
     wGift(x, w, fx); if(w.stress >= 100) wEscape(x, w);
     check(); render(); floatMany(fx); },
   donate(){ if(S.zz < 100){ toast('보유 잠열이 100 Zz보다 적습니다.'); return; } S.zz -= 100; S.quota += 100; S.gave += 100; render(); floatTxt('할당량 +100 Zz','ex'); },
-  callteam(){ if(S.breachDone || S.quota < 1000) return; S.quota -= 1000; S.breachDone = true; S.breach = 0; post('work',{sys:1,t:'제압팀이 추출실 8호를 격리했습니다. 할당량에서 1,000 Zz를 썼습니다.'}); render(); },
+  callteam(){ if(S.breachDone) return; if(S.quota < 5000){ toast('할당량이 5,000 Zz보다 적어서 제압팀을 부를 수 없어요.'); return; } S.quota -= 5000; S.breachDone = true; S.breach = 0; post('work',{sys:1,t:'제압팀이 추출실 8호를 격리했습니다. 할당량에서 5,000 Zz를 썼습니다.'}); render(); },
   barr(){ const k = JUNK.find(x=>S.bag[x]); if(!k || S.barr >= 4) return; give(k,-1); S.barr++; render(); floatTxt('바리케이드 +1','ok'); },
   raid(el){ const c = CR(S.arc); if(!c || !capReady(c.id)) return; if(!leftToday('raid')){ toast('오늘 포획 시도를 다 썼습니다. 자정에 다시 열립니다.'); return; }
     S.day.raid = (S.day.raid||0) + 1; const k = el.dataset.k, crit = k==='agi' && Math.random()*100 < critRate();
@@ -4446,7 +4582,7 @@ const ACT = {
   resign(){ if(!(S.rsAck && S.rsName===P.name)) return; noSave = true; wipeSave(); if(S.rsNote.trim()) post('work',{tm:now(),who:P.name,me:1,t:S.rsNote.trim()}); post('work',{sys:1,t:P.name+' 사원의 사직서가 수리되었습니다.'}); S.resigned = true; S.in = false; S.msg.open = false; go('login'); },
   gcdel(el){ sb.from('chat').delete().eq('id', +el.dataset.id).then(pullChat); },
   msgr(){ S.msg.open = !S.msg.open; S.msg.pop = S.msg.open ? 1 : 0; if(S.msg.open && S.msg.tab==='msg' && S.msg.room && S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); if(S.msg.open && $('#say')) $('#say').focus(); },
-  mtab(el){ S.msg.tab = el.dataset.v; if(el.dataset.v==='msg' && S.msg.room) S.rooms[S.msg.room].un = 0; paintMsgr(); },
+  mtab(el){ S.msg.tab = el.dataset.v; if(el.dataset.v==='msg' && S.msg.room && S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); },
   mroom(el){ S.msg.room = el.dataset.v; if(S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); const f = $('#say') || $('#gcin'); if(f) f.focus(); },
   mback(){ S.msg.room = null; paintMsgr(); },
   dm(el){ const n = el.dataset.n, k = 'dm-'+n, p = PEOPLE.find(x=>x.n===n);
@@ -4514,7 +4650,9 @@ document.addEventListener('submit', e => {
   if(e.target.id === 'memoform'){ const i = $('#memoin'), v = i.value; i.value = ''; postMemo(e.target.dataset.m, v); return; }
   if(e.target.id === 'bdform'){ const t = $('#bd-t').value.trim().slice(0,40), b = $('#bd-b').value.trim().slice(0,1000); if(!t || !b){ toast('제목과 내용을 모두 적어 주세요.'); return; }
     bdRun(sb.from('board').insert({who:bdWho(), title:t, body:b}), '스레드를 세우지 못했어요.').then(ok => { if(ok){ CL.bd.write = false; const me = CL.bd.list.filter(r => r.parent == null && bdMine(r)).pop(); if(me) CL.bd.open = me.id; paintBoard(true); } }); return; }
-  if(e.target.classList.contains('bd-rf')){ const b = e.target.querySelector('textarea').value.trim().slice(0,1000); if(!b) return; bdRun(sb.from('board').insert({parent:+e.target.dataset.id, who:bdWho(), body:b}), '답글을 달지 못했어요.'); return; }
+  if(e.target.id === 'mailform'){ mailSend(); return; }
+  if(e.target.id === 'dmform'){ const i = $('#say'), t = i.value; i.value = ''; sendDM(e.target.dataset.to, t); return; }
+  if(e.target.classList.contains('bd-rf')){ const b = e.target.querySelector('textarea').value.trim().slice(0,1000); if(!b) return; e.target.querySelector('textarea').value = ''; CL.bd.re = null; bdRun(sb.from('board').insert({parent:+e.target.dataset.id, who:bdWho(), body:b}), '답글을 달지 못했어요.'); return; }
   if(e.target.classList.contains('bd-ef')){ const id = +e.target.dataset.id, r = CL.bd.list.find(x => x.id === id), b = e.target.querySelector('[name=b]').value.trim().slice(0,1000), ti = e.target.querySelector('[name=t]'); if(!r || !b) return;
     const row = {body:b, updated_at:new Date().toISOString()}; if(ti){ const t = ti.value.trim().slice(0,40); if(!t) return; row.title = t; } CL.bd.edit = null; bdRun(sb.from('board').update(row).eq('id', id), '고치지 못했어요.'); return; }
   if(e.target.id === 'noteform'){ const v = $('#notein').value.trim(); if(v) postNote(v.slice(0,60)); return; }
