@@ -1628,6 +1628,18 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 .expop .h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#111;color:#E9E7E2;padding:8px 12px;font-size:14px} .expop .h button{font-family:var(--m6);font-size:12px;color:#E9E7E2}
 .expop .xbody{padding:14px}
 @media (max-width:900px){ .exs{grid-template-columns:minmax(0,1fr)} .exi{flex-direction:row} .exi button{flex:1;flex-direction:row;justify-content:center;width:auto;gap:6px} .expop{position:static;width:100%;max-height:none;box-shadow:5px 5px 0 #111;grid-row:2} .exi{grid-row:1} .exm{grid-row:3} }
+/* 전체 채팅은 오른쪽 자리에, 1:1 메신저는 오른쪽 아래 버튼에서 올라온다 */
+.gc{order:2;flex:1;min-height:0;display:flex;flex-direction:column;background:#F4F3EF;border:1.500px solid #111}
+.gc h2{font-family:var(--fs);font-weight:400;font-size:20px;padding:12px 14px 10px;border-bottom:1.500px solid #111;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap} .gc h2 small{font-family:var(--m6);font-size:11.500px;color:#666;font-weight:400}
+.gc .chat{flex:1;min-height:0;overflow-y:auto} .gc .inp input,.mw #gcin{flex:1;min-width:0}
+.gc-n{font-size:13px;color:#666;padding:6px 2px}
+.msg{position:relative} .gc-x{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border:1px solid #111;background:#F4F3EF;color:#111;font-size:11px;line-height:1;display:none} .msg:hover .gc-x{display:block}
+body.desk6 .ml{display:flex;position:fixed;right:7vw;bottom:64px;z-index:60}
+body.desk6 .gc{margin-bottom:46px}
+.gc .inp input,#gcin{background:#fff!important;color:#111!important;border:1.500px solid #111!important;border-radius:0!important} .gc .inp .btn{border-radius:0}
+body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:360px;height:min(600px,calc(100vh - 220px));flex:none;order:0;z-index:60;box-shadow:8px 8px 0 #111}
+.mw.pop{animation:mwup .22s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes mwup{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -2114,7 +2126,7 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{});
    계정, 사원 저장, 공유 문서고, 포스트잇, 사원 명부, 관리자. 주소와 공개 키는 브라우저에 드러나도 되는 값입니다.
    실제 잠금은 데이터베이스의 행 단위 보안 정책(supabase/migrations)이 맡습니다 */
 const SB_URL = 'https://osrlmwxtsczhptizimzm.supabase.co', SB_KEY = 'sb_publishable_-qr_stUSQaEFmsSnrJ7odA_CdsNvR58';
-const CL = {ed:{k:null, open:{}}, content:{}, user:null, emp:null, ready:false, loaded:false, admin:false, mode:'in', err:'', busy:false, mail:'', name:'', json:'', pushed:'', t:0, ka:false, pushing:false, sec:0,
+const CL = {chat:{list:[], un:0, off:0, ready:0, t:0}, ed:{k:null, open:{}}, content:{}, user:null, emp:null, ready:false, loaded:false, admin:false, mode:'in', err:'', busy:false, mail:'', name:'', json:'', pushed:'', t:0, ka:false, pushing:false, sec:0,
   shared:{}, notes:[], roster:[], notices:[], adm:{sel:null, emps:[], fills:[], grants:[], admins:[], loading:false}};
 const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {global:{fetch:(u,o)=>fetch(u, CL.ka ? {...o, keepalive:true} : o)}}) : null;
 if(!sb) CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.';
@@ -2166,7 +2178,7 @@ async function enter(user){
   P.id = pad4(emp.emp_no); if(!d){ P.name = emp.name; if(emp.team) P.team = emp.team; if(HAIRS.includes(emp.hair)) P.hair = emp.hair; if(CLOTHES.includes(emp.cloth)) P.cloth = emp.cloth; P.motto = emp.motto || ''; }
   CL.t = t; CL.loaded = true;
   const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data;
-  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants()]);
+  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat()]);
 }
 async function cloudPush(){
   if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
@@ -2180,6 +2192,7 @@ async function cloudPush(){
 }
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
   if(isWide() && CL.sec % 60 === 1 && sb) pullRoster().then(paintMsgr);
+  if(CL.sec % 5 === 0 && S.in && !document.hidden) pullChat();
   if(CL.sec % 20 === 0) cloudPush();
   if(CL.sec % 60 === 0) pullGrants();
   if(CL.sec % 30 === 0 && cur==='desk' && S.in) pullNotes().then(()=>{ const a = document.activeElement; if(cur==='desk' && !(a && a.id==='notein')) refreshSide(); });
@@ -2196,6 +2209,21 @@ async function pullShared(){
 }
 function shareDoc(id,k){ if(!sb || !CL.loaded) return; (CL.shared[id] = CL.shared[id] || {})[k] = CL.shared[id][k] || P.name;
   sb.from('doc_fills').upsert({creature_id:id, field:k, who:P.name}, {onConflict:'creature_id,field', ignoreDuplicates:true}).then(()=>{}); }
+/* 서버 전체 채팅: 5초마다 새 글만 받아 온다 */
+async function pullChat(){ if(!sb || !CL.user) return; const C = CL.chat;
+  try{ let q = sb.from('chat').select('id,user_id,who,body,created_at').order('id',{ascending:false}).limit(60); const {data, error} = await q;
+    if(error){ C.off = 1; return; } C.off = 0; const last = C.list.length ? C.list[C.list.length-1].id : 0, rows = (data||[]).slice().reverse(), top = rows.length ? rows[rows.length-1].id : 0;
+    if(top !== last || rows.length !== C.list.length){ const mine = !rows.length || rows[rows.length-1].user_id === CL.user.id; if(C.ready && !mine && !chatSeen()) C.un += rows.filter(r => r.id > last).length; C.list = rows; C.ready = 1; paintChat(); } else C.ready = 1;
+  }catch(e){ C.off = 1; } }
+const chatSeen = () => !!$('#gcl');
+async function sendChat(t){ t = t.trim().slice(0,300); if(!t || !sb || Date.now() - (CL.chat.t||0) < 800) return; CL.chat.t = Date.now();
+  const {error} = await sb.from('chat').insert({who:(P.name||'사원').slice(0,12), body:t}); if(error){ toast(CL.chat.off ? '전체 채팅이 아직 준비되지 않았어요.' : '보내지 못했어요. 다시 해 볼까요?'); return; } await pullChat(); }
+const chatRows = () => { const C = CL.chat; if(C.off) return `<p class="gc-n">${CL.admin ? '전체 채팅 표가 아직 없어요. Supabase에서 chat 표를 만들어 주세요.' : '전체 채팅을 준비하고 있어요.'}</p>`;
+  if(!C.list.length) return `<p class="gc-n">${C.ready ? '아직 조용해요. 첫마디를 남겨 볼래요?' : '불러오는 중…'}</p>`;
+  return C.list.map(m => `<div class="msg${m.user_id===CL.user.id?' me':''}"><span class="who">${esc(m.who)}<span class="t">${stamp(m.created_at)}</span></span>${esc(m.body)}${CL.admin && m.user_id!==CL.user.id ? `<button class="gc-x" data-act="gcdel" data-id="${m.id}" aria-label="지우기">×</button>` : ''}</div>`).join(''); };
+const chatForm = () => `<form class="inp" id="gcform"><input id="gcin" maxlength="300" autocomplete="off" placeholder="모두에게 한마디" aria-label="전체 채팅 메시지"><button class="btn sm" type="submit">보내기</button></form>`;
+const gchatHTML = () => `<section class="gc" aria-label="전체 채팅"><h2>전체 채팅<small>접속한 사원 모두에게 보여요</small></h2><div class="chat" id="gcl">${chatRows()}</div>${chatForm()}</section>`;
+function paintChat(){ const el = $('#gcl'); if(el){ const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80; el.innerHTML = chatRows(); if(near) el.scrollTop = el.scrollHeight; CL.chat.un = 0; } else paintMsgr(); }
 async function pullNotes(){ const {data} = await sb.from('notes').select('id,user_id,who,body,created_at').order('created_at',{ascending:false}).limit(12); if(data) CL.notes = data; }
 async function postNote(v){
   const {error} = await sb.from('notes').insert({who:P.name, body:v}); if(error){ toast('포스트잇을 붙이지 못했습니다.'); return; }
@@ -2844,11 +2872,11 @@ function onlineHTML(){
   return `<section class="onl" aria-label="접속 사원"><h2>접속 사원<small>${on.length}명 · 모두 ${r.length}명</small></h2><div class="onl-l">${list.length ? list.map(e=>`<div class="${live(e)?'':'off'}"><span class="lamp" style="--c:${live(e)?'#B7C596':'#6B5E49'}"></span><b>${esc(e.name)}</b><small>${esc(e.team||'')}</small></div>`).join('') : '<p>명부를 불러오는 중입니다…</p>'}</div><button class="btn sm" data-go="roster">사원 명부 보기</button></section>`;
 }
 function msgrHTML(){
-  const M = S.msg, unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0);
+  const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un);
   const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}</button>`;
-  const wide = deskOn();
-  if(!M.open && !wide) return launcher;
-  if(wide && M.tab==='msg' && M.room) S.rooms[M.room].un = 0;
+  const side = wide ? onlineHTML() + gchatHTML() : '';
+  if(!M.open) return side + launcher;
+  if(wide && M.room==='all'){ M.room = null; }
   let body = '', thread = false;
   if(M.tab==='me'){
     body = `<div class="mcard mme"><div class="pho">${portrait()}</div><div><b>${esc(P.name)}</b> <span class="tg amber">${P.rank}</span><small>${esc(P.team)} · ${P.id}</small><p>${esc(P.motto)}</p><span class="mst"><span class="lamp" style="--c:${stc(S.set.status)}"></span>${S.set.status}</span></div></div>
@@ -2859,7 +2887,11 @@ function msgrHTML(){
     const keys = Object.keys(S.rooms);
     const row = k => { const r = S.rooms[k], l = r.list[r.list.length-1], who = r.dm ? PEOPLE.find(p=>p.n===r.n) : null;
       return `<button class="mr" data-act="mroom" data-v="${k}">${who?`<div class="pho">${portrait(who.hair,who.cloth)}</div>`:'<span class="mic">#</span>'}<div><b>${r.dm?esc(r.n):'# '+r.n}</b><small>${l?esc(l.sys?l.t:(l.me?'나':l.who)+': '+l.t):'대화가 없습니다'}</small></div><span class="rt">${l&&l.tm?l.tm:''}${r.un?`<em>${r.un}</em>`:''}</span></button>`; };
-    body = `<div class="mlh">채널</div>${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}<div class="mlh" style="margin-top:16px">쪽지 <span>${keys.filter(k=>S.rooms[k].dm).length}</span></div>${keys.filter(k=>S.rooms[k].dm).map(row).join('')}`;
+    const lc = CL.chat.list[CL.chat.list.length-1], all = wide ? '' : `<button class="mr" data-act="mroom" data-v="all"><span class="mic">@</span><div><b>전체 채팅</b><small>${lc ? esc(lc.who+': '+lc.body) : '접속한 사원 모두와'}</small></div><span class="rt">${CL.chat.un?`<em>${CL.chat.un}</em>`:''}</span></button>`;
+    body = `<div class="mlh">채널</div>${all}${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}<div class="mlh" style="margin-top:16px">쪽지 <span>${keys.filter(k=>S.rooms[k].dm).length}</span></div>${keys.filter(k=>S.rooms[k].dm).map(row).join('')}`;
+  } else if(M.tab==='msg' && M.room==='all'){
+    thread = true; CL.chat.un = 0;
+    body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>전체 채팅</b><small>접속한 사원 모두에게 보여요</small></div><div class="chat" id="gcl">${chatRows()}</div>${chatForm()}`;
   } else if(M.tab==='msg'){
     thread = true; const r = S.rooms[M.room];
     body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>${r.dm?esc(r.n):'# '+r.n}</b><small>${esc(r.d)}</small></div>
@@ -2880,11 +2912,12 @@ function msgrHTML(){
       <div class="mlist"><button data-go="profile">프로필 설정<span>›</span></button><button data-act="logout">퇴근하기<span>›</span></button><button class="dang" data-go="resign">사직서 쓰기 (회원 탈퇴)<span>›</span></button></div>`;
   }
   const tab = (k,l,i,n) => `<button class="${M.tab===k?'on':''}" data-act="mtab" data-v="${k}" aria-pressed="${M.tab===k}">${SVGI(i)}${l}${n?`<em>${n}</em>`:''}</button>`;
-  return `<section class="mw${S.set.font==='크게'?' big':''}" role="dialog" aria-label="사내 메신저">
+  const pop = M.pop ? ' pop' : ''; M.pop = 0;
+  return side + `<section class="mw${S.set.font==='크게'?' big':''}${pop}" role="dialog" aria-label="사내 메신저">
     <header class="mh"><div class="t1"><b>ONBAM</b><span>사내 메신저</span></div><small>아래층에서는 잘 안 터집니다</small></header>
     <div class="mb${thread?' thread':''}" id="mbody">${body}</div>
     <nav class="mtab">${tab('me','프로필',IC.user)}${tab('msg','메시지',IC.chat,unread)}${tab('set','설정',IC.gear)}</nav>
-  </section>` + (wide ? onlineHTML() : launcher);
+  </section>` + launcher;
 }
 
 /* ───────── 층별 화면 ───────── */
@@ -3430,9 +3463,10 @@ function paintModal(){
   if(m) $('#mok').focus();
 }
 function paintMsgr(){
-  const box = $('#msgr'), say = $('#say') ? $('#say').value : '', mb = $('#mbody'), top = mb ? mb.scrollTop : 0;
+  const box = $('#msgr'), say = $('#say') ? $('#say').value : '', mb = $('#mbody'), top = mb ? mb.scrollTop : 0, g0 = $('#gcin'), gv = g0 ? g0.value : '', gf = g0 && document.activeElement === g0, gl0 = $('#gcl'), gtop = gl0 ? gl0.scrollTop : -1, gnear = !gl0 || gl0.scrollHeight - gl0.scrollTop - gl0.clientHeight < 80;
   box.innerHTML = S.in && cur!=='login' ? msgrHTML() : '';
   if(say && $('#say')) $('#say').value = say;
+  const g1 = $('#gcin'); if(g1){ if(gv) g1.value = gv; if(gf) g1.focus(); } const gl1 = $('#gcl'); if(gl1) gl1.scrollTop = gnear ? gl1.scrollHeight : gtop;
   const c = $('#chat'); if(c) c.scrollTop = c.scrollHeight; else if($('#mbody')) $('#mbody').scrollTop = top;
 }
 function render(){
@@ -3689,9 +3723,10 @@ const ACT = {
   rswhy(el){ S.rsWhy = el.dataset.v; render(); },
   rsack(){ S.rsAck = !S.rsAck; render(); },
   resign(){ if(!(S.rsAck && S.rsName===P.name)) return; noSave = true; wipeSave(); if(S.rsNote.trim()) post('work',{tm:now(),who:P.name,me:1,t:S.rsNote.trim()}); post('work',{sys:1,t:P.name+' 사원의 사직서가 수리되었습니다.'}); S.resigned = true; S.in = false; S.msg.open = false; go('login'); },
-  msgr(){ S.msg.open = !S.msg.open; if(S.msg.open && S.msg.tab==='msg' && S.msg.room) S.rooms[S.msg.room].un = 0; paintMsgr(); if(S.msg.open && $('#say')) $('#say').focus(); },
+  gcdel(el){ sb.from('chat').delete().eq('id', +el.dataset.id).then(pullChat); },
+  msgr(){ S.msg.open = !S.msg.open; S.msg.pop = S.msg.open ? 1 : 0; if(S.msg.open && S.msg.tab==='msg' && S.msg.room && S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); if(S.msg.open && $('#say')) $('#say').focus(); },
   mtab(el){ S.msg.tab = el.dataset.v; if(el.dataset.v==='msg' && S.msg.room) S.rooms[S.msg.room].un = 0; paintMsgr(); },
-  mroom(el){ S.msg.room = el.dataset.v; S.rooms[S.msg.room].un = 0; paintMsgr(); $('#say').focus(); },
+  mroom(el){ S.msg.room = el.dataset.v; if(S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); const f = $('#say') || $('#gcin'); if(f) f.focus(); },
   mback(){ S.msg.room = null; paintMsgr(); },
   dm(el){ const n = el.dataset.n, k = 'dm-'+n, p = PEOPLE.find(x=>x.n===n);
     if(!S.rooms[k]) S.rooms[k] = {n, dm:1, d:p.team, un:0, list:[]};
@@ -3738,8 +3773,9 @@ document.addEventListener('submit', e => {
   if(e.target.id === 'authform'){ authSubmit(); return; }
   if(e.target.id === 'admgrant'){ admGrant(); return; }
   if(e.target.id === 'admnotice'){ admNotice(); return; }
+  if(e.target.id === 'gcform'){ const i = $('#gcin'), t = i.value; i.value = ''; sendChat(t); return; }
   if(e.target.id !== 'sayform') return;
-  const k = S.msg.room, t = $('#say').value.trim(); if(!t || !k) return; $('#say').value = '';
+  const k = S.msg.room, t = $('#say').value.trim(); if(!t || !k || !S.rooms[k]) return; $('#say').value = '';
   post(k,{tm:now(),who:P.name,me:1,t});
   if(k==='rp' && !S.day.rp){ S.day.rp = 1; S.zz += 50; toast('오늘의 역극 참여. 50 Zz'); }
   const m = t.match(/^\/판정\s*(근력|민첩|정신력)/);
