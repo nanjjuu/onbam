@@ -1628,6 +1628,24 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 .expop .h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#111;color:#E9E7E2;padding:8px 12px;font-size:14px} .expop .h button{font-family:var(--m6);font-size:12px;color:#E9E7E2}
 .expop .xbody{padding:14px}
 @media (max-width:900px){ .exs{grid-template-columns:minmax(0,1fr)} .exi{flex-direction:row} .exi button{flex:1;flex-direction:row;justify-content:center;width:auto;gap:6px} .expop{position:static;width:100%;max-height:none;box-shadow:5px 5px 0 #111;grid-row:2} .exi{grid-row:1} .exm{grid-row:3} }
+/* 관리자실 · 내용 고치기 */
+.edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.edm{display:flex;flex-direction:column;gap:4px;max-height:76vh;overflow-y:auto;padding-right:4px}
+.edb{display:block;text-align:left;padding:8px 10px;border:1.500px solid #111;background:#F4F3EF;color:#111} .edb b{font-size:14px} .edb small{display:block;font-size:11.500px;color:#666;margin-top:2px} .edb i{float:right;font-style:normal;font-size:11px;background:#B3261E;color:#fff;padding:1px 5px}
+.edb.on{background:#111;color:#E9E7E2} .edb.on small{color:#bbb}
+.edh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F4F3EF;border-bottom:1.500px solid #111;padding:8px 0;margin-bottom:12px} .edh>div{flex:1;min-width:140px} .edh b{font-size:18px} .edh small{display:block;font-size:12px;color:#666}
+.edst{font-size:12.500px;color:#B3261E}
+.edp input,.edp textarea,.edp select{width:100%;min-width:0;border:1px solid #111;background:#fff;color:#111;padding:6px 8px;font:inherit;font-size:14px;border-radius:0} .edp input.num{width:110px} .edp input[type=checkbox]{width:auto}
+.edp textarea{resize:vertical;line-height:1.5}
+.edo{display:flex;flex-direction:column;gap:8px} .edl{display:flex;flex-direction:column;gap:6px;align-items:flex-start} .edl>*{width:100%} .edl>.btn{width:auto}
+.edf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:start} .edf.big{grid-template-columns:minmax(0,1fr)} .edf.big>.edl,.edf.big>.edo{border-left:3px solid #111;padding-left:10px}
+.edf label{font-size:13px;font-weight:700;padding-top:6px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap} .edf label small{font-weight:400;color:#888;font-size:11px}
+.edr{display:flex;gap:6px;align-items:start}
+.edd{border:1.500px solid #111;background:#F4F3EF} .edd>summary{cursor:pointer;padding:8px 10px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center} .edd[open]>summary{background:#111;color:#E9E7E2} .edd>.edo,.edd>.edl,.edd>input,.edd>textarea{margin:10px;width:calc(100% - 20px)}
+.edt{display:flex;gap:4px;flex:none}
+.edx{flex:none;width:26px;height:26px;border:1px solid currentColor;background:none;color:inherit;font-size:14px;line-height:1;opacity:.55} .edx:hover{opacity:1;background:#B3261E;color:#fff;border-color:#B3261E} .edf label .edx{width:18px;height:18px;font-size:11px;margin-left:auto;border:0}
+.edn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px dashed #999;padding-top:8px} .edn input{width:170px} .edn select{width:90px}
+@media (max-width:900px){ .edw{grid-template-columns:minmax(0,1fr)} .edm{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px} .edb{flex:none;width:150px} .edf{grid-template-columns:minmax(0,1fr);gap:2px} }
 /* 모바일 여백: 양옆과 위를 비우고 덩어리 사이를 띄운다 */
 @media (max-width:700px){
   body .nv{padding:10px 26px 0}
@@ -1663,7 +1681,6 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 <div id="modal"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js"></script>
 <script>
 {
 /* ───────── 내용: 여기 있는 글과 숫자만 고치면 화면이 바뀝니다 ───────── */
@@ -1714,8 +1731,6 @@ const CREATURES = [
   {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 REM을 냄',c:'베개를 세워 두면 나오지 않음'},
   {id:'C-0433',name:'없는 층 버튼',grade:3,at:'B30 기계실',a:'버튼판에 생긴 B13 버튼. 사진에 찍히지 않음',b:'누르면 아무 층도 아닌 곳에 문이 열림',c:'퓨즈를 빼면 불빛과 함께 사라짐'},
 ];
-/* data.js(사람이 고치는 목록)에 적힌 크리처를 덮어쓴다. 파일이 깨져 있으면 위 기본값 그대로 */
-try{ ((window.ONBAM_DATA||{}).creatures||[]).forEach(c => { if(!c || !c.id) return; const o = CREATURES.find(x=>x.id===c.id); if(o) Object.assign(o, c); else CREATURES.push({name:c.id, grade:0, at:'', a:'', b:'', c:'', ...c}); }); }catch(e){ console.warn('data.js creatures', e); }
 /* B12 규칙서는 판본마다 06조가 다릅니다 */
 const RV = { '3':{no:'제3판',date:'2026.11.19',six:'젖은 수건을 건네받으면 정중히 받습니다.',memo:'2판은 받지 말라고 함!'}, '2':{no:'제2판',date:'2026.10.28',six:'젖은 수건을 건네받으면 받지 않습니다.',memo:'3판은 받으라고 함!'} };
 
@@ -2052,8 +2067,6 @@ function randomizeEx(m){ const ex = S.ex; ex.loot = []; ex.walk = 0;
   for(let n = m.rooms ? rnd(7,11) : rnd(2,4); n > 0 && free.length; n--){ const [x,y] = free.splice(rnd(0,free.length-1),1)[0]; ex.loot.push({x, y, k:pick(pool), heavy:Math.random() < .3}); } }
 /* ───────── 주방 · 제작 · 뽑기 · 장비 · 반려 크리처 · 포스트잇 ───────── */
 Object.assign(ITEMS, { ssam:{n:'상추쌈',d:'체력 +45',hp:45}, jorim:{n:'감자조림',d:'체력 +60',hp:60}, kong:{n:'콩국',d:'체력 +30, 침식도 -5',hp:30,ero:-5}, tonic:{n:'강장제',d:'능력치 점수 +1',sp:1} });
-/* data.js에 적힌 아이템을 덮어쓴다. floors에 적힌 층에서는 탐사 중에 주울 수 있다 */
-try{ Object.entries((window.ONBAM_DATA||{}).items||{}).forEach(([k,v]) => { if(!v || !v.n) return; ITEMS[k] = {...ITEMS[k], ...v, d:v.d||''}; (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x=>x.id===f); if(m && !m.items.includes(k)) m.items.push(k); }); }); }catch(e){ console.warn('data.js items', e); }
 const RECIPES = [
   {kind:'cook', out:'ssam', need:{lettuce:2,can:1}}, {kind:'cook', out:'jorim', need:{potato:2,water:1}}, {kind:'cook', out:'kong', need:{bean:2,water:1}},
   {kind:'make', out:'calm', need:{lettuce:2,water:1}}, {kind:'make', out:'torch', need:{fuse:1,can:1}}, {kind:'make', out:'tonic', need:{potato:2,bean:2,calm:1}},
@@ -2099,7 +2112,7 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{});
    계정, 사원 저장, 공유 문서고, 포스트잇, 사원 명부, 관리자. 주소와 공개 키는 브라우저에 드러나도 되는 값입니다.
    실제 잠금은 데이터베이스의 행 단위 보안 정책(supabase/migrations)이 맡습니다 */
 const SB_URL = 'https://osrlmwxtsczhptizimzm.supabase.co', SB_KEY = 'sb_publishable_-qr_stUSQaEFmsSnrJ7odA_CdsNvR58';
-const CL = {user:null, emp:null, ready:false, loaded:false, admin:false, mode:'in', err:'', busy:false, mail:'', name:'', json:'', pushed:'', t:0, ka:false, pushing:false, sec:0,
+const CL = {ed:{k:null, open:{}}, content:{}, user:null, emp:null, ready:false, loaded:false, admin:false, mode:'in', err:'', busy:false, mail:'', name:'', json:'', pushed:'', t:0, ka:false, pushing:false, sec:0,
   shared:{}, notes:[], roster:[], notices:[], adm:{sel:null, emps:[], fills:[], grants:[], admins:[], loading:false}};
 const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {global:{fetch:(u,o)=>fetch(u, CL.ka ? {...o, keepalive:true} : o)}}) : null;
 if(!sb) CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.';
@@ -2110,6 +2123,7 @@ const stamp = iso => { const d = new Date(iso), n = new Date(), hm = String(d.ge
 const AUTH_ERR = [[/invalid login/i,'메일이나 비밀번호가 맞지 않습니다.'],[/not confirmed/i,'메일함에서 인증 링크를 먼저 눌러 주세요.'],[/already registered/i,'이미 가입된 메일입니다. 출근 화면에서 들어와 주세요.'],[/rate limit|too many/i,'요청이 너무 잦습니다. 조금 뒤에 다시 해 주세요.'],[/at least 6|weak/i,'비밀번호는 6자 이상으로 해 주세요.'],[/invalid.*email|valid email/i,'메일 주소를 다시 확인해 주세요.'],[/signups? .*disabled/i,'지금은 입사 지원을 받지 않습니다.']];
 const authMsg = e => { const m = (e && e.message) || ''; const f = AUTH_ERR.find(x=>x[0].test(m)); return f ? f[1] : '처리하지 못했습니다. ' + m; };
 async function boot(){
+  await pullContent();
   if(sb){ try{ const {data} = await sb.auth.getSession(); if(data && data.session) await enter(data.session.user); }catch(e){ CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.'; } }
   CL.ready = true; render();
 }
@@ -2225,7 +2239,7 @@ async function admNotice(){ const v = $('#an-body').value.trim().slice(0,200); i
 async function admDel(t, id, id2){ let q = sb.from(t).delete(); q = t==='doc_fills' ? q.eq('creature_id', id).eq('field', id2) : t==='employees' ? q.eq('user_id', id) : q.eq('id', id);
   const {error} = await q; if(t==='employees' && !error){ await sb.from('saves').delete().eq('user_id', id); CL.adm.sel = null; } toast(error ? '지우지 못했습니다.' : '지웠습니다.'); admLoad(); }
 async function admRole(uid, on){ const {error} = on ? await sb.from('admins').insert({user_id:uid}) : await sb.from('admins').delete().eq('user_id', uid); toast(error ? '바꾸지 못했습니다.' : on ? '관리자로 지정했습니다.' : '관리자에서 뺐습니다.'); admLoad(); }
-const vAdmin = () => { const A = CL.adm, sel = A.emps.find(e=>e.user_id===A.sel), nm = id => (A.emps.find(e=>e.user_id===id)||{}).name || '퇴사자', FN = {a:'외형', b:'습성', c:'약점'};
+const vAdmin = () => { if(CL.adm.mode==='edit') return ttl('管','관리자실', `<button class="btn sm" data-act="admmode" data-v="">사원 관리</button>`) + `<div class="xwin v6"><div class="xbody xpage">${edView()}</div></div>`; const A = CL.adm, sel = A.emps.find(e=>e.user_id===A.sel), nm = id => (A.emps.find(e=>e.user_id===id)||{}).name || '퇴사자', FN = {a:'외형', b:'습성', c:'약점'};
   const delb = (t,id,id2) => `<button class="btn sm" data-act="admdel" data-t="${t}" data-id="${id}"${id2?` data-id2="${id2}"`:''}>지우기</button>`;
   const IN = 'background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px;min-width:0';
   const sn = sel && sel.snap || {};
@@ -2236,7 +2250,7 @@ const vAdmin = () => { const A = CL.adm, sel = A.emps.find(e=>e.user_id===A.sel)
       <input id="ag-memo" maxlength="40" placeholder="사유 (사원에게 보임)" style="${IN};flex:1" aria-label="사유"><button class="btn sm" type="submit">보내기</button></form>
     <div class="rowx" style="margin-top:10px;gap:6px">${sel.user_id===CL.user.id ? '<span class="hint">내 계정입니다.</span>' : `<button class="btn sm" data-act="admrole" data-v="${sel.user_id}" data-on="${A.admins.includes(sel.user_id)?0:1}">${A.admins.includes(sel.user_id)?'관리자에서 빼기':'관리자로 지정'}</button><button class="btn sm red" data-act="admdel" data-t="employees" data-id="${sel.user_id}">명부에서 지우기</button>`}</div>
     <p class="hint" style="margin-top:8px">명부에서 지우면 사원 정보와 저장이 사라집니다. 계정 자체를 없애려면 Supabase의 Authentication 화면에서 지워야 합니다.</p>`;
-  return ttl('管','관리자실', `<button class="btn sm" data-act="admreload">새로 고침</button>`) + frame({ noMe:true,
+  return ttl('管','관리자실', `<button class="btn sm" data-act="admmode" data-v="edit">내용 고치기</button> <button class="btn sm" data-act="admreload">새로 고침</button>`) + frame({ noMe:true,
     left: sec('사원 명부', `${A.emps.length}명`, A.emps.length ? A.emps.map(e=>`<button data-act="admsel" data-v="${e.user_id}" style="display:block;width:100%;text-align:left;${A.sel===e.user_id?'outline:2px solid var(--amber)':''}">${rosterRow(e, A.admins.includes(e.user_id)?'<br>관리자':'')}</button>`).join('') : `<p class="xp">${A.loading?'불러오는 중입니다…':'아직 사원이 없습니다.'}</p>`)
       + sec('사원 조정', sel?esc(sel.name):'', detail)
       + sec('최근 조정 기록','30건까지', A.grants.length ? A.grants.map(g=>`<div class="ln"><span></span><div><b>${esc(nm(g.user_id))} · ${g.kind==='rank'?'직급 '+(RANKS[g.amount]||{}).n:GK[g.kind]+' '+(g.amount>0?'+':'')+g.amount}</b><small>${stamp(g.created_at)}${g.memo?' · '+esc(g.memo):''} · ${g.applied_at?'적용됨':'대기 중'}</small></div>${g.applied_at?'<span></span>':delb('grants',g.id)}</div>`).join('') : '<p class="xp">아직 없습니다.</p>'),
@@ -2400,24 +2414,24 @@ const LOOK = {B:'침대다.',T:'책상이다. 서랍은 잠겨 있다.',L:'사�
 function rng32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const WALLY = 'shkDSLb', WALKT = '.,-x';
 const GNOTE = [
-  n => ['벽에 안내문이 붙어 있다.', `「이 층의 방은 ${n-1}개입니다. 그보다 많이 보았다면 마지막 방에는 들어가지 마십시오.」`, '방을 세어 보려다 그만둔다.'],
-  () => ['바닥에 메모지가 떨어져 있다.', '「뒤에서 이름을 부르면 세 번째에 대답하세요.」', '그 아래 다른 글씨로: 「대답하지 마」'],
-  () => ['구겨진 근무일지다.', '「02:10 이상 없음. 02:10 이상 없음. 02:10 이상 없음.」', '마지막 줄은 아직 잉크가 마르지 않았다.'],
-  () => ['사원증이 떨어져 있다.', '사진 속 얼굴이 낯익다. 이름 칸에 {name}.', '발급일은 내일이다.'],
-  () => ['분실물 상자에 쪽지가 붙어 있다.', '「여기서 주운 것은 여기에 두고 가십시오.」', '「단, 따라오는 것은 분실물이 아닙니다.」'],
-  () => ['벽에 손바닥만 한 쪽지.', '「형광등이 두 번 깜빡이면 정상입니다.」', '「세 번 깜빡이면 고개를 들지 마십시오.」'],
-  () => ['누군가 남긴 포스트잇.', '「엘리베이터는 처음 탄 그 한 대뿐입니다.」', '「다른 문이 열려 있어도 타지 마세요. 저는 탔습니다.」'],
-  () => ['점검표가 걸려 있다.', '「인원 점검: 내려온 사람 1, 올라갈 사람 1.」', '숫자 1 위에 누가 2라고 덧썼다가 지웠다.'],
-  () => ['바닥에 테이프로 네모가 그어져 있다.', '안쪽에 「여기 서 있으면 안 보임」이라고 적혀 있다.', '네모 바깥에는 발자국이 빼곡하다.'],
-  () => ['안내 방송 대본이 떨어져 있다.', '「사원 여러분, 지금 들리는 방송은 방송실에서 보내는 것이 아닙니다.」', '「평소처럼 업무를 계속하십시오.」'],
-  () => ['멈춘 손목시계가 놓여 있다.', '집어 들자 초침이 거꾸로 돌기 시작한다.', '밑에 깔린 쪽지: 「이 층에서는 시간을 묻지 않습니다.」'],
-  () => ['교대 인수인계서다.', '「앞 근무자 특이사항: 없음.」', '「앞 근무자: 없음.」'],
-  () => ['벽에 낙서가 있다.', '「문은 들어온 문으로만 나갑니다.」', '바로 옆에 같은 글씨로: 「들어온 문이 어느 쪽이었지」'],
-  () => ['종이컵에 쪽지가 꽂혀 있다.', '「누가 커피를 권하면 이미 마셨다고 하세요.」', '컵은 아직 따뜻하다.'],
+  ['벽에 안내문이 붙어 있다.', '「이 층의 방은 {n}개입니다. 그보다 많이 보았다면 마지막 방에는 들어가지 마십시오.」', '방을 세어 보려다 그만둔다.'],
+  ['바닥에 메모지가 떨어져 있다.', '「뒤에서 이름을 부르면 세 번째에 대답하세요.」', '그 아래 다른 글씨로: 「대답하지 마」'],
+  ['구겨진 근무일지다.', '「02:10 이상 없음. 02:10 이상 없음. 02:10 이상 없음.」', '마지막 줄은 아직 잉크가 마르지 않았다.'],
+  ['사원증이 떨어져 있다.', '사진 속 얼굴이 낯익다. 이름 칸에 {name}.', '발급일은 내일이다.'],
+  ['분실물 상자에 쪽지가 붙어 있다.', '「여기서 주운 것은 여기에 두고 가십시오.」', '「단, 따라오는 것은 분실물이 아닙니다.」'],
+  ['벽에 손바닥만 한 쪽지.', '「형광등이 두 번 깜빡이면 정상입니다.」', '「세 번 깜빡이면 고개를 들지 마십시오.」'],
+  ['누군가 남긴 포스트잇.', '「엘리베이터는 처음 탄 그 한 대뿐입니다.」', '「다른 문이 열려 있어도 타지 마세요. 저는 탔습니다.」'],
+  ['점검표가 걸려 있다.', '「인원 점검: 내려온 사람 1, 올라갈 사람 1.」', '숫자 1 위에 누가 2라고 덧썼다가 지웠다.'],
+  ['바닥에 테이프로 네모가 그어져 있다.', '안쪽에 「여기 서 있으면 안 보임」이라고 적혀 있다.', '네모 바깥에는 발자국이 빼곡하다.'],
+  ['안내 방송 대본이 떨어져 있다.', '「사원 여러분, 지금 들리는 방송은 방송실에서 보내는 것이 아닙니다.」', '「평소처럼 업무를 계속하십시오.」'],
+  ['멈춘 손목시계가 놓여 있다.', '집어 들자 초침이 거꾸로 돌기 시작한다.', '밑에 깔린 쪽지: 「이 층에서는 시간을 묻지 않습니다.」'],
+  ['교대 인수인계서다.', '「앞 근무자 특이사항: 없음.」', '「앞 근무자: 없음.」'],
+  ['벽에 낙서가 있다.', '「문은 들어온 문으로만 나갑니다.」', '바로 옆에 같은 글씨로: 「들어온 문이 어느 쪽이었지」'],
+  ['종이컵에 쪽지가 꽂혀 있다.', '「누가 커피를 권하면 이미 마셨다고 하세요.」', '컵은 아직 따뜻하다.'],
 ];
 const GRULE = [
-  r => ['벽에 수칙 한 줄이 붙어 있다.', `「${r}」`, '마지막 글자만 다른 펜으로 덧쓰여 있다.'],
-  r => ['찢어진 수칙서 조각이다.', `「${r}」`, '뒷면에: 「이것만 지키면 됩니다. 나머지는 그 사람이 쓴 겁니다.」'],
+  ['벽에 수칙 한 줄이 붙어 있다.', '「{rule}」', '마지막 글자만 다른 펜으로 덧쓰여 있다.'],
+  ['찢어진 수칙서 조각이다.', '「{rule}」', '뒷면에: 「이것만 지키면 됩니다. 나머지는 그 사람이 쓴 겁니다.」'],
 ];
 const GSTEP = [
   {t:['등 뒤에서 누가 {name} 사원을 부른다.','목소리가 내 목소리다.'],ch:[{l:'돌아보지 않고 걷는다',r:{t:'부르는 소리가 발소리로 바뀌어 한참 따라오다 멎는다.',ero:3}},{l:'돌아본다',chk:['men',40],ok:{t:'아무도 없다. 젖은 발자국만 내 쪽을 향해 찍혀 있다.',ero:4},ng:{t:'바로 뒤에 내가 서 있었다. 눈을 감았다 뜨니 없다.',ero:12}}]},
@@ -2497,9 +2511,9 @@ function genTry(mi, seed){
     if(R() < .5){ const [c2,l2] = rp(fp); isle(o, c2, Math.min(l2, 2), 1); } });
   if(B.trap) for(let n = ri(6,10), k = 0; n > 0 && k < 200; k++){ const o = rp(rooms), x = ri(o.l,o.rr), y = ri(o.t+1,o.b); if(plain(x,y)){ g[y][x] = 'x'; n--; } }
   /* 덧붙는 괴담: 쪽지, 지나가다 겪는 일, 낯선 사원 */
-  const notes = sh(GNOTE).slice(0, ri(3,5)).map(f => f(rooms.length)).concat(sh(B.rules).slice(0,2).map((r,i) => GRULE[i](r)));
+  const notes = sh(GNOTE).slice(0, ri(3,5)).map(t => arr(t).map(l => String(l).replace('{n}', rooms.length-1))).concat(GRULE.length ? sh(B.rules).slice(0,2).map((r,i) => arr(GRULE[i % GRULE.length]).map(l => String(l).replace('{rule}', r))) : []);
   sh(notes).forEach(t => { const p = anyRoom(nextRoom(), o => isle(o,'',1,1)); if(p){ occ.add(K(p[0],p[1])); ev.push({x:p[0], y:p[1], spr:'note', t}); } });
-  if(R() < .65){ const p = anyRoom(nextRoom(), o => isle(o,'',1,1)); if(p){ occ.add(K(p[0],p[1])); ev.push({...rp(GNPC), x:p[0], y:p[1]}); } }
+  if(GNPC.length && R() < .65){ const p = anyRoom(nextRoom(), o => isle(o,'',1,1)); if(p){ occ.add(K(p[0],p[1])); ev.push({...rp(GNPC), x:p[0], y:p[1]}); } }
   sh(GSTEP).slice(0, ri(4,6)).forEach(s => { const p = stepSpot(); if(p){ stepUsed.add(K(p[0],p[1])); ev.push({...s, x:p[0], y:p[1], step:1}); } });
   /* 끝까지 걸어서 닿는지 확인 */
   const seen = new Set([K(sx,sy)]); for(const q = [[sx,sy]]; q.length;){ const [x,y] = q.pop(); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => { const k = K(x+a,y+b); if(!seen.has(k) && walk(x+a,y+b)){ seen.add(k); q.push([x+a,y+b]); } }); }
@@ -3483,8 +3497,86 @@ function finishDisp(early){
   post('work',{sys:1,t:`${P.name} 사원이 ${s.n} 파견에서 돌아왔습니다.`});
   check();
 }
+/* ───────── 관리자실 · 내용 고치기 ─────────
+   아래 목록에 있는 것은 관리자실에서 고쳐 Supabase content 표에 저장합니다.
+   저장된 것이 있으면 여기 적힌 기본값 대신 그것을 씁니다. */
+const ED = {
+  ITEMS:['아이템','이름, 설명, 가격, 효과', ITEMS], CREATURES:['크리처','문서고에 실리는 내용', CREATURES],
+  MAPS:['탐사 층','층 이름, 수칙, 메모, 이벤트와 선택지', MAPS], GNOTE:['탐사 쪽지','어느 층에나 섞여 나오는 쪽지. {n}은 방 개수, {name}은 사원 이름', GNOTE],
+  GRULE:['수칙 쪽지','{rule} 자리에 그 층 수칙이 들어감', GRULE], GSTEP:['탐사 중 겪는 일','걷다가 터지는 일과 선택지', GSTEP], GNPC:['낯선 사원','탐사 중 만나는 사람', GNPC],
+  LOOK:['가구 살피기 문구','탐사 중 가구를 살피면 나오는 말', LOOK], LIM:['하루 횟수 제한','잠, 추출, 탐사, 포획, 돌보기, 먹이', LIM],
+  RANKS:['직급과 승진 조건','cells 문서 칸, wins 제압, caps 포획', RANKS], TEAMS:['부서','입사 때 고르는 부서', TEAMS], GRADES:['크리처 등급 이름','', GRADES],
+  CROPS:['농장 작물','g는 다 자라는 시간(시간)', CROPS], RECIPES:['주방·제작 조합','need는 재료와 개수', RECIPES], GACHA:['자판기 뽑기','[아이템, 나올 비중]', GACHA],
+  GEAR:['장비','', GEAR], JUNK:['반납함에 넣는 잡동사니','', JUNK], PLANS:['자동조사 방식','dur은 걸리는 시간(밀리초)', PLANS],
+  DISP:['해외 파견지','', DISP], DISP_FILL:['파견 일지 빈칸 문구','', DISP_FILL], MISSIONS:['파견 임무','', MISSIONS],
+  PEOPLE:['동료 사원','명부와 메신저에 나오는 사람들', PEOPLE], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
+  LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], RV:['B12 규칙서 판본','', RV], FOE:['8호 크리처','', FOE], NARR:['제압 중계 문구','', NARR],
+  ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
+};
+const EDK = {n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
+  items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
+  need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'크리처',
+  g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',sn:'스탯 이름',dur:'걸리는 시간',
+  cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
+const EDHIDE = ['map','start','w','h'];
+const edSet = (dst, src) => { if(Array.isArray(dst)){ dst.length = 0; dst.push(...src); } else { Object.keys(dst).forEach(k => delete dst[k]); Object.assign(dst, src); } };
+const edClean = v => typeof v === 'string' ? v.replace(/</g,'‹').replace(/>/g,'›') : Array.isArray(v) ? v.map(edClean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k.replace(/[<>"'&]/g,''), edClean(x)])) : v;
+const edCopy = v => JSON.parse(JSON.stringify(v));
+const EDDEF = {}; Object.keys(ED).forEach(k => { EDDEF[k] = JSON.stringify(ED[k][2]); });
+function edApply(k, v){ const e = ED[k]; if(!e || v == null || Array.isArray(v) !== Array.isArray(e[2]) || typeof v !== 'object') return;
+  if(k==='MAPS'){ const def = JSON.parse(EDDEF.MAPS); v = v.map((m,i) => ({...m, map:(def.find(d=>d.id===m.id)||def[i]||def[0]).map, start:(def.find(d=>d.id===m.id)||def[i]||def[0]).start})).filter(m => m.id && Array.isArray(m.ev)); if(!v.length) return; }
+  edSet(e[2], edClean(v)); edAfter(); }
+function edAfter(){ MAPS.forEach(m => { m.w = Math.max(...m.map.map(r=>r.length)); m.h = m.map.length; ['items','fails','rules','memo','ev','cr'].forEach(a => { if(!Array.isArray(m[a])) m[a] = []; }); m.items = m.items.filter(k => ITEMS[k]); if(!m.items.length) m.items = ['can']; });
+  CREATURES.forEach(c => { if(!S.docs[c.id]) S.docs[c.id] = {a:false,b:false,c:false}; }); GEN.k = ''; Object.keys(urlCache).forEach(k => delete urlCache[k]); }
+async function pullContent(){ if(!sb || /[?&]safe\b/.test(location.search)) return; try{ const {data} = await sb.from('content').select('key,value'); CL.content = {}; (data||[]).forEach(r => { CL.content[r.key] = 1; try{ edApply(r.key, r.value); }catch(e){ console.warn('content', r.key, e); } }); }catch(e){} }
+/* 편집 화면: 값의 모양을 보고 칸을 만든다 */
+const edAt = p => p.reduce((o,k) => o[k], CL.ed.draft);
+const edTitle = (v, i) => { if(v == null || typeof v !== 'object') return String(v); const s = v.n || v.name || v.l || v.id || (Array.isArray(v.t) ? v.t[0] : v.t) || (Array.isArray(v) ? v.find(x => typeof x === 'string') : '') || ''; return (typeof i === 'number' ? (i+1)+'. ' : i+' · ') + String(s).slice(0,34); };
+const edBlank = v => typeof v === 'string' ? '' : typeof v === 'number' ? 0 : Array.isArray(v) ? (v.length && typeof v[0] !== 'object' ? v.map(edBlank) : []) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k, edBlank(x)])) : '';
+function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
+  if(typeof v === 'string') return v.length > 38 ? `<textarea data-ep='${ps}' rows="${Math.min(5, Math.ceil(v.length/34))}">${esc(v)}</textarea>` : `<input data-ep='${ps}' value="${esc(v)}">`;
+  if(typeof v === 'number') return `<input data-ep='${ps}' data-num="1" type="number" step="any" value="${v}" class="num">`;
+  if(typeof v === 'boolean') return `<input data-ep='${ps}' data-bool="1" type="checkbox"${v?' checked':''}>`;
+  if(v == null) return `<input data-ep='${ps}' value="">`;
+  const open = CL.ed.open[JSON.stringify(p)] ? ' open' : '', rm = (k) => `<button class="edx" data-act="edrm" data-p='${ps}' data-k="${esc(String(k))}" aria-label="지우기">×</button>`;
+  if(Array.isArray(v)){ const flat = v.every(x => x == null || typeof x !== 'object');
+    const rows = v.map((x,i) => flat ? `<div class="edr">${edNode(x, p.concat(i))}${rm(i)}</div>`
+      : `<details class="edd" data-op='${esc(JSON.stringify(p.concat(i)))}'${CL.ed.open[JSON.stringify(p.concat(i))]?' open':''}><summary>${esc(edTitle(x,i))}<span class="edt">${i>0?`<button class="edx" data-act="edup" data-p='${ps}' data-k="${i}" aria-label="위로">↑</button>`:''}${rm(i)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(i))] ? edNode(x, p.concat(i)) : ''}</details>`).join('');
+    return `<div class="edl">${rows}<button class="btn sm" data-act="edadd" data-p='${ps}'>＋ ${flat?'줄':'묶음'} 추가</button></div>`; }
+  const ks = Object.keys(v).filter(k => !EDHIDE.includes(k)), dict = ks.length && ks.every(k => v[k] && typeof v[k] === 'object' && !Array.isArray(v[k])) && p.length <= 1;
+  const rows = ks.map(k => { const x = v[k], big = x && typeof x === 'object';
+    return dict ? `<details class="edd" data-op='${esc(JSON.stringify(p.concat(k)))}'${CL.ed.open[JSON.stringify(p.concat(k))]?' open':''}><summary>${esc(edTitle(x,k))}<span class="edt">${rm(k)}</span></summary>${CL.ed.open[JSON.stringify(p.concat(k))] ? edNode(x, p.concat(k)) : ''}</details>`
+      : `<div class="edf${big?' big':''}"><label>${esc(EDK[k]||k)}<small>${EDK[k]?esc(k):''}</small>${rm(k)}</label>${edNode(x, p.concat(k))}</div>`; }).join('');
+  return `<div class="edo">${rows}<div class="edn"><input data-nk='${ps}' placeholder="${dict?'새 영문 이름 (예: gum)':'칸 이름 (예: hp)'}" aria-label="새 칸 이름">${dict?'':`<select data-nt='${ps}' aria-label="칸 종류"><option value="s">글</option><option value="n">숫자</option><option value="l">여러 줄</option></select>`}<button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="${dict?1:0}">＋ ${dict?'새로 추가':'칸 추가'}</button></div></div>`; }
+function edView(){ const E = CL.ed;
+  const list = Object.entries(ED).map(([k,e]) => `<button class="edb${E.k===k?' on':''}" data-act="edopen" data-v="${k}"><b>${e[0]}</b>${CL.content && CL.content[k] ? '<i>고침</i>' : ''}<small>${e[1]}</small></button>`).join('');
+  const body = !E.k ? '<p class="xp">왼쪽에서 고칠 목록을 고르세요. 저장하면 모든 사원 화면에 다음 접속부터 반영됩니다.</p>'
+    : `<div class="edh"><div><b>${ED[E.k][0]}</b><small>${ED[E.k][1]}</small></div><span class="edst" id="edst">${E.msg||''}</span><button class="btn sm" data-act="edreset">기본값으로</button><button class="btn pri sm" data-act="edsave"${E.busy?' disabled':''}>저장</button></div>${edNode(E.draft, [])}`;
+  return `<div class="edw"><nav class="edm">${list}</nav><div class="edp" id="edp">${body}</div></div>`; }
+function edPaint(){ const el = $('#edp'); if(!el || cur!=='admin') return render(); const y = window.scrollY; render(); window.scrollTo(0, y); }
+async function edSave(){ const E = CL.ed; if(!E.k || E.busy) return; E.busy = 1; E.msg = '저장하는 중…'; edPaint();
+  const v = edClean(E.draft); let err = null;
+  try{ const r = await sb.from('content').upsert({key:E.k, value:v, updated_by:CL.user.id, updated_at:new Date().toISOString()}); err = r.error; }catch(e){ err = e; }
+  E.busy = 0;
+  if(err){ E.msg = /content|relation|schema|404|not find/i.test(err.message||'') ? '저장할 표가 아직 없습니다. Supabase에서 content 표를 먼저 만들어 주세요.' : '저장하지 못했습니다. 관리자 계정인지 확인해 주세요.'; }
+  else { (CL.content = CL.content||{})[E.k] = 1; edApply(E.k, v); E.draft = edCopy(ED[E.k][2]); E.msg = '저장했습니다 · ' + new Date().toTimeString().slice(0,5); }
+  edPaint(); }
+async function edReset(){ const E = CL.ed; if(!E.k || E.busy) return; if(E.arm !== E.k){ E.arm = E.k; E.msg = '한 번 더 누르면 처음 내용으로 되돌립니다.'; return edPaint(); }
+  E.arm = ''; E.busy = 1; let err = null; try{ const r = await sb.from('content').delete().eq('key', E.k); err = r.error; }catch(e){ err = e; } E.busy = 0;
+  if(err) E.msg = '되돌리지 못했습니다.'; else { if(CL.content) delete CL.content[E.k]; edSet(ED[E.k][2], JSON.parse(EDDEF[E.k])); edAfter(); E.draft = edCopy(ED[E.k][2]); E.msg = '기본값으로 되돌렸습니다.'; }
+  edPaint(); }
 const BUSY = ['extract','fight','farm','sleep','ration','buy','sell','use','depart','autogo','dispgo'];
 const ACT = {
+  admmode(el){ CL.adm.mode = el.dataset.v; render(); window.scrollTo(0,0); },
+  edopen(el){ const k = el.dataset.v; CL.ed = {k, draft:edCopy(ED[k][2]), open:{}, msg:'', busy:0, arm:''}; edPaint(); },
+  edsave(){ edSave(); }, edreset(){ edReset(); },
+  edrm(el){ const o = edAt(JSON.parse(el.dataset.p)), k = el.dataset.k; if(Array.isArray(o)) o.splice(+k,1); else delete o[k]; edPaint(); },
+  edup(el){ const o = edAt(JSON.parse(el.dataset.p)), i = +el.dataset.k; if(i > 0){ [o[i-1],o[i]] = [o[i],o[i-1]]; } edPaint(); },
+  edadd(el){ const p = JSON.parse(el.dataset.p), o = edAt(p); o.push(o.length ? edBlank(o[o.length-1]) : ''); if(typeof o[o.length-1] === 'object') CL.ed.open[JSON.stringify(p.concat(o.length-1))] = 1; edPaint(); },
+  edkey(el){ const p = JSON.parse(el.dataset.p), o = edAt(p), inp = document.querySelector(`[data-nk='${el.dataset.p}']`), sel = document.querySelector(`[data-nt='${el.dataset.p}']`), k = (inp && inp.value || '').trim().replace(/[^\w가-힣-]/g,'');
+    if(!k || k in o){ toast(k ? '이미 있는 이름입니다.' : '이름을 적어 주세요.'); return; }
+    if(+el.dataset.dict){ const f = Object.values(o)[0]; o[k] = f ? edBlank(f) : {n:''}; CL.ed.open[JSON.stringify(p.concat(k))] = 1; } else o[k] = sel && sel.value==='n' ? 0 : sel && sel.value==='l' ? [''] : '';
+    edPaint(); },
   login(){ if(!CL.loaded) return; S.in = true; showNotices(); post('work',{sys:1,t:P.name+' 사원이 출근했습니다.'}); S.rooms.work.un = Math.max(0,S.rooms.work.un-1); go('office'); },
   logout(){ S.in = false; S.msg.open = false; go('login'); cloudPush(); },
   lpopen(){ const l = $('#lp'); if(l) l.scrollTo({top:0, behavior:'smooth'}); const m = $('#au-mail'); if(m) m.focus({preventScroll:true}); },
@@ -3616,6 +3708,7 @@ document.addEventListener('click', e => {
   }
   else if(g) go(g.dataset.go);
 });
+document.addEventListener('toggle', e => { const d = e.target; if(!d.dataset || !d.dataset.op || !CL.ed) return; const was = !!CL.ed.open[d.dataset.op]; if(d.open === was) return; if(d.open) CL.ed.open[d.dataset.op] = 1; else delete CL.ed.open[d.dataset.op]; if(d.open) edPaint(); }, true);
 document.addEventListener('keydown', e => {
   if(e.key==='Escape' && S.msg.open){ S.msg.open = false; paintMsgr(); return; }
   const t = e.target, el = t && t.matches ? t : null, typing = el && el.matches('input,textarea,select');
@@ -3626,6 +3719,8 @@ document.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if(k && DIRV[
 window.addEventListener('blur', () => { G.held = []; F.held = []; });
 document.addEventListener('input', e => {
   const t = e.target;
+  if(t.dataset.ep){ const p = JSON.parse(t.dataset.ep), k = p.pop(), o = edAt(p); o[k] = t.dataset.bool ? t.checked : t.dataset.num ? (t.value==='' ? 0 : +t.value) : t.value; const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; return; }
+  if(t.dataset.nk) return;
   if(t.id==='rs-name' || t.id==='rs-note'){ if(t.id==='rs-name') S.rsName = t.value.trim(); else S.rsNote = t.value;
     const ok = S.rsAck && S.rsName===P.name; $('#rsgo').disabled = !ok; $('#rs-sign').innerHTML = ok ? stampMe('slam') : '<span class="hole">서명</span>'; return; }
   const k = t.dataset.pf; if(!k) return; P[k] = t.value || (k==='name'?'사원':''); save();
