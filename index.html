@@ -1552,6 +1552,54 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;ba
   .w6>div{grid-template-columns:52px minmax(0,1fr)} .w6 p{grid-column:2} .zz6{padding:14px 16px;gap:14px}
   .bh6,.bd6 .post>button{grid-template-columns:48px minmax(0,1fr) 44px} .bd6 .post p{padding-left:0}
 }
+/* ───────── 넓은 화면: 책상 배치 ─────────
+   왼쪽 내 정보·가방, 가운데 층 창과 업무 줄, 오른쪽 접속 사원과 늘 열린 메신저, 아래 메뉴 줄. 모양은 v6 그대로 */
+body.wide6 .hub{grid-template-columns:248px minmax(0,1fr) 312px;grid-template-rows:58px auto minmax(0,1fr);padding-bottom:52px}
+.nv.w{position:relative;justify-content:space-between}
+.nv.w .nv-brand{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1}
+.nv.w .nv-brand small{font-family:var(--m6);font-size:11px;letter-spacing:.34em;margin-top:3px;color:#555}
+body.wide6 .lrail,body.wide6.lobbying .lrail{display:flex;grid-column:1;grid-row:2/4;position:sticky;top:58px;height:calc(100vh - 110px);padding:16px 14px;gap:14px;overflow-y:auto}
+body.wide6 .mainc,body.wide6.lobbying .mainc{grid-column:2;grid-row:2;margin:16px 18px 14px;padding:34px 22px 26px;border:1.500px solid #111;background:#F4F3EF;position:relative;container-type:inline-size;min-height:420px}
+body.wide6 .mainc::before{content:"■  ONBAM / 사내망";position:absolute;left:0;right:0;top:0;height:22px;border-bottom:1.500px solid #111;background:#111;color:#E9E7E2;font-family:var(--m6);font-size:11px;letter-spacing:.08em;line-height:21px;padding:0 10px}
+body.wide6 .rail{display:grid!important;grid-column:2;grid-row:3;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0 18px 26px;align-self:start;position:static;width:auto;height:auto;background:none;border:0;overflow:visible}
+body.wide6 .rail .sbox{background:#F4F3EF}
+body.wide6 .lob-r{display:none} body.wide6 .lob{grid-template-columns:minmax(0,1fr)}
+.me6{border:1.500px solid #111;padding:12px 12px 14px;background:#F4F3EF}
+.me6>.lbl{display:flex;margin-bottom:10px} .me6>.lbl span{margin-left:auto;color:#555}
+.me-t{display:flex;gap:10px;align-items:center;margin-bottom:10px} .me-t .ph{width:64px;height:64px;border:1.500px solid #111;background:#9A9890;flex:none;overflow:hidden} .me-t .ph .px{width:100%;height:100%;display:block;filter:grayscale(1)}
+.me-t b{display:block;font-family:var(--fs);font-weight:400;font-size:22px;line-height:1.1} .me-t small{display:block;font-family:var(--m6);font-size:11.500px;color:#555;line-height:1.45;margin-top:4px}
+.me6 .mt{font-size:13px;color:#333;margin-bottom:10px}
+.me6 .gg6{grid-template-columns:48px minmax(0,1fr) 28px;margin:6px 0}
+.me6 .sts{display:grid;grid-template-columns:repeat(4,1fr);border:1.500px solid #111;margin:12px 0 10px} .me6 .sts span{font-size:11.500px;text-align:center;padding:5px 0 3px;border-left:1px solid #111} .me6 .sts span:first-child{border-left:0}
+.me6 .sts b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:20px;line-height:1.15}
+.me6 .btn{width:100%} .me6 .qn b{font-size:30px} .me6 .bar.big{margin:6px 0 10px;height:12px} .me6 .none{font-size:13.500px;color:#555}
+.lbag6{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .lbag6 div{position:relative;border:1.500px solid #111;aspect-ratio:1;display:grid;place-items:center} .lbag6 .px{width:28px;height:28px;filter:grayscale(1)}
+.lbag6 u{position:absolute;right:2px;bottom:0;font-family:var(--m6);font-size:11px;text-decoration:none;font-weight:700}
+body.wide6 #msgr{position:fixed;right:0;top:58px;bottom:52px;width:312px;border-left:1.500px solid #111;display:flex;flex-direction:column;padding:16px 14px;gap:12px;z-index:30;background:#EEEDE9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='1' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.13'/%3E%3C/svg%3E")}
+body.wide6 .onl{position:static;width:auto;height:auto;flex:none;max-height:32%;overflow-y:auto;order:1;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;padding:12px;inset:auto}
+body.wide6 .mw{position:static;width:auto;height:auto;max-height:none;min-height:0;flex:1;order:2;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;inset:auto;display:flex;flex-direction:column;transform:none;animation:none}
+body.wide6 .mw .mb{flex:1;min-height:0;overflow-y:auto}
+body.wide6 .ml{display:none}
+body.wide6 .onl h2{font-family:var(--fs);font-weight:400;font-size:20px;display:flex;align-items:baseline;gap:10px} body.wide6 .onl h2 small{font-family:var(--m6);font-size:11.500px;color:#555} body.wide6 .onl-l div{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0} body.wide6 .onl .btn{margin-top:8px}
+body.wide6 .dock{height:52px;justify-content:center;padding:0 12px}
+.dk-m{display:flex;gap:2px;align-items:stretch;height:100%}
+.dk-m button{display:flex;align-items:baseline;gap:6px;padding:0 13px;height:100%;align-items:center;font-family:var(--f);font-size:14px;color:#555;border-top:3px solid transparent;white-space:nowrap}
+.dk-m button span{font-family:'Anton',sans-serif;font-size:18px;color:#111} .dk-m button b{font-weight:700}
+.dk-m button:hover{color:#111} .dk-m button.on{background:#111;color:#E9E7E2} .dk-m button.on span{color:#E9E7E2}
+.dk-m em{font-style:normal;font-size:11px;font-weight:700;background:var(--rib);color:#fff;padding:0 5px}
+body.wide6 .toast{bottom:64px}
+/* 가운데 창이 좁을 때는 한 줄로 */
+@container (max-width:900px){
+  .v6 .xgrid,.v-desk .xgrid,.v-archive .xgrid,.v-guide .xgrid,.v-farm .xgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .xgrid{grid-template-columns:minmax(0,1fr)} .xside{border-left:0;border-top:1.500px solid #111} .v6 .xside{border-top:0} .xbody{padding-left:0}
+  .wards6{grid-template-columns:minmax(0,1fr)}
+  .pf6{grid-template-columns:220px minmax(0,1fr)} .pf-b,.pf-n{grid-column:1/-1}
+  .rs6{grid-template-columns:minmax(0,1fr)} .rs-l .an6{font-size:84px}
+  .ttl .code{font-size:88px} .ttl h1{font-size:34px} .hello{font-size:50px}
+  .crgrid{grid-template-columns:repeat(4,minmax(0,1fr))} .fig6{max-height:420px}
+  .w6>div{grid-template-columns:60px 200px minmax(0,1fr)}
+}
+@container (max-width:700px){ .ggrid{grid-template-columns:repeat(3,minmax(0,1fr))} .crgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .dests{grid-template-columns:repeat(4,minmax(0,1fr))} .rat6{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2573,6 +2621,9 @@ Object.assign(NAVI, {
   archive:'<path d="M5 3h13v20H5zM9 8h5M9 12h5M18 7h3M18 12h3"/>',
   desk:'<path d="M4 5h18v12H4zM9 22h8M13 17v5"/>'});
 function elevHTML(){
+  if(isWide()) return `<div class="nv w"><span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
+    <button class="nv-brand" data-go="office" aria-label="로비로">ONBAM<small id="ck3">${now()}</small></button>
+    <div class="nv-me"><span class="who">4분기 할당량 ${Math.floor(S.quota/200)}%<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="out" data-act="logout">퇴근</button></div></div>`;
   const isF = FLOORS.some(x=>x.id===cur), nav = (on,label,attr) => `<button class="${on?'on':''}" ${attr}>${label}</button>`;
   return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM</button>
     <span class="nv-tag">단잠침대 사내망<br>REM DIV. / v.6</span>
@@ -2580,12 +2631,26 @@ function elevHTML(){
     <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${portrait()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
 }
 function lrailHTML(){
+  if(isWide()){ const bag = Object.keys(S.bag), qp = Math.floor(S.quota/200);
+    return `<section class="me6"><div class="lbl k">;ID 내 정보 <span>${P.id}</span></div>
+        <div class="me-t"><button class="ph" data-go="profile" aria-label="내 프로필">${portrait()}</button><div><b>${esc(P.name)}</b><small>${esc(P.team)}<br>${P.rank}</small></div></div>
+        ${P.motto?`<p class="mt">“${esc(P.motto)}”</p>`:''}
+        <div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
+        <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div>
+        <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
+        <button class="btn sm" data-go="profile">프로필 열기</button></section>
+      <section class="me6"><div class="lbl k">;BAG 가방 <span>${bag.reduce((n,k)=>n+S.bag[k],0)}개</span></div>${bag.length ? `<div class="lbag6">${bag.map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('')}</div>` : '<p class="none">비어 있습니다.</p>'}</section>
+      <section class="me6"><div class="lbl k">;QUOTA 4분기 할당량 <span>${qp}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000</span></div><div class="bar big"><i style="width:${Math.min(100,qp)}%"></i></div><button class="btn sm" data-act="donate">100 Zz 넣기</button></section>`; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
     `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
 }
-const railHTML = () => '';
+const railHTML = () => { if(!isWide()) return ''; const tk = tasks(), left = tk.filter(x=>!x[5]).length;
+  return `<section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
+    <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>`; };
 function dockHTML(){
+  if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
+    return `<div class="dk-m">${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
   return `<span class="ds6">체력 <span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span> ${S.hp}</span>
     <span class="ds6">침식도 <span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span> ${S.ero}</span>
     <span class="ds6">잠열 <b>${S.zz.toLocaleString()} Zz</b></span>
@@ -2602,7 +2667,7 @@ function runsHTML(){
 /* ───────── 사내 메신저 ───────── */
 const SVGI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>' };
-const WIDE = {matches:false, addEventListener(){}}, isWide = () => false;
+const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches;
 function onlineHTML(){
   const r = CL.roster || [], live = e => Date.now()-new Date(e.seen_at) < 180000, on = r.filter(live);
   const list = r.slice().sort((a,b)=>live(b)-live(a)).slice(0,30);
@@ -3201,9 +3266,9 @@ function render(){
   const ae = document.activeElement, aid = ae && ae.id, sel = ae && 'selectionStart' in ae ? ae.selectionStart : null;
   const login = cur==='login';
   $('#top').hidden = login; $('#tube').hidden = login; $('#hub').hidden = login; $('#loginview').hidden = !login;
-  if(login){ document.body.classList.remove('lobbying'); const lp0 = $('#lp'), st = lp0 ? lp0.scrollTop : 0; $('#loginview').innerHTML = V.login(); if($('#lp')) $('#lp').scrollTop = st; }
+  if(login){ document.body.classList.remove('lobbying','wide6'); const lp0 = $('#lp'), st = lp0 ? lp0.scrollTop : 0; $('#loginview').innerHTML = V.login(); if($('#lp')) $('#lp').scrollTop = st; }
   else {
-    document.body.classList.toggle('lobbying', ['office','profile','resign','guide','roster','admin'].includes(cur));
+    document.body.classList.toggle('wide6', isWide()); document.body.classList.toggle('lobbying', ['office','profile','resign','guide','roster','admin'].includes(cur));
     $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#lrail').innerHTML = lrailHTML(); $('#dock').innerHTML = dockHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
