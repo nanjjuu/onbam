@@ -1750,6 +1750,19 @@ body.wide6 .lrail.bnrail,body.wide6.lobbying .lrail.bnrail{display:block;padding
 .lob-me .first-rest button{font-size:12px;padding:4px 7px} .lob-me .first.done b{font-size:16px}
 .lob-main .bimg{margin-top:0}
 .saybox{background:#F4F3EF;border:1.500px solid #111;padding:12px 14px;margin-bottom:12px} .saybox .lbl{display:block;margin-bottom:6px} .saybox p{font-size:14px;line-height:1.6;font-weight:600}
+
+/* 로비 사원증 규격(54x86) · 회사 소개 틀 제거 */
+.lob2{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.lid{width:min(100%,290px);aspect-ratio:54/86;margin:14px auto 0;display:flex;flex-direction:column}
+.lid-hole{margin:8px auto 4px;flex:none} .lid-h{padding:0 14px 7px;flex:none} .lid-h b{font-size:17px} .lid-h span{font-size:10.500px}
+.lid-ph{width:96px;height:114px;margin:12px auto 8px;flex:none}
+.lid-n b{font-size:21px} .lid-n span{font-size:12px;margin-top:0} .lid-n small{font-size:12.500px;margin-top:2px}
+.lid-g{padding:8px 14px 0} .lid .gg6{margin:3px 0;font-size:12.500px}
+.lid .sts{margin:7px 14px 0} .lid .sts span{font-size:10.500px;padding:3px 0 2px} .lid .sts b{font-size:17px}
+.lid-b{padding:7px 14px 0} .lid-b .lbl{font-size:11px} .lid .lbag6{flex-wrap:nowrap;gap:4px;margin-top:3px;overflow:hidden} .lid .lbag6>div{width:30px;height:30px;flex:none} .lid .lbag6 .px{width:21px;height:21px}
+.lid-f{margin-top:auto;padding:7px 14px;flex:none} .lid-f .barcode{height:13px}
+.aboutbox{border:0;background:none;padding:6px 0 0;margin-top:14px}
+.lob-main .first{margin-top:16px}
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -3022,8 +3035,9 @@ function runsHTML(){
 const SVGI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>' };
 const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches, exing = () => cur==='gate' && !!S.ex, deskOn = () => isWide() && !exing();
-const lbSay = () => S.hp < maxHp()*0.3 ? '체력이 얼마 안 남았습니다. 기숙사에서 한숨 자고 오세요.' : S.ero >= 60 ? '손끝이 낯설게 느껴지면 그건 착각이 아닙니다.' : LB_SAY[new Date().getHours() % LB_SAY.length];
-const sayHTML = () => `<div class="sbox saybox"><div class="lbl k">;ON AIR 사내 방송</div><p>${esc(lbSay())}</p></div>`;
+const SAY_MS = 20*60*1000, lbSay = () => LB_SAY.length ? LB_SAY[Math.floor(Date.now()/SAY_MS) % LB_SAY.length] : '';
+const sayHTML = () => `<div class="sbox saybox"><div class="lbl k">;ON AIR 사내 방송</div><p data-say>${esc(lbSay())}</p></div>`;
+setInterval(() => { const t = lbSay(); document.querySelectorAll('[data-say]').forEach(n => { if(n.textContent !== t) n.textContent = t; }); }, 20000);
 function onlineHTML(){
   const r = CL.roster || [], live = e => Date.now()-new Date(e.seen_at) < 180000, on = r.filter(live);
   const list = r.slice().sort((a,b)=>live(b)-live(a)).slice(0,30);
@@ -3285,7 +3299,7 @@ function lobMe(){ const bag = Object.keys(S.bag).filter(k => ITEMS[k]);
     <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
     <div class="lid-b"><span class="lbl">;BAG ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,7).map(k=>`<div title="${esc(ITEMS[k].n)}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>
     <div class="lid-f"><span class="barcode"></span></div></div>`; }
-const LB_SAY = ['어제 자고 일어났더니 베개가 하나 더 있었습니다. 그것도 일단 등록해 주세요.','오늘 밤엔 무엇을 잃어버렸는지 확인해 보세요.','복도 끝이 평소보다 멀어 보이면 시설팀에 알려 주세요.','커피는 리필되지 않습니다.','8호 앞은 조용히 지나가 주세요.','상추에 물 주는 걸 잊지 마세요.'];
+const LB_SAY = ['손끝이 낯설게 느껴지면 그건 착각이 아닙니다.','어제 자고 일어났더니 베개가 하나 더 있었습니다. 그것도 일단 등록해 주세요.','오늘 밤엔 무엇을 잃어버렸는지 확인해 보세요.','복도 끝이 평소보다 멀어 보이면 시설팀에 알려 주세요.','커피는 리필되지 않습니다.','8호 앞은 조용히 지나가 주세요.','상추에 물 주는 걸 잊지 마세요.','엘리베이터에 없는 층 버튼이 보이면 누르지 마세요.','거울 속 사원이 먼저 웃었다면 인사는 생략하셔도 됩니다.','오늘 퇴근 인원이 출근 인원보다 한 명 많습니다. 확인 중입니다.','꿈에서 받은 명함은 총무팀에 반납해 주세요.','탕비실 냉장고의 이름 없는 도시락은 누구의 것도 아닙니다. 드시지 마세요.','하품이 세 번 연속 나오면 그 자리에서 물러나세요.','자기 이름이 금방 떠오르지 않으면 사원증을 먼저 확인하세요.','B2에서 콧노래가 들려도 따라 부르지 마세요.','잠열 계량기가 거꾸로 돌면 손대지 말고 신고해 주세요.','오늘의 구내식당 메뉴는 어제와 같습니다. 내일도 같습니다.','기숙사 침대 밑은 청소 구역이 아닙니다.','탐사 중에 주운 열쇠는 맞는 문을 찾지 마세요.','복도 불이 깜빡이면 숫자를 세지 마세요.','회의실 3은 오늘도 예약되어 있습니다. 예약자는 없습니다.','졸린 건 정상입니다. 졸리지 않은 쪽이 문제입니다.','크리처에게 본명을 알려 주지 마세요. 사번이면 충분합니다.','문서고에서 자기 필체를 발견해도 놀라지 마세요.','농장 흙에서 뭔가 반짝이면 그냥 덮어 두세요.','비품실 재고가 맞지 않습니다. 늘어난 쪽으로요.','사내 메신저에 모르는 사원이 말을 걸면 답장은 내일 하세요.','어제 꾼 꿈이 기억나지 않는다면 잘 주무신 겁니다.','출입구 바깥 날씨는 안내하지 않습니다.','시계가 서로 다른 시간을 가리키면 가장 늦은 쪽을 믿으세요.','그림자가 한 박자 늦게 따라오면 잠시 앉았다 가세요.','야근 수당은 잠열로 지급됩니다. 이의는 꿈에서 제기해 주세요.','오늘 분실물: 왼쪽 장갑 하나, 누군가의 낮잠 한 번.','계단은 내려갈 때와 올라올 때 칸 수가 다를 수 있습니다.','옆자리가 비어 있다면 원래 비어 있던 자리입니다.','진정제는 하루 권장량을 지켜 주세요. 권장량은 아직 정하는 중입니다.','사원증 사진이 조금 달라 보여도 본인이 맞습니다.','크리처가 이름을 불러도 대답은 한 번만 하세요.','자판기에서 따뜻한 우유가 나오면 오늘은 일찍 주무세요.','복도에서 뛰지 마세요. 따라옵니다.','꿈속에서 한 결재는 효력이 없습니다.','방독면 필터는 숨이 달아지기 전에 갈아 주세요.','이불을 개지 않은 사원은 이불이 직접 찾아갑니다.','창문처럼 보이는 것은 창문이 아닙니다.','탐사 쪽지는 다음 사람을 위해 남겨 주세요. 다음 사람이 본인일 수도 있습니다.','오늘 8호의 기분은 흐림입니다.','잠꼬대로 한 약속도 기록됩니다.','아래층에서 올라온 물건은 사흘 동안 말을 걸지 마세요.','사내 방송이 두 번 겹쳐 들리면 뒤에 나온 쪽은 무시하세요.','눈을 감았다 떴는데 자리가 바뀌어 있다면 그대로 근무하세요.'];
 const CUT = {
   gate:'<rect x="14" y="6" width="34" height="50" fill="#15110F"/><rect x="18" y="10" width="26" height="42" fill="#EBDDBF"/><path d="M22 52v-8h6v-6h6v-6h6v20Z" fill="#15110F"/><path d="M24 26v-8h8" stroke="#15110F" stroke-width="3" fill="none"/>',
   ward:'<path d="M4 40q0-14 14-14h30q10 0 10 12v12H4Z" fill="#15110F"/><ellipse cx="19" cy="22" rx="11" ry="7.500" fill="#15110F"/><path d="M13 22q6 4 12 0" stroke="#EBDDBF" stroke-width="2" fill="none"/><path d="M4 50h4v8H4zM54 50h4v8h-4z" fill="#15110F"/><circle cx="46" cy="12" r="5" fill="#15110F"/><circle cx="46" cy="12" r="2" fill="#B8432F"/>',
@@ -3306,14 +3320,13 @@ V.office = () => {
       ${isWide() ? '' : bannerHTML()}
       <div class="lob2"><aside class="lob-me">
           <div class="lbl">;LOBBY — ${now()} / 단잠층</div>
-          <h1 class="hello">${esc(P.name)} 님,<br>어서 오세요.</h1>
-          ${isWide() ? lobMe() : ''}
-          ${isWide() ? firstTask(tk) : `<div class="quo"><span>“</span><p>${esc(say)}<br><small>— 사내 방송</small></p></div>`}
+          ${isWide() ? lobMe() : `<div class="quo"><span>“</span><p><span data-say>${esc(say)}</span><br><small>— 사내 방송</small></p></div>`}
         </aside>
         <div class="lob-main">
 ${isWide() ? '' : firstTask(tk)}
           ${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}
           <section class="aboutbox"><div class="lbl">;ABOUT 온밤은 이런 회사예요</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p></section>
+          ${isWide() ? firstTask(tk) : ''}
         </div></div>
       <div class="lhead"><span class="lbl k">;GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
       <div class="ggrid">
