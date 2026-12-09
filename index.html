@@ -1727,6 +1727,11 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .ftip{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);z-index:4;background:#F4F3EF;color:#111;border:2px solid #111;box-shadow:4px 4px 0 #111;padding:9px 14px;font-size:14px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none}
 .ftip i{display:inline-block;width:1px;height:12px;background:#111;margin:0 8px;vertical-align:-1px} .ftip small{display:block;font-size:12px;font-weight:500;color:#555;margin-top:3px}
 @media (max-width:520px){ .ftip{white-space:normal;width:86%;font-size:13px} .first-go b{font-size:18px} }
+.bimg{margin-top:10px;border:1.500px solid #111;background:#111;aspect-ratio:16/7;overflow:hidden} .bimg img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.aboutbox{margin-top:10px;border:1.500px solid #111;background:#F4F3EF;padding:16px 18px 18px} .aboutbox .lbl{display:block;margin-bottom:8px}
+.aboutbox h2{font-family:var(--fs);font-weight:400;font-size:28px;line-height:1.25;margin:0 0 10px} .aboutbox p{font-size:14.500px;line-height:1.75;color:#333}
+.imp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:start;flex:1} .imp img{width:100%;border:1.500px solid #111;display:block;background:#111} .imp .none{display:grid;place-items:center;aspect-ratio:16/9;border:1.500px dashed #111;font-size:13px;color:#666} .imp small{display:block;margin-top:8px;font-size:12.500px;color:#555;line-height:1.5} .imp label{cursor:pointer}
+@media (max-width:700px){ .imp{grid-template-columns:minmax(0,1fr)} .aboutbox h2{font-size:22px} }
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -3232,8 +3237,9 @@ V.login = () => {
 const X = x => 'left:' + (x/600*100).toFixed(2) + '%';
 const folderSvg = (c1,c2,c3) => `<svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="1" width="6" height="2" fill="#0E0C0D"/><rect x="1" y="2" width="4" height="1" fill="${c1}"/><rect x="0" y="3" width="13" height="8" fill="#0E0C0D"/><rect x="1" y="4" width="11" height="6" fill="${c1}"/><rect x="1" y="4" width="11" height="1" fill="${c3}"/><rect x="1" y="9" width="11" height="1" fill="${c2}"/>${[2,4,6,8,10].map(x=>`<rect x="${x}" y="8" width="1" height="1" fill="${c2}"/>`).join('')}</svg>`;
 const appSvg = `<svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="11" height="11" fill="#0E0C0D"/><rect x="2" y="1" width="9" height="9" fill="#E8DED6"/><rect x="2" y="1" width="9" height="2" fill="#0E0C0D"/><rect x="3" y="4" width="5" height="1" fill="#B89A98"/><rect x="5" y="6" width="5" height="1" fill="#6E5560"/><rect x="3" y="8" width="3" height="1" fill="#B89A98"/></svg>`;
-const BANNERS = {notice:['공사 중 · 사내망을 단장하고 있어요','불편한 점은 4F 사무실 게시판에 남겨 주세요','이번 주 배급은 2F 비품실에서 받아 가세요'], alert:'8호 크리처가 불안정해요 · 지금 B2 관리동으로 와 주세요', calm:'추출실 전 호실 안정 · 오늘도 무탈주'};
+const BANNERS = {notice:['공사 중 · 사내망을 단장하고 있어요','불편한 점은 4F 사무실 게시판에 남겨 주세요','이번 주 배급은 2F 비품실에서 받아 가세요'], img:'banner.png', alert:'8호 크리처가 불안정해요 · 지금 B2 관리동으로 와 주세요', calm:'추출실 전 호실 안정 · 오늘도 무탈주'};
 const ABOUT = {h:'죽어가는 세상에 꿈으로 빚은 씨앗을 뿌립니다.', p:'온밤은 옛 단잠침대가 이름을 바꾼 회사예요. 바깥이 살기 어려워진 뒤로, 끝을 알 수 없는 이 건물 안에서 크리처를 돌보고 잠열을 뽑아 전기와 월급으로 써요. 사원은 위층에서 먹고 자고, 아래층으로 내려가 처음 보는 것들을 조사합니다.'};
+const okImg = u => typeof u === 'string' && u.length < 900000 && (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) || /^[\w\-.\/]+\.(png|jpe?g|webp|gif)$/i.test(u) || /^https:\/\/[^\s"'<>]+$/.test(u));
 function bannerHTML(){
   const list = (Array.isArray(BANNERS.notice) ? BANNERS.notice : []).concat((CL.notices||[]).slice(0,3).map(n => '공지 · '+n.body)).map(t => String(t||'').trim()).filter(Boolean);
   const run = (arr, per) => { let a = arr.slice(); while(a.length && a.length < 6) a = a.concat(arr); const dur = Math.max(12, a.length*per), one = a.map(t => `<span>${esc(t)}</span>`).join(''); return `<div class="mq" style="animation-duration:${dur}s;animation-delay:-${((Date.now()/1000)%dur).toFixed(2)}s">${one}${one}</div>`; };
@@ -3280,6 +3286,8 @@ V.office = () => {
         </aside>
         <div class="lob-main">${bannerHTML()}
 ${firstTask(tk)}
+          ${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}
+          <section class="aboutbox"><div class="lbl">;ABOUT 온밤은 이런 회사예요</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p></section>
         </div></div>
       <div class="lhead"><span class="lbl k">;GO TO 어디로 갈까요</span><span class="lbl">7 FLOORS</span></div>
       <div class="ggrid">
@@ -3292,8 +3300,7 @@ ${firstTask(tk)}
         ${box('desk','4F','사무실','게시판과 쪽지')}
         <div class="gbox none">B13 — 없는 층</div>
       </div>
-      <section class="about low"><div class="lbl k">;ABOUT 온밤은 이런 회사예요</div>
-            <h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p>
+      <section class="about low"><div class="lbl k">;HISTORY 여기까지 오게 된 이야기</div>
             <ol class="hist">${WORLD.map((w,i)=>`<li><i>0${i+1}</i><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ol></section></div>
     <div class="lob-r">
       <section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left.length}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
@@ -3800,10 +3807,10 @@ const ED = {
   GEAR:['장비','', GEAR], JUNK:['반납함에 넣는 잡동사니','', JUNK], PLANS:['자동조사 방식','dur은 걸리는 시간(밀리초)', PLANS],
   DISP:['해외 파견지','', DISP], DISP_FILL:['파견 일지 빈칸 문구','', DISP_FILL], MISSIONS:['파견 임무','', MISSIONS],
   PEOPLE:['로비에 나오는 가상 사원','로비의 "나가 있는 사람"에만 나와요', PEOPLE], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
-  LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], BANNERS:['로비 배너','위쪽 검은 띠에 흐르는 문구(notice)와 8호 경보 문구(alert), 안정 문구(calm)', BANNERS], ABOUT:['로비 회사 소개','로비 첫 화면의 회사 소개 제목(h)과 글(p)', ABOUT], RV:['B12 규칙서 판본','', RV], FOE:['8호 크리처','', FOE], NARR:['제압 중계 문구','', NARR],
+  LB_SAY:['로비 사내 방송','로비 첫 화면의 한마디', LB_SAY], BANNERS:['로비 배너','위쪽 검은 띠에 흐르는 문구, 로비 배너 이미지, 8호 경보 문구와 안정 문구', BANNERS], ABOUT:['로비 회사 소개','로비 첫 화면의 회사 소개 제목(h)과 글(p)', ABOUT], RV:['B12 규칙서 판본','', RV], FOE:['8호 크리처','', FOE], NARR:['제압 중계 문구','', NARR],
   ERO_HINT:['침식도 증상 문구','', ERO_HINT], RS_WHY:['퇴사 사유','', RS_WHY], WORLD:['안내 · 세계관','', WORLD], SPACES:['안내 · 확인된 공간','', SPACES], STATS:['안내 · 능력치 설명','', STATS],
 };
-const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐르는 공지',alert:'8호 경보 문구',calm:'안정일 때 문구',p:'소개 글',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
+const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐르는 공지',img:'배너 이미지',alert:'8호 경보 문구',calm:'안정일 때 문구',p:'소개 글',n:'이름',d:'설명',price:'매점 가격',sell:'반납 값',hp:'체력 변화',ero:'침식도 변화',sp:'능력치 점수',name:'이름',grade:'등급 0~3',at:'나오는 곳',a:'외형',b:'습성',c:'약점 · 옷 색',id:'번호',f:'층',q:'한 줄 소개',intro:'내려가면 나오는 첫 문장',
   items:'주울 수 있는 아이템',fails:'자동조사 실패 문구',rules:'수칙',memo:'먼저 다녀온 사원 메모',look:'가구 살피기 문구',ev:'이벤트',t:'문구',ch:'선택지',l:'선택지 이름',r:'고른 결과',chk:'판정 [스탯, 기본 확률]',ok:'성공하면',ng:'실패하면',
   need:'필요한 아이템',use:'쓰고 없어지는 아이템',item:'얻는 아이템',doc:'채우는 문서 칸 [번호, a·b·c]',once:'한 번만(1)',after:'끝난 뒤 문구',keep:'다시 고를 수 있음(1)',step:'밟으면 터짐(1)',x:'기본 자리 x',y:'기본 자리 y',spr:'그림',cr:'크리처',
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
@@ -3832,6 +3839,7 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
   if(typeof v === 'string' || v == null){
     if(key==='stat' || (pk==='chk' && key===0)) return sel(Object.entries(SN));
     if(['need','use','item','out','k'].includes(key) || pk==='items' || (CL.ed.k==='JUNK' && p.length===1) || (CL.ed.k==='GACHA' && key===0)) return sel(itemOpts());
+    if(key==='img') return `<div class="imp">${okImg(v) ? `<img src="${esc(v)}" alt="">` : '<span class="none">이미지 없음</span>'}<div><label class="btn sm">이미지 올리기<input type="file" data-imgp='${ps}' accept="image/png,image/jpeg,image/webp" hidden></label> <button type="button" class="btn sm" data-act="imgclr" data-p='${ps}'>지우기</button><small>가로로 긴 이미지가 잘 맞아요. 올리면 알맞은 크기로 줄여서 넣고, "저장"을 눌러야 모두에게 보여요.</small></div></div>`;
     if(key==='icon'){ const rawp = JSON.stringify(p), on = CL.ed.pick === rawp, nm = k => (GICON[k]||'').split(' ')[0] || (ITEMS[k] && ITEMS[k].n) || k;
       const list = Object.keys(GICON).map(k => [k, GICON[k]]).concat(Object.keys(ITEMS).filter(k => SP[k] && !GICON[k]).map(k => [k, ITEMS[k].n]));
       return `<div class="icp"><button type="button" class="icb" data-act="icpick" data-p='${ps}'><span>${pix(SP[v] ? v : '?', 32)}</span><b>${v && SP[v] ? esc(nm(v)) : '그림 고르기'}</b><i>${on?'닫기':'바꾸기'}</i></button>${on ? `<div class="icw"><input data-icq placeholder="검색 (예: 모자, 신발, 시계)" autocomplete="off"><div class="icg">${list.map(([k,n]) => `<button type="button" class="${k===v?'on':''}" data-act="icset" data-p='${ps}' data-v="${k}" data-s="${esc((n+' '+k).toLowerCase())}" title="${esc(n.split(' ')[0])}">${pix(k, 32)}<small>${esc(n.split(' ')[0])}</small></button>`).join('')}</div><p class="ice" hidden>맞는 그림이 없어요.</p></div>` : ''}</div>`; }
@@ -3863,10 +3871,11 @@ function edNode(v, p){ const ps = esc(JSON.stringify(p)), key = p[p.length-1];
   return `<div class="edo">${rows}${(() => { if(dict) return `<div class="edn"><input data-nk='${ps}' placeholder="새 영문 이름 (예: gum)" aria-label="새 이름"><button class="btn sm" data-act="edkey" data-p='${ps}' data-dict="1">＋ 새로 추가</button></div>`;
     const c = edCand(p, v); return c.length ? `<div class="edn"><select data-nk='${ps}' aria-label="추가할 칸">${c.map(k => `<option value="${esc(k)}">${esc(EDK[k]||k)}</option>`).join('')}</select><button class="btn sm" data-act="edkey" data-p='${ps}' data-auto="1">＋ 칸 추가</button></div>` : ''; })()}</div>`; }
 /* 이 묶음에 더 넣을 수 있는 칸: 형제 묶음들이 가진 칸과, 종류별로 정해 둔 칸 */
-const EDDEFV = {amt:3, pen:10, price:100, sell:50, hp:0, ero:0, sp:0, floors:['B3'], icon:'can', once:1, keep:1, step:1, after:'', need:'water', use:'water', item:'can', doc:['C-0301','a'], chk:['men',40], dim:1, hpv:0, t:'', ch:[], r:{t:''}, ok:{t:''}, ng:{t:''}, dark:1, spr:'note', cr:'C-0301', stat:'men', d:'', n:'', motto:'', cells:0, wins:0, caps:0};
+const EDDEFV = {img:'banner.png', amt:3, pen:10, price:100, sell:50, hp:0, ero:0, sp:0, floors:['B3'], icon:'can', once:1, keep:1, step:1, after:'', need:'water', use:'water', item:'can', doc:['C-0301','a'], chk:['men',40], dim:1, hpv:0, t:'', ch:[], r:{t:''}, ok:{t:''}, ng:{t:''}, dark:1, spr:'note', cr:'C-0301', stat:'men', d:'', n:'', motto:'', cells:0, wins:0, caps:0};
 function edCand(p, v){ const have = Object.keys(v), out = []; const add = k => { if(!have.includes(k) && !out.includes(k) && !EDHIDE.includes(k)) out.push(k); };
   if(p.length){ const par = edAt(p.slice(0,-1)); Object.values(par).forEach(x => { if(x && typeof x === 'object' && !Array.isArray(x)) Object.keys(x).forEach(add); }); }
   const E = CL.ed.k, last = p[p.length-1], pk = p[p.length-2];
+  if(E==='BANNERS' && !p.length) ['img'].forEach(add);
   if(E==='GEAR' && p.length===1) ['d','stat','amt','pen','price','icon'].forEach(add);
   if(E==='ITEMS' && p.length===1) ['price','sell','hp','ero','sp','floors','icon'].forEach(add);
   if(pk==='ev' || E==='GSTEP' && p.length===1 || E==='GNPC' && p.length===1) ['once','after','step','spr','cr','ch'].forEach(add);
@@ -3987,6 +3996,7 @@ const ACT = {
   look(el){ P[el.dataset.k] = el.dataset.n ? +el.dataset.v : el.dataset.v; lookFix(P); save(); render(); },
   see8(){ go('ward'); setTimeout(() => { const el = $('#w8'); if(el){ el.scrollIntoView({block:'center', behavior:'smooth'}); el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 2400); } }, 120); },
   phdel(){ P.photo = ''; P.ph = ''; save(); render(); },
+  imgclr(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = ''; edPaint(); const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; },
   icpick(el){ CL.ed.pick = CL.ed.pick === el.dataset.p ? null : el.dataset.p; edPaint(); const q = document.querySelector('[data-icq]'); if(q) q.focus(); },
   icset(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = el.dataset.v; CL.ed.pick = null; const st = $('#edst'); edPaint(); const s2 = $('#edst'); if(s2) s2.textContent = '저장 안 한 변경이 있습니다'; },
   stat(el){ const k = el.dataset.k, d = +el.dataset.d;
@@ -4064,6 +4074,14 @@ function photoIn(file){ if(!file) return; if(!/^image\/(png|webp|jpeg)$/.test(fi
     P.photo = big; P.ph = sm; save(); render(); toast('사진을 바꿨어요.'); };
     im.onerror = () => toast('사진을 읽지 못했어요.'); im.src = fr.result; }; fr.readAsDataURL(file); }
 document.addEventListener('change', e => { if(e.target.id === 'pf-photo') photoIn(e.target.files && e.target.files[0]); });
+document.addEventListener('change', e => { const t = e.target; if(!t.dataset || !t.dataset.imgp) return; const file = t.files && t.files[0], ps = t.dataset.imgp; if(!file) return;
+  if(!/^image\/(png|webp|jpeg)$/.test(file.type) || file.size > 12e6){ toast('12MB보다 작은 PNG, JPG, WEBP만 올릴 수 있어요.'); return; }
+  const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
+    const fit = (w, type, q) => { const cv = document.createElement('canvas'), k = Math.min(1, w/im.width); cv.width = Math.max(1, Math.round(im.width*k)); cv.height = Math.max(1, Math.round(im.height*k)); const x = cv.getContext('2d'); if(type==='image/jpeg'){ x.fillStyle = '#111'; x.fillRect(0,0,cv.width,cv.height); } x.drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL(type, q); };
+    let u = fit(1280, 'image/png'); if(u.length > 450000) u = fit(1280, 'image/jpeg', .85); if(u.length > 450000) u = fit(960, 'image/jpeg', .8); if(u.length > 450000) u = fit(720, 'image/jpeg', .75);
+    if(!okImg(u)){ toast('이 이미지는 넣을 수 없어요. 다른 파일로 해 주세요.'); return; }
+    const p = JSON.parse(ps), k = p.pop(); edAt(p)[k] = u; edPaint(); const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; };
+    im.onerror = () => toast('이미지를 읽지 못했어요.'); im.src = fr.result; }; fr.readAsDataURL(file); });
 document.addEventListener('input', e => {
   const t = e.target;
   if(t.id === 'pf-photo') return;
