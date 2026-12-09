@@ -743,6 +743,72 @@ body{font-size:14px;padding-bottom:env(safe-area-inset-bottom)}
 .badge{bottom:28px}
 input,select,textarea{font-size:16px!important}
 @media (min-width:700px){ .desk-ic{gap:18px 4px} }
+
+/* ───────── 로비: 화면 가득한 복도에 내 캐릭터, 옆에는 메뉴, 아래에는 탐사 버튼 ───────── */
+body.lobbying .hub{max-width:1180px;padding:0 0 24px}
+body.lobbying .elev{display:none}
+body.lobbying .ml{bottom:16px}
+body.lobbying .mw{bottom:84px}
+body.lobbying .toast{bottom:24px}
+.lobby{position:relative;height:calc(100vh - 46px);min-height:560px;max-height:780px;overflow:hidden;background:var(--h-f1);border-bottom:2px solid var(--ink);container-type:size}
+.lb-bg{position:absolute;inset:0}
+.lb-bg svg{width:100%;height:100%;display:block}
+.lb-vig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 42% 55%,transparent 30%,rgba(14,12,13,.72) 100%),linear-gradient(180deg,rgba(14,12,13,.55),transparent 22%,transparent 70%,rgba(14,12,13,.8))}
+.lb-me{position:absolute;left:42%;bottom:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.lb-me .px{width:min(34cqh,200px);height:min(34cqh,200px);animation:idle 2.4s steps(2) infinite;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+.lb-me::after{content:"";width:60%;height:10px;border-radius:50%;background:rgba(0,0,0,.5);margin-top:-6px}
+.lb-pet{position:absolute;left:calc(42% + min(20cqh,120px));bottom:13%;pointer-events:none}
+.lb-pet .px{width:min(18cqh,96px);height:min(18cqh,96px);animation:idle 1.8s steps(2) infinite}
+@keyframes idle{50%{transform:translateY(-3px)}}
+.lb-say{position:absolute;left:42%;bottom:calc(13% + min(36cqh,212px));transform:translateX(-50%);background:var(--ink);color:var(--wall);font-size:12.5px;font-weight:700;padding:5px 12px;white-space:nowrap;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.lb-say::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.lb-card{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;background:rgba(14,12,13,.86);border:2px solid var(--ink);padding:6px 14px 6px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.lb-card .pho{width:46px;height:46px;border:2px solid var(--ink);background:var(--paper-2);overflow:hidden;flex:none}
+.lb-card .pho .px{width:100%;height:100%}
+.lb-card b{display:block;font-family:var(--fs);font-size:16px;line-height:1.25}
+.lb-card small{display:block;font-size:11.5px;color:var(--ink-2)}
+.lb-res{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
+.lb-res>div{background:rgba(14,12,13,.86);border:2px solid var(--ink);padding:4px 10px;min-width:92px}
+.lb-res small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-2)}
+.lb-res b{font-family:var(--fx);font-weight:400;font-size:14px;white-space:nowrap}
+.lb-res i{display:block;height:4px;background:var(--paper-2);margin-top:3px;position:relative}
+.lb-res i u{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.lb-menu{position:absolute;right:0;top:86px;bottom:112px;display:flex;flex-direction:column;justify-content:center;gap:7px;align-items:flex-end}
+.lbm{position:relative;display:flex;align-items:center;gap:10px;width:206px;height:44px;padding:0 16px 0 26px;background:rgba(14,12,13,.9);color:var(--ink);border:0;border-left:5px solid var(--amber);clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);font-size:15px;font-weight:800;letter-spacing:.02em;transition:width .12s,background .12s}
+.lbm:hover,.lbm:focus-visible{width:226px;background:var(--ink);color:var(--wall)}
+.lbm small{margin-left:auto;font-size:11px;font-weight:600;color:var(--ink-3);font-family:var(--fx)}
+.lbm:hover small{color:var(--shadow)}
+.lbm em{font-style:normal;background:var(--red);color:#0E0C0D;font-size:10.5px;font-weight:800;padding:0 6px;line-height:1.7}
+.lb-go{position:absolute;right:0;bottom:18px;width:286px;height:84px;display:flex;flex-direction:column;justify-content:center;padding:0 22px 0 44px;background:var(--amber);color:#0E0C0D;clip-path:polygon(26px 0,100% 0,100% 100%,0 100%);transition:width .12s}
+.lb-go:hover{width:306px}
+.lb-go b{font-family:var(--fs);font-size:27px;font-weight:800;line-height:1.15}
+.lb-go small{font-size:12px;font-weight:700}
+.lb-go::after{content:"▶";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:20px}
+.lb-info{position:absolute;left:14px;bottom:18px;width:min(360px,calc(100% - 320px));display:flex;flex-direction:column;gap:6px}
+.lb-info button{display:flex;align-items:center;gap:8px;background:rgba(14,12,13,.86);border:2px solid var(--ink);padding:6px 10px;font-size:12.5px;font-weight:600;width:100%;min-width:0}
+.lb-info button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lb-info .q{display:block}
+.lb-info .q i{display:block;height:6px;background:var(--paper-2);margin-top:5px;position:relative}
+.lb-info .q i u{position:absolute;inset:0 auto 0 0;background:var(--amber)}
+.lb-sub{display:flex;gap:6px;position:absolute;left:14px;top:82px}
+.lb-sub button{background:rgba(14,12,13,.86);border:1.5px solid var(--hair-2);color:var(--ink-2);font-size:11.5px;font-weight:700;padding:4px 10px}
+.lb-sub button:hover{border-color:var(--ink);color:var(--ink)}
+.lobby-more{max-width:560px;margin:18px auto 0;padding:0 12px}
+.lobby-more .xmain{display:none} .lobby-more .xside{border-top:0}
+@media (max-width:700px){
+  .lobby{height:auto;min-height:0;max-height:none;display:grid;grid-template-rows:auto auto auto;container-type:normal;overflow:visible;border-bottom:0}
+  .lb-stage{position:relative;height:46vh;min-height:300px;overflow:hidden;border-bottom:2px solid var(--ink)}
+  .lb-me{left:50%;bottom:9%} .lb-me .px{width:150px;height:150px} .lb-say{left:50%;bottom:calc(9% + 166px)} .lb-pet{left:calc(50% + 84px);bottom:9%} .lb-pet .px{width:72px;height:72px}
+  .lb-card{left:8px;top:8px} .lb-res{position:absolute;right:8px;top:8px;flex-direction:column;gap:4px;max-width:none} .lb-res>div{min-width:104px;padding:3px 8px}
+  .lb-sub{left:8px;top:74px}
+  .lb-info{position:static;width:auto;padding:10px 10px 0;background:var(--wall)}
+  .lb-menu{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;background:var(--wall)}
+  .lbm,.lbm:hover{width:auto;height:48px;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
+  .lb-go,.lb-go:hover{position:static;width:auto;margin:0 10px 12px;height:72px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);grid-row:2}
+  .lb-menu{grid-row:3}
+  body.lobbying .hub{padding-bottom:90px}
+}
+@media (min-width:701px){ .lb-stage{display:contents} body.lobbying .ml{right:max(14px,calc(50vw - 576px));bottom:auto;top:176px} body.lobbying .mw{right:max(14px,calc(50vw - 576px));left:auto;width:384px;bottom:24px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1848,25 +1914,37 @@ V.login = () => {
 const X = x => 'left:' + (x/600*100).toFixed(2) + '%';
 const folderSvg = (c1,c2,c3) => `<svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="1" width="6" height="2" fill="#0E0C0D"/><rect x="1" y="2" width="4" height="1" fill="${c1}"/><rect x="0" y="3" width="13" height="8" fill="#0E0C0D"/><rect x="1" y="4" width="11" height="6" fill="${c1}"/><rect x="1" y="4" width="11" height="1" fill="${c3}"/><rect x="1" y="9" width="11" height="1" fill="${c2}"/>${[2,4,6,8,10].map(x=>`<rect x="${x}" y="8" width="1" height="1" fill="${c2}"/>`).join('')}</svg>`;
 const appSvg = `<svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="11" height="11" fill="#0E0C0D"/><rect x="2" y="1" width="9" height="9" fill="#E8DED6"/><rect x="2" y="1" width="9" height="2" fill="#0E0C0D"/><rect x="3" y="4" width="5" height="1" fill="#B89A98"/><rect x="5" y="6" width="5" height="1" fill="#6E5560"/><rect x="3" y="8" width="3" height="1" fill="#B89A98"/></svg>`;
+const LB_SAY = ['오늘도 무탈하게.','복도 끝이 좀 멀어 보이는데.','커피부터 마시고 싶다.','8호 앞은 조용히 지나가자.','상추 물 줬던가.'];
 V.office = () => {
-  const em = navEm(), hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), todo = tasks().filter(x=>!x[5]).length;
-  const Y = ['#E8D45A','#A8963A','#F6EC9A'], G = ['#B89A98','#6E5560','#E8DED6'], K = ['#3A3034','#1A1517','#6E5560'];
-  const ic = (id,label,badge,pal,app) => `<button class="dic${S.at===id?' cur':''}" data-go="${id}">${app?appSvg:folderSvg(...(pal||Y))}<span>${label}</span>${badge?`<em>${badge}</em>`:''}</button>`;
-  const hpP = Math.round(S.hp/maxHp()*100);
-  const left = `<div class="statrow">
-      <div><small>체력</small><b>${S.hp}/${maxHp()}</b><i style="--c:var(--hp)"><u style="width:${hpP}%"></u></i></div>
-      <div><small>침식도</small><b>${S.ero}</b><i style="--c:var(--ero)"><u style="width:${S.ero}%"></u></i></div>
-      <div><small>보유</small><b>${S.zz.toLocaleString()} Zz</b><i style="--c:var(--amber)"><u style="width:100%"></u></i></div></div>
-    <div class="desk-ic">
-      ${ic('ward','추출실',em.ward)}${ic('gate','탐사_신청',em.gate)}${ic('farm','농장',em.farm)}${ic('dorm','기숙사','')}
-      ${ic('desk','사무실','')}${ic('archive','크리처_문서고',hid?'가림 '+hid:'')}${ic('store','비품실',em.store)}${ic('roster','사원_명부','',G)}
-      ${ic('profile','사원증.txt','',null,1)}${ic('guide','안내.txt','',null,1)}${CL.admin?ic('admin','관리자실','',K):''}
+  const em = navEm(), hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), tk = tasks().filter(x=>!x[5]), hpP = Math.round(S.hp/maxHp()*100);
+  const m = (id,label,code,badge) => `<button class="lbm" data-go="${id}"><span>${label}</span>${badge?`<em>${badge}</em>`:''}<small>${code}</small></button>`;
+  const say = S.hp < maxHp()*0.3 ? '좀 쉬어야겠다…' : S.ero >= 60 ? '손끝이 낯설다.' : !S.breachDone ? '8호 쪽에서 소리가 난다.' : (P.motto || LB_SAY[new Date().getHours() % LB_SAY.length]);
+  const goSt = S.ex && !S.ex.fin ? '탐사 중 · 돌아가기' : S.disp ? '파견 중' : S.auto ? '자동조사 '+Math.floor(prog('auto'))+'%' : `오늘 ${leftToday('explore')}번 남음`;
+  const first = tk[0];
+  const lobby = `<div class="lobby">
+    <div class="lb-stage"><div class="lb-bg">${HALL}</div><div class="lb-vig"></div>
+      <div class="lb-say">${esc(say)}</div>
+      <div class="lb-me">${pix('pd',192,{h:P.hair,c:P.cloth})}</div>
+      ${S.pet && CR(S.pet) ? `<div class="lb-pet">${crPix(S.pet,96)}</div>` : ''}
+      <button class="lb-card" data-go="profile" aria-label="내 정보"><div class="pho">${portrait()}</div><div><b>${esc(P.name)}</b><small>${P.rank} · ${esc(P.team)} · ${P.id}</small></div></button>
+      <div class="lb-sub"><button data-go="roster">사원 명부</button><button data-go="guide">안내</button>${CL.admin?'<button data-go="admin">관리자실</button>':''}</div>
+      <div class="lb-res">
+        <div><small>체력</small><b>${S.hp}/${maxHp()}</b><i style="--c:var(--hp)"><u style="width:${hpP}%"></u></i></div>
+        <div><small>침식도</small><b>${S.ero}/100</b><i style="--c:var(--ero)"><u style="width:${S.ero}%"></u></i></div>
+        <div><small>보유</small><b>${S.zz.toLocaleString()} Zz</b><i style="--c:var(--amber)"><u style="width:100%"></u></i></div></div>
     </div>
-    <div class="board"><div class="cell"><span class="k">4분기 REM 할당량 <button class="btn sm" data-act="donate" style="margin-left:8px">100 Zz 넣기</button></span><div class="v qv">${S.quota.toLocaleString()}<small>/ 20,000 Zz</small><div class="seg">${Array.from({length:20},(_,i)=>`<i class="${i<Math.floor(S.quota/1000)?'f':''}"></i>`).join('')}</div></div></div></div>`;
-  return ttl('◆','바탕화면') + frame({ noMe:true, left,
-    tabs:[['task',`결재함 ${todo}`,()=>sec('오늘 받은 업무', '누르면 그곳으로', taskList())],
+    <div class="lb-info">
+      <button data-act="donate" class="q" aria-label="할당량에 100 Zz 넣기"><span>4분기 할당량 <b>${S.quota.toLocaleString()}</b> / 20,000 Zz · 눌러서 100 Zz 넣기</span><i><u style="width:${Math.min(100,S.quota/200)}%"></u></i></button>
+      ${first ? `<button data-go="${first[4]}"><span class="tg ${first[1]}">${first[0]}</span><span>${first[2]}</span><span style="margin-left:auto;flex:none;color:var(--ink-3)">외 ${tk.length-1}건</span></button>` : '<button data-go="desk"><span>오늘 받은 업무를 모두 끝냈습니다</span></button>'}
+    </div>
+    <button class="lb-go" data-go="gate"><b>탐사</b><small>${goSt}</small></button>
+    <nav class="lb-menu" aria-label="사옥 메뉴">
+      ${m('ward','추출실','B2',em.ward)}${m('farm','농장','B1',em.farm)}${m('dorm','기숙사','5F','')}${m('store','비품실','2F',em.store)}${m('archive','문서고','3F',hid?'가림 '+hid:'')}${m('desk','사무실','4F','')}
+    </nav></div>`;
+  return lobby + `<div class="lobby-more">` + frame({ noMe:true, left:'',
+    tabs:[['task',`결재함 ${tk.length}`,()=>sec('오늘 받은 업무', '누르면 그곳으로', taskList())],
           ['card','사원증',()=>idcard()],
-          ['field','현장',()=>sec('나가 있는 사람', '', fieldBody() || '<p class="xp">지금 나가 있는 사람이 없습니다.</p>')],['promo','승진',promoSec]] });
+          ['field','현장',()=>sec('나가 있는 사람', '', fieldBody() || '<p class="xp">지금 나가 있는 사람이 없습니다.</p>')],['promo','승진',promoSec]] }) + `</div>`;
 };
 
 V.dorm = () => ttl('5F','기숙사') + frame({
@@ -2165,8 +2243,9 @@ function render(){
   const ae = document.activeElement, aid = ae && ae.id, sel = ae && 'selectionStart' in ae ? ae.selectionStart : null;
   const login = cur==='login';
   $('#top').hidden = login; $('#tube').hidden = login; $('#hub').hidden = login; $('#loginview').hidden = !login;
-  if(login){ $('#loginview').innerHTML = V.login(); }
+  if(login){ document.body.classList.remove('lobbying'); $('#loginview').innerHTML = V.login(); }
   else {
+    document.body.classList.toggle('lobbying', cur==='office');
     $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
