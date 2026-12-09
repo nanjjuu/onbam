@@ -1679,8 +1679,7 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 /* 로비: 내 상태 · 배너 · 회사 소개 */
 .lrail[hidden]{display:none!important}
 .lob2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 36px;align-items:start}
-.lob-hi{margin:22px 0 20px} .lob-hi .hello{font-size:72px;line-height:1.05;margin-top:8px;word-break:keep-all} .lob-me .quo{margin-top:18px}
-.lob2 .lme{margin-top:0} .lob-main .first{margin-top:0}
+.lob-me .hello{font-size:44px;margin-top:10px} .lob-me .quo{margin-top:18px}
 .lme{border:1.500px solid #111;background:#F4F3EF;padding:14px;margin-top:18px}
 .lme-t{display:flex;gap:12px;align-items:center;margin-bottom:12px} .lme .ph{width:64px;height:64px;border:1.500px solid #111;background:#9A9890;overflow:hidden;flex:none;display:block;padding:0;cursor:pointer} .lme .ph .px{width:100%;height:100%;display:block}
 .lme .nm b{font-size:20px;display:block} .lme .nm small{font-family:var(--m6);font-size:12px;color:#555;line-height:1.5}
@@ -1708,7 +1707,7 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .admtabs button{font:inherit;border:1.500px solid #111;border-bottom:0;background:#EEEDE9;color:#111;padding:9px 18px 8px;margin-right:-1.500px;cursor:pointer;text-align:left} .admtabs button b{display:block;font-size:15px} .admtabs button small{font-size:12px;color:#666}
 .admtabs button.on{background:#111;color:#F4F3EF} .admtabs button.on small{color:#bbb}
 .admtabs .rf{margin-left:auto;margin-right:0;border:0;background:transparent;font-size:13px;text-decoration:underline;padding:8px 2px}
-@media (max-width:1180px){ .lob-hi .hello{font-size:44px} .lob2{grid-template-columns:minmax(0,1fr)} .hist{grid-template-columns:minmax(0,1fr)} .about h2{font-size:26px} }
+@media (max-width:1180px){ .lob2{grid-template-columns:minmax(0,1fr)} .hist{grid-template-columns:minmax(0,1fr)} .about h2{font-size:26px} }
 .fnm{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .fnm span{position:absolute;transform:translate(-50%,-100%);background:rgba(11,13,14,.82);color:#F4F3EF;font-size:11.500px;font-weight:700;line-height:1;padding:3px 5px;white-space:nowrap}
 .fbar small{opacity:.7;margin-left:6px;font-weight:500}
@@ -1733,6 +1732,24 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .aboutbox h2{font-family:var(--fs);font-weight:400;font-size:28px;line-height:1.25;margin:0 0 10px} .aboutbox p{font-size:14.500px;line-height:1.75;color:#333}
 .imp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:start;flex:1} .imp img{width:100%;border:1.500px solid #111;display:block;background:#111} .imp .none{display:grid;place-items:center;aspect-ratio:16/9;border:1.500px dashed #111;font-size:13px;color:#666} .imp small{display:block;margin-top:8px;font-size:12.500px;color:#555;line-height:1.5} .imp label{cursor:pointer}
 @media (max-width:700px){ .imp{grid-template-columns:minmax(0,1fr)} .aboutbox h2{font-size:22px} }
+/* 로비: 창 위의 얇은 띠, 사원증 모양 내 정보 */
+body.wide6 .lrail.bnrail,body.wide6.lobbying .lrail.bnrail{display:block;padding:0;border:0;background:none;margin-top:3vh;gap:0}
+.lrail.bnrail .bns{gap:5px} .lrail.bnrail .bn{height:30px;font-size:12.500px;font-weight:700}
+.lrail.bnrail .mq span{padding-left:20px} .lrail.bnrail .mq span::after{margin-left:20px}
+.lrail.bnrail .bn-hot .mq span{padding:2px 10px} .lrail.bnrail .bn-hot .go{padding:0 10px}
+.lid{position:relative;width:min(100%,300px);margin:22px auto 0;border:1.500px solid #111;background:#FBFAF6;box-shadow:5px 5px 0 #111;text-align:center;padding-bottom:0;overflow:hidden}
+.lid-hole{display:block;width:46px;height:8px;border:1.500px solid #111;border-radius:6px;background:#E3E1DA;margin:10px auto 6px}
+.lid-h{display:flex;justify-content:space-between;align-items:baseline;padding:2px 16px 10px;border-bottom:1.500px solid #111} .lid-h b{font-family:'Anton',sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em} .lid-h span{font-family:var(--m6);font-size:11.500px;letter-spacing:.14em;font-weight:700}
+.lid-ph{display:block;width:150px;height:180px;margin:18px auto 12px;border:1.500px solid #111;background:#DAD8D0;overflow:hidden;padding:0;cursor:pointer} .lid-ph .px{width:100%;height:100%;object-fit:cover;display:block} .lid-ph .phi{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.lid-n b{display:block;font-size:26px;font-weight:900;line-height:1.2} .lid-n span{display:block;font-family:var(--m6);font-size:13px;margin-top:2px;color:#444} .lid-n small{display:block;font-size:14px;margin-top:4px;color:#222}
+.lid-g{padding:14px 16px 0;text-align:left} .lid .gg6{grid-template-columns:48px minmax(0,1fr) 30px;margin:5px 0}
+.lid .sts{display:grid;grid-template-columns:repeat(4,1fr);border:1.500px solid #111;margin:10px 16px 0} .lid .sts span{font-size:11.500px;text-align:center;padding:5px 0 3px;border-left:1px solid #111} .lid .sts span:first-child{border-left:0} .lid .sts b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:20px;line-height:1.15}
+.lid-b{padding:10px 16px 0;text-align:left} .lid .lbag6{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px} .lid .lbag6>div{position:relative;width:33px;height:33px;border:1.500px solid #111;display:grid;place-items:center} .lid .lbag6 u{position:absolute;right:1px;bottom:-1px;font-size:10px;text-decoration:none;font-family:var(--m6)} .lid .lbag6 .px{width:24px;height:24px;filter:grayscale(1)}
+.lid-f{margin-top:14px;background:#111;padding:9px 16px} .lid-f .barcode{display:block;height:16px;background:repeating-linear-gradient(90deg,#F4F3EF 0 2px,transparent 2px 4px,#F4F3EF 4px 5px,transparent 5px 9px)}
+.lob-me .first{width:min(100%,300px);margin:22px auto 0;padding:12px} .lob-me .first-go{padding:11px 12px;gap:10px} .lob-me .first-go b{font-size:15.500px} .lob-me .first-go span{padding:4px 7px;font-size:12.500px}
+.lob-me .first-rest button{font-size:12px;padding:4px 7px} .lob-me .first.done b{font-size:16px}
+.lob-main .bimg{margin-top:0}
+.saybox{background:#F4F3EF;border:1.500px solid #111;padding:12px 14px;margin-bottom:12px} .saybox .lbl{display:block;margin-bottom:6px} .saybox p{font-size:14px;line-height:1.6;font-weight:600}
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -2968,7 +2985,8 @@ function elevHTML(){
     <nav class="nv-links">${nav(cur==='office','로비','data-go="office"')}${nav(isF,'층 안내',`data-go="${S.at&&FLOORS.some(x=>x.id===S.at)?S.at:'dorm'}"`)}${nav(cur==='roster','사원 명부','data-go="roster"')}${nav(false,'메신저','data-act="msgr"')}${nav(cur==='guide','안내','data-go="guide"')}${CL.admin?nav(cur==='admin','관리자실','data-go="admin"'):''}</nav>
     <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${myAva()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
 }
-function lrailHTML(){ { const lr = $('#lrail'); if(lr) lr.hidden = isWide() && cur==='office'; }
+function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('#lrail'); if(lr){ lr.hidden = false; lr.classList.toggle('bnrail', bnTop); } }
+  if(bnTop) return bannerHTML();
   if(isWide()){ const bag = Object.keys(S.bag);
     return `<button class="ph" data-go="profile" aria-label="내 프로필">${myAva()}</button>
       <div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank} · ${P.id}</small></div>
@@ -3004,6 +3022,8 @@ function runsHTML(){
 const SVGI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>' };
 const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches, exing = () => cur==='gate' && !!S.ex, deskOn = () => isWide() && !exing();
+const lbSay = () => S.hp < maxHp()*0.3 ? '체력이 얼마 안 남았습니다. 기숙사에서 한숨 자고 오세요.' : S.ero >= 60 ? '손끝이 낯설게 느껴지면 그건 착각이 아닙니다.' : LB_SAY[new Date().getHours() % LB_SAY.length];
+const sayHTML = () => `<div class="sbox saybox"><div class="lbl k">;ON AIR 사내 방송</div><p>${esc(lbSay())}</p></div>`;
 function onlineHTML(){
   const r = CL.roster || [], live = e => Date.now()-new Date(e.seen_at) < 180000, on = r.filter(live);
   const list = r.slice().sort((a,b)=>live(b)-live(a)).slice(0,30);
@@ -3012,7 +3032,7 @@ function onlineHTML(){
 function msgrHTML(){
   const M = S.msg, wide = deskOn(), unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0) + (wide ? 0 : CL.chat.un);
   const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}</button>`;
-  const side = wide ? onlineHTML() + gchatHTML() : '';
+  const side = wide ? sayHTML() + onlineHTML() + gchatHTML() : '';
   if(!M.open) return side + launcher;
   if(wide && M.room==='all'){ M.room = null; }
   let body = '', thread = false;
@@ -3256,11 +3276,15 @@ function firstTask(tk){ const left = tk.filter(x => !x[5]), t = left.find(x => x
     <button class="first-go" data-go="${t[4]}"><b>${TASK_AT[t[4]] || ''}에서 ${esc(t[2])}</b><span>가기 ↗</span></button>
     ${rest.length ? `<div class="first-rest"><i>그다음</i>${rest.map(x => `<button data-go="${x[4]}">${esc(x[2])}${x[3]==='즉시' ? '<em>즉시</em>' : ''}</button>`).join('')}</div>` : ''}</section>`; }
 function lobMe(){ const bag = Object.keys(S.bag).filter(k => ITEMS[k]);
-  return `<div class="lme"><div class="lme-t"><button class="ph" data-go="profile" aria-label="내 프로필">${myAva()}</button><div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank}<br>${P.id}</small></div></div>
-    <div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
-    <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div>
+  return `<div class="lid"><i class="lid-hole"></i>
+    <div class="lid-h"><b>ONBAM</b><span>ID CARD</span></div>
+    <button class="lid-ph" data-go="profile" aria-label="내 프로필">${myPhoto()}</button>
+    <div class="lid-n"><b>${esc(P.name)}</b><span>${P.id}</span><small>${esc(P.team)} / ${P.rank}</small></div>
+    <div class="lid-g"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
+      <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
     <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-    <div class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</div><div class="lbag6">${bag.slice(0,8).map(k=>`<div title="${esc(ITEMS[k].n)}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
+    <div class="lid-b"><span class="lbl">;BAG ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,7).map(k=>`<div title="${esc(ITEMS[k].n)}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>
+    <div class="lid-f"><span class="barcode"></span></div></div>`; }
 const LB_SAY = ['어제 자고 일어났더니 베개가 하나 더 있었습니다. 그것도 일단 등록해 주세요.','오늘 밤엔 무엇을 잃어버렸는지 확인해 보세요.','복도 끝이 평소보다 멀어 보이면 시설팀에 알려 주세요.','커피는 리필되지 않습니다.','8호 앞은 조용히 지나가 주세요.','상추에 물 주는 걸 잊지 마세요.'];
 const CUT = {
   gate:'<rect x="14" y="6" width="34" height="50" fill="#15110F"/><rect x="18" y="10" width="26" height="42" fill="#EBDDBF"/><path d="M22 52v-8h6v-6h6v-6h6v20Z" fill="#15110F"/><path d="M24 26v-8h8" stroke="#15110F" stroke-width="3" fill="none"/>',
@@ -3273,21 +3297,21 @@ const CUT = {
 const CURT = `<svg viewBox="0 0 150 720" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h150c-10 120-30 240-54 330 24 30 22 50-4 54-22 136-52 256-32 336H0Z" fill="#2C4446" stroke="#15110F" stroke-width="4"/><path d="M30 0c4 120 10 250 30 340M70 0c6 110 14 230 14 330M110 0c-6 100-14 220-22 320M50 390c-10 110-20 230-14 330" stroke="#15110F" stroke-width="2.500" fill="none"/><ellipse cx="96" cy="356" rx="16" ry="10" fill="#B8432F" stroke="#15110F" stroke-width="3"/></svg>`;
 V.office = () => {
   const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), tk = tasks(), left = tk.filter(x=>!x[5]), first = left[0];
-  const say = S.hp < maxHp()*0.3 ? '체력이 얼마 안 남았습니다. 기숙사에서 한숨 자고 오세요.' : S.ero >= 60 ? '손끝이 낯설게 느껴지면 그건 착각이 아닙니다.' : LB_SAY[new Date().getHours() % LB_SAY.length];
+  const say = lbSay();
   const goSt = S.ex && !S.ex.fin ? '탐사 이어 가기' : S.disp ? '파견 나가 있음' : S.auto ? '자동조사 도는 중' : '탐사 신청 가능';
   const ripe = S.farm.filter(p=>p.s===3).length, dry = S.farm.filter(p=>(p.s===1||p.s===2)&&!p.u).length;
   const box = (id,code,name,line,warn) => `<button class="gbox${warn?' hot':''}" data-go="${id}"><span class="c">${code}</span><b>${name}</b><small>${warn?'<i></i>':''}${line}</small><span class="ar">${warn?'!! 경보':'↗'}</span></button>`;
   const runs = runsHTML(), qp = Math.floor(S.quota/200);
   return `<div class="lob"><div class="lob-l">
-      ${bannerHTML()}
-      <div class="lob-hi"><div class="lbl">;LOBBY — ${now()} / 단잠층</div>
-        <h1 class="hello">${esc(P.name)} 님, 어서 오세요.</h1></div>
+      ${isWide() ? '' : bannerHTML()}
       <div class="lob2"><aside class="lob-me">
+          <div class="lbl">;LOBBY — ${now()} / 단잠층</div>
+          <h1 class="hello">${esc(P.name)} 님,<br>어서 오세요.</h1>
           ${isWide() ? lobMe() : ''}
-          <div class="quo"><span>“</span><p>${say}<br><small>— 사내 방송</small></p></div>
+          ${isWide() ? firstTask(tk) : `<div class="quo"><span>“</span><p>${esc(say)}<br><small>— 사내 방송</small></p></div>`}
         </aside>
         <div class="lob-main">
-${firstTask(tk)}
+${isWide() ? '' : firstTask(tk)}
           ${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}
           <section class="aboutbox"><div class="lbl">;ABOUT 온밤은 이런 회사예요</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p></section>
         </div></div>
