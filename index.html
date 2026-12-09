@@ -1663,6 +1663,7 @@ body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11
 <div id="modal"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
 <script>
 {
 /* ───────── 내용: 여기 있는 글과 숫자만 고치면 화면이 바뀝니다 ───────── */
@@ -1713,6 +1714,8 @@ const CREATURES = [
   {id:'C-0417',name:'베개 밑의 것',grade:0,at:'추출실 3호',a:'베개를 들추면 없음. 누우면 뒤통수에 닿음',b:'잠든 사람의 꿈을 조금씩 받아먹고 REM을 냄',c:'베개를 세워 두면 나오지 않음'},
   {id:'C-0433',name:'없는 층 버튼',grade:3,at:'B30 기계실',a:'버튼판에 생긴 B13 버튼. 사진에 찍히지 않음',b:'누르면 아무 층도 아닌 곳에 문이 열림',c:'퓨즈를 빼면 불빛과 함께 사라짐'},
 ];
+/* data.js(사람이 고치는 목록)에 적힌 크리처를 덮어쓴다. 파일이 깨져 있으면 위 기본값 그대로 */
+try{ ((window.ONBAM_DATA||{}).creatures||[]).forEach(c => { if(!c || !c.id) return; const o = CREATURES.find(x=>x.id===c.id); if(o) Object.assign(o, c); else CREATURES.push({name:c.id, grade:0, at:'', a:'', b:'', c:'', ...c}); }); }catch(e){ console.warn('data.js creatures', e); }
 /* B12 규칙서는 판본마다 06조가 다릅니다 */
 const RV = { '3':{no:'제3판',date:'2026.11.19',six:'젖은 수건을 건네받으면 정중히 받습니다.',memo:'2판은 받지 말라고 함!'}, '2':{no:'제2판',date:'2026.10.28',six:'젖은 수건을 건네받으면 받지 않습니다.',memo:'3판은 받으라고 함!'} };
 
@@ -2049,6 +2052,8 @@ function randomizeEx(m){ const ex = S.ex; ex.loot = []; ex.walk = 0;
   for(let n = m.rooms ? rnd(7,11) : rnd(2,4); n > 0 && free.length; n--){ const [x,y] = free.splice(rnd(0,free.length-1),1)[0]; ex.loot.push({x, y, k:pick(pool), heavy:Math.random() < .3}); } }
 /* ───────── 주방 · 제작 · 뽑기 · 장비 · 반려 크리처 · 포스트잇 ───────── */
 Object.assign(ITEMS, { ssam:{n:'상추쌈',d:'체력 +45',hp:45}, jorim:{n:'감자조림',d:'체력 +60',hp:60}, kong:{n:'콩국',d:'체력 +30, 침식도 -5',hp:30,ero:-5}, tonic:{n:'강장제',d:'능력치 점수 +1',sp:1} });
+/* data.js에 적힌 아이템을 덮어쓴다. floors에 적힌 층에서는 탐사 중에 주울 수 있다 */
+try{ Object.entries((window.ONBAM_DATA||{}).items||{}).forEach(([k,v]) => { if(!v || !v.n) return; ITEMS[k] = {...ITEMS[k], ...v, d:v.d||''}; (Array.isArray(v.floors) ? v.floors : []).forEach(f => { const m = MAPS.find(x=>x.id===f); if(m && !m.items.includes(k)) m.items.push(k); }); }); }catch(e){ console.warn('data.js items', e); }
 const RECIPES = [
   {kind:'cook', out:'ssam', need:{lettuce:2,can:1}}, {kind:'cook', out:'jorim', need:{potato:2,water:1}}, {kind:'cook', out:'kong', need:{bean:2,water:1}},
   {kind:'make', out:'calm', need:{lettuce:2,water:1}}, {kind:'make', out:'torch', need:{fuse:1,can:1}}, {kind:'make', out:'tonic', need:{potato:2,bean:2,calm:1}},
@@ -2304,7 +2309,7 @@ const spCache = {}, urlCache = {};
 function spCanvas(key, o={}){
   const ck = key+'|'+(o.h||'')+'|'+(o.c||'')+'|'+(o.sil?1:0)+'|'+(o.flip?1:0);
   if(spCache[ck]) return spCache[ck];
-  const rows = SP[key] || SP['?'], cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d');
+  const alt = !SP[key] && ((ITEMS[key]||{}).icon || (CREATURES.find(c=>c.id===key)||{}).icon), rows = SP[key] || SP[alt] || SP['?'], cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d');
   rows.forEach((r,y) => { for(let i=0;i<r.length && i<16;i++){ const ch = r[i]; if(ch==='.'||ch===' ') continue;
     let col = ch==='H' ? (o.h||PX.d) : ch==='C' ? (o.c||PX.d) : PX[ch]; if(!col) continue;
     if(o.sil) col = ch==='k' ? '#000000' : '#26292A';
