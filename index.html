@@ -390,6 +390,8 @@ table.f td{border:1px solid var(--hair-2);padding:8px 11px;vertical-align:top}
 .hud .hg.e i b{background:repeating-linear-gradient(90deg,#E6E1CF 0 2px,transparent 2px 3px)}
 .hud .ht{font-size:10.5px;border:1px solid #8B9087;padding:0 5px;color:#8B9087}
 .dlg{position:absolute;left:2.5%;right:2.5%;bottom:3%;z-index:4}
+.fbar{position:absolute;left:2.5%;right:2.5%;bottom:3%;z-index:4;background:rgba(11,13,14,.88);border:2px solid #E6E1CF;color:#E6E1CF;font-size:12.5px;font-weight:600;padding:6px 10px;line-height:1.4}
+.fbar b{color:#F0C24B;font-weight:900}
 .dbox{display:block;width:100%;min-height:108px;background:#E6E1CF;color:#0B0D0E;border:4px solid #0B0D0E;box-shadow:inset 0 0 0 3px #E6E1CF,inset 0 0 0 5px #3B403D,0 6px 0 rgba(0,0,0,.4);padding:18px 26px 16px;font-size:19px;font-weight:700;line-height:1.65;position:relative;cursor:pointer;text-align:left;letter-spacing:-.01em}
 .dbox .dn{position:absolute;right:20px;bottom:10px;font-style:normal;font-size:14px;animation:bob .6s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
@@ -683,6 +685,7 @@ table.t td.nm{font-weight:700;white-space:nowrap}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="modal"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 /* ───────── 내용: 여기 있는 글과 숫자만 고치면 화면이 바뀝니다 ───────── */
@@ -971,7 +974,7 @@ const P = { name:'서하람', id:'ON-0017', team:'크리처관리 2팀', rank:'�
 const S = { in:false, at:'desk', hp:72, ero:34, eroLock:0, mood:30, gave:0, gear:{}, gearOn:{}, notes:[], pet:null, petLove:0, eroTier:0, lastGacha:null, cap:{}, raid:{}, barr:0, wins:0, str:4, agi:5, men:6, vit:5, sp:0, statLock:false, zz:1240, quota:12480, day:{k:'',sleep:0,extract:0,explore:0}, wk:-1,
   breach:100, breachDone:false, bt:{n:0,last:null,log:[]}, room:'3', lastEx:null, wardLog:[], busy:null,
   didExtract:false, didExplore:false, didWater:false, ration:false, rule:'3', takeTorch:true, ex:null, modal:null, note:'',
-  bag:{water:1,torch:1}, farm:[{s:3,u:0},{s:2,u:Date.now()+2400000},{s:1,u:0}], gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
+  bag:{water:1,torch:1}, farm:[3,3,2,1, 2,2,1,0, 1,1,0,0].map((v,i)=>({s:v,u:(v===2&&i<6)?Date.now()+2400000:0})), gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
   arc:'C-0388', post:-1,
   resigned:false, rsWhy:RS_WHY[0], rsAck:false, rsName:'', rsNote:'',
   msg:{open:false, tab:'msg', room:null}, set:{alarm:true, dm:true, font:'보통', status:'근무 중'},
@@ -1012,10 +1015,11 @@ function rollDay(){ const d = new Date(Date.now() + 9*3600000), k = d.toISOStrin
   rollDisp(k);
   if(S.wk !== w){ if(S.wk >= 0){ S.ration = false; ch = true; } S.wk = w; }
   return ch; }
+const bedS = i => Math.max(...S.farm.slice(i*4,i*4+4).map(p=>p.s));
 function farmTick(){ let ch = false; S.farm.forEach(p => { if((p.s===1||p.s===2) && p.u && Date.now() >= p.u){ p.s++; p.u = 0; ch = true; } }); return ch; }
 const fmtLeft = ms => { const m = Math.max(1, Math.ceil(ms/60000)); return m >= 60 ? Math.floor(m/60)+'시간 '+(m%60)+'분' : m+'분'; };
 /* 문서 칸을 채웁니다. 한 건을 다 채우면 능력치 점수 1점 */
-function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] = true;
+function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] = true; shareDoc(id,k);
   if(d.a && d.b && d.c && S.str+S.agi+S.men+S.vit+S.sp < 100){ S.sp++; toast(id+' 문서 완성. 능력치 점수 +1'); }
   checkPromo();
   return true; }
@@ -1086,27 +1090,175 @@ function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   if(!S.pet) return sec('반려 크리처','', cand.length ? `<p class="xp">포획한 크리처 가운데 얌전한 것을 머리맡에 둘 수 있습니다.</p><div class="rowx" style="margin-top:10px">${cand.map(id=>`<button class="btn sm" data-act="pet" data-v="${id}">${esc(CR(id).name)}</button>`).join('')}</div>` : '<p class="xp">졸음이나 선잠 등급 크리처를 포획하면 머리맡에 둘 수 있습니다.</p>');
   const c = CR(S.pet), food = ['lettuce','potato','bean'].find(k=>S.bag[k]);
   return sec('반려 크리처', `친밀도 ${S.petLove}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">잠들 때 체력을 ${petBonus()} 더 회복합니다. 친밀도 1마다 2, 최대 20.</div></div></div><div class="rowx" style="margin-top:10px"><button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div>`); }
-const NOTE_SEED = [{t:'8호 앞 지나갈 땐 뛰지 마세요.',who:'윤도현',tm:'어제'},{t:'상추 나눔합니다. 농장 입구.',who:'한소윤',tm:'08:20'},{t:'14번 사물함 얘기 그만해요.',who:'박은솔',tm:'09:02'}];
 function noteSec(){ const cl = ['ny','np','ng'];
-  return sec('포스트잇 게시판','하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E9E1CA;padding:6px 9px;font-size:13px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${S.notes.concat(NOTE_SEED).slice(0,10).map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.t)}<small>${esc(n.who)}, ${esc(n.tm)}</small></div>`).join('')}</div><p class="hint" style="margin-top:10px">지금은 내가 붙인 것이 이 브라우저에서만 보입니다. 다른 사원과 같이 쓰려면 서버가 필요합니다.</p>`); }
+  return sec('포스트잇 게시판','하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E9E1CA;padding:6px 9px;font-size:13px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${CL.notes.length ? CL.notes.map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.body)}<small>${esc(n.who)}, ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기" style="font-weight:900;padding:0 4px">×</button>`:''}</small></div>`).join('') : '<p class="xp">아직 아무도 붙이지 않았습니다.</p>'}</div><p class="hint" style="margin-top:10px">모든 사원이 같이 보는 게시판입니다.</p>`); }
 const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에서 베개 솜 같은 것이 묻어납니다.', '거울 속 얼굴이 한 박자 늦게 따라옵니다.'];
 const eroTier = () => S.ero>=80 ? 3 : S.ero>=60 ? 2 : S.ero>=40 ? 1 : 0;
 /* 파견지 위험 등급은 날짜로 정해져 날마다 바뀝니다 */
 function rollDisp(k){ DISP.forEach((d,i) => { let h = i*7 + 3; for(const ch of k) h = (h*31 + ch.charCodeAt(0)) % 9973; d.g = h % 4; }); }
 const TRANSIENT = ['in','busy','modal','stamping','note'];
-function save(){ if(noSave) return; try{ const o = {}; for(const k in S) if(!TRANSIENT.includes(k)) o[k] = S[k];
+function save(){ if(noSave || !CL.loaded) return; try{ const o = {}; for(const k in S) if(!TRANSIENT.includes(k)) o[k] = S[k];
   if(S.ex) o.ex = {...S.ex, dlg:null, encId:null, roll:0};
   o.msg = {...S.msg, open:false};
-  localStorage.setItem('onbam-draft', JSON.stringify({v:2, P, S:o, skin:document.documentElement.dataset.skin||'dark'})); }catch(e){} }
-function load(){ try{ const d = JSON.parse(localStorage.getItem('onbam-draft')||'null'); if(d){ Object.assign(P, d.P||{});
-    if(d.v===2 && d.S){ const set = Object.assign({}, S.set, d.S.set||{}), docs = Object.assign({}, S.docs, d.S.docs||{}), day = Object.assign({}, S.day, d.S.day||{});
+  const core = JSON.stringify({P, S:o, skin:document.documentElement.dataset.skin||'dark'});
+  if(core !== CL.json){ CL.json = core; CL.t = Date.now(); }
+  localStorage.setItem('onbam-u-'+CL.user.id, JSON.stringify({v:2, t:CL.t, core})); }catch(e){} }
+function load(d){ try{ if(d){ Object.assign(P, d.P||{});
+    if(d.S){ const set = Object.assign({}, S.set, d.S.set||{}), docs = Object.assign({}, S.docs, d.S.docs||{}), day = Object.assign({}, S.day, d.S.day||{});
       Object.assign(S, d.S); S.set = set; S.docs = docs; S.day = day; S.in = false; S.msg.open = false;
-      if(!Array.isArray(S.farm) || S.farm.length!==3 || typeof S.farm[0]!=='object') S.farm = [{s:0,u:0},{s:0,u:0},{s:0,u:0}];
+      if(Array.isArray(S.farm) && S.farm.length===3 && S.farm.every(p=>p && typeof p==='object')) S.farm = S.farm.flatMap(p=>[0,1,2,3].map(()=>({s:p.s|0,u:p.u||0})));
+      if(!Array.isArray(S.farm) || S.farm.length!==12 || S.farm.some(p=>!p || typeof p!=='object')) S.farm = Array.from({length:12},()=>({s:0,u:0}));
       DISP.forEach(s => { if(S.docs[s.cr.id] && !CR(s.cr.id)) CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); }); }
     else if(d.set) Object.assign(S.set, d.set);
     if(d.skin==='light') document.documentElement.dataset.skin='light'; } }catch(e){}
   if(!HAIRS.includes(P.hair)) P.hair = HAIRS[0]; if(!CLOTHES.includes(P.cloth)) P.cloth = CLOTHES[1];
   rollDay(); farmTick(); S.hp = Math.min(S.hp, maxHp()); }
+
+/* ───────── 서버 (Supabase) ─────────
+   계정, 사원 저장, 공유 문서고, 포스트잇, 사원 명부, 관리자. 주소와 공개 키는 브라우저에 드러나도 되는 값입니다.
+   실제 잠금은 데이터베이스의 행 단위 보안 정책(supabase/migrations)이 맡습니다 */
+const SB_URL = 'https://osrlmwxtsczhptizimzm.supabase.co', SB_KEY = 'sb_publishable_-qr_stUSQaEFmsSnrJ7odA_CdsNvR58';
+const CL = {user:null, emp:null, ready:false, loaded:false, admin:false, mode:'in', err:'', busy:false, mail:'', name:'', json:'', pushed:'', t:0, ka:false, pushing:false, sec:0,
+  shared:{}, notes:[], roster:[], notices:[], adm:{sel:null, emps:[], fills:[], grants:[], admins:[], loading:false}};
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {global:{fetch:(u,o)=>fetch(u, CL.ka ? {...o, keepalive:true} : o)}}) : null;
+if(!sb) CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.';
+const knows = (id,k) => !!(S.docs[id] && S.docs[id][k]) || !!(CL.shared[id] && CL.shared[id][k]);
+const sharedBy = (id,k) => CL.shared[id] && CL.shared[id][k];
+const pad4 = n => 'ON-' + String(n).padStart(4,'0');
+const stamp = iso => { const d = new Date(iso), n = new Date(), hm = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); return d.toDateString()===n.toDateString() ? hm : `${d.getMonth()+1}/${d.getDate()} ${hm}`; };
+const AUTH_ERR = [[/invalid login/i,'메일이나 비밀번호가 맞지 않습니다.'],[/not confirmed/i,'메일함에서 인증 링크를 먼저 눌러 주세요.'],[/already registered/i,'이미 가입된 메일입니다. 출근 화면에서 들어와 주세요.'],[/rate limit|too many/i,'요청이 너무 잦습니다. 조금 뒤에 다시 해 주세요.'],[/at least 6|weak/i,'비밀번호는 6자 이상으로 해 주세요.'],[/invalid.*email|valid email/i,'메일 주소를 다시 확인해 주세요.'],[/signups? .*disabled/i,'지금은 입사 지원을 받지 않습니다.']];
+const authMsg = e => { const m = (e && e.message) || ''; const f = AUTH_ERR.find(x=>x[0].test(m)); return f ? f[1] : '처리하지 못했습니다. ' + m; };
+async function boot(){
+  if(sb){ try{ const {data} = await sb.auth.getSession(); if(data && data.session) await enter(data.session.user); }catch(e){ CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.'; } }
+  CL.ready = true; render();
+}
+async function authSubmit(){
+  if(CL.busy || !sb) return; const mail = $('#au-mail').value.trim(), pw = $('#au-pw').value, nm = CL.mode==='up' ? $('#au-name').value.trim() : '';
+  CL.mail = mail; CL.name = nm; CL.err = ''; CL.busy = true; render();
+  try{
+    if(CL.mode==='up'){
+      if(!nm) throw {message:'사원 이름을 적어 주세요.'};
+      const {data, error} = await sb.auth.signUp({email:mail, password:pw, options:{data:{name:nm}, emailRedirectTo:location.origin + location.pathname}});
+      if(error) throw error;
+      if(data.user && data.user.identities && !data.user.identities.length) throw {message:'already registered'};
+      if(!data.session){ CL.mode = 'in'; CL.busy = false; CL.err = '인증 메일을 보냈습니다. 메일함의 링크를 누른 다음 출근해 주세요.'; render(); return; }
+      await enter(data.session.user);
+    } else {
+      const {data, error} = await sb.auth.signInWithPassword({email:mail, password:pw}); if(error) throw error;
+      await enter(data.session.user);
+    }
+    CL.busy = false; if(CL.loaded && !S.resigned) ACT.login(); else render();
+  }catch(e){ CL.busy = false; CL.err = /[가-힣]/.test(e.message||'') ? e.message : authMsg(e); render(); }
+}
+/* 로그인 직후: 사원 정보와 저장을 불러옵니다. 이 기기에 남은 저장이 더 새것이면 그쪽을 씁니다 */
+async function enter(user){
+  CL.user = user;
+  let {data:emp, error} = await sb.from('employees').select('*').eq('user_id', user.id).maybeSingle();
+  if(error) throw {message:'사원 정보를 불러오지 못했습니다. 데이터베이스 준비가 끝났는지 확인해 주세요.'};
+  if(!emp){ const nm = (CL.name || (user.user_metadata && user.user_metadata.name) || '사원').slice(0,8);
+    const r = await sb.from('employees').insert({name:nm, team:P.team, rank:P.rank, motto:'', hair:P.hair, cloth:P.cloth}).select().single();
+    if(r.error) throw {message:'사원 등록에 실패했습니다. 잠시 뒤에 다시 해 주세요.'}; emp = r.data; P.motto = ''; }
+  CL.emp = emp;
+  const sv = await sb.from('saves').select('data').eq('user_id', user.id).maybeSingle();
+  let d = sv.data && sv.data.data, t = (d && d.t) || 0;
+  try{ const l = JSON.parse(localStorage.getItem('onbam-u-'+user.id)||'null'); if(l && l.core && l.t > t){ d = JSON.parse(l.core); t = l.t; } }catch(e){}
+  if(d){ load(d); if(d.skin) document.documentElement.dataset.skin = d.skin; CL.pushed = sv.data && sv.data.data && sv.data.data.t === t ? JSON.stringify({P:d.P, S:d.S, skin:d.skin}) : ''; }
+  else { P.name = emp.name; load(null); }
+  P.id = pad4(emp.emp_no); if(!d) P.name = emp.name;
+  CL.t = t; CL.loaded = true;
+  const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data;
+  await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants()]);
+}
+async function cloudPush(){
+  if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
+  const body = CL.json; CL.pushing = true;
+  try{ const d = JSON.parse(body); d.t = CL.t; d.v = 2;
+    const {error} = await sb.from('saves').upsert({user_id:CL.user.id, data:d, updated_at:new Date().toISOString()});
+    if(!error){ CL.pushed = body;
+      sb.from('employees').update({name:(P.name||'사원').slice(0,12), team:P.team, rank:P.rank, motto:P.motto, hair:P.hair, cloth:P.cloth, seen_at:new Date().toISOString(),
+        snap:{hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, agi:S.agi, men:S.men, vit:S.vit, cells:cellsDone(), caps:capsDone(), at:S.at, st:S.set.status}}).eq('user_id', CL.user.id).then(()=>{}); }
+  }catch(e){} CL.pushing = false;
+}
+function cloudTick(){ if(!CL.loaded) return; CL.sec++;
+  if(CL.sec % 20 === 0) cloudPush();
+  if(CL.sec % 60 === 0) pullGrants();
+  if(CL.sec % 30 === 0 && cur==='desk' && S.in) pullNotes().then(()=>{ const a = document.activeElement; if(cur==='desk' && !(a && a.id==='notein')) refreshSide(); });
+  if(CL.sec % 120 === 0) pullShared();
+}
+async function wipeSave(){ try{ localStorage.removeItem('onbam-u-'+CL.user.id); }catch(e){} CL.json = CL.pushed = ''; try{ await sb.from('saves').delete().eq('user_id', CL.user.id); }catch(e){} }
+/* 공유 문서고: 누가 먼저 채웠는지 칸마다 한 줄. 내 기록 중 서버에 없는 것은 올립니다 */
+async function pullShared(){
+  const {data} = await sb.from('doc_fills').select('creature_id,field,who'); if(!data) return;
+  const sh = {}; data.forEach(r => { (sh[r.creature_id] = sh[r.creature_id] || {})[r.field] = r.who; }); CL.shared = sh;
+  DISP.forEach(s => { if(sh[s.cr.id] && !CR(s.cr.id)){ CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); if(!S.docs[s.cr.id]) S.docs[s.cr.id] = {a:false,b:false,c:false}; } });
+  const mine = []; for(const id in S.docs) ['a','b','c'].forEach(k => { if(S.docs[id][k] && !(sh[id] && sh[id][k])) mine.push({creature_id:id, field:k, who:P.name}); });
+  if(mine.length){ await sb.from('doc_fills').upsert(mine, {onConflict:'creature_id,field', ignoreDuplicates:true}); mine.forEach(r => { (CL.shared[r.creature_id] = CL.shared[r.creature_id] || {})[r.field] = r.who; }); }
+}
+function shareDoc(id,k){ if(!sb || !CL.loaded) return; (CL.shared[id] = CL.shared[id] || {})[k] = CL.shared[id][k] || P.name;
+  sb.from('doc_fills').upsert({creature_id:id, field:k, who:P.name}, {onConflict:'creature_id,field', ignoreDuplicates:true}).then(()=>{}); }
+async function pullNotes(){ const {data} = await sb.from('notes').select('id,user_id,who,body,created_at').order('created_at',{ascending:false}).limit(12); if(data) CL.notes = data; }
+async function postNote(v){
+  const {error} = await sb.from('notes').insert({who:P.name, body:v}); if(error){ toast('포스트잇을 붙이지 못했습니다.'); return; }
+  S.day.note = (S.day.note||0) + 1; if(S.day.note === 1){ S.zz += 30; toast('오늘의 첫 포스트잇. 30 Zz'); }
+  await pullNotes(); render();
+}
+const delRow = (t,id) => sb.from(t).delete().eq('id', id).then(()=>{});
+async function pullNotices(){ const {data} = await sb.from('notices').select('id,body,created_at').order('created_at',{ascending:false}).limit(5); if(data) CL.notices = data; }
+function showNotices(){ const seen = S.seenNotice||0; CL.notices.slice().reverse().forEach(n => { if(n.id > seen){ post('work',{sys:1,t:'[공지] '+n.body}); S.seenNotice = n.id; } }); }
+/* 관리자가 보낸 지급·차감을 받아 적용합니다 */
+const GK = {zz:'Zz', hp:'체력', ero:'침식도', sp:'능력치 점수', rank:'직급'};
+async function pullGrants(){
+  const {data} = await sb.from('grants').select('id,kind,amount,memo').eq('user_id', CL.user.id).is('applied_at', null).order('id'); if(!data || !data.length) return;
+  for(const g of data){
+    const {data:ok} = await sb.from('grants').update({applied_at:new Date().toISOString()}).eq('id', g.id).is('applied_at', null).select('id'); if(!ok || !ok.length) continue;
+    if(g.kind==='zz') S.zz = Math.max(0, S.zz + g.amount);
+    else if(g.kind==='hp') S.hp = Math.max(1, Math.min(maxHp(), S.hp + g.amount));
+    else if(g.kind==='ero') S.ero = Math.max(0, Math.min(100, S.ero + g.amount));
+    else if(g.kind==='sp') S.sp = Math.max(0, S.sp + g.amount);
+    else if(g.kind==='rank' && RANKS[g.amount]) P.rank = RANKS[g.amount].n;
+    const txt = g.kind==='rank' ? `직급이 ${P.rank}(으)로 바뀌었습니다` : `${GK[g.kind]} ${g.amount>0?'+':''}${g.amount}`;
+    toast(`관리자 조정: ${txt}${g.memo?' · '+g.memo:''}`); post('work',{sys:1,t:`[관리자 조정] ${txt}${g.memo?' ('+g.memo+')':''}`});
+  }
+  if(S.in) render();
+}
+/* 사원 명부 */
+async function pullRoster(){ const {data} = await sb.from('employees').select('user_id,emp_no,name,team,rank,motto,hair,cloth,snap,seen_at,created_at').order('emp_no'); if(data) CL.roster = data; }
+const seenTxt = iso => { const m = Math.floor((Date.now()-new Date(iso))/60000); return m < 3 ? '근무 중' : m < 60 ? m+'분 전' : m < 1440 ? Math.floor(m/60)+'시간 전' : Math.floor(m/1440)+'일 전'; };
+const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${portrait(HAIRS.includes(e.hair)?e.hair:HAIRS[0], CLOTHES.includes(e.cloth)?e.cloth:CLOTHES[1])}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(e.team||'')}${e.motto?' · '+esc(e.motto):''}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
+const vRoster = () => { const r = CL.roster, on = r.filter(e=>Date.now()-new Date(e.seen_at)<180000).length;
+  return ttl('人','사원 명부') + frame({ noMe:true,
+    left: sec('온밤 사원', `${r.length}명 · 근무 중 ${on}명`, r.length ? r.map(e=>rosterRow(e)).join('') : '<p class="xp">명부를 불러오는 중입니다…</p>'),
+    tabs:[['team','부서별',()=>sec('부서별 인원','', TEAMS.map(t=>`<div class="ln"><span></span><div><b>${t}</b></div><span>${r.filter(e=>e.team===t).length}명</span></div>`).join('') + '<p class="hint" style="margin-top:8px">마지막으로 접속한 시각은 3분 안이면 근무 중으로 표시됩니다.</p>')]] }); };
+/* 관리자실 */
+async function admLoad(){ const A = CL.adm; if(A.loading) return; A.loading = true;
+  const [e,f,g,a] = await Promise.all([sb.from('employees').select('*').order('emp_no'), sb.from('doc_fills').select('*').order('created_at',{ascending:false}).limit(200), sb.from('grants').select('*').order('id',{ascending:false}).limit(30), sb.from('admins').select('user_id')]);
+  A.emps = e.data||[]; A.fills = f.data||[]; A.grants = g.data||[]; A.admins = (a.data||[]).map(x=>x.user_id); await Promise.all([pullNotes(), pullNotices()]);
+  A.loading = false; if(cur==='admin') render(); }
+async function admGrant(){ const A = CL.adm, k = $('#ag-kind').value, v = k==='rank' ? +$('#ag-rank').value : parseInt($('#ag-amt').value, 10), memo = $('#ag-memo').value.trim().slice(0,40);
+  if(!A.sel || !Number.isFinite(v) || (k!=='rank' && !v)){ toast('대상과 수치를 확인해 주세요.'); return; }
+  const {error} = await sb.from('grants').insert({user_id:A.sel, kind:k, amount:v, memo:memo||null}); toast(error ? '보내지 못했습니다.' : '보냈습니다. 그 사원이 접속해 있으면 1분 안에 적용됩니다.'); admLoad(); }
+async function admNotice(){ const v = $('#an-body').value.trim().slice(0,200); if(!v) return; const {error} = await sb.from('notices').insert({body:v}); toast(error ? '올리지 못했습니다.' : '공지를 올렸습니다. 다음 출근 때 업무방에 보입니다.'); admLoad(); }
+async function admDel(t, id, id2){ let q = sb.from(t).delete(); q = t==='doc_fills' ? q.eq('creature_id', id).eq('field', id2) : t==='employees' ? q.eq('user_id', id) : q.eq('id', id);
+  const {error} = await q; if(t==='employees' && !error){ await sb.from('saves').delete().eq('user_id', id); CL.adm.sel = null; } toast(error ? '지우지 못했습니다.' : '지웠습니다.'); admLoad(); }
+async function admRole(uid, on){ const {error} = on ? await sb.from('admins').insert({user_id:uid}) : await sb.from('admins').delete().eq('user_id', uid); toast(error ? '바꾸지 못했습니다.' : on ? '관리자로 지정했습니다.' : '관리자에서 뺐습니다.'); admLoad(); }
+const vAdmin = () => { const A = CL.adm, sel = A.emps.find(e=>e.user_id===A.sel), nm = id => (A.emps.find(e=>e.user_id===id)||{}).name || '퇴사자', FN = {a:'외형', b:'습성', c:'약점'};
+  const delb = (t,id,id2) => `<button class="btn sm" data-act="admdel" data-t="${t}" data-id="${id}"${id2?` data-id2="${id2}"`:''}>지우기</button>`;
+  const IN = 'background:var(--pit);border:1px solid var(--hair-2);color:#E9E1CA;padding:6px 9px;font-size:13px;min-width:0';
+  const sn = sel && sel.snap || {};
+  const detail = !sel ? '<p class="xp">왼쪽 명부에서 사원을 고르면 여기에서 조정할 수 있습니다.</p>' :
+    `<div class="ln"><span></span><div><b>${esc(sel.name)} ${pad4(sel.emp_no)}</b><small>체력 ${sn.hp??'?'}/${sn.mhp??'?'} · 침식도 ${sn.ero??'?'} · ${sn.zz??'?'} Zz · 근력 ${sn.str??'?'} 민첩 ${sn.agi??'?'} 정신력 ${sn.men??'?'} 체력 ${sn.vit??'?'} · 문서 ${sn.cells??0}칸 · 포획 ${sn.caps??0}</small></div><span></span></div>
+    <form id="admgrant" class="rowx" style="flex-wrap:wrap;gap:6px;margin-top:10px"><select id="ag-kind" style="${IN}" aria-label="조정 항목" onchange="document.getElementById('ag-amt').hidden=this.value==='rank';document.getElementById('ag-rank').hidden=this.value!=='rank'">${Object.entries(GK).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
+      <input id="ag-amt" type="number" placeholder="+100 또는 -50" style="${IN};width:120px" aria-label="수치"><select id="ag-rank" hidden style="${IN}" aria-label="직급">${RANKS.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
+      <input id="ag-memo" maxlength="40" placeholder="사유 (사원에게 보임)" style="${IN};flex:1" aria-label="사유"><button class="btn sm" type="submit">보내기</button></form>
+    <div class="rowx" style="margin-top:10px;gap:6px">${sel.user_id===CL.user.id ? '<span class="hint">내 계정입니다.</span>' : `<button class="btn sm" data-act="admrole" data-v="${sel.user_id}" data-on="${A.admins.includes(sel.user_id)?0:1}">${A.admins.includes(sel.user_id)?'관리자에서 빼기':'관리자로 지정'}</button><button class="btn sm red" data-act="admdel" data-t="employees" data-id="${sel.user_id}">명부에서 지우기</button>`}</div>
+    <p class="hint" style="margin-top:8px">명부에서 지우면 사원 정보와 저장이 사라집니다. 계정 자체를 없애려면 Supabase의 Authentication 화면에서 지워야 합니다.</p>`;
+  return ttl('管','관리자실', `<button class="btn sm" data-act="admreload">새로 고침</button>`) + frame({ noMe:true,
+    left: sec('사원 명부', `${A.emps.length}명`, A.emps.length ? A.emps.map(e=>`<button data-act="admsel" data-v="${e.user_id}" style="display:block;width:100%;text-align:left;${A.sel===e.user_id?'outline:2px solid var(--amber)':''}">${rosterRow(e, A.admins.includes(e.user_id)?'<br>관리자':'')}</button>`).join('') : `<p class="xp">${A.loading?'불러오는 중입니다…':'아직 사원이 없습니다.'}</p>`)
+      + sec('사원 조정', sel?esc(sel.name):'', detail)
+      + sec('최근 조정 기록','30건까지', A.grants.length ? A.grants.map(g=>`<div class="ln"><span></span><div><b>${esc(nm(g.user_id))} · ${g.kind==='rank'?'직급 '+(RANKS[g.amount]||{}).n:GK[g.kind]+' '+(g.amount>0?'+':'')+g.amount}</b><small>${stamp(g.created_at)}${g.memo?' · '+esc(g.memo):''} · ${g.applied_at?'적용됨':'대기 중'}</small></div>${g.applied_at?'<span></span>':delb('grants',g.id)}</div>`).join('') : '<p class="xp">아직 없습니다.</p>'),
+    tabs:[['ops','운영',()=>sec('공지','출근할 때 업무방에 보임', `<form id="admnotice" class="rowx" style="gap:6px"><input id="an-body" maxlength="200" placeholder="공지 내용" style="${IN};flex:1" aria-label="공지 내용"><button class="btn sm" type="submit">올리기</button></form>${CL.notices.map(n=>`<div class="ln"><span></span><div><b>${esc(n.body)}</b><small>${stamp(n.created_at)}</small></div>${delb('notices',n.id)}</div>`).join('')}`)
+      + sec('포스트잇 관리','최근 12장', CL.notes.length ? CL.notes.map(n=>`<div class="ln"><span></span><div><b>${esc(n.body)}</b><small>${esc(n.who)} · ${stamp(n.created_at)}</small></div>${delb('notes',n.id)}</div>`).join('') : '<p class="xp">붙은 것이 없습니다.</p>')
+      + sec('공유 문서고 기록','틀린 기록은 지우면 다시 가려집니다', A.fills.length ? A.fills.map(f=>`<div class="ln"><span></span><div><b>${esc(f.creature_id)} · ${FN[f.field]}</b><small>${esc(f.who)} · ${stamp(f.created_at)}</small></div>${delb('doc_fills',f.creature_id,f.field)}</div>`).join('') : '<p class="xp">기록이 없습니다.</p>')]] }); };
 function toast(t){ const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(()=>{ el.hidden = true; }, 2800); }
 function post(k, m){
   const r = S.rooms[k]; if(!r) return; r.list.push(m); if(r.list.length > 80) r.list.splice(0, r.list.length-80);
@@ -1181,7 +1333,7 @@ function spCanvas(key, o={}){
   return spCache[ck] = cv;
 }
 function pix(key, sz=32, o={}, cls=''){ const ck = key+JSON.stringify(o); const u = urlCache[ck] || (urlCache[ck] = spCanvas(key,o).toDataURL()); return `<img class="px ${cls}" src="${u}" width="${sz}" height="${sz}" alt="">`; }
-const crPix = (id, sz) => { const c = CR(id), known = S.docs[id] && S.docs[id].a; return pix(c && SP[id] ? id : '?', sz, known ? {} : {sil:1}); };
+const crPix = (id, sz) => { const c = CR(id), known = knows(id,'a'); return pix(c && SP[id] ? id : '?', sz, known ? {} : {sil:1}); };
 function portrait(h=P.hair, c=P.cloth){ return pix('face', 64, {h, c}); }
 
 /* ───────── 바닥 타일 (16×16) ───────── */
@@ -1428,6 +1580,7 @@ function gDraw(ts){
 }
 const KEYMAP = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right',z:'a',Z:'a',' ':'a',Enter:'a',x:'b',X:'b',Escape:'b'};
 function gInput(k, down){
+  if(cur==='farm') return fInput(k, down);
   if(!S.ex || cur!=='gate') return;
   if(DIRV[k]){
     if(down){ const D = S.ex.dlg; if(D){ if(atChoice(D) && (k==='up'||k==='down')) moveCur(k==='up' ? -1 : 1); return; } if(!G.held.includes(k)) G.held.push(k); }
@@ -1472,7 +1625,7 @@ function bagList(){
   if(!ks.length) return '<p class="xp">가방이 비었습니다.</p>';
   return `<div class="bagl">${ks.map(k=>{const it=ITEMS[k], can=it.hp||it.ero||it.sp; return `<div class="ln">${pix(k,32)}<div><b>${it.n}</b> × ${S.bag[k]}<small>${it.d}</small></div>${can?`<button class="btn sm" data-act="use" data-k="${k}">쓰기</button>`:'<span class="hint">지님</span>'}</div>`;}).join('')}</div>`;
 }
-const crRow = id => { const c = CR(id), n = docN(id), k = S.docs[id].a;
+const crRow = id => { const c = CR(id), n = docN(id), k = knows(id,'a');
   return `<div class="crow">${crPix(id,48)}<div><div class="rowx" style="justify-content:space-between"><b>${id} ${k?'「'+esc(c.name)+'」':'「???」'}</b><span class="tg ${n===3?'green':GC[c.grade]}">${n===3?'완료':GRADES[c.grade]}</span></div>${dots3(n)}</div></div>`; };
 
 /* ───────── 모든 층 공통 틀 (B1식) ───────── */
@@ -1510,7 +1663,7 @@ function elevHTML(){
   const em = {gate:S.ex&&!S.ex.fin?'탐사 중':S.auto?'자동조사 '+Math.floor(prog('auto'))+'%':S.disp?'파견 중':'', farm:S.farm.some(p=>p.s===3)?'수확 '+S.farm.filter(p=>p.s===3).length:S.farm.some(p=>(p.s===1||p.s===2)&&!p.u)?'물 주기':'', ward:S.breachDone?'':'징후 1', store:S.ration?'':'배급'};
   return `<button class="lcd" data-go="office" aria-label="사옥 단면도로">${n[0]}<small>${n[1]}</small></button>` +
     [['dorm','5','기숙사'],['desk','4','사무실'],['archive','3','문서고'],['store','2','비품실'],['gate','1','출입구'],['farm','B1','농장'],['ward','B2','관리동']].map(e=>`<button class="ef${cur===e[0]?' on':''}" data-go="${e[0]}"><i>${e[1]}</i><span>${e[2]}${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</span></button>`).join('') +
-    `<span class="sp"></span><button class="ef${cur==='guide'?' on':''}" data-go="guide"><i>?</i><span>안내</span></button>`;
+    `<span class="sp"></span><button class="ef${cur==='roster'?' on':''}" data-go="roster"><i>人</i><span>사원 명부</span></button>${CL.admin?`<button class="ef${cur==='admin'?' on':''}" data-go="admin"><i>管</i><span>관리자실</span></button>`:''}<button class="ef${cur==='guide'?' on':''}" data-go="guide"><i>?</i><span>안내</span></button>`;
 }
 
 /* ───────── 사내 메신저 ───────── */
@@ -1581,8 +1734,15 @@ const HALL = `<svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden
   <rect x="686" y="398" width="68" height="122" fill="#4A5258" stroke="#050607" stroke-width="2"/><line x1="720" y1="398" x2="720" y2="520" stroke="#050607" stroke-width="2"/>
   <rect x="702" y="380" width="36" height="13" fill="#050607" stroke="#8C7740"/><text x="720" y="390" text-anchor="middle" ${FT} font-size="9" fill="#F0C24B">▼ B3</text>
   <rect x="770" y="402" width="26" height="10" fill="#3F7A4A" stroke="#050607"/><circle cx="676" cy="450" r="3" fill="#F0C24B"/></svg>`;
+const AIN = 'width:100%;background:var(--pit);border:1px solid var(--hair-2);color:#E9E1CA;padding:8px 10px;font-size:14px;margin:4px 0 12px';
 V.login = () => {
-  const gone = S.resigned, light = document.documentElement.dataset.skin==='light';
+  const gone = S.resigned, light = document.documentElement.dataset.skin==='light', inn = CL.user && CL.loaded, up = CL.mode==='up';
+  const form = `<form id="authform">
+      <label for="au-mail">메일</label><input id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}" style="${AIN}">
+      <label for="au-pw">비밀번호 (6자 이상)</label><input id="au-pw" type="password" autocomplete="${up?'new-password':'current-password'}" required minlength="6" style="${AIN}">
+      ${up?`<label for="au-name">사원 이름 (8자까지)</label><input id="au-name" type="text" maxlength="8" required value="${esc(CL.name||'')}" style="${AIN}">`:''}
+      <button class="btn" type="submit"${CL.busy?' disabled':''}>${CL.busy?'처리 중…':up?'입사 지원하기':'출근하기'}</button></form>
+      ${CL.err?`<p class="hint" style="color:var(--ero);margin-top:10px">${esc(CL.err)}</p>`:''}`;
   return `<div class="login"><div class="hall">${HALL}</div><div class="vig"></div>
   <div class="hd"><div class="hc"><div class="lg">ONBAM</div><div class="ck2" id="ck2">${now()}</div></div>
     <div class="hr"><button class="pill" data-act="skinv" data-v="${light?'dark':'light'}">${light?'어둡게':'밝게'}</button></div></div>
@@ -1591,10 +1751,13 @@ V.login = () => {
     : `<h1>오늘도 <em>편안한</em><br>근무 되십시오.</h1><div class="rule"></div><p>잠든 것들 곁에서 순환형 에너지 매트릭스(REM)를 만듭니다. 복도 끝이 평소보다 멀어 보이면 시설팀에 알려 주십시오.</p>`}</div>
   <div class="badge doc${gone?' gone':''}"><div class="strap"></div><div class="slot"></div>
     <div class="bh"><span class="brand">ONBAM</span><b style="font-size:12px">사원증</b><span class="sp"></span><span class="faint" style="font-size:10px;letter-spacing:.12em;font-weight:600">EMPLOYEE ID</span></div>
-    <div class="bd">${gone?'<span class="stamp void">사직<br>수리</span>':''}<div class="who"><div class="pho">${portrait()}</div><div><b>${esc(P.name)}</b><span class="dim">${esc(P.team)} · ${P.rank}</span></div></div>
+    ${!CL.ready ? `<div class="bd"><p class="hint">사내망에 연결하는 중입니다…</p></div>`
+    : inn ? `<div class="bd">${gone?'<span class="stamp void">사직<br>수리</span>':''}<div class="who"><div class="pho">${portrait()}</div><div><b>${esc(P.name)}</b><span class="dim">${esc(P.team)} · ${P.rank}</span></div></div>
       <label>사번</label><div class="in">${P.id}</div>
       ${gone?'<button class="btn" data-act="rehire">다시 입사하기</button>':'<button class="btn" data-act="login">출근하기</button>'}</div>
-    <div class="links">${gone?'다시 입사하면 견본 사원으로 처음부터 시작합니다.':'초안이라 비밀번호 없이 견본 사원으로 들어갑니다. 진행 상황은 이 브라우저에 저장됩니다.'}</div>
+    <div class="links">${gone?'다시 입사하면 같은 계정으로 처음부터 시작합니다.':'진행 상황은 서버에 저장됩니다. 어느 기기에서 들어와도 이어집니다.'}<br><button data-act="signout" style="text-decoration:underline">다른 계정으로 들어가기</button></div>`
+    : `<div class="bd">${sb ? form : `<p class="hint" style="color:var(--ero)">${esc(CL.err)}</p>`}</div>
+    <div class="links">${up?'이미 사원이신가요?':'처음 오셨나요?'} <button data-act="authmode" data-v="${up?'in':'up'}" style="text-decoration:underline">${up?'출근 화면으로':'입사 지원하기'}</button></div>`}
     <div class="barcode"></div></div></div>`;
 };
 
@@ -1605,7 +1768,7 @@ V.office = () => {
   const beds = [40,130,220,310,400,490].map(x=>`<span class="bed" style="${X(x)}"></span>`).join('');
   const desks = [36,120,204,288,372].map(x=>`<span class="desk" style="${X(x)}"></span>`).join('');
   const shelves = a => a.map(x=>`<span class="shelf" style="${X(x)}"></span>`).join('');
-  const plots = [[30,92,154],[250,312],[408,470,532]].map((a,i)=>a.map(x=>`<span class="bedp s${S.farm[i].s}" style="${X(x)}"></span>`).join('')).join('');
+  const plots = [[30,92,154],[250,312],[408,470,532]].map((a,i)=>a.map(x=>`<span class="bedp s${bedS(i)}" style="${X(x)}"></span>`).join('')).join('');
   const doors = [[34,'1호'],[104,'2호'],[174,'3호'],[244,'5호'],[314,'7호'],[384,'8호'],[454,'10호'],[524,'12호']].map(d=>`<span class="door${d[1]==='8호'&&!S.breachDone?' r':''}" style="${X(d[0])}"><b>${d[1]}</b><i></i></span>`).join('');
   const ripe = S.farm.filter(p=>p.s===3).length, hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0);
   const gateSt = S.ex && !S.ex.fin ? `<span class="tg amber">탐사 중</span>` : S.disp ? `<span class="tg amber">파견 중</span>` : S.auto ? `<span class="tg navy">자동조사 중</span>` : `<span class="tg green">아래층 10곳 열림</span>`;
@@ -1648,15 +1811,15 @@ V.desk = () => ttl('4F','사무실') + frame({
   tabs:[['note','포스트잇',noteSec]], unused:[['ppl','동료',()=>sec('출근한 동료','9 / 40',PEOPLE.map(p=>`<div class="ln"><div class="pho" style="width:36px;height:36px">${portrait(p.hair,p.cloth)}</div><div><b>${p.n}</b><small><span class="lamp" style="--c:${stc(p.st)}"></span>${p.st} · ${p.at}</small></div><button class="btn sm" data-act="dm" data-n="${p.n}">쪽지</button></div>`).join(''))]] });
 
 function crDoc(){
-  const c = CR(S.arc) || CREATURES[0], d = S.docs[c.id], n = docN(c.id), f = k => d[k] ? esc(c[k]) : '<span class="redact">가려진 기록입니다 가려짐</span>';
+  const c = CR(S.arc) || CREATURES[0], d = S.docs[c.id], n = docN(c.id), f = k => d[k] ? esc(c[k]) : sharedBy(c.id,k) ? esc(c[k]) + `<small style="display:block;color:var(--ink-3)">${esc(sharedBy(c.id,k))} 사원이 남긴 기록 · 내 칸은 아직 비어 있음</small>` : '<span class="redact">가려진 기록입니다 가려짐</span>';
   const mi = MAPS.findIndex(x=>x.cr.includes(c.id));
-  return sec(c.id, GRADES[c.grade], `<div class="crdoc"><div class="big">${crPix(c.id,112)}<div><span class="tg ${GC[c.grade]}">${GRADES[c.grade]}</span><h3>${d.a?'「'+esc(c.name)+'」':'「???」'}</h3><span class="hint">${esc(c.at)}</span>${dots3(n)}</div></div></div>`)
+  return sec(c.id, GRADES[c.grade], `<div class="crdoc"><div class="big">${crPix(c.id,112)}<div><span class="tg ${GC[c.grade]}">${GRADES[c.grade]}</span><h3>${knows(c.id,'a')?'「'+esc(c.name)+'」':'「???」'}</h3><span class="hint">${esc(c.at)}</span>${dots3(n)}</div></div></div>`)
     + sec('기록', `채운 칸 ${n} / 3`, `<dl class="kv"><dt>외형</dt><dd>${f('a')}</dd><dt>습성</dt><dd>${f('b')}</dd><dt>약점</dt><dd>${f('c')}</dd></dl>`)
     + (n===3 ? capSec(c) : mi>=0 ? `<button class="btn" data-act="godest" data-v="${mi}">${MAPS[mi].f} ${MAPS[mi].n} 탐사 신청하기 →</button>` : '<p class="xp">해외 파견에서 더 알아 올 수 있습니다.</p>');
 }
 V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0);
   return ttl('3F','문서고') + frame({
-    left: sec('크리처 문서', `${CREATURES.length}건 · 가려진 칸 ${hid}`, `<div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}">${crPix(c.id,64)}<span class="hint">${c.id}</span><b>${S.docs[c.id].a?esc(c.name):'???'}</b>${dots3(docN(c.id))}</button>`).join('')}</div>`),
+    left: sec('크리처 문서', `${CREATURES.length}건 · 가려진 칸 ${hid}`, `<div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}">${crPix(c.id,64)}<span class="hint">${c.id}</span><b>${knows(c.id,'a')?esc(c.name):'???'}</b>${dots3(docN(c.id))}</button>`).join('')}</div>`),
     tabs:[['doc','문서',crDoc]] }); };
 
 const retTab = () => { const ks = Object.keys(S.bag).filter(k=>ITEMS[k].sell);
@@ -1667,12 +1830,85 @@ V.store = () => ttl('2F','비품실',`<span class="tg amber">보유 ${S.zz.toLoc
     + sec('매점', '눌러서 사기', `<div class="items">${['can','water','calm','torch'].map(k=>`<button class="it" data-act="buy" data-k="${k}"${S.zz<ITEMS[k].price?' disabled':''}>${S.bag[k]?`<em>${S.bag[k]}</em>`:''}${pix(k,40)}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small><span class="pr">${ITEMS[k].price} Zz</span></button>`).join('')}</div>`),
   tabs:[['bag',`가방 ${bagCount()}`,()=>sec('가방','',bagList())],['ret','반납함',retTab],['gacha','뽑기',gachaSec],['craft','제작',()=>craftSec('make')],['gear','장비',gearSec]] });
 
+/* ───────── 걸어 다니는 농장 ─────────
+   밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
+const FARM = {fl:'asph', w:15, h:11, map:['###############','###############','#M...........S#','#.............#','#.11..22..33..#','#.11..22..33..#','#.............#','#.............#','#...P.....P...#','#.............#','###############']};
+const F = {x:7, y:7, dir:'up', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0};
+const fChar = (x,y) => (FARM.map[y]||'')[x] || '#';
+const fIdx = (x,y) => { const c = fChar(x,y); if(!'123'.includes(c)) return -1; const b = +c-1; return b*4 + (y-4)*2 + (x-(2+b*4)); };
+const fSolid = (x,y) => '#MSP'.includes(fChar(x,y)) || fIdx(x,y) >= 0;
+const cropOf = i => CROPS[Math.floor(i/4)];
+const fFace = () => { const [dx,dy] = DIRV[F.dir]; return [F.x+dx, F.y+dy]; };
+function fHint(){
+  if(F.msg && Date.now() < F.mt) return F.msg;
+  const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
+  if(i >= 0){ const p = S.farm[i], nm = ITEMS[cropOf(i).k].n;
+    if(p.s===0) return `빈 밭 · <b>A</b> ${nm} 심기`;
+    if(p.s===3) return `${nm} · 다 자랐다 · <b>A</b> 거두기`;
+    if(p.u) return `${nm} · ${STAGE[p.s]} · ${fmtLeft(p.u-Date.now())} 남음`;
+    return `${nm} · 흙이 말랐다 · <b>A</b> 물 주기`; }
+  if(c==='M') return '급수기 · 물뿌리개는 늘 채워져 있다';
+  if(c==='S') return '창고 선반 · <b>A</b> 거둔 것 보기';
+  return '밭 앞에 서서 <b>A</b>를 누르면 심고, 물 주고, 거둡니다';
+}
+function fBar(){ const el = $('#fbar'); if(el) el.innerHTML = fHint(); }
+function fSay(t){ F.msg = t; F.mt = Date.now() + 1800; fBar(); }
+function fAct(){
+  const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
+  if(c==='S'){ const ks = ['lettuce','potato','bean'].filter(k=>S.bag[k]); return fSay(ks.length ? ks.map(k=>`${ITEMS[k].n} ${S.bag[k]}`).join(' · ') : '선반이 비어 있다'); }
+  if(i < 0) return;
+  const p = S.farm[i], cr = cropOf(i), nm = ITEMS[cr.k].n;
+  if(p.s===0){ p.s = 1; p.u = 0; F.fx = {k:'dig', x:tx, y:ty, t:performance.now()}; fSay(`${nm} 씨앗을 심었다`); }
+  else if(p.s===3){ const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); p.s = 0; p.u = 0; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:performance.now(), n}; fSay(`${nm} +${n}`); }
+  else if(p.u){ fSay(`자라는 중 · ${fmtLeft(p.u-Date.now())} 뒤에 다시 오자`); return; }
+  else { p.u = Date.now() + cr.g*1800000; S.didWater = true; F.fx = {k:'water', x:tx, y:ty, t:performance.now()}; fSay('물을 줬다'); }
+  refreshSide(); $('#elev').innerHTML = elevHTML(); save();
+}
+function fInput(k, down){
+  if(DIRV[k]){ if(down){ if(!F.held.includes(k)) F.held.push(k); } else F.held = F.held.filter(v=>v!==k); return; }
+  if(down && k==='a') fAct();
+}
+function fLoop(ts){
+  if(cur!=='farm'){ F.raf = 0; F.held = []; F.mv = null; return; }
+  F.raf = requestAnimationFrame(fLoop);
+  if(F.mv){ F.mv.p = Math.min(1, (ts-F.mv.t0)/150); if(F.mv.p >= 1){ F.x = F.mv.tx; F.y = F.mv.ty; F.mv = null; fBar(); } }
+  if(!F.mv && !S.modal){ const d = F.held[F.held.length-1];
+    if(d){ const turn = F.dir !== d; F.dir = d; const [dx,dy] = DIRV[d], tx = F.x+dx, ty = F.y+dy;
+      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; } else if(turn){ F.msg = ''; fBar(); } } }
+  fDraw(ts);
+}
+function fDraw(ts){
+  const cv = document.getElementById('fm'); if(!cv) return;
+  const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; const f = Math.floor(ts/520) % 2;
+  for(let ty=0; ty<FARM.h; ty++) for(let tx=0; tx<FARM.w; tx++){
+    x.drawImage(tileImg(FARM,tx,ty,f), tx*16, ty*16);
+    const i = fIdx(tx,ty); if(i < 0) continue;
+    const p = S.farm[i], wet = p.u ? 1 : 0;
+    x.drawImage(mk('soil'+wet, R => { R(0,0,16,16,'k'); R(1,1,14,14, wet?'k':'d'); [3,8,13].forEach(y => R(2,y,12,1, wet?'d':'m')); if(wet){ R(4,5,1,1,'m'); R(10,10,1,1,'m'); } }), tx*16, ty*16);
+    if(p.s) x.drawImage(spCanvas(p.s===1?'seed':p.s===2?'sprout':cropOf(i).k), tx*16, ty*16 - (p.s===3 && f ? 1 : 0));
+  }
+  let px = F.x*16, py = F.y*16;
+  if(F.mv){ px = (F.mv.fx + (F.mv.tx-F.mv.fx)*F.mv.p)*16; py = (F.mv.fy + (F.mv.ty-F.mv.fy)*F.mv.p)*16; }
+  const wf = F.mv && F.mv.p < .55 ? (F.steps % 2 ? 'a' : 'b') : '';
+  x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[F.dir]+wf, {h:P.hair, c:P.cloth, flip:F.dir==='right'}), Math.round(px), Math.round(py) - (wf ? 1 : 0));
+  /* 바라보는 밭 칸에 모서리 표시 */
+  if(!F.mv){ const [tx,ty] = fFace(); if(fIdx(tx,ty) >= 0){ const a = tx*16, b = ty*16; x.fillStyle = PX.l;
+    [[0,0],[13,0],[0,13],[13,13]].forEach(([u,v]) => { x.fillRect(a+u, b+(v?15:0), 3, 1); x.fillRect(a+(u?15:0), b+v, 1, 3); }); } }
+  if(F.fx){ const t = (ts - F.fx.t)/500; if(t >= 1 || t < 0) F.fx = null; else { const a = F.fx.x*16, b = F.fx.y*16; x.fillStyle = PX.l;
+    if(F.fx.k==='water') [[3,0],[8,3],[12,1],[6,6]].forEach(([u,v]) => x.fillRect(a+u, b-6+v+Math.round(t*12), 1, 2));
+    else if(F.fx.k==='get'){ x.drawImage(spCanvas(cropOf(fIdx(F.fx.x,F.fx.y)).k), a, b-4-Math.round(t*10)); }
+    else [[2,12],[13,11],[7,13]].forEach(([u,v]) => x.fillRect(a+u+Math.round((u-8)*t*.5), b+v-Math.round(t*6), 1, 1)); } }
+}
+const farmSide = () => sec('구획 현황','칸마다 따로 자랍니다', CROPS.map((c,b) => { const t = S.farm.slice(b*4,b*4+4), ripe = t.filter(p=>p.s===3).length, dry = t.filter(p=>(p.s===1||p.s===2)&&!p.u).length, grow = t.filter(p=>p.u), nx = grow.length ? Math.min(...grow.map(p=>p.u)) : 0;
+    return `<div class="ln">${pix(c.k,36)}<div><b>${c.n}</b><small>${[ripe?'거둘 것 '+ripe+'칸':'', dry?'마른 흙 '+dry+'칸':'', nx?'다음 성장 '+fmtLeft(nx-Date.now())+' 뒤':''].filter(Boolean).join(' · ') || '빈 밭'}</small></div></div>`; }).join('')
+    + '<p class="hint" style="margin-top:8px">심고 나서 물을 두 번 줘야 다 자랍니다. 다 자란 칸은 하나씩 거둡니다.</p>')
+  + sec('거둔 것','가방에 있음',['lettuce','potato','bean'].some(k=>S.bag[k])?`<div class="items">${['lettuce','potato','bean'].filter(k=>S.bag[k]).map(k=>`<div class="it">${pix(k,40)}<b>${ITEMS[k].n}</b><em>${S.bag[k]}</em></div>`).join('')}</div>`:'<p class="xp">아직 거둔 것이 없습니다.</p>');
 V.farm = () => (farmTick(), ttl('B1','농장')) + frame({
-  left: sec('재배 구획','물을 줘야 자랍니다',`<div class="g3">${CROPS.map((c,i)=>{const p=S.farm[i], s=p.s;
-    return `<button class="plotb s${s}" data-act="farm" data-i="${i}"><span class="soil" id="soil${i}">${s?pix(s===1?'seed':s===2?'sprout':c.k,80):''}</span>
-      <span class="rowx" style="justify-content:space-between"><b>${c.n}</b><small>${STAGE[s]}</small></span>${dots3(s)}
-      <span class="act">${s===0?'눌러서 심기':s===3?'눌러서 거두기':p.u?'자라는 중 · '+fmtLeft(p.u-Date.now())+' 남음':'목이 마릅니다 · 눌러서 물 주기'}</span><small>다 자라는 데 ${c.g}시간 · 물은 두 번</small></button>`;}).join('')}</div>`),
-  tabs:[['store','창고',()=>sec('거둔 것','가방에 있음',['lettuce','potato','bean'].some(k=>S.bag[k])?`<div class="items">${['lettuce','potato','bean'].filter(k=>S.bag[k]).map(k=>`<div class="it">${pix(k,40)}<b>${ITEMS[k].n}</b><em>${S.bag[k]}</em></div>`).join('')}</div>`:'<p class="xp">아직 거둔 것이 없습니다.</p>')]] });
+  left: `<div class="gwrap" id="fwrap"><canvas id="fm" width="${VW}" height="${VH}" aria-label="농장 지도"></canvas><div class="fbar" id="fbar"></div></div>
+    <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
+      <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 심기·물 주기·거두기</p>
+      <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
+  tabs:[['plots','밭',farmSide]] });
 
 const hapHTML = r => `<div class="hap"><div class="sd${r.res==='win'?' w':''}">${esc(P.name)} · ${r.label}<b>${r.mine}</b>주사위 ${r.md} + ${r.sname} ${r.stat}${r.bonus?' + 버티기 '+r.bonus:''} + 윤도현 1</div><span class="vs">합</span><div class="sd${r.res==='lose'?' w':''}">${FOE.name}<b>${r.foe}</b>주사위 ${r.ed} + ${FOE.bonus}</div></div><p class="narr">${r.t}</p>`;
 V.ward = () => {
@@ -1859,6 +2095,7 @@ function render(){
     $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#vit').textContent = `체력 ${S.hp}/${maxHp()} · 침식도 ${S.ero}`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
+    if(cur==='farm'){ fBar(); if(!F.raf) F.raf = requestAnimationFrame(fLoop); }
   }
   paintMsgr(); paintModal(); save();
   if(aid && !S.modal){ const e = document.getElementById(aid); if(e && e !== document.activeElement){ e.focus(); try{ if(sel!=null) e.setSelectionRange(sel,sel); }catch(x){} } }
@@ -1868,6 +2105,10 @@ function go(name){
   if(!V[name]) name = 'office';
   if(S.ex && !S.ex.fin && !['gate','office','login'].includes(name)){ toast('탐사 중입니다. 엘리베이터로 돌아가야 다른 층에 갈 수 있어요.'); name = 'gate'; }
   cur = name; S.note = ''; G.held = [];
+  if(name==='admin' && !CL.admin){ cur = name = 'office'; }
+  if(name==='roster') pullRoster().then(()=>{ if(cur==='roster') render(); });
+  if(name==='admin') admLoad();
+  if(name==='desk') pullNotes().then(()=>{ if(cur==='desk') refreshSide(); });
   if(FLOORS.some(f=>f.id===name)) S.at = name;
   if(location.hash.slice(1) !== name){ try{ selfNav++; location.hash = name; }catch(e){ selfNav = 0; } }
   render(); window.scrollTo(0,0);
@@ -1910,23 +2151,25 @@ function finishDisp(early){
 }
 const BUSY = ['extract','fight','farm','sleep','ration','buy','sell','use','depart','autogo','dispgo'];
 const ACT = {
-  login(){ S.in = true; post('work',{sys:1,t:P.name+' 사원이 출근했습니다.'}); S.rooms.work.un = Math.max(0,S.rooms.work.un-1); go('office'); },
-  logout(){ S.in = false; S.msg.open = false; go('login'); },
+  login(){ if(!CL.loaded) return; S.in = true; showNotices(); post('work',{sys:1,t:P.name+' 사원이 출근했습니다.'}); S.rooms.work.un = Math.max(0,S.rooms.work.un-1); go('office'); },
+  logout(){ S.in = false; S.msg.open = false; go('login'); cloudPush(); },
+  authmode(el){ CL.mode = el.dataset.v; CL.err = ''; const m = $('#au-mail'); if(m) CL.mail = m.value; render(); },
+  async signout(){ await cloudPush(); try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); },
+  notedel(el){ delRow('notes', +el.dataset.id).then(pullNotes).then(refreshSide); },
+  admsel(el){ CL.adm.sel = el.dataset.v; render(); },
+  admdel(el){ if(!el.dataset.sure){ el.dataset.sure = 1; el.textContent = '한 번 더'; return; } admDel(el.dataset.t, el.dataset.id, el.dataset.id2); },
+  admrole(el){ admRole(el.dataset.v, el.dataset.on==='1'); },
+  admreload(){ admLoad(); },
   close(){ S.modal = null; render(); },
   skinv(el){ const r = document.documentElement; if(el.dataset.v==='light') r.dataset.skin = 'light'; else delete r.dataset.skin; save(); render(); },
-  reset(){ noSave = true; try{ localStorage.removeItem('onbam-draft'); }catch(e){} location.hash = ''; location.reload(); },
-  rehire(){ noSave = true; try{ localStorage.removeItem('onbam-draft'); }catch(e){} location.hash = ''; location.reload(); },
+  async reset(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
+  async rehire(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
   sleep(){ if(S.busy) return; if(!leftToday('sleep')){ toast('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.busy = 'sleep'; S.note = ''; render();
     setTimeout(() => { const h = Math.min(maxHp(),S.hp+30+petBonus())-S.hp; S.hp += h; S.busy = null; S.note = `체력 +${h}`; render(); floatTxt(`체력 +${h}`,'ok'); }, 1500); },
   use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return; give(k,-1); if(it.sp){ S.sp += it.sp; render(); floatTxt('능력치 점수 +'+it.sp,'ok'); return; } if(it.hp) S.hp = Math.min(maxHp(),S.hp+it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0,S.ero+it.ero); render(); floatTxt(it.hp?`체력 +${it.hp}`:`침식도 ${it.ero}`, it.hp?'ok':'ex'); },
   ration(){ if(S.ration) return; S.ration = true; give('can',2); give('water',2); give('calm',1); render(); floatTxt('배급 +5','ok'); },
   buy(el){ const k = el.dataset.k, it = ITEMS[k]; if(S.zz < it.price) return; S.zz -= it.price; give(k); render(); floatMany([[`+1 ${it.n}`,'ok'],[`−${it.price} Zz`,'']]); },
   sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
-  farm(el){ const i = +el.dataset.i, p = S.farm[i], s = p.s, c = CROPS[i];
-    if(s===0){ p.s = 1; p.u = 0; render(); floatTxt('심었다','ok'); }
-    else if(s===3){ const n = 2+Math.floor(S.str/10); p.s = 0; p.u = 0; give(c.k,n); render(); floatTxt(`+${n} ${ITEMS[c.k].n}`,'ok'); }
-    else if(p.u){ toast('자라는 중입니다. ' + fmtLeft(p.u-Date.now()) + ' 뒤에 다시 와 주세요.'); }
-    else { p.u = Date.now() + c.g*1800000; S.didWater = true; render(); floatTxt('물 주기','ex'); const so = $('#soil'+i); if(so) so.classList.add('drop'); } },
   room(el){ S.room = el.dataset.v; render(); },
   extract(){ if(S.busy) return; if(!leftToday('extract')){ toast('오늘 추출 횟수를 다 썼습니다. 자정에 다시 열립니다.'); return; } S.day.extract++; S.busy = 'extract'; render();
     setTimeout(() => { const ok = Math.random()*100 < extractRate(), up = Math.max(4, rnd(10,14)-Math.floor(S.men/5)); let zz = 0;
@@ -1986,7 +2229,7 @@ const ACT = {
     else { if(S.sp <= 0){ toast(S.statLock ? '남은 점수가 없습니다. 크리처 문서 한 건을 다 채우면 1점을 받습니다.' : '남은 점수가 없습니다. 다른 능력치를 먼저 내려 주세요.'); return; } S[k]++; S.sp--; }
     S.hp = Math.min(S.hp, maxHp()); save(); render(); },
   statlock(){ S.statLock = true; save(); render(); toast('능력치를 확정했습니다.'); },
-  mates(){ S.msg = {open:true, tab:'me', room:null}; paintMsgr(); },
+  mates(){ go('roster'); },
   craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; Object.entries(r.need).forEach(([k,n])=>give(k,-n)); give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
   gacha(){ if(S.zz < 150) return; S.zz -= 150; let n = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(n <= w){ k = id; break; } n -= w; } give(k); S.lastGacha = k; render(); floatTxt('+1 '+ITEMS[k].n,'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
@@ -2010,7 +2253,7 @@ const ACT = {
     check(); render(); floatMany(fx); },
   rswhy(el){ S.rsWhy = el.dataset.v; render(); },
   rsack(){ S.rsAck = !S.rsAck; render(); },
-  resign(){ if(!(S.rsAck && S.rsName===P.name)) return; noSave = true; try{ localStorage.removeItem('onbam-draft'); }catch(e){} if(S.rsNote.trim()) post('work',{tm:now(),who:P.name,me:1,t:S.rsNote.trim()}); post('work',{sys:1,t:P.name+' 사원의 사직서가 수리되었습니다.'}); S.resigned = true; S.in = false; S.msg.open = false; go('login'); },
+  resign(){ if(!(S.rsAck && S.rsName===P.name)) return; noSave = true; wipeSave(); if(S.rsNote.trim()) post('work',{tm:now(),who:P.name,me:1,t:S.rsNote.trim()}); post('work',{sys:1,t:P.name+' 사원의 사직서가 수리되었습니다.'}); S.resigned = true; S.in = false; S.msg.open = false; go('login'); },
   msgr(){ S.msg.open = !S.msg.open; if(S.msg.open && S.msg.tab==='msg' && S.msg.room) S.rooms[S.msg.room].un = 0; paintMsgr(); if(S.msg.open && $('#say')) $('#say').focus(); },
   mtab(el){ S.msg.tab = el.dataset.v; if(el.dataset.v==='msg' && S.msg.room) S.rooms[S.msg.room].un = 0; paintMsgr(); },
   mroom(el){ S.msg.room = el.dataset.v; S.rooms[S.msg.room].un = 0; paintMsgr(); $('#say').focus(); },
@@ -2039,11 +2282,11 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if(e.key==='Escape' && S.msg.open){ S.msg.open = false; paintMsgr(); return; }
   const t = e.target, el = t && t.matches ? t : null, typing = el && el.matches('input,textarea,select');
-  if(!typing && cur==='gate' && S.ex && !S.modal){ const k = KEYMAP[e.key]; if(k){ e.preventDefault(); if(!(e.repeat && (k==='a'||k==='b'))) gInput(k, true); return; } }
+  if(!typing && ((cur==='gate' && S.ex) || cur==='farm') && !S.modal){ const k = KEYMAP[e.key]; if(k){ e.preventDefault(); if(!(e.repeat && (k==='a'||k==='b'))) gInput(k, true); return; } }
   if(e.key==='Enter' && el && el.matches('div[data-go]')) go(t.dataset.go);
 });
 document.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if(k && DIRV[k]) gInput(k, false); });
-window.addEventListener('blur', () => { G.held = []; });
+window.addEventListener('blur', () => { G.held = []; F.held = []; });
 document.addEventListener('input', e => {
   const t = e.target;
   if(t.id==='rs-name' || t.id==='rs-note'){ if(t.id==='rs-name') S.rsName = t.value.trim(); else S.rsNote = t.value;
@@ -2053,7 +2296,10 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
-  if(e.target.id === 'noteform'){ const v = $('#notein').value.trim(); if(v){ S.notes.unshift({t:v.slice(0,60), who:P.name, tm:now()}); S.notes = S.notes.slice(0,12); S.day.note = (S.day.note||0) + 1; if(S.day.note === 1){ S.zz += 30; toast('오늘의 첫 포스트잇. 30 Zz'); } render(); } return; }
+  if(e.target.id === 'noteform'){ const v = $('#notein').value.trim(); if(v) postNote(v.slice(0,60)); return; }
+  if(e.target.id === 'authform'){ authSubmit(); return; }
+  if(e.target.id === 'admgrant'){ admGrant(); return; }
+  if(e.target.id === 'admnotice'){ admNotice(); return; }
   if(e.target.id !== 'sayform') return;
   const k = S.msg.room, t = $('#say').value.trim(); if(!t || !k) return; $('#say').value = '';
   post(k,{tm:now(),who:P.name,me:1,t});
@@ -2067,7 +2313,7 @@ window.addEventListener('hashchange', () => { if(selfNav > 0){ selfNav--; return
 const tick = () => { const t = now(); $('#clock').textContent = t; const c = $('#ck2'); if(c) c.textContent = t; };
 /* 1초마다: 시계, 자동조사·파견 진행 막대, 끝나면 보고서 */
 setInterval(() => {
-  tick(); let need = rollDay(); if(farmTick() && (cur==='farm'||cur==='office')) need = true; if(cur==='farm' && ++farmSec % 30 === 0) need = true; save();
+  tick(); let need = rollDay(); if(farmTick() && cur==='office') need = true; if(cur==='farm') fBar(); save(); cloudTick();
   ['auto','disp'].forEach(k => { if(!S[k]) return; const p = prog(k);
     document.querySelectorAll(`[data-prog="${k}"]`).forEach(e => e.style.width = p+'%');
     document.querySelectorAll(`[data-left="${k}"]`).forEach(e => e.textContent = leftTxt(k));
@@ -2077,7 +2323,9 @@ setInterval(() => {
   });
   if(need && S.in && !S.busy) render();
 }, 1000);
-window.addEventListener('pagehide', save); load(); render(); tick();
+window.addEventListener('pagehide', () => { save(); CL.ka = true; cloudPush(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ save(); cloudPush(); } });
+V.roster = vRoster; V.admin = vAdmin; render(); tick(); boot();
 }
 </script>
 </body>
