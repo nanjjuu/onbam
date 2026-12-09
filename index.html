@@ -1708,6 +1708,9 @@ body.desk6 .mw{position:fixed;right:7vw;bottom:124px;left:auto;top:auto;width:36
 .admtabs button.on{background:#111;color:#F4F3EF} .admtabs button.on small{color:#bbb}
 .admtabs .rf{margin-left:auto;margin-right:0;border:0;background:transparent;font-size:13px;text-decoration:underline;padding:8px 2px}
 @media (max-width:1180px){ .lob2{grid-template-columns:minmax(0,1fr)} .hist{grid-template-columns:minmax(0,1fr)} .about h2{font-size:26px} }
+.fnm{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.fnm span{position:absolute;transform:translate(-50%,-100%);background:rgba(11,13,14,.82);color:#F4F3EF;font-size:11.500px;font-weight:700;line-height:1;padding:3px 5px;white-space:nowrap}
+.fbar small{opacity:.7;margin-left:6px;font-weight:500}
 /* 관리자실 · 내용 고치기 */
 .edw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
 .edm{display:flex;flex-direction:column;gap:6px}
@@ -2054,7 +2057,7 @@ const P = { name:'서하람', id:'ON-0017', team:'크리처관리 2팀', rank:'�
 const S = { in:false, at:'desk', hp:72, ero:34, eroLock:0, mood:30, gave:0, gear:{}, gearOn:{}, notes:[], pet:null, petLove:0, eroTier:0, lastGacha:null, cap:{}, raid:{}, barr:0, wins:0, str:4, agi:5, men:6, vit:5, sp:0, statLock:false, zz:1240, quota:12480, day:{k:'',sleep:0,extract:0,explore:0}, wk:-1,
   breach:100, breachDone:false, bt:{n:0,last:null,log:[]}, room:'3', lastEx:null, wardLog:[], busy:null,
   didExtract:false, didExplore:false, didWater:false, ration:false, rule:'3', takeTorch:true, ex:null, modal:null, note:'',
-  bag:{water:1,torch:1}, farm:[3,3,2,1, 2,2,1,0, 1,1,0,0].map((v,i)=>({s:v,u:(v===2&&i<6)?Date.now()+2400000:0})), gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
+  bag:{water:1,torch:1}, farm:[], fp:{}, farmV:2, gtab:'self', dest:4, stamping:false, autoDest:4, autoPlan:'safe', auto:null, dispTo:0, dispDays:7, dispMis:0, disp:null, reports:[],
   arc:'C-0388', post:-1,
   resigned:false, rsWhy:RS_WHY[0], rsAck:false, rsName:'', rsNote:'',
   msg:{open:false, tab:'msg', room:null}, set:{alarm:true, dm:true, font:'보통', status:'근무 중'},
@@ -2097,8 +2100,6 @@ function rollDay(){ const d = new Date(Date.now() + 9*3600000), k = d.toISOStrin
   rollDisp(k);
   if(S.wk !== w){ if(S.wk >= 0){ S.ration = false; ch = true; } S.wk = w; }
   return ch; }
-const bedS = i => Math.max(...S.farm.slice(i*4,i*4+4).map(p=>p.s));
-function farmTick(){ let ch = false; S.farm.forEach(p => { if((p.s===1||p.s===2) && p.u && Date.now() >= p.u){ p.s++; p.u = 0; ch = true; } }); return ch; }
 const fmtLeft = ms => { const m = Math.max(1, Math.ceil(ms/60000)); return m >= 60 ? Math.floor(m/60)+'시간 '+(m%60)+'분' : m+'분'; };
 /* 문서 칸을 채웁니다. 한 건을 다 채우면 능력치 점수 1점 */
 function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] = true; shareDoc(id,k);
@@ -2194,12 +2195,14 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{});
       Object.assign(S, d.S); S.set = set; S.docs = docs; S.day = day;
       /* 예전 저장에 남은 가짜 사원 대화와 쪽지방을 걷어 낸다 */
       Object.keys(S.rooms||{}).forEach(k => { const r = S.rooms[k]; if(!r || r.dm){ delete S.rooms[k]; return; } r.list = (r.list||[]).filter(m => m.me || (m.sys && !/최태오|박은솔|8호 탈주 징후 감지/.test(m.t||''))); r.un = 0; }); ['work','rp','pantry'].forEach(k => { if(!S.rooms[k]) S.rooms[k] = {n:{work:'업무',rp:'역극',pantry:'탕비실'}[k], d:'', un:0, list:[]}; }); if(S.msg && S.msg.room && !S.rooms[S.msg.room]) S.msg.room = null; S.in = false; S.msg.open = false;
-      if(Array.isArray(S.farm) && S.farm.length===3 && S.farm.every(p=>p && typeof p==='object')) S.farm = S.farm.flatMap(p=>[0,1,2,3].map(()=>({s:p.s|0,u:p.u||0})));
-      if(!Array.isArray(S.farm) || S.farm.length!==12 || S.farm.some(p=>!p || typeof p!=='object')) S.farm = Array.from({length:12},()=>({s:0,u:0}));
+      /* 예전 혼자 쓰던 밭: 다 자란 건 가방에 넣어 주고 비운다 */
+      if(d.S.farmV !== 2){ (Array.isArray(d.S.farm) ? d.S.farm : []).forEach((q,i) => { const k = (CROPS[Math.floor(i/4)]||{}).k; if(q && q.s===3 && k && ITEMS[k]) S.bag[k] = (S.bag[k]||0)+1; }); S.fp = {}; S.farmV = 2; }
+      S.farm = []; if(!S.fp || typeof S.fp !== 'object' || Array.isArray(S.fp)) S.fp = {};
       DISP.forEach(s => { if(S.docs[s.cr.id] && !CR(s.cr.id)) CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); }); }
     else if(d.set) Object.assign(S.set, d.set);
     if(d.skin==='light') document.documentElement.dataset.skin='light'; } }catch(e){}
   if(!HAIRS.includes(P.hair)) P.hair = HAIRS[0]; if(!CLOTHES.includes(P.cloth)) P.cloth = CLOTHES[1]; lookFix(P);
+  if(!S.fp || typeof S.fp !== 'object') S.fp = {}; if(!Array.isArray(S.farm)) S.farm = []; if(!fOn()) fLocal();
   rollDay(); farmTick(); S.hp = Math.min(S.hp, maxHp()); }
 
 /* ───────── 서버 (Supabase) ─────────
@@ -2273,6 +2276,9 @@ async function cloudPush(){
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
   if(isWide() && CL.sec % 60 === 1 && sb) pullRoster().then(paintMsgr);
   if(CL.sec % 5 === 0 && S.in && !document.hidden) pullChat();
+  if(S.in && !document.hidden && CL.sec % (cur==='farm' ? 3 : 45) === 2) pullFarm();
+  if(cur==='farm' && CL.sec % 2 === 0) farmSend('pos');
+  if(cur==='farm' && CL.sec % 5 === 4 && fOn()) refreshSide();
   if(CL.sec % 20 === 0) cloudPush();
   if(CL.sec % 60 === 0) pullGrants();
   if(CL.sec % 30 === 0 && cur==='desk' && S.in) pullNotes().then(()=>{ const a = document.activeElement; if(cur==='desk' && !(a && a.id==='notein')) refreshSide(); });
@@ -3340,63 +3346,125 @@ V.store = () => ttl('2F','비품실') + frame({ main:'배급 · 매점',
 
 /* ───────── 걸어 다니는 농장 ─────────
    밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
-const FARM = {fl:'asph', w:15, h:11, map:['###############','###############','#M...........S#','#.............#','#.11..22..33..#','#.11..22..33..#','#.............#','#.............#','#...P.....P...#','#.............#','###############']};
-const F = {x:7, y:7, dir:'up', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0};
+/* 밭은 모두가 같이 씁니다. 한 사람이 열두 칸까지 심고, 물은 누구 칸에나 줄 수 있고, 거두는 건 심은 사람만 합니다.
+   표(farm_plots)가 없거나 로그인 전이면 혼자 쓰는 밭으로 열립니다 */
+const FBEDS = 10, FSEC = 80, FCAP = 12;
+const FARM = (() => { const w = 2 + FBEDS*3 + 1, rows = [];
+  const line = f => Array.from({length:w}, (_,x) => x===0 || x===w-1 ? '#' : f(x)).join('');
+  rows.push('#'.repeat(w), '#'.repeat(w), line(x => x===1 ? 'M' : x===w-2 ? 'S' : '.'), line(() => '.'));
+  for(let s=0; s<3; s++){ for(let r=0; r<4; r++) rows.push(line(x => x >= 2 && x < 2+FBEDS*3 && (x-2)%3 < 2 ? String(s+1) : '.')); rows.push(line(() => '.'), line(() => '.')); }
+  rows.push('#'.repeat(w)); return {fl:'asph', w, h:rows.length, map:rows}; })();
+const F = {x:16, y:3, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0};
+let FP = {};
 const fChar = (x,y) => (FARM.map[y]||'')[x] || '#';
-const fIdx = (x,y) => { const c = fChar(x,y); if(!'123'.includes(c)) return -1; const b = +c-1; return b*4 + (y-4)*2 + (x-(2+b*4)); };
+const fIdx = (x,y) => { const c = fChar(x,y); if(!'123'.includes(c)) return -1; const s = +c-1; return s*FSEC + Math.floor((x-2)/3)*8 + (y-(4+s*6))*2 + (x-2)%3; };
 const fSolid = (x,y) => '#MSP'.includes(fChar(x,y)) || fIdx(x,y) >= 0;
-const cropOf = i => CROPS[Math.floor(i/4)];
+const cropOf = i => CROPS[Math.min(CROPS.length-1, Math.floor(i/FSEC))] || CROPS[0];
 const fFace = () => { const [dx,dy] = DIRV[F.dir]; return [F.x+dx, F.y+dy]; };
+const fOn = () => !!(CL.farmOn && sb && CL.user);
+const fMine = p => !fOn() || (CL.user && p.uid === CL.user.id);
+const fEff = p => { const done = p.u && Date.now() >= p.u; return {s:Math.min(3, p.s + (done ? 1 : 0)), wet:p.u && !done ? p.u : 0}; };
+const fMyN = () => Object.values(FP).filter(fMine).length;
+function fSync(){ const mine = Object.values(FP).filter(fMine).map(p => { const e = fEff(p); return {s:e.s, u:e.wet}; }), j = JSON.stringify(mine), ch = j !== F.last; F.last = j; S.farm = mine; return ch; }
+function fLocal(){ FP = {}; Object.entries(S.fp||{}).forEach(([i,p]) => { if(p && p.s) FP[i] = {uid:'me', who:P.name, s:p.s, u:p.u||0}; }); fSync(); }
+function fKeep(){ if(fOn()) return; S.fp = {}; Object.entries(FP).forEach(([i,p]) => { S.fp[i] = {s:p.s, u:p.u}; }); }
+async function pullFarm(){ if(!sb || !CL.user) return;
+  try{ const {data, error} = await sb.from('farm_plots').select('idx,user_id,who,s,u');
+    if(error){ if(CL.farmOn !== false){ CL.farmOn = false; fLocal(); } return; }
+    CL.farmOn = true; const nx = {}; (data||[]).forEach(r => { const i = r.idx|0; if(i < 0 || i >= FSEC*3) return; nx[i] = {uid:r.user_id, who:String(r.who||'사원').slice(0,12), s:r.s===2 ? 2 : 1, u:r.u ? new Date(r.u).getTime() : 0}; });
+    FP = nx; if(fSync() && cur==='farm') refreshSide(); if(cur==='farm') fBar();
+  }catch(e){ if(CL.farmOn !== false){ CL.farmOn = false; fLocal(); } } }
+function farmTick(){ return fSync(); }
 function fHint(){
   if(F.msg && Date.now() < F.mt) return F.msg;
   const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
-  if(i >= 0){ const p = S.farm[i], nm = ITEMS[cropOf(i).k].n;
-    if(p.s===0) return `빈 밭 · <b>A</b> ${nm} 심기`;
-    if(p.s===3) return `${nm} · 다 자랐다 · <b>A</b> 거두기`;
-    if(p.u) return `${nm} · ${STAGE[p.s]} · ${fmtLeft(p.u-Date.now())} 남음`;
-    return `${nm} · 흙이 말랐다 · <b>A</b> 물 주기`; }
+  if(i >= 0){ const p = FP[i], nm = esc(ITEMS[cropOf(i).k].n);
+    if(!p) return `빈 밭 · <b>A</b> ${nm} 심기 <small>내 밭 ${fMyN()}/${FCAP}</small>`;
+    const e = fEff(p), own = fMine(p), who = own ? '내' : `${esc(p.who)} 님의`;
+    if(e.s===3) return own ? `내 ${nm} · 다 자랐다 · <b>A</b> 거두기` : `${who} ${nm} · 다 자랐다 · 주인이 거둘 차례`;
+    if(e.wet) return `${who} ${nm} · ${STAGE[e.s]} · ${fmtLeft(e.wet-Date.now())} 남음`;
+    return `${who} ${nm} · 흙이 말랐다 · <b>A</b> 물 주기`; }
   if(c==='M') return '급수기 · 물뿌리개는 늘 채워져 있다';
   if(c==='S') return '창고 선반 · <b>A</b> 거둔 것 보기';
   return '밭 앞에 서서 <b>A</b>를 누르면 심고, 물 주고, 거둡니다';
 }
 function fBar(){ const el = $('#fbar'); if(el) el.innerHTML = fHint(); }
 function fSay(t){ F.msg = t; F.mt = Date.now() + 1800; fBar(); }
-function fAct(){
+function fDone(){ fSync(); fKeep(); refreshSide(); $('#dock').innerHTML = dockHTML(); $('#lrail').innerHTML = lrailHTML(); save(); farmSend('plots'); }
+async function fAct(){
   const [tx,ty] = fFace(), i = fIdx(tx,ty), c = fChar(tx,ty);
-  if(c==='S'){ const ks = ['lettuce','potato','bean'].filter(k=>S.bag[k]); return fSay(ks.length ? ks.map(k=>`${ITEMS[k].n} ${S.bag[k]}`).join(' · ') : '선반이 비어 있다'); }
-  if(i < 0) return;
-  const p = S.farm[i], cr = cropOf(i), nm = ITEMS[cr.k].n;
-  if(p.s===0){ p.s = 1; p.u = 0; F.fx = {k:'dig', x:tx, y:ty, t:performance.now()}; fSay(`${nm} 씨앗을 심었다`); }
-  else if(p.s===3){ const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); p.s = 0; p.u = 0; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:performance.now(), n}; fSay(`${nm} +${n}`); }
-  else if(p.u){ fSay(`자라는 중 · ${fmtLeft(p.u-Date.now())} 뒤에 다시 오자`); return; }
-  else { p.u = Date.now() + cr.g*1800000; S.didWater = true; F.fx = {k:'water', x:tx, y:ty, t:performance.now()}; fSay('물을 줬다'); }
-  refreshSide(); $('#dock').innerHTML = dockHTML(); $('#lrail').innerHTML = lrailHTML(); save();
+  if(c==='S'){ const ks = CROPS.map(x=>x.k).filter(k=>S.bag[k]); return fSay(ks.length ? ks.map(k=>`${esc(ITEMS[k].n)} ${S.bag[k]}`).join(' · ') : '선반이 비어 있다'); }
+  if(i < 0 || F.busy) return;
+  const p = FP[i], cr = cropOf(i), nm = esc(ITEMS[cr.k].n), on = fOn(), now = performance.now();
+  F.busy = 1;
+  try{
+    if(!p){
+      if(fMyN() >= FCAP){ fSay(`한 사람이 ${FCAP}칸까지 심을 수 있어요`); return; }
+      if(on){ const {error} = await sb.from('farm_plots').insert({idx:i, who:(P.name||'사원').slice(0,12)}); if(error){ await pullFarm(); fSay(FP[i] ? '한발 늦었다. 누가 먼저 심었다' : '지금은 심을 수 없다'); return; } }
+      FP[i] = {uid:on ? CL.user.id : 'me', who:P.name, s:1, u:0}; F.fx = {k:'dig', x:tx, y:ty, t:now}; fSay(`${nm} 씨앗을 심었다`); }
+    else { const e = fEff(p), own = fMine(p);
+      if(e.s===3){ if(!own){ fSay(`${esc(p.who)} 님이 거둘 차례다`); return; }
+        if(on){ const {error} = await sb.from('farm_plots').delete().eq('idx', i).eq('user_id', CL.user.id); if(error){ fSay('지금은 거둘 수 없다'); return; } }
+        const n = 1 + (Math.random() < S.str*0.03 ? 1 : 0); delete FP[i]; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:now, n}; fSay(`${nm} +${n}`); }
+      else if(e.wet){ fSay(`자라는 중 · ${fmtLeft(e.wet-Date.now())} 뒤에 다시 오자`); return; }
+      else { const hrs = Math.max(0.1, Math.min(48, (+cr.g||2)/2));
+        if(on){ const {data, error} = await sb.rpc('farm_water', {p_idx:i, p_hours:hrs}); if(error || data === false){ await pullFarm(); fSay('누가 방금 물을 줬다'); return; } }
+        p.s = e.s; p.u = Date.now() + hrs*3600000; S.didWater = true; F.fx = {k:'water', x:tx, y:ty, t:now}; fSay(own ? '물을 줬다' : `${esc(p.who)} 님 밭에 물을 줬다`); } }
+    fDone();
+  } finally { F.busy = 0; }
 }
+/* 같이 있는 사원: 자리만 주고받습니다 */
+const fLook = k => { k = k || {}; return {h:HAIRS.includes(k.h)?k.h:HAIRS[0], c:CLOTHES.includes(k.c)?k.c:CLOTHES[1], s:SKINS.includes(k.s)?k.s:SKINS[0], hs:lookN(k.hs,HSTY.length), ey:lookN(k.ey,EYES.length), ac:lookN(k.ac,ACCS.length)}; };
+function farmSend(ev){ const ch = CL.fch; if(!ch || !CL.fok) return; const t = F.mv || {tx:F.x, ty:F.y};
+  try{ ch.send({type:'broadcast', event:ev||'pos', payload:{id:CL.user.id, n:(P.name||'사원').slice(0,12), x:t.tx, y:t.ty, d:F.dir, lk:LK()}}); }catch(e){} }
+function farmJoin(){ if(CL.fch || !sb || typeof sb.channel !== 'function' || !CL.user) return; CL.fpeers = {};
+  try{ const ch = sb.channel('onbam-farm-b1', {config:{broadcast:{self:false}}});
+    ch.on('broadcast', {event:'pos'}, m => { const d = m && m.payload; if(!d || typeof d.id !== 'string' || d.id.length > 64 || d.id === CL.user.id) return;
+        const x = d.x|0, y = d.y|0; if(x < 0 || y < 0 || x >= FARM.w || y >= FARM.h || !DIRV[d.d]) return;
+        const o = CL.fpeers[d.id] || (CL.fpeers[d.id] = {px:x*16, py:y*16, st:0}); o.n = String(d.n||'사원').slice(0,12); o.x = x; o.y = y; o.d = d.d; o.lk = fLook(d.lk); o.t = Date.now(); })
+      .on('broadcast', {event:'bye'}, m => { const d = m && m.payload; if(d && typeof d.id === 'string') delete CL.fpeers[d.id]; })
+      .on('broadcast', {event:'plots'}, () => pullFarm())
+      .subscribe(st => { CL.fok = st === 'SUBSCRIBED'; if(CL.fok) farmSend('pos'); });
+    CL.fch = ch; }catch(e){ CL.fch = null; } }
+function farmLeave(){ const ch = CL.fch; if(!ch) return; farmSend('bye'); CL.fch = null; CL.fok = false; CL.fpeers = {}; try{ sb.removeChannel(ch); }catch(e){} }
 function fInput(k, down){
   if(DIRV[k]){ if(down){ if(!F.held.includes(k)) F.held.push(k); } else F.held = F.held.filter(v=>v!==k); return; }
   if(down && k==='a') fAct();
 }
 function fLoop(ts){
-  if(cur!=='farm'){ F.raf = 0; F.held = []; F.mv = null; return; }
+  if(cur!=='farm'){ F.raf = 0; F.held = []; F.mv = null; farmLeave(); return; }
   F.raf = requestAnimationFrame(fLoop);
   if(F.mv){ F.mv.p = Math.min(1, (ts-F.mv.t0)/150); if(F.mv.p >= 1){ F.x = F.mv.tx; F.y = F.mv.ty; F.mv = null; fBar(); } }
   if(!F.mv && !S.modal){ const d = F.held[F.held.length-1];
     if(d){ const turn = F.dir !== d; F.dir = d; const [dx,dy] = DIRV[d], tx = F.x+dx, ty = F.y+dy;
-      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; } else if(turn){ F.msg = ''; fBar(); } } }
+      if(!fSolid(tx,ty)){ F.mv = {fx:F.x, fy:F.y, tx, ty, t0:ts, p:0}; F.steps++; F.msg = ''; farmSend('pos'); } else if(turn){ F.msg = ''; fBar(); farmSend('pos'); } } }
   fDraw(ts);
 }
 function fDraw(ts){
   const cv = document.getElementById('fm'); if(!cv) return;
   const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; const f = Math.floor(ts/520) % 2;
-  for(let ty=0; ty<FARM.h; ty++) for(let tx=0; tx<FARM.w; tx++){
-    x.drawImage(tileImg(FARM,tx,ty,f), tx*16, ty*16);
-    const i = fIdx(tx,ty); if(i < 0) continue;
-    const p = S.farm[i], wet = p.u ? 1 : 0;
-    x.drawImage(mk('soil'+wet, R => { R(0,0,16,16,'k'); R(1,1,14,14, wet?'k':'d'); [3,8,13].forEach(y => R(2,y,12,1, wet?'d':'m')); if(wet){ R(4,5,1,1,'m'); R(10,10,1,1,'m'); } }), tx*16, ty*16);
-    if(p.s) x.drawImage(spCanvas(p.s===1?'seed':p.s===2?'sprout':cropOf(i).k), tx*16, ty*16 - (p.s===3 && f ? 1 : 0));
-  }
   let px = F.x*16, py = F.y*16;
   if(F.mv){ px = (F.mv.fx + (F.mv.tx-F.mv.fx)*F.mv.p)*16; py = (F.mv.fy + (F.mv.ty-F.mv.fy)*F.mv.p)*16; }
+  const cx = Math.round(Math.max(0, Math.min(FARM.w*16-VW, px+8-VW/2))), cy = Math.round(Math.max(0, Math.min(FARM.h*16-VH, py+8-VH/2)));
+  x.save(); x.translate(-cx, -cy);
+  const x0 = Math.floor(cx/16), y0 = Math.floor(cy/16);
+  for(let ty=y0; ty<=y0+Math.ceil(VH/16) && ty<FARM.h; ty++) for(let tx=x0; tx<=x0+Math.ceil(VW/16) && tx<FARM.w; tx++){
+    x.drawImage(tileImg(FARM,tx,ty,f), tx*16, ty*16);
+    const i = fIdx(tx,ty); if(i < 0) continue;
+    const p = FP[i], e = p ? fEff(p) : null, wet = e && e.wet ? 1 : 0;
+    x.drawImage(mk('soil'+wet, R => { R(0,0,16,16,'k'); R(1,1,14,14, wet?'k':'d'); [3,8,13].forEach(y => R(2,y,12,1, wet?'d':'m')); if(wet){ R(4,5,1,1,'m'); R(10,10,1,1,'m'); } }), tx*16, ty*16);
+    if(!p) continue;
+    x.drawImage(spCanvas(e.s===1?'seed':e.s===2?'sprout':cropOf(i).k), tx*16, ty*16 - (e.s===3 && f ? 1 : 0));
+    if(fMine(p)){ x.fillStyle = PX.l; x.fillRect(tx*16+12, ty*16+1, 3, 1); x.fillRect(tx*16+14, ty*16+1, 1, 3); }
+  }
+  /* 다른 사원 */
+  const now = Date.now(), tags = [];
+  Object.entries(CL.fpeers||{}).forEach(([id,o]) => { if(now - o.t > 9000){ delete CL.fpeers[id]; return; }
+    const gx = o.x*16, gy = o.y*16, sp = 1.8; const mvg = o.px !== gx || o.py !== gy;
+    if(Math.abs(gx-o.px) > 48 || Math.abs(gy-o.py) > 48){ o.px = gx; o.py = gy; } else { o.px += Math.max(-sp, Math.min(sp, gx-o.px)); o.py += Math.max(-sp, Math.min(sp, gy-o.py)); }
+    const wf = mvg ? (Math.floor(ts/150) % 2 ? 'a' : 'b') : '';
+    x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[o.d]+wf, {...o.lk, flip:o.d==='right'}), Math.round(o.px), Math.round(o.py) - (wf ? 1 : 0));
+    tags.push([o.n, o.px-cx+8, o.py-cy-3]); });
   const wf = F.mv && F.mv.p < .55 ? (F.steps % 2 ? 'a' : 'b') : '';
   x.drawImage(spCanvas({down:'pd',up:'pu',left:'ps',right:'ps'}[F.dir]+wf, {...LK(), flip:F.dir==='right'}), Math.round(px), Math.round(py) - (wf ? 1 : 0));
   /* 바라보는 밭 칸에 모서리 표시 */
@@ -3406,13 +3474,17 @@ function fDraw(ts){
     if(F.fx.k==='water') [[3,0],[8,3],[12,1],[6,6]].forEach(([u,v]) => x.fillRect(a+u, b-6+v+Math.round(t*12), 1, 2));
     else if(F.fx.k==='get'){ x.drawImage(spCanvas(cropOf(fIdx(F.fx.x,F.fx.y)).k), a, b-4-Math.round(t*10)); }
     else [[2,12],[13,11],[7,13]].forEach(([u,v]) => x.fillRect(a+u+Math.round((u-8)*t*.5), b+v-Math.round(t*6), 1, 1)); } }
+  x.restore();
+  if(ts - F.nt > 90){ F.nt = ts; const el = document.getElementById('fnm'); if(el){ const h = tags.filter(t => t[1] > -10 && t[1] < VW+10 && t[2] > 0 && t[2] < VH).map(t => `<span style="left:${(t[1]/VW*100).toFixed(2)}%;top:${(t[2]/VH*100).toFixed(2)}%">${esc(t[0])}</span>`).join(''); if(h !== F.nh){ F.nh = h; el.innerHTML = h; } } }
 }
-const farmSide = () => sec('구획 현황','칸마다 따로 자랍니다', CROPS.map((c,b) => { const t = S.farm.slice(b*4,b*4+4), ripe = t.filter(p=>p.s===3).length, dry = t.filter(p=>(p.s===1||p.s===2)&&!p.u).length, grow = t.filter(p=>p.u), nx = grow.length ? Math.min(...grow.map(p=>p.u)) : 0;
-    return `<div class="ln">${pix(c.k,36)}<div><b>${c.n}</b><small>${[ripe?'거둘 것 '+ripe+'칸':'', dry?'마른 흙 '+dry+'칸':'', nx?'다음 성장 '+fmtLeft(nx-Date.now())+' 뒤':''].filter(Boolean).join(' · ') || '빈 밭'}</small></div></div>`; }).join('')
-    + '<p class="hint" style="margin-top:8px">심고 나서 물을 두 번 줘야 다 자랍니다. 다 자란 칸은 하나씩 거둡니다.</p>')
-  + sec('거둔 것','가방에 있음',['lettuce','potato','bean'].some(k=>S.bag[k])?`<div class="items">${['lettuce','potato','bean'].filter(k=>S.bag[k]).map(k=>`<div class="it">${pix(k,40)}<b>${ITEMS[k].n}</b><em>${S.bag[k]}</em></div>`).join('')}</div>`:'<p class="xp">아직 거둔 것이 없습니다.</p>');
-V.farm = () => (farmTick(), ttl('B1','농장')) + frame({
-  left: `<div class="gwrap" id="fwrap"><canvas id="fm" width="${VW}" height="${VH}" aria-label="농장 지도"></canvas><div class="fbar" id="fbar"></div></div>
+const farmSide = () => { const mine = Object.entries(FP).filter(([,p]) => fMine(p)), peers = Object.values(CL.fpeers||{});
+  return sec('내 밭', `${mine.length} / ${FCAP}칸`, CROPS.map((c,b) => { const t = mine.filter(([i]) => cropOf(+i) === c).map(([,p]) => fEff(p)), ripe = t.filter(e=>e.s===3).length, dry = t.filter(e=>e.s<3&&!e.wet).length, grow = t.filter(e=>e.wet), nx = grow.length ? Math.min(...grow.map(e=>e.wet)) : 0;
+      return `<div class="ln">${pix(c.k,36)}<div><b>${esc(c.n)}</b><small>${t.length ? [t.length+'칸 심음', ripe?'거둘 것 '+ripe+'칸':'', dry?'마른 흙 '+dry+'칸':'', nx?'다음 성장 '+fmtLeft(nx-Date.now())+' 뒤':''].filter(Boolean).join(' · ') : '아직 안 심음'}</small></div></div>`; }).join('')
+    + `<p class="hint" style="margin-top:8px">${fOn() ? `모두 같이 쓰는 밭이에요. 한 사람이 ${FCAP}칸까지 심고, 물은 남의 칸에도 줄 수 있어요. 거두는 건 심은 사람만 해요.` : '지금은 혼자 쓰는 밭으로 열렸어요. 공용 밭 표가 만들어지면 다 같이 쓰게 돼요.'} 심고 나서 물을 두 번 줘야 다 자라요. 모서리에 흰 표시가 있는 칸이 내 칸이에요.</p>`)
+  + (fOn() ? sec('밭에 있는 사람', `${peers.length+1}명`, `<div class="ln"><span></span><div><b>${esc(P.name)}</b><small>나</small></div></div>` + peers.map(o => `<div class="ln"><span></span><div><b>${esc(o.n)}</b></div></div>`).join('')) : '')
+  + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
+V.farm = () => (farmTick(), farmJoin(), ttl('B1','농장')) + frame({
+  left: `<div class="gwrap" id="fwrap"><canvas id="fm" width="${VW}" height="${VH}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div><div class="fbar" id="fbar"></div></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 심기·물 주기·거두기</p>
       <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
@@ -3630,6 +3702,7 @@ function go(name){
   if(name==='admin' && !CL.admin){ cur = name = 'office'; }
   if((name==='roster' || name==='profile') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
   if(name==='admin') admLoad();
+  if(name==='farm') pullFarm();
   if(name==='desk') pullNotes().then(()=>{ if(cur==='desk') refreshSide(); });
   if(FLOORS.some(f=>f.id===name)) S.at = name;
   if(location.hash.slice(1) !== name){ try{ selfNav++; location.hash = name; }catch(e){ selfNav = 0; } }
