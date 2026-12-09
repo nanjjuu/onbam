@@ -1575,12 +1575,12 @@ body.wide6 .lob-r{display:none} body.wide6 .lob{grid-template-columns:minmax(0,1
 .me6 .btn{width:100%} .me6 .qn b{font-size:30px} .me6 .bar.big{margin:6px 0 10px;height:12px} .me6 .none{font-size:13.500px;color:#555}
 .lbag6{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .lbag6 div{position:relative;border:1.500px solid #111;aspect-ratio:1;display:grid;place-items:center} .lbag6 .px{width:28px;height:28px;filter:grayscale(1)}
 .lbag6 u{position:absolute;right:2px;bottom:0;font-family:var(--m6);font-size:11px;text-decoration:none;font-weight:700}
-body.wide6 #msgr{position:fixed;right:0;top:58px;bottom:52px;width:312px;border-left:1.500px solid #111;display:flex;flex-direction:column;padding:16px 14px;gap:12px;z-index:30;background:#EEEDE9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='1' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.13'/%3E%3C/svg%3E")}
-body.wide6 .onl{position:static;width:auto;height:auto;flex:none;max-height:32%;overflow-y:auto;order:1;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;padding:12px;inset:auto}
-body.wide6 .mw{position:static;width:auto;height:auto;max-height:none;min-height:0;flex:1;order:2;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;inset:auto;display:flex;flex-direction:column;transform:none;animation:none}
-body.wide6 .mw .mb{flex:1;min-height:0;overflow-y:auto}
-body.wide6 .ml{display:none}
-body.wide6 .onl h2{font-family:var(--fs);font-weight:400;font-size:20px;display:flex;align-items:baseline;gap:10px} body.wide6 .onl h2 small{font-family:var(--m6);font-size:11.500px;color:#555} body.wide6 .onl-l div{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0} body.wide6 .onl .btn{margin-top:8px}
+body.desk6 #msgr{position:fixed;right:0;top:58px;bottom:52px;width:312px;border-left:1.500px solid #111;display:flex;flex-direction:column;padding:16px 14px;gap:12px;z-index:30;background:#EEEDE9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='1' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.13'/%3E%3C/svg%3E")}
+body.desk6 .onl{position:static;width:auto;height:auto;flex:none;max-height:32%;overflow-y:auto;order:1;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;padding:12px;inset:auto}
+body.desk6 .mw{position:static;width:auto;height:auto;max-height:none;min-height:0;flex:1;order:2;margin:0;background:#F4F3EF;border:1.500px solid #111;box-shadow:none;inset:auto;display:flex;flex-direction:column;transform:none;animation:none}
+body.desk6 .mw .mb{flex:1;min-height:0;overflow-y:auto}
+body.desk6 .ml{display:none}
+body.desk6 .onl h2{font-family:var(--fs);font-weight:400;font-size:20px;display:flex;align-items:baseline;gap:10px} body.desk6 .onl h2 small{font-family:var(--m6);font-size:11.500px;color:#555} body.desk6 .onl-l div{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0} body.desk6 .onl .btn{margin-top:8px}
 body.wide6 .dock{height:52px;justify-content:center;padding:0 12px}
 .dk-m{display:flex;gap:2px;align-items:stretch;height:100%}
 .dk-m button{display:flex;align-items:baseline;gap:6px;padding:0 13px;height:100%;align-items:center;font-family:var(--f);font-size:14px;color:#555;border-top:3px solid transparent;white-space:nowrap}
@@ -1600,6 +1600,34 @@ body.wide6 .toast{bottom:64px}
   .w6>div{grid-template-columns:60px 200px minmax(0,1fr)}
 }
 @container (max-width:700px){ .ggrid{grid-template-columns:repeat(3,minmax(0,1fr))} .crgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .dests{grid-template-columns:repeat(4,minmax(0,1fr))} .rat6{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* ───────── 여백 ─────────
+   양옆과 위를 비워 한눈에 들어오게. 내 정보는 위 한 줄로, 탐사 화면은 크게 */
+body.wide6 .hub{grid-template-columns:minmax(0,1fr);grid-template-rows:58px auto auto minmax(0,1fr);padding:0 7vw 52px;column-gap:22px}
+body.desk6 .hub{grid-template-columns:minmax(0,1fr) 312px}
+body.wide6 .elev{margin:0 -7vw} body.wide6 .nv{padding:0 7vw}
+body.wide6 .lrail,body.wide6.lobbying .lrail{grid-column:1;grid-row:2;position:static;height:auto;flex-direction:row;align-items:center;gap:16px;margin-top:6vh;padding:10px 16px;border:1.500px solid #111;background:#F4F3EF;overflow:visible;flex-wrap:wrap}
+.lrail>.ph{width:52px;height:52px;border:1.500px solid #111;background:#9A9890;flex:none;overflow:hidden} .lrail>.ph .px{width:100%;height:100%;display:block;filter:grayscale(1)}
+.lrail>.nm b{display:block;font-family:var(--fs);font-weight:400;font-size:22px;line-height:1.1} .lrail>.nm small{display:block;font-family:var(--m6);font-size:11.500px;color:#555;margin-top:3px;white-space:nowrap}
+.lrail>.gs{width:170px} .lrail>.gs .gg6{grid-template-columns:48px minmax(0,1fr) 28px;margin:4px 0}
+.lrail>.sts{display:grid;grid-template-columns:repeat(4,46px);border:1.500px solid #111} .lrail>.sts span{font-size:11.500px;text-align:center;padding:4px 0 2px;border-left:1px solid #111} .lrail>.sts span:first-child{border-left:0}
+.lrail>.sts b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:19px;line-height:1.15}
+.lrail>.bg{margin-left:auto;display:flex;align-items:center;gap:10px} body.desk6 .lrail>.bg .lbl{display:none} .lrail>.bg .lbag6{display:flex;gap:5px} .lrail>.bg .lbag6 div{width:36px;height:36px;aspect-ratio:auto} .lrail>.bg small{font-size:13px;color:#555}
+body.wide6 .mainc,body.wide6.lobbying .mainc{grid-column:1;grid-row:3;margin:14px 0}
+body.wide6 .rail{grid-column:1;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 30px}
+body.desk6 #msgr{right:7vw;top:calc(58px + 6vh);bottom:76px;border:0;padding:0;background:none}
+/* 탐사 */
+.exw{border-top:0} .exw .xbar{margin-bottom:12px}
+.exs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.exm{min-width:0}
+.exw .gwrap,.exw .pad{max-width:calc((100vh - 330px)*15/11)}
+body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11)}
+.exi{display:flex;flex-direction:column;gap:8px}
+.exi button{display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:10px 4px 8px;border:1.500px solid #111;background:#F4F3EF;font-size:12px;font-weight:700}
+.exi button:hover,.exi button.on{background:#111;color:#E9E7E2}
+.expop{position:absolute;right:82px;top:0;width:min(440px,calc(100% - 82px));max-height:min(100%,calc(100vh - 260px));overflow-y:auto;z-index:20;border:1.500px solid #111;background:#F4F3EF;box-shadow:8px 8px 0 #111}
+.expop .h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#111;color:#E9E7E2;padding:8px 12px;font-size:14px} .expop .h button{font-family:var(--m6);font-size:12px;color:#E9E7E2}
+.expop .xbody{padding:14px}
+@media (max-width:900px){ .exs{grid-template-columns:minmax(0,1fr)} .exi{flex-direction:row} .exi button{flex:1;flex-direction:row;justify-content:center;width:auto;gap:6px} .expop{position:static;width:100%;max-height:none;box-shadow:5px 5px 0 #111;grid-row:2} .exi{grid-row:1} .exm{grid-row:3} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2631,23 +2659,21 @@ function elevHTML(){
     <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${portrait()}</button><button class="out" data-act="logout">퇴근</button></div></div>`;
 }
 function lrailHTML(){
-  if(isWide()){ const bag = Object.keys(S.bag), qp = Math.floor(S.quota/200);
-    return `<section class="me6"><div class="lbl k">;ID 내 정보 <span>${P.id}</span></div>
-        <div class="me-t"><button class="ph" data-go="profile" aria-label="내 프로필">${portrait()}</button><div><b>${esc(P.name)}</b><small>${esc(P.team)}<br>${P.rank}</small></div></div>
-        ${P.motto?`<p class="mt">“${esc(P.motto)}”</p>`:''}
-        <div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
-        <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div>
-        <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
-        <button class="btn sm" data-go="profile">프로필 열기</button></section>
-      <section class="me6"><div class="lbl k">;BAG 가방 <span>${bag.reduce((n,k)=>n+S.bag[k],0)}개</span></div>${bag.length ? `<div class="lbag6">${bag.map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('')}</div>` : '<p class="none">비어 있습니다.</p>'}</section>
-      <section class="me6"><div class="lbl k">;QUOTA 4분기 할당량 <span>${qp}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000</span></div><div class="bar big"><i style="width:${Math.min(100,qp)}%"></i></div><button class="btn sm" data-act="donate">100 Zz 넣기</button></section>`; }
+  if(isWide()){ const bag = Object.keys(S.bag);
+    return `<button class="ph" data-go="profile" aria-label="내 프로필">${portrait()}</button>
+      <div class="nm"><b>${esc(P.name)}</b><small>${esc(P.team)} · ${P.rank} · ${P.id}</small></div>
+      <div class="gs"><div class="gg6"><span>체력</span><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><span class="v">${S.hp}</span></div>
+        <div class="gg6"><span>침식도</span><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><span class="v">${S.ero}</span></div></div>
+      <div class="sts">${[['str','근력'],['agi','민첩'],['men','정신력'],['vit','체력']].map(([k,l])=>`<span>${l}<b>${S[k]}</b></span>`).join('')}</div>
+      <div class="bg"><span class="lbl">;BAG 가방 ${bag.reduce((n,k)=>n+S.bag[k],0)}개</span><div class="lbag6">${bag.slice(0,6).map(k=>`<div title="${ITEMS[k].n}">${pix(k,32)}<u>${S.bag[k]}</u></div>`).join('') || '<small>비어 있음</small>'}</div></div>`; }
   const em = navEm(), T = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   return `<div class="fi-h">;FLOOR INDEX</div>` + T.map((e,i)=>`<button class="fi${cur===e[0]?' on':''}" data-go="${e[0]}"><span class="n">0${i+1} /</span><span class="c">${e[1]}</span><b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('') +
     `<div class="fi-end"></div><div class="fi-f"><div class="fi-h" style="padding:0">;LIFTS</div><p>엘리베이터 2기 정상<br>B13 버튼 <span class="rd" style="width:42px"></span></p></div>`;
 }
 const railHTML = () => { if(!isWide()) return ''; const tk = tasks(), left = tk.filter(x=>!x[5]).length;
   return `<section class="sbox"><div class="lbl k">;TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
-    <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>`; };
+    <section class="sbox"><div class="lbl k">;IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px">;OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
+    <section class="sbox"><div class="lbl k">;QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div><button class="btn sm" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>`; };
 function dockHTML(){
   if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
     return `<div class="dk-m">${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
@@ -2667,7 +2693,7 @@ function runsHTML(){
 /* ───────── 사내 메신저 ───────── */
 const SVGI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>' };
-const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches;
+const WIDE = matchMedia('(min-width:1280px)'), isWide = () => WIDE.matches, exing = () => cur==='gate' && !!S.ex, deskOn = () => isWide() && !exing();
 function onlineHTML(){
   const r = CL.roster || [], live = e => Date.now()-new Date(e.seen_at) < 180000, on = r.filter(live);
   const list = r.slice().sort((a,b)=>live(b)-live(a)).slice(0,30);
@@ -2676,7 +2702,7 @@ function onlineHTML(){
 function msgrHTML(){
   const M = S.msg, unread = Object.values(S.rooms).reduce((n,r)=>n+(r.un||0),0);
   const launcher = `<button class="ml${M.open?' x':''}" data-act="msgr" aria-label="${M.open?'메신저 닫기':'사내 메신저 열기'}" aria-expanded="${M.open}">${M.open?SVGI(IC.x):SVGI(IC.chat)+'<b>메신저</b>'}${!M.open&&unread?`<em>${unread}</em>`:''}</button>`;
-  const wide = isWide();
+  const wide = deskOn();
   if(!M.open && !wide) return launcher;
   if(wide && M.tab==='msg' && M.room) S.rooms[M.room].un = 0;
   let body = '', thread = false;
@@ -3159,9 +3185,12 @@ function exploreView(){
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 살피기·넘기기 &nbsp;<kbd>X</kbd> 닫기<br>엘리베이터 앞에서 살피면 복귀합니다</p>
       <div class="ab"><button data-pad="b" aria-label="B 닫기">B</button><button data-pad="a" aria-label="A 살피기">A</button></div></div>`;
-  return frame({ sub:'ex', tabbed:true,
-    bar: `<span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span>`,
-    left, tabs:[['rule','규칙서',()=>lawtag(ex.m)],['rec','현장 기록',exRec],['memo','메모',()=>memos(ex.m)]] });
+  const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>']];
+  const pk = tabs.find(x=>x[0]===S.exPop); FR.cur = pk ? pk[2] : () => '';
+  return `<div class="xwin exw"><div class="xbar"><span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span></div>
+    <div class="exs"><div class="exm">${left}</div>
+      <div class="exi">${tabs.map(t=>`<button class="${pk&&pk[0]===t[0]?'on':''}" data-act="expop" data-v="${t[0]}" aria-expanded="${!!(pk&&pk[0]===t[0])}">${SVGI(t[3])}<span>${t[1]}</span></button>`).join('')}</div>
+      ${pk?`<div class="expop" role="dialog" aria-label="${pk[1]}"><div class="h"><b>${pk[1]}</b><button data-act="expop" data-v="" aria-label="접기">접기 ×</button></div><div class="xbody">${FR.cur()}</div></div>`:''}</div></div>`;
 }
 function autoView(){
   const a = S.auto, di = a ? a.d : S.autoDest, d = MAPS[di], pk = a ? a.plan : S.autoPlan, pl = PLANS[pk], rate = autoRate();
@@ -3266,9 +3295,9 @@ function render(){
   const ae = document.activeElement, aid = ae && ae.id, sel = ae && 'selectionStart' in ae ? ae.selectionStart : null;
   const login = cur==='login';
   $('#top').hidden = login; $('#tube').hidden = login; $('#hub').hidden = login; $('#loginview').hidden = !login;
-  if(login){ document.body.classList.remove('lobbying','wide6'); const lp0 = $('#lp'), st = lp0 ? lp0.scrollTop : 0; $('#loginview').innerHTML = V.login(); if($('#lp')) $('#lp').scrollTop = st; }
+  if(login){ document.body.classList.remove('lobbying','wide6','desk6','exing'); const lp0 = $('#lp'), st = lp0 ? lp0.scrollTop : 0; $('#loginview').innerHTML = V.login(); if($('#lp')) $('#lp').scrollTop = st; }
   else {
-    document.body.classList.toggle('wide6', isWide()); document.body.classList.toggle('lobbying', ['office','profile','resign','guide','roster','admin'].includes(cur));
+    document.body.classList.toggle('wide6', isWide()); document.body.classList.toggle('desk6', deskOn()); document.body.classList.toggle('exing', exing()); document.body.classList.toggle('lobbying', ['office','profile','resign','guide','roster','admin'].includes(cur));
     $('#view').innerHTML = V[cur](); $('#elev').innerHTML = elevHTML(); $('#rail').innerHTML = railHTML(); $('#lrail').innerHTML = lrailHTML(); $('#dock').innerHTML = dockHTML(); $('#vit').textContent = `${S.zz.toLocaleString()} Zz`;
     paintScenes();
     if(cur==='gate' && S.ex && !G.raf){ G.lt = 0; G.raf = requestAnimationFrame(gLoop); }
@@ -3383,6 +3412,7 @@ const ACT = {
   toarchive(){ const g = S.ex && S.ex.got[0]; if(g) S.arc = g[0]; S.ex = null; (S.ftab||(S.ftab={})).archive = 'doc'; go('archive'); },
   arc(el){ S.arc = el.dataset.v; (S.ftab||(S.ftab={})).archive = 'doc'; render(); },
   post(el){ const v = +el.dataset.v; S.post = S.post===v ? -1 : v; render(); },
+  expop(el){ S.exPop = S.exPop===el.dataset.v ? '' : el.dataset.v; render(); },
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
   adest(el){ S.autoDest = +el.dataset.v; render(); },
   aplan(el){ S.autoPlan = el.dataset.v; render(); },
