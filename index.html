@@ -4744,6 +4744,8 @@ const ACT = {
       let back = 0; STK.forEach(s => { const base = S[s] - (bon[s]||0); if(base > 1){ back += base - 1; S[s] = 1 + (bon[s]||0); } }); if(!back){ toast('돌려받을 능력치가 없어요.'); return; }
       give(k,-1); S.sp += back; S.stPend = null; S.statLock = false; S.hp = Math.min(S.hp, maxHp()); save(); go('profile'); toast(`능력치 ${back}점을 돌려받았어요. 다시 나누고 확정해 주세요.`); return; }
     if(it.rename){ if(S.renameOk){ CL.dr = null; go('profile'); toast('이미 이름을 바꿀 수 있는 상태예요. 프로필에서 적어 주세요.'); return; } S.renameOk = 2; CL.dr = null; save(); go('profile'); toast('새 이름을 적고 확정해 주세요. 취소하면 신청서는 그대로 남아요.'); return; }
+    if(!it.sp){ const hpUp = it.hp > 0, eroDn = it.ero < 0, hpFull = S.hp >= maxHp(), eroLow = S.ero <= (S.eroLock||0);
+      if((hpUp || eroDn) && (!hpUp || hpFull) && (!eroDn || eroLow) && !(it.hp < 0) && !(it.ero > 0)){ popup(hpUp && eroDn ? '체력은 이미 가득 찼고, 침식도도 더 내려갈 곳이 없어요.' : hpUp ? `체력이 이미 가득 찼어요. (${S.hp} / ${maxHp()})<br>${esc(josa(it.n,'은','는'))} 아껴 두세요.` : (S.eroLock ? `침식도가 이미 가장 낮아요. 장비 때문에 ${S.eroLock} 아래로는 내려가지 않아요.` : '침식도가 이미 0이에요.') + `<br>${esc(josa(it.n,'은','는'))} 아껴 두세요.`, '이미 가득 찼어요'); return; } }
     give(k,-1); if(it.sp){ S.sp += it.sp; render(); floatTxt('능력치 점수 +'+it.sp,'ok'); return; } if(it.hp) S.hp = Math.min(maxHp(),S.hp+it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0,S.ero+it.ero); render(); floatTxt(it.hp?`체력 +${it.hp}`:`침식도 ${it.ero}`, it.hp?'ok':'ex'); },
   ration(){ if(S.ration) return; S.ration = true; give('can',2); give('water',2); give('calm',1); render(); floatTxt('배급 +5','ok'); },
   buy(el){ const k = el.dataset.k, it = ITEMS[k], q = document.querySelector(`[data-q="${k}"]`), n = Math.max(1, Math.min(99, parseInt(q && q.value, 10) || 1)), cost = it.price * n;
