@@ -1965,6 +1965,24 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .ghow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .ghow>div{border:1.5px solid #111;background:#fff;padding:12px 14px} .ghow em{font-family:'Anton',sans-serif;font-style:normal;font-size:22px;line-height:1;margin-right:8px} .ghow b{font-size:15px} .ghow p{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:#333;word-break:keep-all}
 @media (max-width:700px){ .ghow{grid-template-columns:minmax(0,1fr)} }
 .st6 em .mx{display:block;font-size:10px;color:#B3261E;font-weight:700;line-height:1}
+/* 묶음 M: 팝업은 상자 없이, 어둡게 가린 화면 한가운데에 띄운다 */
+#popx,.modal{background:rgba(14,12,11,.88)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px;animation:fadein .25s both}
+#popx[hidden]{display:none!important}
+.pv{display:flex;flex-direction:column;align-items:center;text-align:center;color:#F4F3EF;max-width:460px;width:100%;animation:pop .25s ease-out}
+.pv-l{font-family:var(--m6,'IBM Plex Mono',monospace);font-size:11.5px;letter-spacing:.32em;color:#C9C7C0;margin-bottom:10px}
+.pv-h{font-family:var(--fs);font-weight:400;font-size:27px;line-height:1.25;margin:0;color:#F4F3EF;padding:0;word-break:keep-all}
+.pv-s{font-size:13px;color:#C9C7C0;margin:8px 0 0;word-break:keep-all}
+.pv-card{margin:22px 0 0;min-width:150px;max-width:100%;padding:5px;border:1.5px solid rgba(244,243,239,.75);background:rgba(244,243,239,.06);box-sizing:border-box}
+.pv-card>div{border:1px solid rgba(244,243,239,.35);padding:18px 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-ic{width:54px;height:54px;border-radius:50%;background:#111;border:1.5px solid #E8D45A;color:#E8D45A;display:grid;place-items:center;font-family:'Anton',sans-serif;font-size:28px;line-height:1}
+.pv-card p{margin:0;font-size:14.5px;line-height:1.75;color:#F4F3EF;word-break:keep-all}
+.pv-card p b{color:#E8D45A}
+.pv-card .mscn{height:auto;background:none;border:0;display:grid;place-items:center} .pv-card .mscn .down{transform:rotate(90deg)}
+.pv-st{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#F4F3EF} .pv-st li{border:0;padding:0;font-weight:600} .pv-st small{font-family:var(--m6,'IBM Plex Mono',monospace);font-size:10.5px;letter-spacing:.14em;color:#C9C7C0;margin-right:10px}
+.modal{z-index:300!important} .modal .pv-h{color:#F4F3EF;padding:0;font-size:27px;font-weight:400} .modal .pv-st{padding:0;margin-top:16px;gap:6px} .modal .pv-st li{border:0;padding:0;font-weight:600} .modal .pv-st li small{color:#C9C7C0;margin-right:10px;font-size:10.5px}
+.pv-b{margin-top:30px;display:flex;align-items:center;gap:16px;font-size:12.5px;color:#C9C7C0}
+.pv-b .btn,.modal .pv-b .btn{margin:0;min-width:104px;background:#E8D45A!important;color:#111!important;border:1.5px solid #E8D45A!important;font-weight:800}
+.pv-b .btn:hover{background:#F4F3EF!important;border-color:#F4F3EF!important}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2479,7 +2497,7 @@ function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] 
 const bagCount = () => Object.values(S.bag).reduce((a,b)=>a+b,0);
 const BAGMAX = 99, roomFor = k => BAGMAX - (S.bag[k]||0);
 function popup(t, h){ let el = document.getElementById('popx'); if(!el){ el = document.createElement('div'); el.id = 'popx'; document.body.appendChild(el); }
-  el.innerHTML = `<div class="popx-c" role="alertdialog" aria-live="assertive"><b>${h || '잠깐만요'}</b><p>${t}</p><button class="btn pri" data-act="popx">확인</button></div>`; el.hidden = false; }
+  el.innerHTML = `<div class="pv" role="alertdialog" aria-live="assertive" aria-label="${h || '잠깐만요'}"><span class="pv-l">ONBAM NOTICE</span><h2 class="pv-h">${h || '잠깐만요'}</h2><div class="pv-card"><div><span class="pv-ic" aria-hidden="true">!</span><p>${t}</p></div></div><div class="pv-b"><button class="btn pri" data-act="popx" id="popok">확인</button><span>Esc로도 닫혀요</span></div></div>`; el.hidden = false; const ok = document.getElementById('popok'); if(ok) ok.focus(); }
 const fullMsg = k => `<b>${esc(josa((ITEMS[k]||{}).n||'이 물건','은','는'))}</b> 한 사람이 ${BAGMAX}개까지만 지닐 수 있어요. 더는 가방에 들어가지 않아요.`;
 const give = (k,n=1) => { let v = (S.bag[k]||0) + n, over = 0; if(n > 0 && v > BAGMAX){ over = v - BAGMAX; v = BAGMAX; popup(fullMsg(k) + (over < n ? `<br>넘치는 ${over}개는 받지 못했어요.` : '')); }
   S.bag[k] = v; if(S.bag[k] <= 0) delete S.bag[k]; if(n - over > 0) S.bagNew = 1; return n - over; };
@@ -4409,8 +4427,9 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
 /* ───────── 그리기 ───────── */
 function paintModal(){
   const m = S.modal;
-  $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="box" role="alertdialog" aria-label="${m.h}"><div class="mscn">${pix('pd',112,LK(),m.img==='down'?'down':'')}</div>
-    <h2>${m.h}</h2><ol>${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><button class="btn pri" data-act="close" id="mok">확인</button></div></div>`;
+  $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="pv" role="alertdialog" aria-label="${m.h}"><span class="pv-l">RESCUE REPORT</span><h2 class="pv-h">${m.h}</h2><p class="pv-s">${esc(P.name)} 사원 · ${esc(P.team)}</p>
+    <div class="pv-card"><div><div class="mscn">${pix('pd',96,LK(),m.img==='down'?'down':'')}</div></div></div>
+    <ol class="pv-st">${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><div class="pv-b"><button class="btn pri" data-act="close" id="mok">확인</button><span>Esc로도 닫혀요</span></div></div></div>`;
   if(m) $('#mok').focus();
 }
 function paintMsgr(){
