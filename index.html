@@ -1928,6 +1928,7 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 #ftabs button:hover,#ftabs button.on{background:#111;color:#F4F3EF;padding-right:13px}
 #ftabs button.on{background:var(--rib);border-color:var(--rib);color:#fff}
 #ftabs .sep{display:block;height:6px}
+#ftabs button{position:relative}#ftabs .nw{position:absolute;top:-7px;left:-9px;writing-mode:horizontal-tb;font-style:normal;font:700 11px/18px var(--fm);width:18px;height:18px;border-radius:9px;background:var(--rib);color:#fff;text-align:center;letter-spacing:0}
 #drwbk{position:fixed;inset:0;z-index:87;background:rgba(17,17,17,.38);opacity:0;pointer-events:none;transition:opacity .25s}
 #drwbk.open{opacity:1;pointer-events:auto}
 #drw{position:fixed;top:0;right:0;bottom:0;z-index:88;width:min(600px,calc(100vw - 40px));background:#F4F3EF;border-left:2px solid #111;display:flex;flex-direction:column;transform:translateX(104%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 0 rgba(17,17,17,.1)}
@@ -2429,7 +2430,7 @@ function wd(id){ if(!S.wd || typeof S.wd !== 'object' || Array.isArray(S.wd)) S.
 const josa = (word, a, b) => { const ch = String(word||'').trim().slice(-1).charCodeAt(0); return word + (ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? a : b); };
 const extractRate = id => { id = id || 'C-0417'; return Math.max(5, Math.min(95, 60 + S.men + Math.floor(wd(id).mood/10) + wRateAdj(WG(id)))); };
 function wGift(x, w, fx){ const need = Math.max(10, +x.love||50), it = ITEMS[x.item], c = CR(x.cr), sg = GEAR[x.gear]; if(w.love < need || !c) return;
-  if(sg && !S.gear[x.gear]){ S.gear[x.gear] = true; w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`전용 장비 · ${sg.n}`,'ex']); toast(`${sg.n} 획득`);
+  if(sg && !S.gear[x.gear]){ S.gear[x.gear] = true; S.bagNew = 1; w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`전용 장비 · ${sg.n}`,'ex']); toast(`${sg.n} 획득`);
     post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(sg.n,'이','가')} 밀려 나왔습니다. 이 크리처만 주는 장비입니다. 2F 비품실 장비 칸에서 착용하세요.`}); return; }
   if(!it) return;
   const n = Math.max(1, x.cnt|0); give(x.item, n); w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`선물 · ${it.n} +${n}`,'ex']);
@@ -2467,7 +2468,7 @@ function popup(t){ let el = document.getElementById('popx'); if(!el){ el = docum
   el.innerHTML = `<div class="popx-c" role="alertdialog" aria-live="assertive"><b>잠깐만요</b><p>${t}</p><button class="btn pri" data-act="popx">확인</button></div>`; el.hidden = false; }
 const fullMsg = k => `<b>${esc(josa((ITEMS[k]||{}).n||'이 물건','은','는'))}</b> 한 사람이 ${BAGMAX}개까지만 지닐 수 있어요. 더는 가방에 들어가지 않아요.`;
 const give = (k,n=1) => { let v = (S.bag[k]||0) + n, over = 0; if(n > 0 && v > BAGMAX){ over = v - BAGMAX; v = BAGMAX; popup(fullMsg(k) + (over < n ? `<br>넘치는 ${over}개는 받지 못했어요.` : '')); }
-  S.bag[k] = v; if(S.bag[k] <= 0) delete S.bag[k]; return n - over; };
+  S.bag[k] = v; if(S.bag[k] <= 0) delete S.bag[k]; if(n - over > 0) S.bagNew = 1; return n - over; };
 const torchOn = () => !!(S.bag.torch && S.takeTorch);
 const autoRate = () => { const d=MAPS[S.autoDest], pl=PLANS[S.autoPlan]; return Math.max(10, Math.min(95, Math.round(60 + S[pl.stat]*0.8 - d.g*10 + (torchOn()?2:0)))); };
 const tDur = () => S.torchDur == null ? 100 : Math.max(0, Math.min(100, S.torchDur|0));
@@ -3439,7 +3440,7 @@ function shopHTML(){ return `<div class="lbl k hd6"><i class=shp></i>SHOP 매점
     <p class="fine6">* 개수를 적고 사면 한 번에 여러 개를 살 수 있어요. 소모품은 종류마다 ${BAGMAX}개까지 지닐 수 있어요.<br>* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`; }
 const GDR = {
   mail:[() => '우편' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
-  bag:[() => `가방 ${bagCount()}`, () => sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag()],
+  bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag()],
   shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`],
 };
 const drwOn = () => S.in && cur !== 'login' && !(S.ex && !S.ex.fin && cur === 'gate');
@@ -3448,10 +3449,10 @@ function drwOf(){ const d = CL.dr; if(!d) return null; if(d[0] === 'g'){ const g
 function paintDrw(){ let R = document.getElementById('ftabs'), D = document.getElementById('drw'), B = document.getElementById('drwbk');
   if(!R){ B = document.createElement('div'); B.id = 'drwbk'; B.dataset.act = 'drwx'; D = document.createElement('aside'); D.id = 'drw'; D.setAttribute('aria-label','서랍'); D.innerHTML = '<div class="drw-h"><b id="drwt"></b><button data-act="drwx" aria-label="서랍 닫기">닫기 ✕</button></div><div class="xwin v6 drww"><div class="xbody xpage drw-b" id="drwb"></div></div>'; R = document.createElement('nav'); R.id = 'ftabs'; R.setAttribute('aria-label','파일첩'); document.body.append(B, D, R); }
   if(!drwOn()){ CL.dr = null; R.hidden = true; D.classList.remove('open'); B.classList.remove('open'); R.classList.remove('open'); return; }
-  const d = drwOf(); if(!d) CL.dr = null;
+  const d = drwOf(); if(!d) CL.dr = null; if(CL.dr === 'g:bag') S.bagNew = 0;
   if(drwEx() && CL.dr && CL.dr !== 'g:bag') CL.dr = null; const fl = '', gl = Object.keys(GDR).filter(k => !drwEx() || k === 'bag').map(k => `<button class="g${CL.dr==='g:'+k?' on':''}" data-act="drw" data-v="g:${k}">${GDR[k][0]()}</button>`).join('');
   R.hidden = false; R.innerHTML = fl + (fl ? '<i class="sep"></i>' : '') + gl; R.classList.toggle('open', !!d); D.classList.toggle('open', !!d); B.classList.toggle('open', !!d); D.inert = !d;
-  if(d){ document.getElementById('drwt').textContent = d.n; const b = document.getElementById('drwb'); if(b.dataset.k !== CL.dr){ b.dataset.k = CL.dr; b.scrollTop = 0; } b.innerHTML = d.fn(); } }
+  if(d){ document.getElementById('drwt').textContent = String(d.n).replace(/<[^>]*>/g,'').replace(/N$/,''); const b = document.getElementById('drwb'); if(b.dataset.k !== CL.dr){ b.dataset.k = CL.dr; b.scrollTop = 0; } b.innerHTML = d.fn(); } }
 function dockHTML(){
   if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
     return `<div class="dk-m"><button class="allb" data-act="allm" aria-label="전체 메뉴 펼치기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><b>전체 메뉴</b></button>${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
@@ -4288,7 +4289,7 @@ function exploreView(){
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 살피기·넘기기 &nbsp;<kbd>X</kbd> 닫기<br>엘리베이터 앞에서 살피면 복귀합니다</p>
       <div class="ab"><button data-pad="b" aria-label="B 닫기">B</button><button data-pad="a" aria-label="A 살피기">A</button></div></div>`;
-  const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>'],['bag',`가방 ${bagCount()}`,()=>sec('가방','탐사 중에도 바로 쓸 수 있어요',bagList()),'<path d="M5 8h14v12H5zM9 8V5h6v3"/>']];
+  const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>'],['bag','가방'+(S.bagNew?' N':''),()=>{ S.bagNew = 0; return sec('가방','탐사 중에도 바로 쓸 수 있어요',bagList()); },'<path d="M5 8h14v12H5zM9 8V5h6v3"/>']];
   const pk = tabs.find(x=>x[0]===S.exPop); FR.cur = pk ? pk[2] : () => '';
   return `<div class="xwin exw"><div class="xbar"><span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span></div>
     <div class="exs"><div class="exm">${left}</div>
@@ -4775,7 +4776,7 @@ const ACT = {
     S.lastGacha = out[out.length-1]; S.gachaRes = out; render(); floatTxt(n > 1 ? `비품 ${n}개 획득` : '+1 '+ITEMS[out[0]].n, 'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
     if(S.gear[k]){ popup(`<b>${esc(josa(g.n,'은','는'))}</b> 이미 갖고 있어요. 장비는 종류마다 1개만 지닐 수 있어요.<br>착용과 강화는 5F 기숙사 가방에서 해요.`); return; }
-    if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; render(); floatTxt(g.n+' 구입','ok'); toast('5F 기숙사 가방에서 착용할 수 있어요.'); },
+    if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; S.bagNew = 1; render(); floatTxt(g.n+' 구입','ok'); toast('5F 기숙사 가방에서 착용할 수 있어요.'); },
   gearup(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return; const lv = gLv(k); if(lv >= GMAX){ popup('이 장비는 더 강화할 수 없어요.'); return; } const c = gUpCost(lv);
     if(S.zz < c){ toast(`${c.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= c; (S.gearLv || (S.gearLv = {}))[k] = lv + 1;
     const o = S.gearOn[k]; if(o && typeof o === 'object'){ const na = gAmtL(g,k); if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat] + na - o.amt); o.amt = na; S.hp = Math.min(S.hp, maxHp()); }
