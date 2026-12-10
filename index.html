@@ -1897,6 +1897,28 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .f-fig .npcp{width:112px;height:112px;margin:0}
 .arcg{align-items:start}
 @media (max-width:720px){ .nv-me .out.ic{width:30px;height:30px;margin-left:3px} .buyq input{width:44px} }
+/* 전체 메뉴판 */
+#allm{position:fixed;inset:0;z-index:300;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:16px}
+#allm[hidden]{display:none}
+.allm-c{background:#F4F3EF;color:#111;border:2px solid #111;box-shadow:6px 6px 0 #111;width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:16px 18px 18px}
+.allm-h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:14px}
+.allm-h b{font-family:var(--fm);font-size:13px;letter-spacing:.08em}
+.amap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.am-g{border:1.5px solid #111;background:#F4F3EF;display:flex;flex-direction:column}
+.am-h{display:flex;align-items:baseline;gap:8px;padding:7px 10px;background:#111;color:#E9E7E2;text-align:left;width:100%}
+.am-h span{font-family:'Anton',sans-serif;font-size:19px}.am-h b{font-size:14.5px;font-weight:700}
+.am-h:hover,.am-h.on{background:var(--rib)}
+.am-l{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.am-l button{text-align:left;padding:8px 10px;border-top:1px solid rgba(17,17,17,.18);border-right:1px solid rgba(17,17,17,.18);display:flex;flex-direction:column;gap:1px;min-height:50px}
+.am-l button:nth-child(2n){border-right:0}
+.am-l button:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.am-l button b{font-size:14px;font-weight:700;color:#111}.am-l button small{font-size:11.5px;color:#5E5C57;line-height:1.35}
+.am-l button:hover{background:#111}.am-l button:hover b{color:#F4F3EF}.am-l button:hover small{color:#C9C7C0}
+.am-l em{font-style:normal;font:700 10.5px var(--fm);background:var(--rib);color:#fff;padding:0 5px;margin-left:5px}
+.amwrap{margin-bottom:26px}
+.dk-m .allb{background:#111;color:#E9E7E2;gap:7px;margin-right:6px}.dk-m .allb:hover{background:var(--rib);color:#fff}
+@media (max-width:1100px){ .amap{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .amap{grid-template-columns:1fr;gap:10px} .allm-c{padding:12px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -3325,7 +3347,7 @@ function elevHTML(){
   const isF = FLOORS.some(x=>x.id===cur), nav = (on,label,attr) => `<button class="${on?'on':''}" ${attr}>${label}</button>`;
   return `<div class="nv"><button class="nv-brand" data-go="office" aria-label="로비로">ONBAM</button>
     <span class="nv-tag">단잠침대 사내망<br>ZZ DIV. / v.6</span>
-    <nav class="nv-links">${nav(cur==='office','로비','data-go="office"')}${nav(isF,'층 안내',`data-go="${S.at&&FLOORS.some(x=>x.id===S.at)?S.at:'dorm'}"`)}${nav(cur==='roster','사원 명부','data-go="roster"')}${nav(false,'메신저','data-act="msgr"')}${nav(cur==='guide','안내','data-go="guide"')}${nav(cur==='settings','설정','data-go="settings"')}${CL.admin?nav(cur==='admin','관리자실','data-go="admin"'):''}</nav>
+    <nav class="nv-links">${nav(false,'▦ 전체 메뉴','data-act="allm"')}${nav(cur==='office','로비','data-go="office"')}${nav(isF,'층 안내',`data-go="${S.at&&FLOORS.some(x=>x.id===S.at)?S.at:'dorm'}"`)}${nav(cur==='roster','사원 명부','data-go="roster"')}${nav(false,'메신저','data-act="msgr"')}${nav(cur==='guide','안내','data-go="guide"')}${nav(cur==='settings','설정','data-go="settings"')}${CL.admin?nav(cur==='admin','관리자실','data-go="admin"'):''}</nav>
     <div class="nv-me"><span class="who">${esc(P.name)} · ${P.rank}<br><b>${S.zz.toLocaleString()} Zz</b></span><button class="pho" data-go="profile" aria-label="내 프로필">${myAva()}</button>${nvBtns()}</div></div>`;
 }
 function lrailHTML(){ const bnTop = isWide() && cur==='office'; { const lr = $('#lrail'); if(lr){ lr.hidden = false; lr.classList.toggle('bnrail', bnTop); } }
@@ -3348,9 +3370,24 @@ const railHTML = () => { return ''; const tk = tasks(), left = tk.filter(x=>!x[5
   return `<section class="sbox"${cur==='office'?'':' hidden'}><div class="lbl k"><i class=shp></i>TODAY 오늘의 업무 <span>남은 것 ${left}건</span></div>${tk.map(x=>`<button class="todo${x[5]?' dn':''}" data-go="${x[4]}"><i>${x[5]?'☒':'☐'}</i><span>${x[2]}</span>${x[3]==='즉시'&&!x[5]?'<em>즉시</em>':''}</button>`).join('')}</section>
     <section class="sbox"><div class="lbl k"><i class=shp></i>IN PROGRESS 진행 중</div>${runsHTML() || '<p class="none">지금 돌아가는 일이 없습니다.</p>'}<div class="lbl k" style="margin-top:14px"><i class=shp></i>OUT 나가 있는 사람</div>${fieldBody() || '<p class="none">지금 나가 있는 사람이 없습니다.</p>'}</section>
     <section class="sbox"><div class="lbl k"><i class=shp></i>QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div><button class="btn sm" data-act="donate" style="margin-top:12px;width:100%">100 Zz 넣기</button></section>`; };
+/* 전체 메뉴판: 층 안에 숨은 탭까지 한 장에 */
+const MENU = () => [
+  ['5F','기숙사','dorm',[['_','침대','10분 자고 회복'],['bag','가방 · 장비','쓰기 · 착용 · 강화'],['cook','공용 주방','요리하기'],['pet','반려 몽귀','돌보기'],['mail','우편함','편지 · 선물', typeof mailNew === 'function' ? mailNew() : 0]]],
+  ['4F','사무실','desk',[['_','게시판','스레드 · 답글'],['_','포스트잇','한 줄 남기기']]],
+  ['3F','문서고','archive',[['_','임직원','인사 기록'],['cr','몽귀 문서','조사 기록']]],
+  ['2F','비품실','store',[['_','배급 · 매점','소모품 사기'],['ret','반납함','주운 것 팔기'],['gacha','뽑기','1번 100 Zz'],['craft','제작','재료로 만들기'],['gear','장비 매점','장비 사기']]],
+  ['1F','출입구','gate',[['g:self','직접 탐사','지도를 걸어서'],['g:auto','자동조사','지시서만 내기'],['g:disp','파견','며칠 머물기']]],
+  ['B1','농장','farm',[['_','공용 밭 · 온실','심고 거두기']]],
+  ['B2','관리동','ward',[['_','추출실','추출 · 제압'],['log','기록','지난 일'],['cr','몽귀','추출실에 있는 것']]],
+  ['ME','내 정보','profile',[['_','인적 사항','이름 · 능력치'],['card','사원증','내 카드'],['promo','승진','조건 보기'],['a:msgr','메신저','채팅 · 1:1'],['v:roster','사원 명부','접속 확인'],['v:settings','설정','소리 · 화면 · 계정'],['v:guide','안내서','처음이라면']].concat(CL.admin ? [['v:admin','관리자실','운영']] : [])],
+];
+const menuMap = () => `<div class="amap">${MENU().map(([c,n,v,L]) => `<section class="am-g"><button class="am-h${cur===v?' on':''}" data-act="jump" data-v="${v}" data-t=""><span>${c}</span><b>${n}</b></button><div class="am-l">${L.map(([t,l,d,nb]) => `<button data-act="jump" data-v="${v}" data-t="${t}"><b>${l}${nb?`<em>${nb}</em>`:''}</b>${d?`<small>${d}</small>`:''}</button>`).join('')}</div></section>`).join('')}</div>`;
+function allMenu(open){ let el = document.getElementById('allm'); if(!el){ el = document.createElement('div'); el.id = 'allm'; el.hidden = true; document.body.appendChild(el); }
+  if(open === undefined) open = el.hidden; if(!open){ el.hidden = true; return; }
+  el.innerHTML = `<div class="allm-c" role="dialog" aria-label="전체 메뉴"><div class="allm-h"><b><i class=shp></i>ALL MENU 전체 메뉴</b><button class="btn sm" data-act="allm">닫기</button></div>${menuMap()}</div>`; el.hidden = false; }
 function dockHTML(){
   if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
-    return `<div class="dk-m">${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
+    return `<div class="dk-m"><button class="allb" data-act="allm" aria-label="전체 메뉴 펼치기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><b>전체 메뉴</b></button>${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
   return `<span class="ds6">체력 <span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span> ${S.hp}</span>
     <span class="ds6">침식도 <span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span> ${S.ero}</span>
     <span class="ds6">잠열 <b>${S.zz.toLocaleString()} Zz</b></span>
@@ -3678,6 +3715,9 @@ ${isWide() ? '' : firstTask(tk)}
         ${box('store','2F','비품실', S.ration?'매점 열림':'배급 받을 수 있음')}
         ${box('desk','4F','사무실','게시판과 쪽지')}
         <div class="gbox none">B13 — 없는 층</div>
+      </div>
+      <div class="lhead"><span class="lbl k"><i class=shp></i>ALL MENU 전체 메뉴</span><span class="lbl">누르면 바로 그 화면으로</span></div>
+      <div class="amwrap">${menuMap()}
       </div>
       <section class="about low"><div class="lbl k"><i class=shp></i>HISTORY 여기까지 오게 된 이야기</div>
             <ol class="hist">${WORLD.map((w,i)=>`<li><i>0${i+1}</i><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ol></section></div>
@@ -4552,6 +4592,11 @@ const ACT = {
   gomail(){ (S.ftab || (S.ftab = {})).dorm = 'mail'; go('dorm'); },
   ononly(){ CL.onOnly = !CL.onOnly; render(); },
   npc(el){ S.npc = +el.dataset.v || 0; render(); },
+  allm(){ allMenu(); },
+  jump(el){ const v = el.dataset.v, t = el.dataset.t || ''; allMenu(false);
+    if(t.startsWith('a:')){ const f = ACT[t.slice(2)]; if(f) f(el); return; } if(t.startsWith('v:')){ go(t.slice(2)); return; }
+    if(t.startsWith('g:')){ S.gtab = t.slice(2); if(cur !== 'gate') go('gate'); else render(); return; }
+    if(t) (S.ftab || (S.ftab = {}))[v] = t; if(cur !== v) go(v); else render(); window.scrollTo(0, 0); },
   popx(){ const el = document.getElementById('popx'); if(el) el.hidden = true; },
   sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
   room(el){ S.room = el.dataset.v; render(); },
