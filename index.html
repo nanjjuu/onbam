@@ -3346,7 +3346,8 @@ function gDraw(ts){
   const base = {down:'pd', up:'pu', left:'ps', right:'ps'}[ex.dir];
   G.sx = Math.round(px-cx); G.sy = Math.round(py-cy);
   x.drawImage(spCanvas(base+wf, {...LK(), flip:ex.dir==='right'}), G.sx, G.sy - (wf ? 1 : 0));
-  if(m.dark || ex.dim){ const r = ex.dim ? 24 : ex.torch ? 58 : 36; x.drawImage(darkMask(r), G.sx+8-VW, G.sy+8-VH); }
+  /* 모든 층이 어둡고 내 주변만 보인다. 불 꺼진 층은 더 좁게, 손전등을 들면 넓게 */
+  { const r = ex.dim ? 24 : m.dark ? (ex.torch ? 58 : 36) : (ex.torch ? 76 : 50); x.drawImage(darkMask(r), G.sx+8-VW, G.sy+8-VH); }
   /* 바라보는 칸에 살필 것이 있으면 작은 화살표 */
   if(!gBusy() && !G.mv){ const [dx,dy] = DIRV[ex.dir], i = evAt(ex.x+dx, ex.y+dy), t = tileAt(ex.x+dx, ex.y+dy);
     if((i >= 0 && !ex.done[i]) || t==='E'){ const ax = (ex.x+dx)*16-cx+5, ay = (ex.y+dy)*16-cy-6+(f?1:0); x.fillStyle = PX.l; x.fillRect(ax,ay,6,1); x.fillRect(ax+1,ay+1,4,1); x.fillRect(ax+2,ay+2,2,1); x.fillStyle = PX.k; x.fillRect(ax-1,ay-1,8,1); } }
