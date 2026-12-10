@@ -3438,9 +3438,9 @@ function shopHTML(){ return `<div class="lbl k hd6"><i class=shp></i>SHOP 매점
     <div class="shop6">${Object.keys(ITEMS).filter(inShop).map(k=>`<div class="shr6">${pix(k,32)}<b>${ITEMS[k].n}</b><span class="d">${itD(ITEMS[k])}${S.bag[k]?` · 가방에 ${S.bag[k]}`:''}</span><span class="pr6">${ITEMS[k].price}<small>Zz</small></span>${S.zz<ITEMS[k].price ? `<span class="nozz">${NOZZ}</span>` : `<span class="buyq"><input type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(ITEMS[k].n)} 살 개수" data-q="${k}"><button class="btn sm" data-act="buy" data-k="${k}">사기</button></span>`}</div>`).join('')}</div>
     <p class="fine6">* 개수를 적고 사면 한 번에 여러 개를 살 수 있어요. 소모품은 종류마다 ${BAGMAX}개까지 지닐 수 있어요.<br>* 진정제를 3번 먹은 날은 꿈을 꾸지 않습니다. 그게 더 무섭다는 사원이 많아요.</p>`; }
 const GDR = {
+  mail:[() => '우편' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
   bag:[() => `가방 ${bagCount()}`, () => sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag()],
   shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`],
-  mail:[() => '우편' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
 };
 const drwOn = () => S.in && cur !== 'login' && !(S.ex && !S.ex.fin && cur === 'gate');
 const drwEx = () => !!(S.ex && !S.ex.fin);
