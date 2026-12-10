@@ -4421,6 +4421,7 @@ function render(){ teamFix();
 function go(name){
   if(!S.in) name = 'login';
   if(!V[name]) name = 'office';
+  if(S.ex && S.ex.fin && name !== 'gate'){ S.ex = null; G.held = []; }
   if(S.ex && !S.ex.fin && !['gate','office','login'].includes(name)){ toast('탐사 중입니다. 엘리베이터로 돌아가야 다른 층에 갈 수 있어요.'); name = 'gate'; }
   cur = name; S.note = ''; G.held = [];
   if(name==='admin' && !CL.admin){ cur = name = 'office'; }
