@@ -3946,8 +3946,8 @@ TD['^'] = R => { R(1,0,14,16,'k'); R(2,0,12,15,'m'); R(3,1,10,6,'l'); R(11,9,1,2
 const FK = () => window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'A' : 'Z';
 const F = {x:16, y:3, room:0, dir:'down', held:[], mv:null, raf:0, steps:0, fx:null, msg:'', mt:0, busy:0, nt:0, wt:0};
 let FP = {}, FCM = null;
-const fMyLot = () => Math.max(1, Math.min(2000, parseInt(String(P.id||'').replace(/\D/g,''), 10) || 1));
-const fLots = () => { const s = new Set([fMyLot()]); (CL.roster||[]).forEach(e => { const n = e.emp_no|0; if(n > 0 && n <= 2000) s.add(n); }); return [...s].sort((a,b) => a-b).slice(0,120); };
+const fMyLot = () => Math.max(1, Math.min(9999, parseInt(String(P.id||'').replace(/\D/g,''), 10) || 1));
+const fLots = () => { const s = new Set([fMyLot()]); (CL.roster||[]).forEach(e => { const n = e.emp_no|0; if(n > 0 && n <= 9999) s.add(n); }); return [...s].sort((a,b) => a-b).slice(0,240); };
 const fOwner = n => { if(n === fMyLot()) return P.name; const e = (CL.roster||[]).find(e => (e.emp_no|0) === n); return e ? String(e.name||'사원').slice(0,12) : '사원'; };
 function fCommons(){ const lots = fLots(), key = lots.join(','); if(FCM && FCM.key === key) return FCM;
   const w = 34, g = [], at = {}, door = {}, blank = () => Array.from({length:w}, (_,x) => x===0 || x===w-1 ? '#' : '.');
@@ -3973,7 +3973,7 @@ const fIdx = (x,y) => { const c = fChar(x,y);
   if(!'123'.includes(c)) return -1; const inn = (x-2)%10; return (+c-1)*18 + (y-4)*6 + Math.floor(inn/3)*2 + inn%3; };
 const fPos = i => { if(i >= GH0){ const s = (i-GH0)%GHW, q = s%6; return [2 + Math.floor(s/6)*3 + q%2, 4 + Math.floor(q/2)]; } const q = i%18, col = q%6; return [2 + Math.floor(i/18)*10 + Math.floor(col/2)*3 + col%2, 4 + Math.floor(q/6)]; };
 const fRoomOf = i => i >= GH0 ? Math.floor((i-GH0)/GHW) : 0;
-const fValid = i => (i >= 0 && i < FPUBN) || (i >= GH0 && i < GH0 + 2001*GHW && (i-GH0)%GHW < FGS);
+const fValid = i => (i >= 0 && i < FPUBN) || (i >= GH0 && i < GH0 + 10000*GHW && (i-GH0)%GHW < FGS);
 const fSolid = (x,y) => '#MSP%&^D'.includes(fChar(x,y)) || fIdx(x,y) >= 0;
 const cropOf = i => CROPS[Math.min(CROPS.length-1, i >= GH0 ? Math.floor(((i-GH0)%GHW)/6) : Math.floor(i/18))] || CROPS[0];
 const fFace = () => { const [dx,dy] = DIRV[F.dir]; return [F.x+dx, F.y+dy]; };
@@ -4048,7 +4048,7 @@ async function fAct(){
     if(!p){
       if(F.room && F.room !== fMyLot()){ fSay(`${esc(fOwner(F.room))} 님 온실이라 심을 수는 없어요 · 물은 줄 수 있어요`); return; }
       if(!F.room && fPubN() >= FPUB){ fSay(`공용 밭은 한 사람이 ${FPUB}칸까지예요 · 더 심으려면 내 온실로 가요`); return; }
-      if(on){ const {error} = await sb.from('farm_plots').insert({idx:i, who:(P.name||'사원').slice(0,12)}); if(error){ await pullFarm(); fSay(FP[i] ? '한발 늦었다. 누가 먼저 심었다' : '지금은 심을 수 없다'); return; } }
+      if(on){ const {error} = await sb.from('farm_plots').insert({idx:i, who:(P.name||'사원').slice(0,12)}); if(error){ await pullFarm(); fSay(FP[i] ? '한발 늦었다. 누가 먼저 심었다' : '지금은 심을 수 없다'); if(!FP[i] && i >= GH0 && CL.admin) popup('온실 칸을 서버가 받아 주지 않았어요.<br>Supabase SQL Editor에서 <b>onbam-farm-greenhouse-all.sql</b>을 한 번 돌려 주세요.', '농장 서버 준비'); return; } }
       FP[i] = {uid:on ? CL.user.id : 'me', who:P.name, s:1, u:0}; F.fx = {k:'dig', x:tx, y:ty, t:now}; fSay(`${nm} 씨앗을 심었다`); }
     else { const e = fEff(p), own = fMine(p);
       if(e.s===3){ if(!own){ fSay(`${esc(p.who)} 님이 거둘 차례다`); return; }
