@@ -2012,6 +2012,8 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .pv-its{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:12px 0} .pv-it{display:inline-flex;align-items:center;gap:6px;font-weight:700} .pv-it .px{width:32px;height:32px;background:#0E0C0D}
 .petl .pet0{font-style:normal;font-size:11px;color:#777} .petl .btn{flex:none;margin-left:8px}
 .stbar{flex:1;min-width:60px;height:10px;border:1.5px solid #111;display:flex;background:#fff} .stbar i{display:block;background:#111;height:100%} .stbar u{display:block;background:#B3261E;height:100%}
+.conds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0} .cond{border:1.5px solid #B3261E;color:#B3261E;padding:3px 9px;font-size:12.5px;background:#fff} .cond b{font-weight:800} .prevl{font-size:13px;line-height:1.7;margin:4px 0;color:#333}
+.mutf{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center;width:100%} .mutf label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#C9C7C0;width:min(280px,100%)} .mutf input{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #F4F3EF;background:transparent;color:#F4F3EF;text-align:center} .mutt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .mutt button{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid rgba(244,243,239,.6);background:transparent;color:#F4F3EF;cursor:pointer} .mutt button.on{background:#F4F3EF;color:#111}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2159,7 +2161,8 @@ const NPCS = [
 const REPLY = ['네, 확인했어요.','지금 손이 바빠서 이따 답할게요.','그건 회사도 모른대요.','탕비실에서 얘기해요.','(읽음)','오늘 8호 근처는 피하세요.'];
 const ITEMS = {
   can:{n:'통조림',d:'체력 +10',price:120,hp:10}, water:{n:'생수',d:'체력 +3',price:40,hp:3},
-  calm:{n:'진정제',d:'침식도 −10',price:300,ero:-10,v10:1}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 주사위 +3 · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
+  calm:{n:'진정제',d:'침식도 −10',price:300,ero:-10,v10:1},
+  kit:{n:'응급 처치 키트',d:'중상을 회복합니다',price:600,cure:'wound',icon:'g_firstaid'}, gauze:{n:'지혈 붕대',d:'출혈을 멎게 합니다',price:250,cure:'bleed',icon:'g_bandage'}, neutral:{n:'중화제',d:'부식을 씻어 냅니다',price:200,cure:'rust',icon:'tonic'}, earplug:{n:'귀마개',d:'이명을 가라앉힙니다',price:200,cure:'tin',icon:'g_earmuff'}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 주사위 +3 · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
   lettuce:{n:'상추',d:'체력 +6',sell:60,hp:6}, potato:{n:'감자',d:'체력 +12',sell:90,hp:12}, bean:{n:'콩',d:'체력 +9',sell:80,hp:9},
   towel:{n:'마른 수건',d:'B12 14번 사물함',sell:400}, card:{n:'복사된 사원증',d:'사진이 조금 다름',sell:300},
   pticket:{n:'주차권',d:'입차 시각이 내일',sell:50}, chalk:{n:'분필',d:'B16 교구장',sell:50},
@@ -2503,8 +2506,8 @@ const wardOut = () => WARDX().filter(x => CR(x.cr) && wd(x.cr).out);
 /* 규칙 숫자: 여기만 고치면 됩니다 */
 const LIM = {sleep:3, extract:5, raid:3, care:8, feed:1};
 let noSave = false, farmSec = 0;
-const maxHp = () => 100 + (petFx('hp') ? 5 : 0);
-const fightVal = k => Math.round(S[k]*0.2) + 1;
+const maxHp = () => Math.max(1, 100 + (petFx('hp') ? 5 : 0) - (S.cond && S.cond.bleed ? 20 : 0));
+const fightVal = k => Math.round(stEff(k)*0.2) + 1;
 const critRate = () => Math.min(60, 15 + Math.round(S.ins*1.5));
 const noLim = () => !!CL.admin || (P.rank && (RANKS.find(r => r.adm)||{}).n === P.rank);
 const leftToday = k => noLim() || LIM[k] == null ? 99 : Math.max(0, LIM[k] - (S.day[k]||0));
@@ -2668,8 +2671,23 @@ const teamBase = () => TEAMBASE[String(P.team||'').split(' · ')[0]] || TEAMBASE
 /* 판정: 1d50 + 스탯 수만큼 1d10. 합이 기준점 이상이면 성공. 기준점은 등급이 정합니다 */
 const DCG = [35, 55, 80, 110, 145];
 const STEPHP = [0.10, 0.15, 0.20, 0.30, 0.40];
+/* 상태이상. 관리자실에서 이름과 설명을 고칠 수 있고, 회복 아이템은 ITEMS의 cure 값으로 잇습니다 */
+const COND = {wound:{n:'중상', d:'회복하기 전까지 탐사와 추출 작업을 할 수 없음. 체력이 0이 되어 실려 오면 걸림'}, bleed:{n:'출혈', d:'최대 체력 −20. 걸린 채로 또 걸리면 그때마다 체력 −10'}, rust:{n:'부식', d:'1시간 동안 근력 −1. 또 걸리면 시간이 처음부터 다시 흐르고 최대 3시간까지 늘어남'}, tin:{n:'이명', d:'1시간 동안 통찰 −1. 또 걸리면 시간이 처음부터 다시 흐르고 최대 3시간까지 늘어남'}};
+const HOUR = 3600000, CONDSTAT = {rust:'str', tin:'ins'};
+const conds = () => { if(!S.cond || typeof S.cond !== 'object') S.cond = {}; const c = S.cond, t = Date.now(); ['rust','tin'].forEach(k => { if(c[k] && c[k].until <= t) delete c[k]; }); return c; };
+const hasCond = k => !!conds()[k];
+const condPen = k => (k === 'str' || k === 'ins' || k === 'agi') ? (hasCond(k === 'str' ? 'rust' : 'tin') ? 1 : 0) : 0;
+const stEff = k => Math.max(0, (S[k]|0) - condPen(k));
+function addCond(k, quiet){ const c = conds(); if(!COND[k]) return; let msg = COND[k].d;
+  if(k === 'wound') c.wound = 1;
+  else if(k === 'bleed'){ if(c.bleed){ c.bleed++; S.hp -= 10; msg = '출혈이 겹쳤어요. 체력 −10.'; } else { c.bleed = 1; S.hp = Math.min(S.hp, maxHp()); } }
+  else { const dur = c[k] ? Math.min(3*HOUR, (c[k].dur||HOUR) + HOUR) : HOUR; c[k] = {dur, until:Date.now() + dur}; msg = `${SN[CONDSTAT[k]]} −1 · ${Math.round(dur/HOUR)}시간 동안.`; }
+  if(!quiet) popup(`<b>${COND[k].n}</b> 상태가 됐어요.<br>${msg}<br>비품실에서 파는 회복 아이템으로 나을 수 있어요.`, '상태이상 · '+COND[k].n); }
+const condLeft = k => { const c = conds()[k]; if(!c || !c.until) return ''; const m = Math.max(1, Math.ceil((c.until - Date.now())/60000)); return m >= 60 ? `${Math.floor(m/60)}시간 ${m%60}분 남음` : `${m}분 남음`; };
+const condChips = () => { const c = conds(), ks = Object.keys(COND).filter(k => c[k]); return ks.length ? `<div class="conds">${ks.map(k => `<span class="cond" title="${esc(COND[k].d)}"><b>${esc(COND[k].n)}</b>${k==='bleed' && c.bleed > 1 ? ' ×'+c.bleed : ''}${condLeft(k) ? ' · '+condLeft(k) : ''}</span>`).join('')}</div>` : ''; };
+const woundBlock = what => { if(!hasCond('wound')) return false; popup(`<b>중상</b> 상태라 ${what} 수 없어요.<br>비품실의 ${esc((Object.values(ITEMS).find(i => i.cure === 'wound')||{n:'응급 처치 키트'}).n)}로 먼저 회복해 주세요.`, '중상'); return true; };
 const dcOf = (p, g) => Math.max(10, DCG[Math.max(0, Math.min(DCG.length-1, g|0))] + Math.round((40 - (p == null ? 40 : +p)) * 0.5));
-const stN = k => Math.max(0, Math.min(60, S[k]|0));
+const stN = k => Math.max(0, Math.min(60, stEff(k)));
 const chkBonus = torch => (torch ? 3 : 0) + (petFx('chk') ? 3 : 0);
 const diceCache = {};
 function diceP(n, dc){ let d = diceCache[n]; if(!d){ let a = [1]; for(let i=0;i<n;i++){ const b = new Array(a.length+10).fill(0); a.forEach((v,k) => { for(let f=1;f<=10;f++) b[k+f] += v/10; }); a = b; } d = diceCache[n] = a; }
@@ -2780,7 +2798,7 @@ async function cloudPush(){
     const {error} = await sb.from('saves').upsert({user_id:CL.user.id, data:d, updated_at:new Date().toISOString()});
     if(!error){ CL.pushed = body;
       sb.from('employees').update({name:(P.name||'사원').slice(0,12), team:P.team, rank:P.rank, motto:P.motto, hair:P.hair, cloth:P.cloth, seen_at:new Date().toISOString(),
-        snap:{pf:PREFS.filter(x => (P.pref||{})[x[0]]).map(x => x[0]), hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, men:S.men, emp:S.emp, ins:S.ins, cells:cellsDone(), caps:capsDone(), at:S.at, st:S.set.status, lk:{s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, ph:okPhoto(P.ph)?P.ph:''}}).eq('user_id', CL.user.id).then(()=>{}); }
+        snap:{pf:PREFS.filter(x => (P.pref||{})[x[0]]).map(x => x[0]), hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, men:S.men, emp:S.emp, ins:S.ins, cells:cellsDone(), caps:capsDone(), cond:Object.keys(conds()).map(k => (COND[k]||{}).n).filter(Boolean).join(' '), prev:((S.prev||[]).slice(-1)[0]||{}).n||'', at:S.at, st:S.set.status, lk:{s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, ph:okPhoto(P.ph)?P.ph:''}}).eq('user_id', CL.user.id).then(()=>{}); }
   }catch(e){} CL.pushing = false;
 }
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
@@ -2896,7 +2914,7 @@ const vAdmin = () => { if(CL.adm.mode==='grade') return ttl('管','관리자실'
   const IN = 'background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px;min-width:0';
   const sn = sel && sel.snap || {};
   const detail = !sel ? '<p class="xp">왼쪽 명부에서 사원을 고르면 여기에서 조정할 수 있습니다.</p>' :
-    `<div class="ln"><span></span><div><b>${esc(sel.name)} ${pad4(sel.emp_no)}</b><small>체력 ${sn.hp??'?'}/${sn.mhp??'?'} · 침식도 ${sn.ero??'?'} · ${sn.zz??'?'} Zz · 교감 ${sn.emp??sn.vit??'?'} 근력 ${sn.str??'?'} 민첩 ${sn.agi??'?'} 정신력 ${sn.men??'?'} · 문서 ${sn.cells??0}칸 · 포획 ${sn.caps??0}</small></div><span></span></div>
+    `<div class="ln"><span></span><div><b>${esc(sel.name)} ${pad4(sel.emp_no)}</b><small>체력 ${sn.hp??'?'}/${sn.mhp??'?'} · 침식도 ${sn.ero??'?'} · ${sn.zz??'?'} Zz · 상태이상 ${sn.cond||'없음'}${sn.prev?' · 전임 '+esc(sn.prev):''} · 교감 ${sn.emp??sn.vit??'?'} 근력 ${sn.str??'?'} 민첩 ${sn.agi??'?'} 정신력 ${sn.men??'?'} · 문서 ${sn.cells??0}칸 · 포획 ${sn.caps??0}</small></div><span></span></div>
     <form id="admgrant" class="rowx" style="flex-wrap:wrap;gap:6px;margin-top:10px"><select id="ag-kind" style="${IN}" aria-label="조정 항목" onchange="document.getElementById('ag-amt').hidden=this.value==='rank';document.getElementById('ag-rank').hidden=this.value!=='rank'">${Object.entries(GK).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
       <input id="ag-amt" type="number" placeholder="+100 또는 -50" style="${IN};width:120px" aria-label="수치"><select id="ag-rank" hidden style="${IN}" aria-label="직급">${RANKS.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
       <input id="ag-memo" maxlength="40" placeholder="사유 (사원에게 보임)" style="${IN};flex:1" aria-label="사유"><button class="btn sm" type="submit">보내기</button></form>
@@ -3362,14 +3380,14 @@ function bump(tx,ty){
 function arrive(){
   const ex = S.ex, m = MM();
   ex.walk = (ex.walk||0) + 1; if(ex.torch && ex.walk % 12 === 0) torchWear(1);
-  ex.hpAcc = (ex.hpAcc||0) + STEPHP[Math.min(STEPHP.length-1, MAPS[ex.m].g|0)] * (1 - Math.min(0.8, S.str*0.8/STMAX));
+  ex.hpAcc = (ex.hpAcc||0) + STEPHP[Math.min(STEPHP.length-1, MAPS[ex.m].g|0)] * (1 - Math.min(0.8, stEff('str')*0.8/STMAX));
   if(ex.hpAcc >= 1){ const lose = Math.floor(ex.hpAcc); ex.hpAcc -= lose; S.hp -= lose; paintHud(); if(check()){ G.held = []; G.mv = null; render(); return; } }
   const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y);
   if(li >= 0){ const l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
     if(!l.heavy){ const g = Math.max(0, Math.min(4, m.g|0));
       if(rnd(1,100) <= TRAP_P[g]){ const kind = rnd(1,100), both = kind <= 10 + g*10, hp = -rnd(3 + g*3, 6 + g*5), er = rnd(2 + g*2, 4 + g*4), r = {t:pick(TRAP_T), item:l.k};
         if(both){ r.hp = hp; r.ero = er; } else if(kind % 2){ r.hp = hp; } else { r.ero = er; }
-        r.t += ` 그래도 ${josa(nm,'은','는')} 챙겼다.`; apply(r); if(check()){ G.held = []; G.mv = null; render(); } return; }
+        r.t += ` 그래도 ${josa(nm,'은','는')} 챙겼다.`; apply(r); if(rnd(1,100) <= 15 + g*5) addCond(r.hp ? (rnd(1,2) === 1 ? 'bleed' : 'rust') : 'tin'); if(check()){ G.held = []; G.mv = null; render(); } return; }
       apply({t:`바닥에 ${josa(nm,'이','가')} 떨어져 있다.`, item:l.k}); return; }
     say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${nm}이(가) 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
   const i = m.ev.findIndex((e,k)=>e.step && e.x===ex.x && e.y===ex.y && !ex.done[k]);
@@ -4201,7 +4219,7 @@ async function fAct(){
     else { const e = fEff(p), own = fMine(p);
       if(e.s===3){ if(!own){ fSay(`${esc(p.who)} 님이 거둘 차례다`); return; }
         if(on){ const {error} = await sb.from('farm_plots').delete().eq('idx', i).eq('user_id', CL.user.id); if(error){ fSay('지금은 거둘 수 없다'); return; } }
-        const n = 1 + (Math.random() < S.emp*0.02 ? 1 : 0); delete FP[i]; give(cr.k, n); F.fx = {k:'get', x:tx, y:ty, t:now, n, c:cr.k}; SND.pick(); fSay(`${nm} +${n}`); }
+        const n = 1 + (Math.random() < S.emp*0.02 ? 1 : 0); delete FP[i]; give(cr.k, n); { const dn = cr.sp ? 10 : 5, was = S.ero; S.ero = Math.max(S.eroLock||0, S.ero - dn); F.fx = {k:'get', x:tx, y:ty, t:now, n, c:cr.k}; SND.pick(); fSay(`${nm} +${n}${was > S.ero ? ' · 침식도 −'+(was - S.ero) : ''}`); } }
       else if(e.wet){ fSay(`자라는 중 · ${fmtLeft(e.wet-Date.now())} 뒤에 다시 오자`); return; }
       else { const hrs = Math.max(0.1, Math.min(48, (+cr.g||2)/2));
         if(on){ const {data, error} = await sb.rpc('farm_water', {p_idx:i, p_hours:hrs}); if(error || data === false){ await pullFarm(); fSay('누가 방금 물을 줬다'); return; } }
@@ -4580,6 +4598,7 @@ V.profile = () => {
           <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}">
           ${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div>
         <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
+      ${condChips() ? `<div class="pf-b"><div class="lbl k"><i class=shp></i>상태이상</div>${condChips()}</div>` : ''}${(S.prev||[]).length ? `<div class="pf-b"><div class="lbl k"><i class=shp></i>인수인계 기록</div><p class="prevl">${S.prev.map(q => `전임 <b>${esc(q.n)}</b> ${esc(q.rank||'')} · ${esc(q.tm||'')} 변이`).join('<br>')}</p></div>` : ''}
       <div class="pf-b"><div class="lbl k"><i class=shp></i>B. 능력치 <span>남은 포인트 <b>${S.sp - pdN}</b></span></div>
         ${sp('str','근력')}${sp('men','정신')}${sp('emp','교감')}${sp('ins','통찰')}
         ${pdAny || !S.statLock ? `<div class="st-bt"><button class="btn pri" data-act="statlock"${pdAny || !S.statLock ? '' : ' disabled'}>${pdAny ? '이대로 확정' : '지금 값으로 확정'}</button>${pdAny ? '<button class="btn" data-act="statundo">되돌리기</button>' : ''}</div>` : ''}
@@ -4612,7 +4631,13 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
         ['ls','리미널 스페이스',()=>sec('확인된 공간','6',`<table class="t">${SPACES.map(s=>`<tr><td class="nm">${s[0]} ${s[1]}<br><span class="hint">${s[2]}</span></td><td class="dim">${s[3]}</td></tr>`).join('')}</table>`)]] });
 
 /* ───────── 그리기 ───────── */
+function paintMut(){ const el = $('#modal'), t = CL.mutTeam || String(P.team).split(' · ')[0];
+  el.innerHTML = `<div class="modal" style="--c:var(--ero)"><div class="pv" role="alertdialog" aria-label="변이 · 인수인계"><span class="pv-l">HANDOVER</span><h2 class="pv-h">${esc(S.mut.n)} 사원은 변이했습니다</h2><p class="pv-s">침식도 100. 사람으로 돌아오지 못해 등록이 말소됩니다. 후임에게 인수인계해 주세요.</p>
+    <ol class="pv-st"><li><small>그대로</small>직급 ${esc(P.rank)} · 능력치 · 가방 속 아이템</li><li><small>절반</small>잠열 ${S.zz.toLocaleString()} → ${Math.floor(S.zz/2).toLocaleString()} Zz</li><li><small>사라짐</small>장비 전부 · 침식도와 상태이상은 0에서 다시</li></ol>
+    <div class="mutf"><label>후임 이름<input type="text" id="mut-name" maxlength="8" placeholder="새 캐릭터 이름" value="${esc(CL.mutName||'')}"></label><div class="mutt">${TEAMS.filter(x => x !== '인사팀' || t === '인사팀').map(x => `<button type="button" class="${x===t?'on':''}" data-act="mutteam" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="pv-b"><button class="btn pri" data-act="handover">인수인계하고 새로 시작</button><span>능력치는 소속을 바꿔도 그대로예요</span></div></div></div>`; }
 function paintModal(){
+  if(S.in && S.mut){ if(!$('#mut-name')) paintMut(); return; }
   const m = S.modal;
   $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="pv" role="alertdialog" aria-label="${m.h}"><span class="pv-l">RESCUE REPORT</span><h2 class="pv-h">${m.h}</h2><p class="pv-s">${esc(P.name)} 사원 · ${esc(P.team)}</p>
     <div class="pv-card"><div><div class="mscn">${pix('pd',96,LK(),m.img==='down'?'down':'')}</div></div></div>
@@ -4666,11 +4691,10 @@ function check(){
   { const b = stFix(); if(b) toast(`능력치는 ${STMAX}까지예요. 넘친 ${b}점은 능력치 점수로 돌려드렸어요.`); }
   S.hp = Math.min(maxHp(), S.hp); S.ero = Math.max(S.eroLock||0, S.ero);
   { const tr = eroTier(); if(tr > (S.eroTier||0) && S.ero < 100) toast(ERO_HINT[tr]); S.eroTier = tr; }
-  if(S.ero >= 100){ S.ero = reviveEro(); S.hp = 1; S.ex = null; G.mv = null;
-    S.modal = {c:'var(--ero)',img:'held',h:'침식도 100',steps:['제압팀이 '+esc(P.name)+' 사원을 제압','구조팀으로 인계','침식도 '+S.ero+'(으)로 소생']};
-    post('work',{sys:1,red:1,t:P.name+' 사원 침식도 100. 제압팀이 출동했습니다.'}); return true; }
-  if(S.hp <= 0){ S.hp = 1; S.ero = reviveEro(); S.ex = null; G.mv = null;
-    S.modal = {c:'var(--hp)',img:'down',h:'체력 0',steps:['행동불능','구조팀이 구조해 귀환','체력 1, 침식도 '+S.ero+'(으)로 소생']};
+  if(S.ero >= 100 && !S.mut){ S.ex = null; S.auto = null; S.disp = null; G.mv = null; S.mut = {n:P.name, tm:now()};
+    post('work',{sys:1,red:1,t:P.name+' 사원 침식도 100. 변이가 확인되어 사원 등록이 말소됩니다.'}); return true; }
+  if(S.hp <= 0){ S.hp = 1; S.ex = null; G.mv = null; addCond('wound', 1);
+    S.modal = {c:'var(--hp)',img:'down',h:'체력 0',steps:['행동불능','구조팀이 구조해 귀환','체력 1로 소생 · 중상 상태']};
     post('work',{sys:1,red:1,t:P.name+' 사원 행동불능. 구조팀이 데려왔습니다.'}); return true; }
   return false;
 }
@@ -4711,7 +4735,7 @@ const ED = {
   GRULE:['수칙 쪽지','{rule} 자리에 그 층 수칙이 들어감', GRULE], GSTEP:['탐사 중 겪는 일','걷다가 터지는 일과 선택지', GSTEP], GNPC:['낯선 사원','탐사 중 만나는 사람', GNPC],
   LOOK:['가구 살피기 문구','탐사 중 가구를 살피면 나오는 말', LOOK], LIM:['하루 횟수 제한','잠, 추출, 포획, 돌보기, 먹이 · 탐사는 횟수 제한이 없어요', LIM],
   RANKS:['직급과 승진 조건','cells 문서 칸, wins 제압, caps 포획', RANKS], TEAMS:['부서','입사 때 고르는 부서', TEAMS], GRADES:['크리처 등급 이름','', GRADES],
-  CROPS:['농장 작물','g는 다 자라는 시간(시간)', CROPS], RECIPES:['주방·제작 조합','need는 재료와 개수', RECIPES], GACHA:['자판기 뽑기','[아이템, 나올 비중]', GACHA],
+  COND:['상태이상','이름과 설명. 회복 아이템은 아이템 항목에서 cure 값(wound · bleed · rust · tin)으로 이어요', COND], CROPS:['농장 작물','g는 다 자라는 시간(시간)', CROPS], RECIPES:['주방·제작 조합','need는 재료와 개수', RECIPES], GACHA:['자판기 뽑기','[아이템, 나올 비중]', GACHA],
   GEAR:['장비','', GEAR], JUNK:['반납함에 넣는 잡동사니','', JUNK], PLANS:['자동조사 방식','dur은 걸리는 시간(밀리초)', PLANS],
   DISP:['해외 파견지','', DISP], DISP_FILL:['파견 일지 빈칸 문구','', DISP_FILL], MISSIONS:['파견 임무','', MISSIONS],
   PEOPLE:['로비에 나오는 가상 사원','로비의 "나가 있는 사람"에만 나와요', PEOPLE], NPCS:['임직원 (NPC)','3F 문서고 임직원 탭에 나와요. q는 한마디', NPCS], REPLY:['동료 답장','쪽지를 보내면 돌아오는 말', REPLY], POSTS:['사무실 게시판','[분류, 색, 제목, 내용, 날짜]', POSTS],
@@ -4724,7 +4748,7 @@ const EDK = {floors:'주울 수 있는 층 (예: B3)',icon:'그림',notice:'흐�
   g:'등급 · 시간',dark:'어두운 층(1)',fl:'바닥 종류',bump:'부딪히면',trap:'함정 타일',h:'머리 색',dim:'불 꺼짐(1)',team:'부서',st:'상태',motto:'한마디',hair:'머리 색',cloth:'옷 색',k:'아이템',kind:'종류',out:'나오는 것',stat:'스탯',amt:'스탯 변동',pen:'패널티 · 침식도',sn:'스탯 이름',dur:'걸리는 시간',
   room:'추출실 호수',food:'좋아하는 먹이',pat:'쓰다듬을 때 반응',play:'놀아 줄 때 반응',talk:'말 걸 때 반응',gear:'전용 장비 (처음 한 번)',from:'주는 크리처',s:'뒷이야기 (조사 칸 1·2·3개째에 한 줄씩 열림)',adm:'관리자 전용 직급',like:'좋아하는 행동',hate:'싫어하는 행동',love:'선물 주는 호감도 (10~100)',cnt:'선물 개수',mood:'안정도 변화',cells:'문서 칸',wins:'제압',caps:'포획',ls:'공간 번호',host:'현지 회사',log:'파견 일지',no:'판',date:'날짜',six:'06조',bonus:'보너스',sleep:'잠',extract:'추출',explore:'직접 탐사',raid:'포획 시도',care:'돌보기',feed:'먹이'};
 const EDHIDE = ['map','start','w','h'];
-const EDCAT = [['아이템 · 크리처',['ITEMS','CREATURES','PETS','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','CROPS','RECIPES','GACHA']],
+const EDCAT = [['아이템 · 크리처',['ITEMS','CREATURES','PETS','WARD','CARE','GRADES','GEAR','JUNK','FOE']],['탐사',['MAPS','GSTEP','GNOTE','GRULE','GNPC','LOOK','PLANS','RV']],['규칙 · 수치',['LIM','RANKS','COND','CROPS','RECIPES','GACHA']],
   ['회사 · 사원',['BANNERS','ABOUT','LB_SAY','TEAMS','POSTS','RS_WHY','PEOPLE','NPCS']],['해외 파견',['DISP','DISP_FILL','MISSIONS']],['문구 · 안내',['NARR','ERO_HINT','WORLD','STORY','HOWTO','SPACES','STATS','CREDITS']]];
 const edSet = (dst, src) => { if(Array.isArray(dst)){ dst.length = 0; dst.push(...src); } else { Object.keys(dst).forEach(k => delete dst[k]); Object.assign(dst, src); } };
 const edClean = v => typeof v === 'string' ? v.replace(/</g,'‹').replace(/>/g,'›') : Array.isArray(v) ? v.map(edClean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k.replace(/[<>"'&]/g,''), edClean(x)])) : v;
@@ -4889,6 +4913,7 @@ const ACT = {
   async rehire(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
   sleep(){ if(S.busy || S.sleepEnd) return; if(!leftToday('sleep')){ popup('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.sleepEnd = Date.now() + SLEEP_MS; S.note = ''; save(); render(); toast('잠들었어요. 10분 뒤에 회복돼요.'); },
   use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return;
+    if(it.cure){ if(!COND[it.cure] || !hasCond(it.cure)){ popup(`지금은 ${esc((COND[it.cure]||{n:'그 상태이상'}).n)} 상태가 아니에요. 아이템은 쓰지 않았어요.`, '쓸 필요가 없어요'); return; } give(k,-1); delete S.cond[it.cure]; S.hp = Math.min(S.hp, maxHp()); save(); render(); floatTxt(COND[it.cure].n+' 회복','ok'); return; }
     if(it.respec){ const bon = {}; Object.values(S.gearOn||{}).forEach(o => { if(o && typeof o === 'object' && STK.includes(o.stat)) bon[o.stat] = (bon[o.stat]||0) + (+o.amt||0); });
       let back = 0; const tb = teamBase(); STK.forEach(s => { const base = S[s] - (bon[s]||0); if(base > tb[s]){ back += base - tb[s]; S[s] = tb[s] + (bon[s]||0); } }); if(!back){ popup('돌려받을 능력치가 없어요.'); return; }
       give(k,-1); S.sp += back; S.stPend = null; S.statLock = true; S.hp = Math.min(S.hp, maxHp()); save(); go('profile'); toast(`능력치 ${back}점을 돌려받았어요. 다시 나누고 확정해 주세요.`); return; }
@@ -4915,7 +4940,7 @@ const ACT = {
   popx(){ const el = document.getElementById('popx'); if(el) el.hidden = true; },
   sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
   room(el){ S.room = el.dataset.v; render(); },
-  extract(el){ const id = (el && el.dataset && el.dataset.id) || 'C-0417', x = wardOf(id); if(S.busy || !x) return; const w = wd(id), g = WG(id); if(w.out) return;
+  extract(el){ const id = (el && el.dataset && el.dataset.id) || 'C-0417', x = wardOf(id); if(S.busy || !x) return; if(woundBlock('추출 작업을 할')) return; const w = wd(id), g = WG(id); if(w.out) return;
     if(!leftToday('extract')){ popup('오늘 추출 횟수를 다 썼습니다. 자정에 다시 열립니다.'); return; } S.day.extract++; S.busy = 'extract'; S.busyId = id; render();
     setTimeout(() => { const ok = Math.random()*100 < extractRate(id), up = Math.max(2, Math.round((rnd(10,14) + wEroAdd(g)) * (1 - Math.min(0.6, S.men*0.02)))); let zz = 0;
       if(ok){ zz = Math.round(rnd(60,100)*(0.8+S.emp*0.03)*(1+capsDone()*0.1)*wYield(g)); S.zz += zz; }
@@ -4961,7 +4986,7 @@ const ACT = {
   pledge(){ S.pledge = !S.pledge; render(); },
   fwarp(){ if(cur === 'farm') fGo(F.room ? 0 : fMyLot()); },
   godest(el){ S.dest = +el.dataset.v; S.gtab = 'self'; go('gate'); },
-  depart(){ if(S.stamping || S.ex) return; if(locked(MAPS[S.dest])){ popup(lockMsg(MAPS[S.dest])); return; } if(!S.pledge){ popup('서약에 먼저 체크해 주세요.'); return; } S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
+  depart(){ if(S.stamping || S.ex) return; if(woundBlock('탐사를 나갈')) return; if(locked(MAPS[S.dest])){ popup(lockMsg(MAPS[S.dest])); return; } if(!S.pledge){ popup('서약에 먼저 체크해 주세요.'); return; } S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
   back(){ S.ex = null; go('office'); },
   again(){ S.ex = null; render(); },
   toarchive(){ const g = S.ex && S.ex.got[0]; if(g) S.arc = g[0]; S.ex = null; (S.ftab||(S.ftab={})).archive = 'cr'; go('archive'); },
@@ -4972,7 +4997,7 @@ const ACT = {
   adest(el){ S.autoDest = +el.dataset.v; render(); },
   autostop(){ if(!S.auto) return; if(!CL.autoAsk){ CL.autoAsk = 1; render(); return; } finishAuto(true); save(); render(); },
   aplan(el){ S.autoPlan = el.dataset.v; render(); },
-  autogo(){ if(locked(MAPS[S.autoDest])){ popup(lockMsg(MAPS[S.autoDest])); return; } const d = MAPS[S.autoDest], rate = autoRate(), pend = new Set(), ev = []; if(torchOn()) torchWear(8);
+  autogo(){ if(woundBlock('자동조사를 보낼')) return; if(locked(MAPS[S.autoDest])){ popup(lockMsg(MAPS[S.autoDest])); return; } const d = MAPS[S.autoDest], rate = autoRate(), pend = new Set(), ev = []; if(torchOn()) torchWear(8);
     for(let i=0;i<3;i++){ const e = {at:(i+1)/3.2};
       if(Math.random()*100 < rate){
         const hid = d.cr.flatMap(id=>['a','b','c'].filter(k=>!S.docs[id][k] && !pend.has(id+k)).map(k=>[id,k]));
@@ -4985,7 +5010,7 @@ const ACT = {
   dto(el){ S.dispTo = +el.dataset.v; render(); },
   ddays(el){ S.dispDays = +el.dataset.v; render(); },
   dmis(el){ S.dispMis = +el.dataset.v; render(); },
-  dispgo(){ const s = DISP[S.dispTo]; S.disp = {i:S.dispTo, days:S.dispDays, mis:S.dispMis, start:Date.now(), dur:S.dispDays*DAY, shown:0};
+  dispgo(){ if(woundBlock('파견을 나갈')) return; const s = DISP[S.dispTo]; S.disp = {i:S.dispTo, days:S.dispDays, mis:S.dispMis, start:Date.now(), dur:S.dispDays*DAY, shown:0};
     post('work',{sys:1,t:`${P.name} 사원이 ${s.n}(${s.c})에 ${S.dispDays}일 파견됩니다.`}); render(); },
   dispback(){ if(S.disp){ finishDisp(true); render(); } },
   look(el){ P[el.dataset.k] = el.dataset.n ? +el.dataset.v : el.dataset.v; lookFix(P); save(); render(); },
@@ -5003,6 +5028,13 @@ const ACT = {
   statundo(){ S.stPend = null; render(); },
   async admrank(){ const A = CL.adm, i = +($('#ar-rank')||{}).value; if(!A.sel || !RANKS[i]) return; const {error} = await sb.from('grants').insert({user_id:A.sel, kind:'rank', amount:i, memo:'직급 변경'}); toast(error ? '바꾸지 못했습니다.' : `${RANKS[i].n}(으)로 바꿨습니다. 그 사원이 접속하면 바로 반영됩니다.`); if(A.sel === CL.user.id) await pullGrants(); admLoad(); },
   renameno(){ if(!S.renameOk) return; if(S.renameOk !== 2) give('rename', 1); S.renameOk = false; save(); render(); toast('개명을 취소했어요. 신청서는 가방에 그대로 있어요.'); },
+  mutteam(el){ CL.mutName = (($('#mut-name')||{}).value||''); CL.mutTeam = el.dataset.v; paintMut(); },
+  handover(){ if(!S.mut) return; const v = (($('#mut-name')||{}).value||'').trim().slice(0,8), old = S.mut.n; if(!v){ popup('후임 이름을 적어 주세요.'); return; } if(v === old){ popup('전임과 같은 이름은 쓸 수 없어요.'); return; }
+    Object.values(S.gearOn||{}).forEach(o => { if(o && typeof o === 'object' && STK.includes(o.stat)) S[o.stat] = Math.max(0, S[o.stat] - (+o.amt||0)); });
+    S.prev = (Array.isArray(S.prev) ? S.prev : []).concat({n:old, rank:P.rank, tm:new Date().toLocaleDateString('ko-KR')}).slice(-10);
+    S.gear = {}; S.gearOn = {}; S.gearLv = {}; S.eroLock = 0; S.ero = 0; S.eroTier = 0; S.cond = {}; S.zz = Math.floor(S.zz/2); S.hp = maxHp(); S.modal = null;
+    P.name = v; if(CL.mutTeam && TEAMS.includes(CL.mutTeam)) P.team = CL.mutTeam; S.mut = null; CL.mutName = ''; CL.mutTeam = '';
+    save(); $('#modal').innerHTML = ''; render(); post('work',{sys:1,t:`${old} 사원의 업무를 ${v} 사원이 인수인계받았습니다.`}); popup(`<b>${esc(v)}</b> 사원으로 다시 시작해요.<br>직급과 능력치, 가방은 그대로 이어받았고 잠열은 절반만 넘어왔어요.`, '인수인계 완료'); },
   renameok(){ const v = (($('#pf-name')||{}).value||'').trim().slice(0,8); if(!v){ toast('이름을 적어 주세요.'); return; } const old = P.name; if(old === v){ ACT.renameno(); return; }
     if(S.renameOk === 2){ if(!S.bag.rename){ S.renameOk = false; save(); render(); popup('가방에 개명 신청서가 없어요.'); return; } give('rename', -1); }
     P.name = v; S.renameOk = false; save(); render(); toast(`이름을 ${v}(으)로 바꿨어요.`); if(old !== v) post('work',{sys:1,t:`${old} 사원이 ${v}(으)로 이름을 바꿨습니다.`}); },
