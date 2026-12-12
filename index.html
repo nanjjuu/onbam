@@ -2624,7 +2624,7 @@ const RECIPES = [
 ];
 const COOKDC = 60, cookRate = r => r.sp ? Math.max(5, Math.min(99, chkRate('emp', COOKDC))) : 100;
 const canMake = r => Object.entries(r.need).every(([k,n]) => (S.bag[k]||0) >= n);
-function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>r.kind!==kind?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${itD(ITEMS[r.out])}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}${r.sp ? ` · 특이 요리 · 교감 판정 성공 ${cookRate(r)}%` : ''}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
+function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>r.kind!==kind || !ITEMS[r.out] || Object.keys(r.need||{}).some(k => !ITEMS[k])?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${itD(ITEMS[r.out])}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}${r.sp ? ` · 특이 요리 · 교감 판정 성공 ${cookRate(r)}%` : ''}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 const GP = 100;
@@ -4832,6 +4832,15 @@ function edAfter(){ { const D = k => { try{ return JSON.parse(EDDEF[k]); }catch(
     (D('WARD')||[]).forEach(d => { const x = WARD.find(q => q.cr === d.cr); if(x && x.gear === undefined && d.gear) x.gear = d.gear; });
     (D('MAPS')||[]).forEach(d => { if(d.id === 'B44' && !MAPS.some(m => m.id === 'B44')) MAPS.push(d); });
     Object.entries(D('ITEMS')||{}).forEach(([k,v]) => { if(!ITEMS[k] && (v.respec || v.rename)) ITEMS[k] = v; });
+    /* 관리자실에서 예전에 저장해 둔 표에는 새로 생긴 작물·요리·회복 아이템이 없습니다. 빠진 것만 기본값으로 채웁니다 */
+    { const DI = D('ITEMS')||{}, DC = D('CROPS')||[], DR = D('RECIPES')||[], DG = D('GEAR')||{}, NEWOUT = ['baekban','psoup','sandwich','soymilk','salad','jamtoast','applepie','pstew','mutang','risotto','herbtea','ade','spie','lotusjuk'];
+      if(DC.length && !CROPS.every(c => c && c.c && c.k)) CROPS.splice(0, CROPS.length, ...DC);
+      DR.forEach(d => { if(NEWOUT.includes(d.out) && !RECIPES.some(r => r.out === d.out)) RECIPES.push(d); });
+      const need = new Set(['kit','gauze','neutral','earplug','ghpass','unbind','seed','sprout']); CROPS.forEach(c => need.add(c.k)); RECIPES.forEach(r => { need.add(r.out); Object.keys(r.need||{}).forEach(k => need.add(k)); });
+      need.forEach(k => { if(!ITEMS[k] && DI[k]) ITEMS[k] = DI[k]; });
+      ['ghat','trowel','cgloves','apron','rboots'].forEach(k => { if(!GEAR[k] && DG[k]) GEAR[k] = DG[k]; });
+      if(GEAR.w_pillow && !GEAR.w_pillow.trait && DG.w_pillow) GEAR.w_pillow = DG.w_pillow;
+      if(typeof COND === 'object'){ const DN = D('COND')||{}; Object.keys(DN).forEach(k => { if(!COND[k]) COND[k] = DN[k]; }); } }
     if(ITEMS.calm && !ITEMS.calm.v10){ ITEMS.calm.ero = -10; ITEMS.calm.d = '침식도 −10'; ITEMS.calm.v10 = 1; }
     if(TEAMS.some(t => TEAMOLD[t])){ TEAMS.splice(0, TEAMS.length, ...TEAMNEW); }
     if(ITEMS.torch && /\+10%/.test(ITEMS.torch.d||'')) ITEMS.torch.d = '판정 주사위 +3 · 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; }
