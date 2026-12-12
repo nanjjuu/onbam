@@ -2016,6 +2016,8 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .mutf{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center;width:100%} .mutf label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#C9C7C0;width:min(280px,100%)} .mutf input{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #F4F3EF;background:transparent;color:#F4F3EF;text-align:center} .mutt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .mutt button{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid rgba(244,243,239,.6);background:transparent;color:#F4F3EF;cursor:pointer} .mutt button.on{background:#F4F3EF;color:#111}
 .seedp{display:flex;flex-wrap:wrap;gap:5px;align-items:stretch;margin:10px 0 4px} .seedp .lbl{width:100%;font-size:12px;font-weight:700} .seedp button{font:inherit;flex:none;width:auto;display:flex;align-items:center;gap:5px;border:1.5px solid #111;background:#fff;padding:3px 7px 3px 3px;cursor:pointer;color:#111} .seedp button .px{width:24px;height:24px;background:#0E0C0D} .seedp button small{font-size:11.5px;font-weight:700;line-height:1.15;text-align:left} .seedp button small i{display:block;font-style:normal;font-weight:500;color:#666;font-size:10.5px} .seedp button.sp{border-style:dashed} .seedp button.on{background:#111;color:#F4F3EF} .seedp button.on small i{color:#C9C7C0} .seedp .hint{width:100%;margin:4px 0 0}
 .reso{align-items:center} .reso .btn{flex:none;margin-left:8px}
+.pv-lead{display:block;font-weight:700;margin-bottom:10px} .pv-ul{list-style:none;margin:0;padding:0;text-align:left;display:inline-flex;flex-direction:column;gap:6px} .pv-ul li{position:relative;padding-left:16px;line-height:1.5;word-break:keep-all} .pv-ul li::before{content:"-";position:absolute;left:2px;color:#C9C7C0}
+.pv-esc{font-family:var(--m6,'IBM Plex Mono',monospace);border:1px solid rgba(244,243,239,.5);padding:2px 8px;letter-spacing:.08em}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2547,7 +2549,7 @@ function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] 
 const bagCount = () => Object.values(S.bag).reduce((a,b)=>a+b,0);
 const BAGMAX = 99, roomFor = k => BAGMAX - (S.bag[k]||0);
 function popup(t, h){ let el = document.getElementById('popx'); if(!el){ el = document.createElement('div'); el.id = 'popx'; document.body.appendChild(el); }
-  el.innerHTML = `<div class="pv" role="alertdialog" aria-live="assertive" aria-label="${h || '잠깐만요'}"><span class="pv-l">ONBAM NOTICE</span><h2 class="pv-h">${h || '잠깐만요'}</h2><div class="pv-card"><div><span class="pv-ic" aria-hidden="true">!</span><p>${t}</p></div></div><div class="pv-b"><button class="btn pri" data-act="popx" id="popok">확인</button><span>Esc로도 닫혀요</span></div></div>`; el.hidden = false; const ok = document.getElementById('popok'); if(ok) ok.focus(); }
+  el.innerHTML = `<div class="pv" role="alertdialog" aria-live="assertive" aria-label="${h || '잠깐만요'}"><span class="pv-l">ONBAM NOTICE</span><h2 class="pv-h">${h || '잠깐만요'}</h2><div class="pv-card"><div><span class="pv-ic" aria-hidden="true">!</span><p>${t}</p></div></div><div class="pv-b"><button class="btn pri" data-act="popx" id="popok">확인</button><span class="pv-esc">Esc</span></div></div>`; el.hidden = false; const ok = document.getElementById('popok'); if(ok) ok.focus(); }
 const fullMsg = k => `<b>${esc(josa((ITEMS[k]||{}).n||'이 물건','은','는'))}</b> 한 사람이 ${BAGMAX}개까지만 지닐 수 있어요. 더는 가방에 들어가지 않아요.`;
 const give = (k,n=1) => { let v = (S.bag[k]||0) + n, over = 0; if(n > 0 && v > BAGMAX){ over = v - BAGMAX; v = BAGMAX; popup(fullMsg(k) + (over < n ? `<br>넘치는 ${over}개는 받지 못했어요.` : '')); }
   S.bag[k] = v; if(S.bag[k] <= 0) delete S.bag[k]; if(n - over > 0) S.bagNew = 1; return n - over; };
@@ -2738,7 +2740,7 @@ const diceTxt = k => `1d50+${stN(k)}d10`;
 function stMigrate(){ if(!S.in || S.stV === 2) return; const had = !!S.statLock || S.wins > 0 || cellsDone() > 0;
   S.oldSt = {str:S.str, agi:S.ins, men:S.men, vit:S.emp, sp:S.sp}; const b = teamBase(), ri = Math.max(0, RANKS.findIndex(r => r.n === P.rank));
   STK.forEach(k => { S[k] = b[k] + stBon(k); }); S.sp = (RANKS[ri] && RANKS[ri].adm ? RANKS.length-2 : ri) * PROMO_SP; S.stPend = null; S.statLock = true; S.stV = 2; S.hp = Math.min(S.hp, maxHp());
-  if(had) setTimeout(() => popup(`능력치가 <b>근력 · 정신 · 교감 · 통찰</b> 네 가지로 바뀌었어요.<br>${esc(P.team)} 기본값(근력 ${b.str} / 정신 ${b.men} / 교감 ${b.emp} / 통찰 ${b.ins})으로 다시 맞췄고,${S.sp ? ` 지금 직급만큼 나눠 줄 점수 <b>${S.sp}점</b>을 드렸어요. 프로필에서 나눠 주세요.` : ' 승진할 때마다 나눠 줄 점수 10점을 받아요.'}<br>체력은 모두 100으로 같아졌어요.`, '능력치 개편'), 600); }
+  if(had) setTimeout(() => popup(`<span class="pv-lead">능력치가 네 가지로 바뀌었어요</span><ul class="pv-ul"><li>새 능력치: <b>근력 · 정신 · 교감 · 통찰</b></li><li>${esc(P.team)} 기본값: 근력 ${b.str} / 정신 ${b.men} / 교감 ${b.emp} / 통찰 ${b.ins}</li><li>${S.sp ? `나눠 줄 점수: <b>${S.sp}점</b> (지금 직급 기준)` : '승진할 때마다 나눠 줄 점수 10점'}</li><li>${S.sp ? '프로필에서 나눠 주세요' : '점수는 프로필에서 나눠요'}</li><li>체력은 모두 100으로 같아졌어요</li></ul>`, '능력치 개편'), 600); }
 const stBon = k => Object.values(S.gearOn||{}).reduce((n,o) => n + (o && typeof o === 'object' && o.stat === k ? (+o.amt||0) : 0), 0);
 /* 장비를 뺀 기본 능력치가 상한을 넘으면 넘친 만큼 점수로 돌려준다 */
 function stFix(){ let back = 0; STK.forEach(k => { const over = (S[k]|0) - stBon(k) - STMAX; if(over > 0){ S[k] -= over; back += over; } }); if(back){ S.sp = (S.sp|0) + back; S.stPend = null; } return back; }
@@ -4702,7 +4704,7 @@ function paintModal(){
   const m = S.modal;
   $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="pv" role="alertdialog" aria-label="${m.h}"><span class="pv-l">RESCUE REPORT</span><h2 class="pv-h">${m.h}</h2><p class="pv-s">${esc(P.name)} 사원 · ${esc(P.team)}</p>
     <div class="pv-card"><div><div class="mscn">${pix('pd',96,LK(),m.img==='down'?'down':'')}</div></div></div>
-    <ol class="pv-st">${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><div class="pv-b"><button class="btn pri" data-act="close" id="mok">확인</button><span>Esc로도 닫혀요</span></div></div></div>`;
+    <ol class="pv-st">${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><div class="pv-b"><button class="btn pri" data-act="close" id="mok">확인</button><span class="pv-esc">Esc</span></div></div></div>`;
   if(m) $('#mok').focus();
 }
 function paintMsgr(){
