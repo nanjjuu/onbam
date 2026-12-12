@@ -4,12 +4,19 @@
 
 | 크리처 | 원본 타일 | 출처 |
 | --- | --- | --- |
+| C-0301 누워 있는 마네킹 | tile_0015 (사람) | Tiny Creatures |
 | C-0388 수건을 건네는 것 | tile_0007 (손) | Tiny Creatures |
+| C-0501 굴러다니는 솜뭉치 | tile_0050 (눈뭉치 정령) | Tiny Creatures |
+| C-0502 짝 잃은 수면양말 | tile_0145 (줄무늬 애벌레) | Tiny Creatures |
+| C-0504 각설탕 형제 | tile_0083 (큐브) | Tiny Creatures |
 | C-0509 안 터지는 비누거품 | tile_0090 (구슬) | Tiny Creatures |
 | C-0511 분실물 고무오리 | tile_0151 (새) | Tiny Creatures |
-| C-0504 각설탕 형제 | tile_0083 (큐브) | Tiny Creatures |
+| C-0513 지우개 가루 꼬물이 | tile_0144 (애벌레) | Tiny Creatures |
+| C-0322 식지 않는 주전자 | monochrome_transparent_packed #394 (냄비) | 1-Bit Pack |
 | C-0370 한 박자 늦은 거울 | monochrome_transparent_packed #384 (거울) | 1-Bit Pack |
+| C-0391 물속의 스피커 | monochrome_transparent_packed #806 (스피커) | 1-Bit Pack |
 | C-0395 시동 걸린 빈 차 | monochrome_transparent_packed #920 (자동차) | 1-Bit Pack |
+| C-0512 14번 열쇠 | monochrome_transparent_packed #560 (열쇠) | 1-Bit Pack |
 
 ## 사용한 팩
 
