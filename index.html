@@ -2024,6 +2024,19 @@ p,li,dd,dt,small,label,td,th,figcaption,blockquote,.hint,.sub,.xp,.gd,.fine6,.pv
 h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .pv-card p{text-wrap:pretty;max-width:100%} .pv-card>div{align-items:center} .pv-ul{max-width:100%} .pv-lead{word-break:keep-all}
 .pv-its{width:100%}
+.fstage{position:relative} .seedt,.seedx{display:none}
+/* 모바일 농장: 세로로 긴 화면, 그 위에 오른손 방향키와 왼손 A, 씨앗은 작은 단추로 열기 */
+@media (max-width:700px){
+  .fstage .gwrap.fzoom{max-width:min(100%, calc((100vh - 190px) * var(--fr)))!important}
+  .fstage .fbar{bottom:auto;top:2%;font-size:12.5px;padding:5px 8px}
+  .fstage .pad{position:absolute;left:0;right:0;bottom:12px;margin:0!important;padding:0 12px;max-width:none!important;display:flex!important;justify-content:space-between!important;align-items:flex-end;gap:0;z-index:6;pointer-events:none}
+  .fstage .pad .keys{display:none} .fstage .pad .ab{order:1;pointer-events:auto} .fstage .pad .dpad{order:2;pointer-events:auto;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,44px)}
+  .fstage .pad button{opacity:.9}
+  .fstage .ftip{bottom:auto;top:30%}
+  .seedt{display:flex;align-items:center;gap:5px;position:absolute;right:2.5%;top:calc(2% + 40px);z-index:5;font:inherit;font-size:12px;font-weight:700;border:1.5px solid #111;background:#F4F3EF;color:#111;padding:3px 8px 3px 3px;box-shadow:2px 2px 0 #111;cursor:pointer} .seedt .px{width:24px;height:24px;background:#0E0C0D}
+  .fstage .seedp{display:none} .fstage.so .seedp{display:flex;position:absolute;left:8px;right:8px;top:8px;max-height:calc(100% - 16px);overflow:auto;margin:0;z-index:9;background:#F4F3EF;border:1.5px solid #111;box-shadow:4px 4px 0 #111;padding:10px}
+  .seedp .lbl{display:flex;justify-content:space-between;align-items:center} .seedx{display:inline-block;font:inherit;font-size:12px;font-weight:700;border:1.5px solid #111;background:#111;color:#F4F3EF;padding:3px 8px;cursor:pointer}
+}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -4326,7 +4339,7 @@ function fLoop(ts){
   fDraw(ts);
 }
 /* 내 주변만 크게 보여 줍니다. 온실처럼 작은 곳은 통째로 */
-const fView = () => { const m = fMap(), b = window.innerWidth >= 900 ? [288, 192] : [VW, VH]; return [Math.min(b[0], m.w*16), Math.min(b[1], m.h*16)]; };
+const fView = () => { const m = fMap(), b = window.innerWidth >= 900 ? [288, 192] : window.innerWidth <= 700 ? [176, 272] : [VW, VH]; return [Math.min(b[0], m.w*16), Math.min(b[1], m.h*16)]; };
 function fDraw(ts){
   const cv = document.getElementById('fm'); if(!cv) return;
   const m = fMap(), FW = cv.width/2, FH = cv.height/2, x = g2(cv); const f = Math.floor(ts/520) % 2, my = fMyLot();
@@ -4377,11 +4390,11 @@ const farmSide = () => { const my = fMyLot(), mine = Object.entries(FP).filter((
     + sec('거둔 것','가방에 있음', CROPS.some(c=>S.bag[c.k]) ? `<div class="items">${CROPS.filter(c=>S.bag[c.k]).map(c=>`<div class="it">${pix(c.k,40)}<b>${esc(ITEMS[c.k].n)}</b><em>${S.bag[c.k]}</em></div>`).join('')}</div>` : '<p class="xp">아직 거둔 것이 없습니다.</p>'); };
 V.farm = () => { farmTick(); if(F.room && !fLots().includes(F.room)) F.room = 0; if(fSolid(F.x,F.y)){ if(F.room){ F.x = 5; F.y = 8; } else { F.x = 16; F.y = 3; } } farmJoin(); const v = fView();
   return ttl('B1','농장') + frame({
-  left: `<div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 440px)*${v[0]}/${v[1]})"><canvas id="fm" width="${v[0]*2}" height="${v[1]*2}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
-    <div class="seedp"><span class="lbl">심을 씨앗</span>${CROPS.map(c => `<button class="${(S.seed||CROPS[0].k)===c.k?'on':''}${c.sp?' sp':''}" data-act="fseed" data-v="${c.k}" title="${esc(c.n)} · ${Math.round(c.g*60)}분${c.sp?' · 특이 작물':''}">${pix(c.k,24)}<small>${esc(c.n)}<i>${Math.round(c.g*60)}분</i></small></button>`).join('')}<p class="hint">일반 작물은 수확할 때 침식도 −5, 특이 작물은 −10. 특이 작물은 내 온실에서만 자라고, 거둘 때 교감 판정에 실패하면 다쳐요.${S.gh ? ` 내 온실은 교감 덕에 ${Math.round((1-fGrowMul(GH0 + fMyLot()*GHW))*100)}% 빨리 자라요.` : ' 내 온실은 비품실의 분양권이 있어야 열려요.'}</p></div>
+  left: `<div class="fstage" id="fstage" style="--fr:${(v[0]/v[1]).toFixed(4)}"><div class="gwrap fzoom" id="fwrap" style="aspect-ratio:${v[0]}/${v[1]};max-width:calc((100vh - 440px)*${v[0]}/${v[1]})"><button class="seedt" data-act="seedtg" aria-label="심을 씨앗 고르기">${pix((cropBy(S.seed)||CROPS[0]).k,24)}<span>씨앗</span></button><canvas id="fm" width="${v[0]*2}" height="${v[1]*2}" aria-label="농장 지도"></canvas><div class="fnm" id="fnm" aria-hidden="true"></div>${S.farmTip ? '' : `<div class="ftip" id="ftip"><b>${FK()==='A' ? '◀ ▲ ▼ ▶' : '← ↑ ↓ →'}</b> 이동 <i></i> <b>${FK()==='A' ? 'A 버튼' : 'Z / Space'}</b> 돌보기<small>밭 칸 앞에 서서 누르면 심고, 물 주고, 거둬요 · 팻말에 내 이름이 있는 유리 온실이 내 거예요</small></div>`}<div class="fbar" id="fbar"></div></div>
+    <div class="seedp"><span class="lbl">심을 씨앗 <button class="seedx" data-act="seedtg" aria-label="씨앗 목록 닫기">닫기 ×</button></span>${CROPS.map(c => `<button class="${(S.seed||CROPS[0].k)===c.k?'on':''}${c.sp?' sp':''}" data-act="fseed" data-v="${c.k}" title="${esc(c.n)} · ${Math.round(c.g*60)}분${c.sp?' · 특이 작물':''}">${pix(c.k,24)}<small>${esc(c.n)}<i>${Math.round(c.g*60)}분</i></small></button>`).join('')}<p class="hint">일반 작물은 수확할 때 침식도 −5, 특이 작물은 −10. 특이 작물은 내 온실에서만 자라고, 거둘 때 교감 판정에 실패하면 다쳐요.${S.gh ? ` 내 온실은 교감 덕에 ${Math.round((1-fGrowMul(GH0 + fMyLot()*GHW))*100)}% 빨리 자라요.` : ' 내 온실은 비품실의 분양권이 있어야 열려요.'}</p></div>
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 돌보기(심기·물 주기·거두기), 온실 문 열기 &nbsp;· 화면의 <kbd>A</kbd> 버튼도 같아요</p>
-      <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div>`,
+      <div class="ab"><button data-pad="a" aria-label="A 밭 돌보기">A</button></div></div></div>`,
   main: F.room ? (F.room === fMyLot() ? '내 온실' : fOwner(F.room)+' 님의 온실') : '공용 밭', aside: farmSide, tabs:[] }); };
 
 const hapHTML = r => `<div class="hap"><div class="sd${r.res==='win'?' w':''}">${esc(P.name)} · ${r.label}<b>${r.mine}</b>주사위 ${r.md} + ${r.sname} ${r.stat}${r.bonus?' + 버티기 '+r.bonus:''} + 윤도현 1</div><span class="vs">합</span><div class="sd${r.res==='lose'?' w':''}">${FOE.name}<b>${r.foe}</b>주사위 ${r.ed} + ${FOE.bonus}</div></div><p class="narr">${r.t}</p>`;
@@ -5079,7 +5092,8 @@ const ACT = {
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
   adest(el){ S.autoDest = +el.dataset.v; render(); },
   resooff(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !g.from || !S.gear[k]) return; if(!S.bag.unbind){ popup('감응을 떼어 내려면 비품실의 감응 절제 동의서가 필요해요.', '감응'); return; } give('unbind', -1); if(S.gearOn[k]) ACT.gearon({dataset:{k}, force:1, quiet:1}); delete S.gear[k]; if(S.gearLv) delete S.gearLv[k]; save(); check(); render(); popup(`<b>${esc(g.n)}</b>${g.trait ? ' 특성이' : josa(g.n,'이','가').slice(g.n.length)} 떨어져 나갔어요.`, '감응 절제'); },
-  fseed(el){ if(!cropBy(el.dataset.v)) return; S.seed = el.dataset.v; save(); document.querySelectorAll('.seedp button').forEach(b => b.classList.toggle('on', b === el)); if(typeof fBar === 'function') fBar(); },
+  seedtg(){ const st = $('#fstage'); if(st) st.classList.toggle('so'); },
+  fseed(el){ if(!cropBy(el.dataset.v)) return; S.seed = el.dataset.v; save(); document.querySelectorAll('.seedp button[data-v]').forEach(b => b.classList.toggle('on', b === el)); { const st = $('#fstage'), tg = document.querySelector('.seedt'); if(st) st.classList.remove('so'); if(tg) tg.innerHTML = pix(S.seed,24)+'<span>씨앗</span>'; } if(typeof fBar === 'function') fBar(); },
   autostop(){ if(!S.auto) return; if(!CL.autoAsk){ CL.autoAsk = 1; render(); return; } finishAuto(true); save(); render(); },
   aplan(el){ S.autoPlan = el.dataset.v; render(); },
   autogo(){ if(woundBlock('자동조사를 보낼')) return; if(locked(MAPS[S.autoDest])){ popup(lockMsg(MAPS[S.autoDest])); return; } const d = MAPS[S.autoDest], rate = autoRate(), pend = new Set(), ev = []; if(torchOn()) torchWear(8);
