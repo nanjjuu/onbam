@@ -2015,6 +2015,7 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .conds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0} .cond{border:1.5px solid #B3261E;color:#B3261E;padding:3px 9px;font-size:12.5px;background:#fff} .cond b{font-weight:800} .prevl{font-size:13px;line-height:1.7;margin:4px 0;color:#333}
 .mutf{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center;width:100%} .mutf label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#C9C7C0;width:min(280px,100%)} .mutf input{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #F4F3EF;background:transparent;color:#F4F3EF;text-align:center} .mutt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .mutt button{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid rgba(244,243,239,.6);background:transparent;color:#F4F3EF;cursor:pointer} .mutt button.on{background:#F4F3EF;color:#111}
 .seedp{display:flex;flex-wrap:wrap;gap:5px;align-items:stretch;margin:10px 0 4px} .seedp .lbl{width:100%;font-size:12px;font-weight:700} .seedp button{font:inherit;flex:none;width:auto;display:flex;align-items:center;gap:5px;border:1.5px solid #111;background:#fff;padding:3px 7px 3px 3px;cursor:pointer;color:#111} .seedp button .px{width:24px;height:24px;background:#0E0C0D} .seedp button small{font-size:11.5px;font-weight:700;line-height:1.15;text-align:left} .seedp button small i{display:block;font-style:normal;font-weight:500;color:#666;font-size:10.5px} .seedp button.sp{border-style:dashed} .seedp button.on{background:#111;color:#F4F3EF} .seedp button.on small i{color:#C9C7C0} .seedp .hint{width:100%;margin:4px 0 0}
+.reso{align-items:center} .reso .btn{flex:none;margin-left:8px}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2162,7 +2163,7 @@ const NPCS = [
 const REPLY = ['네, 확인했어요.','지금 손이 바빠서 이따 답할게요.','그건 회사도 모른대요.','탕비실에서 얘기해요.','(읽음)','오늘 8호 근처는 피하세요.'];
 const ITEMS = {
   can:{n:'통조림',d:'체력 +10',price:120,hp:10}, water:{n:'생수',d:'체력 +3',price:40,hp:3},
-  calm:{n:'진정제',d:'침식도 −10',price:300,ero:-10,v10:1},
+  calm:{n:'진정제',d:'침식도 −10',price:300,ero:-10,v10:1}, unbind:{n:'감응 절제 동의서',d:'프로필의 감응 칸에서 하나를 떼어 냅니다',price:1200,icon:'g_clipboard'},
   kit:{n:'응급 처치 키트',d:'중상을 회복합니다',price:600,cure:'wound',icon:'g_firstaid'}, gauze:{n:'지혈 붕대',d:'출혈을 멎게 합니다',price:250,cure:'bleed',icon:'g_bandage'}, neutral:{n:'중화제',d:'부식을 씻어 냅니다',price:200,cure:'rust',icon:'tonic'}, earplug:{n:'귀마개',d:'이명을 가라앉힙니다',price:200,cure:'tin',icon:'g_earmuff'}, respec:{n:'능력치 초기화 신청서',d:'나눠 둔 능력치를 모두 돌려받아 처음부터 다시 나눕니다',price:100,respec:1,icon:'note'}, rename:{n:'개명 신청서',d:'사원 이름을 한 번 바꿉니다. 쓰고 나서 프로필에서 새 이름을 적어요',price:100,rename:1,icon:'note'}, torch:{n:'손전등',d:'판정 주사위 +3 · 시야 넓게 · 내구도 100, 다 닳으면 부서짐',price:250},
   lettuce:{n:'상추',d:'체력 +6',sell:60,hp:6}, potato:{n:'감자',d:'체력 +12',sell:90,hp:12}, bean:{n:'콩',d:'체력 +9',sell:80,hp:9},
   spinach:{n:'시금치',d:'체력 +5',sell:60,hp:5}, leek:{n:'대파',d:'체력 +5',sell:60,hp:5}, tomato:{n:'토마토',d:'체력 +10',sell:85,hp:10}, strawberry:{n:'딸기',d:'체력 +8, 침식도 -2',sell:110,hp:8,ero:-2}, rice:{n:'쌀',d:'체력 +10',sell:110,hp:10}, wheat:{n:'밀',d:'체력 +8',sell:100,hp:8}, apple:{n:'사과',d:'체력 +8, 침식도 -3',sell:140,hp:8,ero:-3},
@@ -2494,6 +2495,7 @@ const inShop = (k, o) => { const it = (o && !Array.isArray(o) && typeof o === 'o
 const now = () => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 /* 추출실: 방마다 한 마리. 돌보면 호감도가 쌓이고, 싫어하는 걸 자꾸 하면 스트레스가 차서 빠져나갑니다 */
 const CARE = { bed:{n:'침구 갈아 주기', mood:15}, song:{n:'자장가 틀기', mood:30, stat:'men'}, talk:{n:'말 걸어 주기', mood:10}, dark:{n:'불 꺼 주기', mood:20} };
+const WSTAT_P = 3; /* 돌보기가 잘 됐을 때 그 크리처의 스탯(st)이 1 오를 확률(%). 관리자실 WARD에서만 보입니다 */
 const WARD = [
   {room:'03', cr:'C-0417', like:'dark', hate:'talk', item:'calm', gear:'w_pillow', love:60, cnt:1},
   {room:'04', cr:'C-0322', like:'song', hate:'bed', item:'water', gear:'w_thermos', love:40, cnt:2},
@@ -2512,8 +2514,8 @@ function wd(id){ if(!S.wd || typeof S.wd !== 'object' || Array.isArray(S.wd)) S.
 const josa = (word, a, b) => { const ch = String(word||'').trim().slice(-1).charCodeAt(0); return word + (ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? a : b); };
 const extractRate = id => { id = id || 'C-0417'; return Math.max(5, Math.min(95, 55 + S.men + Math.floor(wd(id).mood/10) + wRateAdj(WG(id)))); };
 function wGift(x, w, fx){ const need = Math.max(10, +x.love||50), it = ITEMS[x.item], c = CR(x.cr), sg = GEAR[x.gear]; if(w.love < need || !c) return;
-  if(sg && !S.gear[x.gear]){ S.gear[x.gear] = true; S.bagNew = 1; w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`전용 장비 · ${sg.n}`,'ex']); toast(`${sg.n} 획득`);
-    post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(sg.n,'이','가')} 밀려 나왔습니다. 이 크리처만 주는 장비입니다. 2F 비품실 장비 칸에서 착용하세요.`}); return; }
+  if(sg && !S.gear[x.gear]){ if(resoKeys().length >= RESOMAX){ fx.push(['감응이 10개라 더 받을 수 없다','bad']); return; } S.gear[x.gear] = true; w.love -= need; w.gifts = (w.gifts||0) + 1; resoBind(x.gear); fx.push([`${sg.trait?'특성':'감응 장비'} · ${sg.n}`,'ex']); setTimeout(() => popup(`「${esc(c.name)}」에게서 <b>${esc(sg.n)}</b>${sg.trait ? ' 특성을' : josa(sg.n,'을','를').slice(sg.n.length)} 받았어요.<br>${esc(sg.d||'')}<br>받는 순간 몸에 붙었어요. 프로필의 감응 칸에서 볼 수 있어요.`, '감응'), 300);
+    post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(sg.n,'이','가')} 밀려 나왔습니다. 이 크리처만 주는 선물입니다.`}); return; }
   if(!it) return;
   const n = Math.max(1, x.cnt|0); give(x.item, n); w.love -= need; w.gifts = (w.gifts||0) + 1; fx.push([`선물 · ${it.n} +${n}`,'ex']);
   post('work',{sys:1,t:`추출실 ${x.room}호 「${c.name}」 쪽에서 ${josa(it.n,'이','가')} 밀려 나왔습니다. 가방에 넣었습니다.`}); }
@@ -2523,7 +2525,7 @@ const wardOut = () => WARDX().filter(x => CR(x.cr) && wd(x.cr).out);
 /* 규칙 숫자: 여기만 고치면 됩니다 */
 const LIM = {sleep:3, extract:5, raid:3, care:8, feed:1};
 let noSave = false, farmSec = 0;
-const maxHp = () => Math.max(1, 100 + (petFx('hp') ? 5 : 0) - (S.cond && S.cond.bleed ? 20 : 0));
+const maxHp = () => Math.max(1, 100 + (petFx('hp') ? 5 : 0) + resoHp() - (S.cond && S.cond.bleed ? 20 : 0));
 const fightVal = k => Math.round(stEff(k)*0.2) + 1;
 const critRate = () => Math.min(60, 15 + Math.round(S.ins*1.5));
 const noLim = () => !!CL.admin || (P.rank && (RANKS.find(r => r.adm)||{}).n === P.rank);
@@ -2630,7 +2632,7 @@ function gachaSec(){ const L = Array.isArray(S.gachaRes) ? S.gachaRes.filter(k =
   return sec('비품 뽑기',`한 번에 ${GP} Zz`, `<p class="xp">창고 구석 자판기입니다. 무엇이 나올지는 회사도 모릅니다.</p><div class="rowx" style="margin-top:10px"><button class="btn pri" data-act="gacha" data-n="1"${S.zz>=GP?'':' disabled'}>1번 뽑기 · ${GP} Zz</button><button class="btn pri" data-act="gacha" data-n="10"${S.zz>=GP*10?'':' disabled'}>10번 이어 뽑기 · ${(GP*10).toLocaleString()} Zz</button></div>
     ${L.length ? `<div class="gres"><div class="gres-h">방금 나온 것 ${L.length}개</div><div class="gres-l">${L.map(k => `<span class="tipi" tabindex="0" data-tip="${esc(ITEMS[k].n)}">${pix(k,32)}</span>`).join('')}</div><p class="gres-s">${Object.entries(cnt).map(([k,n]) => `${esc(ITEMS[k].n)} ×${n}`).join(' · ')}</p></div>` : ''}`); }
 const GEAR = {ghat:{n:'원예모',d:'챙이 넓어요. 작물이 얼굴을 덜 알아봐요',stat:'emp',amt:1,pen:3,price:500,icon:'g_hardhat'}, trowel:{n:'모종삽',d:'손잡이가 손에 맞게 닳았어요',stat:'str',amt:1,pen:3,price:500,icon:'g_screwdriver'}, cgloves:{n:'목장갑',d:'빨간 고무가 발린 그 장갑. 가시에 덜 찔려요',stat:'emp',amt:2,pen:5,price:900,icon:'gloves'}, apron:{n:'방수앞치마',d:'산성 과즙이 튀어도 닦으면 돼요',stat:'men',amt:1,pen:3,price:600,icon:'g_vest'}, rboots:{n:'고무장화',d:'뿌리가 발목을 감아도 쑥 빠져요',stat:'ins',amt:1,pen:3,price:600,icon:'g_rainboots'}, mask:{n:'수면 안대',d:'빛을 다 가려 줘요. 쓰고 있으면 이상한 게 덜 보여요',stat:'men',amt:3,pen:10,price:800,icon:'mask'}, boots:{n:'안전화',d:'앞코에 철판이 들어 있어요. 무거운 걸 떨어뜨려도 괜찮아요',stat:'str',amt:3,pen:10,price:800,icon:'boots'}, gloves:{n:'미끄럼 방지 장갑',d:'손바닥에 고무 돌기가 박혀 있어요',stat:'agi',amt:3,pen:10,price:800,icon:'gloves'},
-  w_pillow:{n:'눌린 자국 베개',d:'베개 밑의 것이 밀어 준 베개. 베고 있으면 머릿속이 조용해져요',stat:'men',amt:4,pen:6,price:0,icon:'g_pillow',from:'C-0417'},
+  w_pillow:{n:'게으름',d:'베개 밑의 것이 남긴 성향. 어디서든 눕고 싶어져요. 통찰 판정 주사위가 2개 줄고 최대 체력이 10 늘어요',stat:'ins',amt:-2,pen:0,hp:10,trait:1,price:0,icon:'g_pillow',from:'C-0417'},
   w_thermos:{n:'식지 않는 보온병',d:'주전자가 따라 준 물이 그대로 들어 있어요. 며칠이 지나도 따뜻해요',stat:'vit',amt:4,pen:6,price:0,icon:'g_thermos',from:'C-0322'},
   w_watch:{n:'한 박자 빠른 초시계',d:'거울 속 사람이 차고 있던 것. 바늘이 늘 한 박자 먼저 가요',stat:'agi',amt:4,pen:6,price:0,icon:'g_stopwatch',from:'C-0370'},
   w_pen:{n:'출석부 빨간 펜',d:'교탁 위에 놓여 있던 펜. 이름에 줄을 그으면 아무도 다시 부르지 못해요',stat:'str',amt:4,pen:6,price:0,icon:'g_pen',from:'C-0399'}};
@@ -2642,7 +2644,18 @@ const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)과 제압에 붙어요. 탐사 중에 덜 지쳐요', men:'정신 판정(돌아보지 않기, 지켜보기, 자장가)에 붙어요. 추출 때 침식이 덜 올라요', emp:'교감 판정(돌보기)에 붙어요. 잠열 추출량과 수확에도요', ins:'통찰 판정(함정 피하기, 빈틈 노리기)에 붙어요', agi:'통찰 판정에 붙어요', vit:'교감 판정에 붙어요'};
 function gearSec(){ return sec('장비 매점','산 장비는 5F 기숙사 가방에서 착용하고 강화해요 · 종류마다 1개', `<p class="gearh">판정은 <b>1d50 + 스탯 수만큼 1d10</b>을 굴려서 기준점 이상이면 성공이에요. 스탯이 1 오르면 주사위가 하나 늘어요. 대신 착용하는 동안 장비마다 적힌 만큼 침식도가 붙고, 이건 진정제로도 안 내려가요.</p>` + Object.entries(GEAR).filter(([k,g]) => !g.from).map(([k,g])=>{ const on = S.gearOn[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g); return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${on?'amber':''}">${on?'착용 중':S.gear[k]?'가방에 있음':pr+' Zz'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 성공률 ${sgn(a*8)}%</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div>${STAT_USE[g.stat]?`<p class="gu">${STAT_USE[g.stat]}</p>`:''}</div>${g.from && !S.gear[k] ? `<span class="nozz">${esc((CR(g.from)||{}).name||'추출실 크리처')} 선물</span>` : !S.gear[k] && S.zz<pr ? `<span class="nozz">${NOZZ}</span>` : `<button class="btn sm" data-act="gear" data-k="${k}">${S.gear[k]?'보유 중':'사기'}</button>`}</div>`; }).join('')); }
 const GMAX = 10, gLv = k => Math.max(0, Math.min(GMAX, (S.gearLv||{})[k]|0)), gAmtL = (g,k,lv) => Math.round(gAmt(g) * (1 + (lv == null ? gLv(k) : lv)/10)), gUpCost = lv => 200 * (lv + 1);
-function gearBag(){ const ks = Object.keys(GEAR).filter(k => S.gear[k]);
+/* 감응: 크리처와 교감해서 얻은 장비와 특성. 받는 순간 몸에 붙고, 장비 칸에서는 뗄 수 없습니다 */
+const RESOMAX = 10;
+const resoKeys = () => Object.keys(GEAR).filter(k => GEAR[k].from && S.gear[k]);
+const resoHp = () => Object.keys(S.gearOn||{}).reduce((n,k) => n + (GEAR[k] && GEAR[k].from ? (+GEAR[k].hp||0) : 0), 0);
+function resoBind(k){ const g = GEAR[k]; if(!g || !g.from || !S.gear[k]) return; const o = S.gearOn[k];
+  if(o && typeof o === 'object' && o.stat === g.stat && Math.sign(o.amt) === Math.sign(gAmtL(g,k))) return;
+  if(o) ACT.gearon({dataset:{k}, force:1, quiet:1}); ACT.gearon({dataset:{k}, force:1, quiet:1}); }
+function resoFix(){ if(!S.in) return; resoKeys().forEach(resoBind); }
+function resoSec(){ const ks = resoKeys(), has = S.bag.unbind|0;
+  return `<div class="pf-b"><div class="lbl k"><i class=shp></i>감응 <span><b>${ks.length}</b> / ${RESOMAX}</span></div>${ks.length ? ks.map(k => { const g = GEAR[k], c = CR(g.from), a = gAmtL(g,k);
+    return `<div class="ln gearl reso"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:'g_charm',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}</b><span class="tg ${g.trait?'red':'amber'}">${g.trait?'특성':'귀속 장비'}</span></div><p class="gd">${esc(g.d||'')}</p><div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span>${g.hp?`<span>최대 체력 ${sgn(+g.hp)}</span>`:''}${gPen(g)?`<span class="gpen">침식도 +${gPen(g)}</span>`:''}<span>${c ? esc(c.name) : esc(g.from)}</span></div></div><button class="btn sm" data-act="resooff" data-k="${k}"${has?'':' disabled'}>떼어 내기</button></div>`; }).join('') + `<p class="fine6">* 떼어 내려면 비품실의 ${esc((ITEMS.unbind||{n:'감응 절제 동의서'}).n)}가 한 장 필요해요. 지금 ${has}장.</p>` : '<p class="fine6">* 추출실 크리처와 호감을 끝까지 쌓으면 장비나 특성을 받아요. 받으면 여기 자동으로 붙고, 최대 10개까지 가져요.</p>'}</div>`; }
+function gearBag(){ const ks = Object.keys(GEAR).filter(k => S.gear[k] && !GEAR[k].from);
   return sec('장비', `가진 것 ${ks.length}개 · 착용하는 동안만 스탯이 바뀌어요`, !ks.length ? '<p class="xp">아직 가진 장비가 없어요. 2F 비품실 장비 매점에서 사거나, 관리동 크리처에게 선물로 받을 수 있어요.</p>' :
     `<p class="gearh">강화는 <b>+${GMAX}</b>까지. 한 단계마다 원래 능력의 10%씩 붙어서, 끝까지 올리면 처음의 두 배가 돼요. 스탯은 정수로 반올림해서 붙어요.</p>` + ks.map(k => { const g = GEAR[k], on = S.gearOn[k], lv = gLv(k), a = gAmtL(g,k), pe = gPen(g), nx = lv < GMAX ? gAmtL(g,k,lv+1) : a, c = gUpCost(lv);
       return `<div class="ln gearl"><span class="gpix">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</span><div class="gbody"><div class="gt"><b>${esc(g.n)}${lv?` <em class="glv">+${lv}</em>`:''}</b><span class="tg ${on?'amber':''}">${on?'착용 중':'보관'}</span></div>${g.d?`<p class="gd">${esc(g.d)}</p>`:''}<div class="gch"><span>${SN[g.stat]||g.stat} ${sgn(a)}</span><span>판정 주사위 ${sgn(a)}d10</span>${pe?`<span class="gpen">침식도 +${pe}</span>`:''}</div><div class="gbar" aria-label="강화 ${lv} / ${GMAX}">${Array.from({length:GMAX},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div><p class="gu">${lv < GMAX ? `다음 단계 +${lv+1} · ${SN[g.stat]||g.stat} ${sgn(nx)} · ${c.toLocaleString()} Zz` : '끝까지 강화했어요.'}</p></div><div class="gbtn"><button class="btn sm" data-act="gearon" data-k="${k}">${on?'벗기':'착용'}</button><button class="btn sm" data-act="gearup" data-k="${k}"${lv >= GMAX ? ' disabled' : ''}>${lv >= GMAX ? '최대' : '강화'}</button></div></div>`; }).join('')); }
@@ -2694,6 +2707,8 @@ const teamBase = () => TEAMBASE[String(P.team||'').split(' · ')[0]] || TEAMBASE
 /* 판정: 1d50 + 스탯 수만큼 1d10. 합이 기준점 이상이면 성공. 기준점은 등급이 정합니다 */
 const DCG = [35, 55, 80, 110, 145];
 const STEPHP = [0.10, 0.15, 0.20, 0.30, 0.40];
+const MENREQ = [6, 10, 14, 20, 26]; /* 정신이 이만큼이면 크리처 앞 정신 선택지를 판정 없이 고릅니다 (등급 순) */
+const menFree = (k, g) => k === 'men' && stEff('men') >= MENREQ[Math.max(0, Math.min(MENREQ.length-1, g|0))];
 /* 상태이상. 관리자실에서 이름과 설명을 고칠 수 있고, 회복 아이템은 ITEMS의 cure 값으로 잇습니다 */
 const COND = {wound:{n:'중상', d:'회복하기 전까지 탐사와 추출 작업을 할 수 없음. 체력이 0이 되어 실려 오면 걸림'}, bleed:{n:'출혈', d:'최대 체력 −20. 걸린 채로 또 걸리면 그때마다 체력 −10'}, rust:{n:'부식', d:'1시간 동안 근력 −1. 또 걸리면 시간이 처음부터 다시 흐르고 최대 3시간까지 늘어남'}, tin:{n:'이명', d:'1시간 동안 통찰 −1. 또 걸리면 시간이 처음부터 다시 흐르고 최대 3시간까지 늘어남'}};
 const HOUR = 3600000, CONDSTAT = {rust:'str', tin:'ins'};
@@ -3456,7 +3471,7 @@ function dlgHTML(){
   const D = S.ex && S.ex.dlg; if(!D) return '';
   const line = D.q[D.i], shown = D.full ? line : line.slice(0, Math.floor(D.n));
   return `<button class="dbox" data-gtap aria-label="대화 넘기기"><span id="dlgt">${esc(shown)}</span>${D.full && !atChoice(D) ? '<i class="dn">▼</i>' : ''}</button>`
-    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk?`<small>${SN[c.chk[0]]} 판정 ${diceTxt(c.chk[0])} · ${dcOf(c.chk[1], MAPS[S.ex.m].g)} 이상 · 성공 ${chkRate(c.chk[0], dcOf(c.chk[1], MAPS[S.ex.m].g), S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
+    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk && menFree(c.chk[0], MAPS[S.ex.m].g)?`<small>정신 ${MENREQ[MAPS[S.ex.m].g|0]} 이상 · 판정 없이 고를 수 있음</small>`:c.chk?`<small>${SN[c.chk[0]]} 판정 ${diceTxt(c.chk[0])} · ${dcOf(c.chk[1], MAPS[S.ex.m].g)} 이상 · 성공 ${chkRate(c.chk[0], dcOf(c.chk[1], MAPS[S.ex.m].g), S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
 }
 function paintDlg(){ const d = document.getElementById('dlg'); if(d) d.innerHTML = dlgHTML(); }
 function pressA(){
@@ -3484,6 +3499,7 @@ function choose(ci){
   if(c.fn) return c.fn();
   if(c.need && !S.bag[c.need]) return say([`${ITEMS[c.need].n}이(가) 없다.`, ITEMS[c.need].d+'에서 구할 수 있을지도.']);
   const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once) ex.done[src.i] = 1; if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
+  if(c.chk && menFree(c.chk[0], MAPS[ex.m].g)){ mark(); return apply(c.ok); }
   if(c.chk){ const [s,p] = c.chk, R = rollDice(s, dcOf(p, MAPS[ex.m].g), ex.torch), ok = R.ok; if(ex.torch) torchWear(3);
     return startRoll(s, `${diceTxt(s)}${R.b ? '+'+R.b : ''} · ${R.dc} 이상이면 성공`, R.tot, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
   mark(); apply(c.r || {});
@@ -4646,7 +4662,8 @@ V.profile = () => {
       <div class="pf-b"><div class="lbl k"><i class=shp></i>B. 능력치 <span>남은 포인트 <b>${S.sp - pdN}</b></span></div>
         ${sp('str','근력')}${sp('men','정신')}${sp('emp','교감')}${sp('ins','통찰')}
         ${pdAny || !S.statLock ? `<div class="st-bt"><button class="btn pri" data-act="statlock"${pdAny || !S.statLock ? '' : ' disabled'}>${pdAny ? '이대로 확정' : '지금 값으로 확정'}</button>${pdAny ? '<button class="btn" data-act="statundo">되돌리기</button>' : ''}</div>` : ''}
-        ${pdAny ? '<p class="fine6 st-w">* 아직 반영되지 않았어요. <b>확정</b>을 눌러야 능력치가 바뀝니다. 확정한 뒤에는 다시 내릴 수 없어요.</p>' : S.statLock ? '<p class="fine6">* 확정된 능력치입니다. 올릴 때마다 확정 단추를 다시 눌러야 반영돼요. 크리처 문서 한 건을 다 채울 때마다 1점을 받고, 합계는 100까지 올릴 수 있습니다.</p>' : '<p class="fine6">* 처음 20점은 확정하기 전까지 자유롭게 나눕니다. 체력 1점마다 최대 체력이 5% 늘어납니다. 확정하면 다시 내릴 수 없습니다.</p>'}</div>
+        ${pdAny ? '<p class="fine6 st-w">* 아직 반영되지 않았어요. <b>확정</b>을 눌러야 능력치가 바뀝니다. 확정한 뒤에는 다시 내릴 수 없어요.</p>' : S.statLock ? `<p class="fine6">* 기본값은 소속이 정해요. 승진할 때마다 나눠 줄 점수 ${PROMO_SP}점을 받고, 능력치 하나는 ${STMAX}까지 올릴 수 있어요. 올린 뒤에는 확정을 눌러야 반영돼요.</p>` : ''}</div>
+      ${resoSec()}
       <div class="pf-n"><div><small><i class=shp></i>문서 채운 칸</small><b>${filled}/${CREATURES.length*3}</b></div><div><small><i class=shp></i>포획</small><b>${capsDone()}</b></div><div><small><i class=shp></i>보유 잠열</small><b>${S.zz.toLocaleString()}</b></div><div><small><i class=shp></i>할당량 기여</small><b>${S.quota.toLocaleString()}</b></div></div></div>`,
     tabs:[['card','사원증',()=>`<div class="pfc2"><div id="pfcard">${idcard()}</div>${teamSec()}</div>`],
           ['promo','승진',promoSec],['etc','기타',()=>sec('초기화','',`<button class="btn" data-act="reset">처음 상태로 되돌리기</button>`)+sec('탈퇴','',`<button class="btn" data-go="resign" style="color:var(--red)">사직서 쓰기 (회원 탈퇴)</button>`)]] });
@@ -4695,7 +4712,7 @@ function paintMsgr(){
   const g1 = $('#gcin'); if(g1){ if(gv) g1.value = gv; if(gf) g1.focus(); } const gl1 = $('#gcl'); if(gl1) gl1.scrollTop = gnear ? gl1.scrollHeight : gtop;
   const c = $('#chat'); if(c) c.scrollTop = c.scrollHeight; else if($('#mbody')) $('#mbody').scrollTop = top;
 }
-function teamFix(){ if(!S.in) return; if(!S.teamV){ S.teamV = 1; if(P.name === '듀디') P.team = '인사팀'; else if(P.name === '밤손님') P.team = '현장탐사팀'; } if(!TEAMS.includes(P.team)) P.team = TEAMOLD[P.team] || TEAMS[0]; stMigrate(); }
+function teamFix(){ if(!S.in) return; if(!S.teamV){ S.teamV = 1; if(P.name === '듀디') P.team = '인사팀'; else if(P.name === '밤손님') P.team = '현장탐사팀'; } if(!TEAMS.includes(P.team)) P.team = TEAMOLD[P.team] || TEAMS[0]; stMigrate(); resoFix(); }
 function render(){ teamFix();
   const ae = document.activeElement, aid = ae && ae.id, sel = ae && 'selectionStart' in ae ? ae.selectionStart : null;
   const login = cur==='login';
@@ -4957,6 +4974,7 @@ const ACT = {
   async rehire(){ noSave = true; await wipeSave(); location.hash = ''; location.reload(); },
   sleep(){ if(S.busy || S.sleepEnd) return; if(!leftToday('sleep')){ popup('오늘은 더 잘 수 없습니다. 자정에 다시 열립니다.'); return; } S.day.sleep++; S.sleepEnd = Date.now() + SLEEP_MS; S.note = ''; save(); render(); toast('잠들었어요. 10분 뒤에 회복돼요.'); },
   use(el){ const k = el.dataset.k, it = ITEMS[k]; if(!S.bag[k]) return;
+    if(k === 'unbind'){ CL.dr = null; go('profile'); toast('프로필의 감응 칸에서 뗄 것을 골라 주세요.'); return; }
     if(it.cure){ if(!COND[it.cure] || !hasCond(it.cure)){ popup(`지금은 ${esc((COND[it.cure]||{n:'그 상태이상'}).n)} 상태가 아니에요. 아이템은 쓰지 않았어요.`, '쓸 필요가 없어요'); return; } give(k,-1); delete S.cond[it.cure]; S.hp = Math.min(S.hp, maxHp()); save(); render(); floatTxt(COND[it.cure].n+' 회복','ok'); return; }
     if(it.respec){ const bon = {}; Object.values(S.gearOn||{}).forEach(o => { if(o && typeof o === 'object' && STK.includes(o.stat)) bon[o.stat] = (bon[o.stat]||0) + (+o.amt||0); });
       let back = 0; const tb = teamBase(); STK.forEach(s => { const base = S[s] - (bon[s]||0); if(base > tb[s]){ back += base - tb[s]; S[s] = tb[s] + (bon[s]||0); } }); if(!back){ popup('돌려받을 능력치가 없어요.'); return; }
@@ -5041,6 +5059,7 @@ const ACT = {
   expop(el){ S.exPop = S.exPop===el.dataset.v ? '' : el.dataset.v; render(); },
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
   adest(el){ S.autoDest = +el.dataset.v; render(); },
+  resooff(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !g.from || !S.gear[k]) return; if(!S.bag.unbind){ popup('감응을 떼어 내려면 비품실의 감응 절제 동의서가 필요해요.', '감응'); return; } give('unbind', -1); if(S.gearOn[k]) ACT.gearon({dataset:{k}, force:1, quiet:1}); delete S.gear[k]; if(S.gearLv) delete S.gearLv[k]; save(); check(); render(); popup(`<b>${esc(g.n)}</b>${g.trait ? ' 특성이' : josa(g.n,'이','가').slice(g.n.length)} 떨어져 나갔어요.`, '감응 절제'); },
   fseed(el){ if(!cropBy(el.dataset.v)) return; S.seed = el.dataset.v; save(); document.querySelectorAll('.seedp button').forEach(b => b.classList.toggle('on', b === el)); if(typeof fBar === 'function') fBar(); },
   autostop(){ if(!S.auto) return; if(!CL.autoAsk){ CL.autoAsk = 1; render(); return; } finishAuto(true); save(); render(); },
   aplan(el){ S.autoPlan = el.dataset.v; render(); },
@@ -5097,10 +5116,10 @@ const ACT = {
     if(S.zz < c){ toast(`${c.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= c; (S.gearLv || (S.gearLv = {}))[k] = lv + 1;
     const o = S.gearOn[k]; if(o && typeof o === 'object'){ const na = gAmtL(g,k); if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat] + na - o.amt); o.amt = na; S.hp = Math.min(S.hp, maxHp()); }
     save(); render(); floatMany([[`${g.n} +${lv+1}`,'ok'],[`−${c.toLocaleString()} Zz`,'']]); },
-  gearon(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return;
+  gearon(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return; if(g.from && !el.force){ popup('크리처에게 받은 것은 몸에 붙어 있어요.<br>프로필의 감응 칸에서 절제 동의서로만 뗄 수 있어요.', '감응'); return; }
     if(S.gearOn[k]){ const o = typeof S.gearOn[k] === 'object' ? S.gearOn[k] : {stat:g.stat, amt:3, pen:10}; delete S.gearOn[k]; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]-o.amt); S.eroLock = Math.max(0, S.eroLock-o.pen); S.ero = Math.max(S.eroLock, S.ero-(+o.pen||0)); }
     else { const o = {stat:g.stat, amt:gAmtL(g,k), pen:gPen(g)}; S.gearOn[k] = o; if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat]+o.amt); S.eroLock += o.pen; S.ero += o.pen; }
-    check(); render(); },
+    S.hp = Math.min(S.hp, maxHp()); if(el.quiet) return; check(); render(); },
   pet(el){ const nv = el.dataset.v || null; if(nv === S.pet) return; S.petL = S.petL || {}; if(S.pet) S.petL[S.pet] = S.petLove; S.pet = nv; S.petLove = nv ? (S.petL[nv]|0) : 0; S.hp = Math.min(S.hp, maxHp()); save(); render(); if(nv) floatTxt(PFX[petFxOf(nv)][1]); },
   feed(){ if(!S.pet) return; const pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] && S.bag[pf.food] ? pf.food : '', k = fav || ['lettuce','potato','bean'].find(x=>S.bag[x]); if(!k || !leftToday('feed')) return; const n = fav ? 2 : 1; give(k,-1); S.day.feed = 1; S.petLove += n; S.petSay = fav ? `${ITEMS[k].n}을 내밀자마자 가져갔다. 제일 좋아하는 먹이다.` : `${ITEMS[k].n}을 조금 먹었다.`; render(); floatTxt('친밀도 +'+n,'ok'); },
   petdo(el){ const k = el.dataset.k; if(!S.pet || !PETDO.some(x => x[0] === k) || (S.day['pet_'+k] && !noLim())) return; const L = petOf(S.pet)[k]; S.day['pet_'+k] = 1; S.petLove++; S.petSay = fill(L[rnd(0, L.length-1)]); render(); floatTxt('친밀도 +1','ok'); },
@@ -5108,6 +5127,7 @@ const ACT = {
     if(!leftToday('care')){ toast('오늘 돌보기 횟수를 다 썼어요.'); return; } S.day.care = (S.day.care||0) + 1;
     const fx = [], kind = x.like===k ? 'like' : x.hate===k ? 'hate' : 'ok'; w.seen[k] = kind;
     let mood = +a.mood || 0; if(a.stat && SN[a.stat] && !rollDice(a.stat, dcOf(40, WG(id))).ok){ mood = 0; S.ero += 3; fx.push(['잘 안 됐다 · 침식도 +3','bad']); }
+    if(mood && kind !== 'hate' && rnd(1,100) <= WSTAT_P){ const st = STK.includes(x.st) ? x.st : STK[(parseInt(String(id).replace(/\D/g,''),10)||0) % STK.length]; if(stBase(st) < STMAX){ S[st]++; fx.push([`${SN[st]} +1`,'ex']); setTimeout(() => popup(`「${esc((CR(id)||{}).name||id)}」 곁에 있다가 뭔가 옮아 왔어요.<br><b>${SN[st]} +1</b>`, '교감'), 300); } }
     if(kind==='hate'){ w.mood = Math.max(0, w.mood-10); w.stress = Math.min(100, w.stress+30); w.love = Math.max(0, w.love-5); fx.push(['싫어한다','bad'],['스트레스 +30','bad']); }
     else { if(mood){ const m = kind==='like' ? Math.round(mood*1.5) : mood; w.mood = Math.min(100, w.mood+m); fx.push([`안정도 +${m}`,'ex']); }
       const lv = kind==='like' ? 12 : 4, st = kind==='like' ? 15 : 5; w.love = Math.min(100, w.love+lv); w.stress = Math.max(0, w.stress-st); fx.push([`${kind==='like'?'좋아한다 · ':''}호감도 +${lv}`,'ex']); }
