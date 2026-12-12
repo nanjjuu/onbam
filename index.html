@@ -2018,6 +2018,12 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 .reso{align-items:center} .reso .btn{flex:none;margin-left:8px}
 .pv-lead{display:block;font-weight:700;margin-bottom:10px} .pv-ul{list-style:none;margin:0;padding:0;text-align:left;display:inline-flex;flex-direction:column;gap:6px} .pv-ul li{position:relative;padding-left:16px;line-height:1.5;word-break:keep-all} .pv-ul li::before{content:"-";position:absolute;left:2px;color:#C9C7C0}
 .pv-esc{font-family:var(--m6,'IBM Plex Mono',monospace);border:1px solid rgba(244,243,239,.5);padding:2px 8px;letter-spacing:.08em}
+/* 글줄: 단어 중간에서 끊지 않고, 마지막 줄에 한두 글자만 남지 않게 */
+body{overflow-wrap:break-word;line-break:strict}
+p,li,dd,dt,small,label,td,th,figcaption,blockquote,.hint,.sub,.xp,.gd,.fine6,.pv-s,.pv-lead{text-wrap:pretty}
+h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
+.pv-card p{text-wrap:pretty;max-width:100%} .pv-card>div{align-items:center} .pv-ul{max-width:100%} .pv-lead{word-break:keep-all}
+.pv-its{width:100%}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2548,7 +2554,9 @@ function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] 
   return true; }
 const bagCount = () => Object.values(S.bag).reduce((a,b)=>a+b,0);
 const BAGMAX = 99, roomFor = k => BAGMAX - (S.bag[k]||0);
-function popup(t, h){ let el = document.getElementById('popx'); if(!el){ el = document.createElement('div'); el.id = 'popx'; document.body.appendChild(el); }
+/* 팝업 본문: 줄이 여럿이면 첫 줄은 머리말, 나머지는 '-' 항목으로 가지런히 놓습니다 */
+function popFmt(t){ t = String(t); if(t.includes('pv-ul')) return t; const L = t.split(/<br\s*\/?>/).map(x => x.trim()).filter(Boolean); if(L.length < 2) return t; return `<span class="pv-lead">${L[0]}</span><ul class="pv-ul">${L.slice(1).map(x => `<li>${x}</li>`).join('')}</ul>`; }
+function popup(t, h){ t = popFmt(t); let el = document.getElementById('popx'); if(!el){ el = document.createElement('div'); el.id = 'popx'; document.body.appendChild(el); }
   el.innerHTML = `<div class="pv" role="alertdialog" aria-live="assertive" aria-label="${h || '잠깐만요'}"><span class="pv-l">ONBAM NOTICE</span><h2 class="pv-h">${h || '잠깐만요'}</h2><div class="pv-card"><div><span class="pv-ic" aria-hidden="true">!</span><p>${t}</p></div></div><div class="pv-b"><button class="btn pri" data-act="popx" id="popok">확인</button><span class="pv-esc">Esc</span></div></div>`; el.hidden = false; const ok = document.getElementById('popok'); if(ok) ok.focus(); }
 const fullMsg = k => `<b>${esc(josa((ITEMS[k]||{}).n||'이 물건','은','는'))}</b> 한 사람이 ${BAGMAX}개까지만 지닐 수 있어요. 더는 가방에 들어가지 않아요.`;
 const give = (k,n=1) => { let v = (S.bag[k]||0) + n, over = 0; if(n > 0 && v > BAGMAX){ over = v - BAGMAX; v = BAGMAX; popup(fullMsg(k) + (over < n ? `<br>넘치는 ${over}개는 받지 못했어요.` : '')); }
