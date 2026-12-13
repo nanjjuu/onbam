@@ -2448,6 +2448,39 @@ body{background:#fff!important}
   .gg7{grid-template-columns:1fr;gap:8px}.gg7 .gk{grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto;padding:10px}.gg7 .i{width:40px;height:40px}.gg7 .gk>.btn{grid-column:3;width:auto}
   .rat7 small{margin-left:0}
 }
+
+/* 매점 분류 · 눈에 띄는 탭 */
+.sh7c{font-size:12.5px;font-weight:800;letter-spacing:.04em;margin:18px 0 6px;padding-left:8px;border-left:3px solid #111}
+.sh7c+.shop7{border-top:1.5px solid #111}
+.xtabs{gap:6px!important;border-bottom:0!important;padding:0!important;margin:8px 0 20px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.xtabs button{border:1.5px solid #111!important;padding:10px 18px!important;margin:0!important;color:#111!important;background:#fff!important;font-size:15px!important;font-weight:800!important;white-space:nowrap;min-height:0}
+.xtabs button:hover{background:#F0F0EE!important}
+.xtabs button.on{background:#111!important;color:#fff!important}
+@media (max-width:700px){ .xtabs button{padding:9px 14px!important;font-size:14px!important} }
+
+/* 알림 · 복귀 실패 창: 배경 위에 떠 있던 글자를 단단한 판 위로 */
+#popx,.modal{background:rgba(10,10,10,.82)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+#popx .pv,.modal .pv{background:#141414;border:1.5px solid #3a3a3a;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:28px 32px 26px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box}
+.pv-l{color:#9a9a9a!important;font-size:11px!important}
+.pv-h{font-size:28px!important;color:#fff!important}
+.pv-s{font-size:15px!important;line-height:1.7!important;color:#E8E6E0!important;margin-top:12px!important}
+.pv-s b{color:#fff}
+.pv-dl{width:100%;margin:20px 0 0!important}
+.pv-dl>div{display:grid!important;grid-template-columns:120px minmax(0,1fr)!important;gap:12px;padding:10px 0!important;border-top:1px solid #333!important;text-align:left}
+.pv-dl>div:last-child{border-bottom:1px solid #333!important}
+.pv-dl dt{font-size:13px!important;color:#aaa!important;letter-spacing:0!important;font-family:inherit!important}
+.pv-dl dd{margin:0;font-size:15px!important;font-weight:700;color:#fff!important}
+.pv-dl .bad dd{color:#FF8A80!important}
+.pv-st{width:100%;margin-top:18px!important;gap:0!important;text-align:left}
+.pv-st li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px 0;font-size:15px!important;color:#fff!important}
+.pv-st li small{font-family:inherit!important;font-size:13px!important;letter-spacing:0!important;color:#aaa!important;margin:0!important;font-weight:500}
+.mutf{margin-top:24px!important}
+.mutf label{font-size:13.5px!important;color:#ddd!important}
+.mutf input{background:#fff!important;color:#111!important;border-color:#fff!important}
+.mutt button{font-size:14px!important;padding:8px 12px!important}
+.pv-b{color:#bbb!important;font-size:13px!important}
+@media (max-width:700px){ #popx .pv,.modal .pv{padding:22px 18px} .pv-dl>div,.pv-st li{grid-template-columns:96px minmax(0,1fr)} }
+body:has(#popx:not([hidden])) #onair,body:has(#modal .modal) #onair{display:none!important}
 </style>
 </head>
 <body>
@@ -4109,11 +4142,13 @@ function allMenu(open){ let el = document.getElementById('allm'); if(!el){ el = 
 /* 파일첩: 화면 오른쪽 가장자리의 색인표를 누르면 서랍이 밀려 나온다 */
 function shopHTML(){ const pick = CL.buyK;
   return `<div class="lbl k hd6"><i class=shp></i>SHOP 매점 <span class="r">잔액 <b>${S.zz.toLocaleString()} Zz</b></span></div>
-    <div class="shop7">${Object.keys(ITEMS).filter(inShop).map(k => { const it = ITEMS[k], no = S.zz < it.price, has = S.bag[k]||0;
+    ${(() => { const ks = Object.keys(ITEMS).filter(inShop), cat = k => (SHOPCAT.find(c => c[1].includes(k)) || ['기타'])[0];
+      return [...SHOPCAT.map(c => c[0]), '기타'].map(c => { const g = ks.filter(k => cat(k) === c); return g.length ? `<div class="sh7c">${c}</div><div class="shop7">${g.map(k => { const it = ITEMS[k], no = S.zz < it.price, has = S.bag[k]||0;
       const qs = [1,5,10].filter(n => n === 1 || S.zz >= it.price*n);
       return `<div class="sh7${no?' no':''}${pick===k?' on':''}">${pix(k,32)}<div class="n"><b>${it.n}${has?`<em>${has}</em>`:''}</b><span>${itD(it)}</span></div><span class="pr">${it.price.toLocaleString()}<small>Zz</small></span>
-        ${no ? `<button class="btn sm" disabled>잔액 부족</button>` : pick===k ? `<span class="q">${qs.map(n => `<button class="btn sm pri" data-act="buy" data-k="${k}" data-n="${n}">${n}개</button>`).join('')}<button class="btn sm" data-act="buypick" data-k="">취소</button></span>` : `<button class="btn sm" data-act="buypick" data-k="${k}">사기</button>`}</div>`; }).join('')}</div>
+        ${no ? `<button class="btn sm" disabled>잔액 부족</button>` : pick===k ? `<span class="q">${qs.map(n => `<button class="btn sm pri" data-act="buy" data-k="${k}" data-n="${n}">${n}개</button>`).join('')}<button class="btn sm" data-act="buypick" data-k="">취소</button></span>` : `<button class="btn sm" data-act="buypick" data-k="${k}">사기</button>`}</div>`; }).join('')}</div>` : ''; }).join(''); })()}
     <p class="fine6">* 소모품은 종류마다 ${BAGMAX}개까지. 환불은 안 돼요.</p>`; }
+const SHOPCAT = [['회복',['can','water','calm','kit','gauze','neutral']],['탐사 도구',['torch','earplug']],['서류 · 이용권',['respec','rename','unbind','ghpass']]];
 const GDR = {
   mail:[() => '우편' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
   bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag() + petSlot()],
@@ -4514,7 +4549,7 @@ function dexTab(){ const D = dexSync(), cropK = CROPS.map(c => c.k), F = CL.dexF
     <p class="fine6">한 번이라도 가방에 들어온 것이 도감에 남아요. 다 써도 지워지지 않습니다.</p>`; }
 
 const retTab = () => { const ks = Object.keys(S.bag).filter(k=>ITEMS[k].sell);
-  return sec('반납할 수 있는 것','눌러서 반납', ks.length ? `<div class="items">${ks.map(k=>`<button class="it" data-act="sell" data-k="${k}">${pix(k,40)}<b>${ITEMS[k].n}</b><small>× ${S.bag[k]}</small><span class="pr">개당 ${ITEMS[k].sell} Zz</span></button>`).join('')}</div>` : '<p class="xp">반납할 물건이 없습니다. 농장에서 거두거나 탐사에서 주워 오십시오.</p>'); };
+  return sec('팔 수 있는 것','눌러서 팔기', ks.length ? `<div class="items">${ks.map(k=>`<button class="it" data-act="sell" data-k="${k}">${pix(k,40)}<b>${ITEMS[k].n}</b><small>× ${S.bag[k]}</small><span class="pr">개당 ${ITEMS[k].sell} Zz</span></button>`).join('')}</div>` : '<p class="xp">팔 물건이 없어요. 농장에서 거두거나 탐사에서 주워 오세요.</p>'); };
 const RATION = [['can',2],['water',2],['calm',1]];
 function rationHTML(){ if(S.ration) return `<div class="rat7"><b>이번 주 배급 받음</b><span>${RATION.map(([k,n]) => `${ITEMS[k].n} ${n}`).join(' · ')}</span><small>다음 배급은 다음 주</small></div>`;
   return `<div class="lbl k hd6"><i class=shp></i>RATION 이번 주 배급 <span>1인 1회</span></div>
