@@ -3597,7 +3597,7 @@ function choose(ci){
   const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once) ex.done[src.i] = 1; if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
   if(c.chk && menFree(c.chk[0], MAPS[ex.m].g)){ mark(); return apply(c.ok); }
   if(c.chk){ const [s,p] = c.chk, R = rollDice(s, dcOf(p, MAPS[ex.m].g), ex.torch), ok = R.ok; if(ex.torch) torchWear(3);
-    return startRoll(s, `${diceTxt(s)}${R.b ? '+'+R.b : ''} · ${R.dc} 이상이면 성공`, R.tot, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
+    return startRoll(s, `${R.dc} 이상이면 성공`, R.tot, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
   mark(); apply(c.r || {});
 }
 function apply(r){
