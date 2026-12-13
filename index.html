@@ -3565,7 +3565,7 @@ function dlgHTML(){
   const D = S.ex && S.ex.dlg; if(!D) return '';
   const line = D.q[D.i], shown = D.full ? line : line.slice(0, Math.floor(D.n));
   return `<button class="dbox" data-gtap aria-label="대화 넘기기"><span id="dlgt">${esc(shown)}</span>${D.full && !atChoice(D) ? '<i class="dn">▼</i>' : ''}</button>`
-    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk && menFree(c.chk[0], MAPS[S.ex.m].g)?`<small>정신 ${MENREQ[MAPS[S.ex.m].g|0]} 이상 · 판정 없이 고를 수 있음</small>`:c.chk?`<small>${SN[c.chk[0]]} 판정 ${diceTxt(c.chk[0])} · ${dcOf(c.chk[1], MAPS[S.ex.m].g)} 이상 · 성공 ${chkRate(c.chk[0], dcOf(c.chk[1], MAPS[S.ex.m].g), S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
+    + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk && menFree(c.chk[0], MAPS[S.ex.m].g)?`<small>정신 ${MENREQ[MAPS[S.ex.m].g|0]} 이상 · 판정 없이 고를 수 있음</small>`:c.chk?`<small>${SN[c.chk[0]]} 판정 · 성공 ${chkRate(c.chk[0], dcOf(c.chk[1], MAPS[S.ex.m].g), S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
 }
 function paintDlg(){ const d = document.getElementById('dlg'); if(d) d.innerHTML = dlgHTML(); }
 function pressA(){
