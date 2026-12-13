@@ -1943,6 +1943,10 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 @media (max-width:720px){ #ftabs button{font-size:12px;padding:10px 4px 10px 5px} #drw .drw-b{padding:14px 12px 110px} #ftabs.open{right:calc(100vw - 34px)} #drw{width:calc(100vw - 34px)} }
 @media (prefers-reduced-motion:reduce){ #drw,#ftabs,#drwbk{transition:none} }
 /* 보유 잠열 · 전용 장비 · 잠 취소 */
+.crt.empt .pho{width:64px;height:64px;overflow:hidden} .crt.empt .pho img,.empf .f-fig .pho img{width:100%;height:100%;object-fit:cover} .crt.empt small .lamp{margin-right:4px}
+.empg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start} .empg .crgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .empg .crt.empt{min-height:0} .emp-r{position:sticky;top:12px}
+@media (max-width:760px){ .empg{grid-template-columns:1fr} .emp-r{order:-1;position:static} }
+.emp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.500px solid #111} .emp-st>div{padding:6px 8px;border-right:1px solid #111;text-align:center} .emp-st>div:last-child{border-right:0} .emp-st small{display:block;font-size:11px;color:#666} .emp-st b{font-size:18px} .emp-cd{color:#B3261E;font-weight:700}
 .npcp .px,.crt.npct .px,.f-fig .npcp .px{filter:none!important;background:#9A9890}
 .me-t .ph .px{filter:none}
 .zzb{display:flex;flex-direction:column;justify-content:center;border:1.5px solid #111;padding:4px 10px;min-width:92px;line-height:1.15}
@@ -4182,7 +4186,7 @@ const railHTML = () => { return ''; const tk = tasks(), left = tk.filter(x=>!x[5
 const MENU = () => [
   ['5F','기숙사','dorm',[['_','침대','10분 자고 회복'],['d:bag','가방 · 장비','쓰기 · 착용 · 강화'],['cook','공용 주방','요리하기'],['pet','반려 크리처','돌보기'],['d:mail','우편함','편지 · 선물', typeof mailNew === 'function' ? mailNew() : 0]]],
   ['4F','사무실','desk',[['_','게시판','스레드 · 답글'],['_','포스트잇','한 줄 남기기']]],
-  ['3F','문서고','archive',[['_','임직원','인사 기록'],['cr','크리처 문서','조사 기록']]],
+  ['3F','문서고','archive',[['_','임직원','인사 기록'],['emp','사원','사원 프로필'],['cr','크리처 문서','조사 기록']]],
   ['2F','비품실','store',[['_','사기 · 배급 · 뽑기',''],['gear','장비',''],['sell','팔기 · 제작','']]],
   ['1F','출입구','gate',[['g:self','직접 탐사','지도를 걸어서'],['g:auto','자동조사','지시서만 내기'],['g:disp','파견','며칠 머물기']]],
   ['B1','농장','farm',[['_','공용 밭 · 온실','심고 거두기']]],
@@ -4596,11 +4600,29 @@ function npcDoc(){ const L = NPCS.filter(x => x && x.n), c = L[S.npc|0] || L[0];
       <div class="f-fig"><div class="pho npcp">${portrait(c.hair,c.cloth)}</div><p>「${esc(c.motto||'')}」</p></div>
       <div class="f-k"><i class=shp></i>인물 소개</div><p>${esc(fill(c.d||''))}</p>
       ${Array.isArray(c.q) && c.q.filter(Boolean).length ? `<div class="f-k"><i class=shp></i>자주 하는 말</div><ol class="f-s">${c.q.filter(Boolean).map(t => `<li>${esc(fill(t))}</li>`).join('')}</ol>` : ''}</div></div>`; }
-V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), fs = S.ftab || (S.ftab = {}), L = NPCS.filter(x => x && x.n); if(!['_','cr','dex'].includes(fs.archive)) fs.archive = 'cr';
+/* 3F 문서고 · 사원 탭: 임직원(NPC) 말고 실제로 출근하는 사원들의 프로필 */
+const empList = () => (CL.roster||[]).filter(e => e && e.name);
+function empDoc(){ const L = empList(); if(!L.length) return '<p class="xp">명부를 불러오는 중입니다…</p>';
+  const e = L.find(x => x.user_id === CL.empSel) || L.find(x => CL.user && x.user_id === CL.user.id) || L[0], sn = e.snap || {}, me = CL.user && e.user_id === CL.user.id;
+  const fl = FLOORS.find(f => f.id === sn.at), on = isOn(e), st = on ? (sn.st || '근무 중') : seenTxt(e.seen_at);
+  const stat = ['str','men','emp','ins'].map(k => `<div><small>${SN[k]}</small><b>${sn[k] != null ? +sn[k] : '–'}</b></div>`).join('');
+  const since = e.created_at ? new Date(e.created_at) : null;
+  return `<div class="fl6 empf"><div class="f-h"><span>EMPLOYEE FILE · ${pad4(e.emp_no)}</span><span>${esc(e.rank||'사원')}</span></div>
+    <div class="f-b"><h3>${esc(e.name)}${me ? ' <span class="tg">나</span>' : ''}</h3><p class="at">${esc(TM(e.team||''))}${prefChips(e)}</p>
+      <div class="f-fig"><div class="pho">${ava(e)}</div><p>${e.motto ? '「'+esc(e.motto)+'」' : '<span class="hint">한마디가 아직 없어요.</span>'}</p></div>
+      <div class="f-k"><i class=shp></i>지금</div>
+      <p><span class="lamp" style="--c:${on?'#8FCB74':'#5F645E'}"></span> ${esc(st)}${on && fl ? ` · ${fl.code} ${fl.name}` : ''}${sn.cond ? ` · <span class="emp-cd">${esc(sn.cond)}</span>` : ''}</p>
+      <div class="f-k"><i class=shp></i>능력치</div><div class="emp-st">${stat}</div>
+      <div class="f-k"><i class=shp></i>기록</div>
+      <p>크리처 문서 ${sn.cells != null ? +sn.cells : 0}칸 채움 · 포획 ${sn.caps != null ? +sn.caps : 0}마리${since ? ` · ${since.getFullYear()}.${String(since.getMonth()+1).padStart(2,'0')}.${String(since.getDate()).padStart(2,'0')} 입사` : ''}</p>
+      ${me ? '<button class="btn" data-go="profile">내 정보 고치기 ↗</button>' : `<button class="btn" data-act="mdm" data-v="${esc(e.user_id)}">1:1 메시지 보내기</button>`}</div></div>`; }
+const empTab = () => { const L = empList(), sel = (L.find(x => x.user_id === CL.empSel) || L.find(x => CL.user && x.user_id === CL.user.id) || L[0] || {}).user_id;
+  return `<div class="empg"><div class="emp-l"><div class="crgrid">${L.map(e => `<button class="crt empt${sel===e.user_id?' on':''}" data-act="empsel" data-v="${esc(e.user_id)}"><span class="id">${pad4(e.emp_no)}</span><span class="pho">${ava(e)}</span><b>${esc(e.name)}</b><small><span class="lamp" style="--c:${isOn(e)?'#8FCB74':'#5F645E'}"></span>${esc(e.rank||'사원')} · ${esc(TM(e.team||''))}</small></button>`).join('') || '<p class="xp">명부를 불러오는 중입니다…</p>'}</div><p class="fine6">지금 출근하는 사원 ${L.length}명 · 누르면 프로필이 펼쳐집니다.</p></div><div class="emp-r">${empDoc()}</div></div>`; };
+V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), fs = S.ftab || (S.ftab = {}), L = NPCS.filter(x => x && x.n); if(!['_','emp','cr','dex'].includes(fs.archive)) fs.archive = 'cr';
   return ttl('3F','문서고') + frame({ main:`임직원 ${L.length}`,
     left: `<div class="crgrid">${L.map((c,i)=>`<button class="crt npct${(S.npc|0)===i?' on':''}" data-act="npc" data-v="${i}"><span class="id">${esc(c.rank||'')}</span><span class="pho npcp">${portrait(c.hair,c.cloth)}</span><b>${esc(c.n)}</b><small>${esc(TM(c.team||''))}</small></button>`).join('')}</div><p class="fine6">직급마다 한 사람씩 · 누르면 오른쪽에 인사 기록이 펼쳐집니다.</p>`,
     aside: npcDoc,
-    tabs:[['cr',`크리처 ${CREATURES.length}`, () => `<div class="xgrid arcg"><div class="xmain"><div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}"><span class="id">${c.id}</span>${dots3(docN(c.id))}${crPix(c.id,64)}<b>${knows(c.id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]}</small></button>`).join('')}</div><p class="fine6">가려진 칸 ${hid} · 문서를 누르면 오른쪽에 펼쳐집니다.</p></div><div class="xside">${crDoc()}</div></div>`],['dex','도감',dexTab]] }); };
+    tabs:[['emp',`사원 ${empList().length}`, empTab],['cr',`크리처 ${CREATURES.length}`, () => `<div class="xgrid arcg"><div class="xmain"><div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}"><span class="id">${c.id}</span>${dots3(docN(c.id))}${crPix(c.id,64)}<b>${knows(c.id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]}</small></button>`).join('')}</div><p class="fine6">가려진 칸 ${hid} · 문서를 누르면 오른쪽에 펼쳐집니다.</p></div><div class="xside">${crDoc()}</div></div>`],['dex','도감',dexTab]] }); };
 function dexTab(){ const D = dexSync(), cropK = CROPS.map(c => c.k), F = CL.dexF || 'crop';
   const G = {crop:['작물', CROPS.filter(c => ITEMS[c.k]).map(c => [c.k, ITEMS[c.k].n, `${c.g < 1 ? Math.round(c.g*60)+'분' : c.g+'시간'}이면 자라요${c.sp ? ' · 온실 전용' : ''}`])],
     item:['아이템', Object.keys(ITEMS).filter(k => !cropK.includes(k)).map(k => [k, ITEMS[k].n, itD(ITEMS[k])])],
@@ -5221,7 +5243,7 @@ function go(name){
   cur = name; S.note = ''; G.held = [];
   if(name==='admin' && !CL.admin){ cur = name = 'office'; }
   if(name==='farm') setTimeout(() => { const w = document.getElementById('fwrap'); if(w && cur==='farm') w.scrollIntoView({block:'center'}); }, 80);
-  if((name==='roster' || name==='profile' || name==='farm') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
+  if((name==='roster' || name==='profile' || name==='farm' || name==='archive') && sb) pullRoster().then(()=>{ if(cur===name) render(); });
   if(name==='ward' || name==='archive'){ raidSync(); if(sb) pullRoster().then(()=>{ raidSync(); if(cur===name && !S.busy) render(); }); }
   if(name==='admin') admLoad();
   if(name==='farm') pullFarm();
@@ -5490,6 +5512,7 @@ const ACT = {
   gomail(){ CL.dr = CL.dr === 'g:mail' ? null : 'g:mail'; paintDrw(); },
   ononly(){ CL.onOnly = !CL.onOnly; render(); },
   npc(el){ S.npc = +el.dataset.v || 0; render(); },
+  empsel(el){ CL.empSel = el.dataset.v; (S.ftab||(S.ftab={})).archive = 'emp'; render(); if(!isWide()){ const d = document.querySelector('.emp-r'); if(d) d.scrollIntoView({block:'start', behavior:'smooth'}); } },
   allm(){ allMenu(); },
   jump(el){ const v = el.dataset.v, t = el.dataset.t || ''; allMenu(false);
     if(t.startsWith('d:')){ CL.dr = 'g:'+t.slice(2); paintDrw(); return; }
