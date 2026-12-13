@@ -1974,6 +1974,7 @@ i.shp{display:inline-block;width:1.35em;height:1em;margin-right:5px;vertical-ali
 @media (max-width:700px){ .cf-cr dl{grid-template-columns:minmax(0,1fr);gap:0} .cf-cr dd{margin-bottom:8px} }
 .gsum{border:1.5px solid #111;background:#E8D45A;padding:14px 18px;margin-bottom:18px} .gsum b{display:block;font-family:var(--fs);font-weight:400;font-size:19px;margin-bottom:6px} .gsum ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75} .gsum li{word-break:keep-all}
 .gst{display:grid;gap:0;border-top:1.5px solid #111} .gst>div{padding:14px 0;border-bottom:1.5px solid rgba(17,17,17,.2)} .gst b{display:block;font-size:17px;margin-bottom:4px} .gst p{margin:0;font-size:14.5px;line-height:1.8;word-break:keep-all}
+.gcd-more{grid-column:1/-1;font:inherit;font-size:13px;font-weight:700;color:#555;background:none;border:1.5px dashed #C9C6BD;padding:8px;cursor:pointer} .gcd-more:hover{color:#111;border-color:#111}
 .ghow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .ghow>div{border:1.5px solid #111;background:#fff;padding:12px 14px} .ghow em{font-family:'Anton',sans-serif;font-style:normal;font-size:22px;line-height:1;margin-right:8px} .ghow b{font-size:15px} .ghow p{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:#333;word-break:keep-all}
 @media (max-width:700px){ .ghow{grid-template-columns:minmax(0,1fr)} }
 .st6 em .mx{display:block;font-size:10px;color:#B3261E;font-weight:700;line-height:1}
@@ -2416,6 +2417,57 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 
 /* 첫 화면과 같은 흰 바탕 */
 body{background:#fff!important}
+/* 1F 출입구 한 화면 */
+.gwin{display:flex;flex-direction:column;gap:18px;padding:18px 0 26px;background:none!important}
+.gwin .qgo{margin:0} .gwin .qgo-w{margin:0}
+.gsts{display:grid;gap:8px}
+.gst{display:grid;grid-template-columns:auto minmax(0,1fr) 120px auto;align-items:center;gap:12px;text-align:left;font:inherit;color:#111;background:#fff;border:1.5px solid #111;padding:10px 14px;cursor:pointer}
+.gst b{font-size:14px;font-weight:800} .gst span{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gst .gst-p{display:block;height:8px;border:1px solid #111;background:#EEE} .gst .gst-p u{display:block;height:100%;background:#111}
+.gst em{font-style:normal;font-size:12.5px;color:#555;white-space:nowrap}
+.gst.rep{grid-template-columns:auto minmax(0,1fr) auto;background:#111;color:#F4F3EF} .gst.rep em{color:#FFB4A8;font-weight:700}
+.gsec{display:grid;gap:10px}
+.gsec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gsec-h>b{font-size:16px;font-weight:800}
+.gsw{display:inline-flex;border:1.5px solid #111}
+.gsw button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;background:#fff;color:#111;cursor:pointer} .gsw button+button{border-left:1.5px solid #111}
+.gsw button.on{background:#111;color:#fff}
+.gcds{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.gcd{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:#111;background:#fff;border:1.5px solid #C9C6BD;padding:8px 10px;cursor:pointer;min-width:0}
+.gcd:hover{border-color:#111}
+.gcd.on{border-color:#111;background:#111;color:#fff} .gcd.on .tg{color:#fff}
+.gcd.lk{opacity:.55} .gcd[disabled]{cursor:default} .gcd[disabled]:not(.on){opacity:.4}
+.gcd-f{font-family:'Anton',sans-serif;font-size:20px;line-height:1;flex:none;min-width:36px}
+.gcd-t{display:grid;gap:3px;min-width:0} .gcd-t b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcd-t small{font-size:12px;color:inherit;opacity:.8;white-space:nowrap} .gcd-t .tg{font-size:11px;padding:0 4px}
+.ghow{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #111}
+.ghow button{font:inherit;font-size:15px;font-weight:800;padding:12px;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px} .ghow button+button{border-left:1.5px solid #111}
+.ghow button.on{background:#111;color:#fff} .ghow em{font-style:normal;font-size:12px;color:#B3261E;font-weight:700} .ghow button.on em{color:#FFB4A8}
+.gwin .gform{max-width:none;box-shadow:none;margin:0}
+.gform .gq{font-size:12.5px;color:#555;margin-top:3px}
+.gform .gq{font-family:inherit}
+.gbad{margin:12px 0 0;color:#B3261E;font-weight:700;font-size:13px}
+.ggo{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.ggo .btn{min-height:46px;padding:0 22px;font-size:15px;font-weight:800}
+.ggo small{flex:1;min-width:200px;font-size:12px;color:#555;line-height:1.5}
+.grun{margin-top:12px} .grun .logl{margin-top:8px}
+.gdt{border:1.5px solid #111;background:#fff}
+.gdt>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.gdt>summary::-webkit-details-marker{display:none}
+.gdt>summary b{font-size:15px;font-weight:800} .gdt>summary span{font-size:12.5px;color:#555;flex:1}
+.gdt>summary::after{content:'펼치기 ▾';font-size:12.5px;font-weight:700} .gdt[open]>summary::after{content:'접기 ▴'}
+.gdt[open]>summary{border-bottom:1px solid #C9C6BD}
+.gdt-b{padding:14px} .gdt-b .nh{display:none} .gdt-s{font-weight:700;margin:0 0 6px}
+@media (max-width:900px){
+  .gwin{gap:14px;padding:12px 0 20px}
+  .gwin .qgo{flex-direction:row;align-items:center} .gwin .qgo .btn{min-height:44px;padding:0 14px}
+  .gst{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px} .gst .gst-p{grid-column:1/-1;grid-row:2}
+  .gcds{grid-template-columns:1fr 1fr;gap:6px}
+  .gcd{padding:7px 8px;gap:8px} .gcd-f{font-size:17px;min-width:30px} .gcd-t b{font-size:13px}
+  .ghow button{font-size:14px;padding:11px 6px}
+  .ggo{flex-direction:column;align-items:stretch;gap:8px} .ggo .btn{width:100%} .ggo small{min-width:0}
+}
+
 
 /* 비품실 정리: 한 줄 매점 · 접히는 배급 · 장비 격자 · 뽑기 띠 */
 .shop7{border-top:1.5px solid #111}
@@ -4846,7 +4898,7 @@ function lawtag(i){
 CL.memo = {list:[], off:0};
 async function pullMemos(){ if(!sb || !CL.user) return; try{ const {data, error} = await sb.from('map_memos').select('id,user_id,map,who,body,created_at').order('id',{ascending:false}).limit(300); if(error){ CL.memo.off = 1; return; } CL.memo.off = 0; CL.memo.list = data || []; }catch(e){ CL.memo.off = 1; } }
 async function postMemo(map, v){ v = v.trim().slice(0,60); if(!v || !sb) return; const {error} = await sb.from('map_memos').insert({map, who:(P.name||'사원').slice(0,12), body:v});
-  if(error){ toast(CL.memo.off ? '메모 표가 아직 준비되지 않았어요.' : '메모를 남기지 못했어요.'); return; } toast('메모를 붙였어요.'); await pullMemos(); refreshSide(); }
+  if(error){ toast(CL.memo.off ? '메모 표가 아직 준비되지 않았어요.' : '메모를 남기지 못했어요.'); return; } toast('메모를 붙였어요.'); await pullMemos(); if(cur === 'gate' && !S.ex) render(); else refreshSide(); }
 const memoDate = iso => { const d = new Date(iso); return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')}`; };
 function memos(i){ const m = MAPS[i], cl = ['ny','np','ng'], mine = CL.memo.list.filter(n => n.map === m.id);
   return `<div><div class="nh">먼저 다녀온 사원들의 메모</div>
@@ -4950,7 +5002,6 @@ async function mailGet(id){ const M = CL.mbx, r = M.list.find(x => x.id === id);
   M.busy = false; if(!rows || !rows.length){ toast('이미 받았거나 받지 못했어요.'); await pullMail(); render(); return; }
   if(r.items && typeof r.items === 'object') Object.entries(r.items).forEach(([k,n]) => { if(ITEMS[k] && n > 0) give(k, n|0); }); if(r.zz > 0) S.zz += Math.floor(+r.zz);
   r.claimed_at = rows[0].claimed_at || new Date().toISOString(); S.alerts = (S.alerts||[]).filter(a => a.k !== 'mail:'+id); save(); render(); floatTxt('우편 받음 · '+mailAttTxt(r), 'ok'); }
-const gtabs = () => `<div class="gtabs">${[['self','직접 탐사','지도를 걸어 다닙니다',S.ex?'탐사 중':''],['auto','자동조사','지시서만 내고 맡깁니다',S.auto?'진행 중':''],['disp','파견','다른 공간에 며칠 머뭅니다',S.disp?'파견 중':'']].map(t=>`<button class="${S.gtab===t[0]?'on':''}" data-act="gtab" data-v="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small>${t[3]?`<em>${t[3]}</em>`:''}</button>`).join('')}</div>`;
 const signBox = (a,b) => `<div class="sign"><div><div class="k">신청</div><div class="s">${a}</div></div><div><div class="k">팀장</div><div class="s">${b}</div></div></div>`;
 const stampYoon = '<span class="stamp" style="transform:rotate(7deg)">윤<br>도현</span>';
 const stampMe = (cls='') => `<span class="stamp ${cls}" style="transform:rotate(-6deg)">${esc(P.name.slice(0,3))}</span>`;
@@ -4965,32 +5016,6 @@ function destPanel(i){ const gs = [...new Set(MAPS.map(d => d.g))].sort();
 function destFilter(){ const bx = document.getElementById('dpick'); if(!bx) return; const q = (bx.querySelector('[data-destq]').value||'').trim().toLowerCase(), on = bx.querySelector('.dp-g .on'), g = on ? on.dataset.v : ''; let n = 0;
   bx.querySelectorAll('.dp-row').forEach(r => { const ok = (!q || r.dataset.q.includes(q)) && (g==='' || r.dataset.g===g); r.hidden = !ok; if(ok) n++; }); bx.querySelector('.dp-no').hidden = n > 0; }
 document.addEventListener('input', e => { if(e.target && e.target.matches && e.target.matches('[data-destq]')) destFilter(); });
-function selfView(){
-  const i = S.dest, m = MAPS[i], [no, day] = exNo(), why = EX_WHY[S.exWhy||0] || EX_WHY[0], rdy = S.pledge && !S.stamping;
-  const blk = hasCond('wound') ? '중상 상태예요. 구급상자로 치료해야 나갈 수 있어요.' : '';
-  const L = S.lastEx && MAPS[S.lastEx.d] ? S.lastEx : null, Lm = L && MAPS[L.d], Lblk = blk || (Lm && locked(Lm) ? lockMsg(Lm) : '');
-  const warn = S.ero >= 80 ? `<p class="qgo-w">침식도가 ${S.ero}예요. 100이 되면 이 사원은 돌아오지 못해요.</p>` : '';
-  const quick = (L && !S.stamping ? `<div class="qgo${Lblk?' off':''}"><div><small>지난번 그대로</small><b>${Lm.f} ${esc(Lm.n)}</b><span>${GRADES[Lm.g]} · ${esc(EX_WHY[L.w]||EX_WHY[0])}${L.t && S.bag.torch ? ' · 손전등 챙김' : ''}</span>${Lblk?`<em>${Lblk}</em>`:''}</div><button class="btn pri" data-act="redepart"${Lblk?' disabled':''}>바로 내려가기</button></div>` : (blk ? `<div class="qgo off"><div><em>${blk}</em></div></div>` : '')) + warn;
-  const hole = S.stamping ? stampMe('slam') : `<button class="hole${rdy?' rdy':''}" data-act="depart" aria-label="신청 도장 찍기">도장</button>`;
-  const form = `<div class="form doc xf">
-      <div class="xf-top"><span>양식 탐-01</span><span>문서번호 ${no}</span><span>보존 1년</span></div>
-      <div class="fh"><div><div class="dt">탐사신청서</div><div class="no">단잠층 ${m.f} · ${esc(why)}</div></div>${signBox(hole,stampYoon)}</div>
-      <div class="xf-body"><table class="f">
-        <tr><th>신청자</th><td><span class="pen">${esc(P.name)}</span> &nbsp;${esc(P.team)} · ${P.id}</td></tr>
-        <tr><th>신청일</th><td>${day}</td></tr>
-        <tr><th>행선지</th><td><div class="dsel"><span class="df">${m.f}</span><b>${esc(m.n)}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span>${m.dark?'<span class="tg">불 꺼짐</span>':''}<button class="dsel-b" data-act="destopen" aria-expanded="${S.destOpen?'true':'false'}">${S.destOpen?'접기 ▴':`탐사 위치 바꾸기 ▾`}</button></div>${S.destOpen ? destPanel(i) : `<div class="sub">갈 수 있는 곳 ${MAPS.length}곳 가운데 하나예요.</div>`}</td></tr>
-        <tr><th>사유</th><td>${EX_WHY.map((w,k) => `<button class="ck r${(S.exWhy||0)===k?' on':''}" data-act="exwhy" data-v="${k}"><i>${(S.exWhy||0)===k?'●':''}</i>${w}</button>`).join('')}</td></tr>
-        <tr><th>가져갈 것</th><td>${torchRow(S.dest)}</td></tr>
-        <tr><th>컨디션</th><td><div class="g2" style="gap:14px">${gauges()}</div></td></tr>
-      </table>
-      <button class="xf-pl${S.pledge?' on':''}" data-act="pledge"><i>${S.pledge?'✓':''}</i><span>위 내용을 확인했고, 규칙서가 틀렸더라도 회사에 책임을 묻지 않습니다.</span></button>
-      <div class="ff"><p class="pledge">${blk ? blk : locked(m) ? lockMsg(m) : S.pledge ? '이제 신청 칸에 도장을 찍으면 출발해요.' : '서약에 체크하면 도장을 찍을 수 있어요.'}</p><button class="btn pri" data-act="depart"${rdy && !blk && !locked(m)?'':' disabled'}>도장 찍고 내려가기</button></div></div>
-    </div>`;
-  return frame({ sub:'self', tabbed:true,
-    bar: `<span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span>`,
-    left: quick + form,
-    tabs:[['rule','규칙서',()=>lawtag(i)+memos(i)],['cr','여기 사는 것',()=>sec(m.f+' 크리처',`${m.cr.length}`,m.cr.map(crRow).join(''))]] });
-}
 const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?`<span class="hg t${tDur()<=20?' low':''}" aria-label="손전등 내구도"><em>손전등</em><i><b style="width:${tDur()}%"></b></i>${tDur()}</span>`:''}`; };
 const paintHud = () => { const h = document.getElementById('hud'); if(h && S.ex) h.innerHTML = hudHTML(); };
 const exDur = ex => { if(!ex.t0) return ''; const t = Math.max(0, Math.floor(((ex.t1 || Date.now()) - ex.t0)/1000)), z = n => String(n).padStart(2,'0'); return `${z(Math.floor(t/3600))}:${z(Math.floor(t/60)%60)}:${z(t%60)}`; };
@@ -5032,50 +5057,74 @@ function exploreView(){
       <div class="exi">${tabs.map(t=>`<button class="${pk&&pk[0]===t[0]?'on':''}" data-act="expop" data-v="${t[0]}" aria-expanded="${!!(pk&&pk[0]===t[0])}">${SVGI(t[3])}<span>${t[1]}</span></button>`).join('')}</div>
       ${pk?`<div class="expop" role="dialog" aria-label="${pk[1]}"><div class="h"><b>${pk[1]}</b><button data-act="expop" data-v="" aria-label="접기">접기 ×</button></div><div class="xbody">${FR.cur()}</div></div>`:''}</div></div>`;
 }
-function autoView(){
-  const a = S.auto, di = a ? a.d : S.autoDest, d = MAPS[di], pk = a ? a.plan : S.autoPlan, pl = PLANS[pk], rate = autoRate();
-  const picks = MAPS.map((x,i)=>`<button class="pick${di===i?' on':''}" data-act="adest" data-v="${i}"${a?' disabled':''}>${crPix(x.cr[0],32)}<span><b>${x.f} ${x.n}</b> <span class="tg ${GC[x.g]}">${GRADES[x.g]}</span><small>${x.q}</small></span></button>`).join('');
-  const last = S.reports.find(r=>r.k==='auto');
-  const tProg = ['prog', a?'진행 상황':'보고서', () => a ? sec('진행 상황',`${d.f} ${d.n}`,`<div class="pbar"><i data-prog="auto" style="width:${prog('auto')}%"></i></div><p class="hint" data-left="auto">${leftTxt('auto')}</p>
-      <ul class="logl">${a.ev.filter(e=>e.at*100<=prog('auto')).map((e,i)=>`<li class="${e.bad?'bad':''}"><b>${i+1}번째 판정</b><br>${esc(e.t)}</li>`).join('')||'<li>엘리베이터가 내려가는 중입니다.</li>'}</ul>`)
-    : last ? sec(last.h,last.tm,`<ul class="logl">${last.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`) : sec('자동조사','',`<p class="xp">혼자 판정 3번을 굴리고 옵니다. 성공하면 단서나 물건, 실패하면 다칩니다. 그동안 다른 일을 할 수 있어요.</p>`)];
-  const tDest = ['dest','행선지',()=>sec('행선지','아래층 10곳',`<div class="col" style="gap:6px">${picks}</div>`)];
-  return frame({ sub:'auto'+(a?'-on':''), tabbed:true, tabs: a ? [tProg,tDest] : [tDest,tProg], left:`
-    <div class="form doc">
-      <div class="fh"><div><div class="dt">자동조사지시서</div><div class="no">자동-2026-1208-${String(S.reports.length+1).padStart(2,'0')}</div></div>${signBox(a?stampMe():'<span class="hole">도장</span>',stampYoon)}</div>
+/* 1F 출입구 · 한 화면: 행선지 카드 → 방식 → 짧은 서류 */
+const gMode = () => S.gtab==='auto' ? 'auto' : S.gtab==='disp' ? 'disp' : 'self';
+CL.gd = CL.gd || {};
+document.addEventListener('toggle', e => { const d = e.target; if(d && d.dataset && d.dataset.gd) CL.gd[d.dataset.gd] = d.open; }, true);
+const gdet = (k, def, h, s, body) => `<details class="gdt" data-gd="${k}"${(CL.gd[k] ?? def) ? ' open' : ''}><summary><b>${h}</b><span>${s}</span></summary><div class="gdt-b">${body}</div></details>`;
+const repKey = r => r ? r.h + '|' + r.tm : '';
+function gateTop(){ let h = '';
+  if(S.auto){ const d = MAPS[S.auto.d]; h += `<button class="gst" data-act="gtab" data-v="auto"><b>자동조사 중</b><span>${d.f} ${esc(d.n)}</span><i class="gst-p"><u data-prog="auto" style="width:${prog('auto')}%"></u></i><em data-left="auto">${leftTxt('auto')}</em></button>`; }
+  if(S.disp){ const d = DISP[S.disp.i]; h += `<button class="gst" data-act="gtab" data-v="disp"><b>파견 중</b><span>${esc(d.n)} (${esc(d.c)})</span><i class="gst-p"><u data-prog="disp" style="width:${prog('disp')}%"></u></i><em data-left="disp">${leftTxt('disp')}</em></button>`; }
+  const r = S.reports[0]; if(S.repSeen == null) S.repSeen = repKey(r);
+  if(r && S.repSeen !== repKey(r)) h += `<button class="gst rep" data-act="grep"><b>보고서 도착</b><span>${esc(r.h)}</span><em>눌러서 보기</em></button>`;
+  return h ? `<div class="gsts">${h}</div>` : ''; }
+function gQuick(){ const blk = hasCond('wound') ? '중상 상태예요. 구급상자로 치료해야 나갈 수 있어요.' : '';
+  const L = S.lastEx && MAPS[S.lastEx.d] ? S.lastEx : null, Lm = L && MAPS[L.d], Lblk = blk || (Lm && locked(Lm) ? lockMsg(Lm) : '');
+  const warn = S.ero >= 80 ? `<p class="qgo-w">침식도가 ${S.ero}예요. 100이 되면 이 사원은 돌아오지 못해요.</p>` : '';
+  return (L && !S.stamping ? `<div class="qgo${Lblk?' off':''}"><div><small>지난번 그대로</small><b>${Lm.f} ${esc(Lm.n)}</b><span>${GRADES[Lm.g]} · ${esc(EX_WHY[L.w]||EX_WHY[0])}${L.t && S.bag.torch ? ' · 손전등 챙김' : ''}</span>${Lblk?`<em>${Lblk}</em>`:''}</div><button class="btn pri" data-act="redepart"${Lblk?' disabled':''}>바로 내려가기</button></div>` : (blk ? `<div class="qgo off"><div><em>${blk}</em></div></div>` : '')) + warn; }
+function gDest(md){ const isD = md==='disp';
+  const sel = isD ? (S.disp ? S.disp.i : S.dispTo) : md==='auto' ? (S.auto ? S.auto.d : S.autoDest) : S.dest, off = isD ? !!S.disp : md==='auto' && !!S.auto;
+  const cards = isD ? DISP.map((x,i) => `<button class="gcd${sel===i?' on':''}" data-act="gdest" data-v="${i}"${off?' disabled':''}><span class="gcd-f">${x.ls.slice(3)}</span><span class="gcd-t"><b>${esc(x.n)}</b><small><span class="tg ${GC[x.g]}">${GRADES[x.g]}</span> ${esc(x.c)}</small></span></button>`)
+    : MAPS.map((x,i) => { const n = mapDone(x), tot = x.cr.length*3, lk = locked(x);
+      if(lk && !CL.gLk && sel !== i) return '';
+      return `<button class="gcd${sel===i?' on':''}${lk?' lk':''}" data-act="gdest" data-v="${i}"${off?' disabled':''} title="${esc(x.q)}"><span class="gcd-f">${x.f}</span><span class="gcd-t"><b>${esc(x.n)}</b><small><span class="tg ${GC[x.g]}">${GRADES[x.g]}</span> ${lk ? RANKS[needRank(x.g)].n+'부터' : n===tot ? '기록 완료' : `기록 ${n}/${tot}`}</small></span></button>`; });
+  const nLk = isD ? 0 : MAPS.filter((x,i) => locked(x) && sel !== i).length;
+  if(nLk) cards.push(`<button class="gcd-more" data-act="glk">${CL.gLk ? '못 가는 곳 접기 ▴' : `아직 못 가는 곳 ${nLk}곳 보기 ▾`}</button>`);
+  return `<section class="gsec"><div class="gsec-h"><b>어디로 갈까요</b><div class="gsw"><button class="${isD?'':'on'}" data-act="ggrp" data-v="map">아래층 ${MAPS.length}곳</button><button class="${isD?'on':''}" data-act="ggrp" data-v="disp">해외 파견지 ${DISP.length}곳</button></div></div><div class="gcds">${cards.join('')}</div></section>`; }
+const gHow = md => md==='disp' ? '' : `<section class="gsec"><div class="gsec-h"><b>어떻게 갈까요</b></div><div class="ghow">${[['self','직접 걸어가기',S.ex?'탐사 중':''],['auto','자동조사 맡기기',S.auto?'진행 중':'']].map(([k,n,e]) => `<button class="${md===k?'on':''}" data-act="gtab" data-v="${k}">${n}${e?`<em>${e}</em>`:''}</button>`).join('')}</div></section>`;
+const gGo = (btn, note, bad) => `${bad?`<p class="gbad">${bad}</p>`:''}<div class="ggo">${btn}${note?`<small>${note}</small>`:''}</div>`;
+const gLast = k => { const r = S.reports.find(x => x.k===k); return r ? gdet('rep-'+k, false, '지난 보고서', esc(r.tm), `<p class="gdt-s">${esc(r.h)}</p><ul class="logl">${r.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`) : ''; };
+function selfForm(){ const i = S.dest, m = MAPS[i], [, day] = exNo();
+  const bad = hasCond('wound') ? '중상 상태예요. 구급상자로 치료해야 나갈 수 있어요.' : locked(m) ? lockMsg(m) : '';
+  const hole = S.stamping ? stampMe('slam') : `<button class="hole${bad?'':' rdy'}" data-act="depart" aria-label="도장 찍고 내려가기">도장</button>`;
+  return `<div class="form doc xf gform">
+      <div class="fh"><div><div class="dt">탐사신청서</div><div class="no">${m.f} ${esc(m.n)} · ${esc(P.name)} · ${day}</div><div class="gq">「${esc(m.q)}」</div></div>${signBox(hole,stampYoon)}</div><div class="xf-body">
       <table class="f">
-        <tr><th>행선지</th><td><b>${d.f} ${d.n}</b> <span class="tg ${GC[d.g]}">${GRADES[d.g]}</span> <span class="sub" style="display:inline">· 오른쪽 탭에서 고르기</span></td></tr>
-        <tr><th>방침</th><td>${Object.entries(PLANS).map(([k,v])=>`<button class="ck r${pk===k?' on':''}" data-act="aplan" data-v="${k}"${a?' disabled':''}><i>${pk===k?'●':''}</i>${v.n} (${v.sn})</button>`).join('')}<div class="sub">${pl.d}</div></td></tr>
+        <tr><th>사유</th><td>${EX_WHY.map((w,k) => `<button class="ck r${(S.exWhy||0)===k?' on':''}" data-act="exwhy" data-v="${k}"><i>${(S.exWhy||0)===k?'●':''}</i>${w}</button>`).join('')}</td></tr>
+        <tr><th>가져갈 것</th><td>${torchRow(i)}</td></tr>
+      </table>
+      ${gGo(`<button class="btn pri" data-act="depart"${bad||S.stamping?' disabled':''}>도장 찍고 내려가기</button>`, '도장을 찍으면 "규칙서가 틀렸더라도 회사에 책임을 묻지 않는다"는 서약에 동의한 걸로 봐요.', bad)}</div>
+    </div>`
+    + gdet('rule:'+i, mapDone(m)===0, '규칙서', `${m.f} · ${m.rules.length}줄${mapDone(m)===0?' · 처음 가는 곳이면 꼭 읽어요':''}`, lawtag(i))
+    + gdet('cr', false, '여기 사는 것', `${m.cr.length}종`, m.cr.map(crRow).join(''))
+    + gdet('memo', false, '먼저 다녀온 사원들의 메모', '한 줄씩 붙여요', memos(i)); }
+function autoForm(){ const a = S.auto, di = a ? a.d : S.autoDest, d = MAPS[di], pk = a ? a.plan : S.autoPlan, pl = PLANS[pk];
+  const bad = !a && hasCond('wound') ? '중상 상태예요. 구급상자로 치료해야 보낼 수 있어요.' : !a && locked(d) ? lockMsg(d) : '';
+  const run = a ? `<div class="grun"><div class="pbar"><i data-prog="auto" style="width:${prog('auto')}%"></i></div><p class="hint" data-left="auto">${leftTxt('auto')}</p><ul class="logl">${a.ev.filter(e=>e.at*100<=prog('auto')).map((e,i)=>`<li class="${e.bad?'bad':''}"><b>${i+1}번째 판정</b><br>${esc(e.t)}</li>`).join('')||'<li>엘리베이터가 내려가는 중입니다.</li>'}</ul></div>` : '';
+  return `<div class="form doc xf gform">
+      <div class="fh"><div><div class="dt">자동조사지시서</div><div class="no">${d.f} ${esc(d.n)} · ${a ? '조사 중' : '혼자 판정 3번을 굴리고 와요'}</div></div>${signBox(a?stampMe():'<span class="hole">도장</span>',stampYoon)}</div><div class="xf-body">
+      ${a ? run : `<table class="f">
+        <tr><th>방침</th><td>${Object.entries(PLANS).map(([k,v])=>`<button class="ck r${pk===k?' on':''}" data-act="aplan" data-v="${k}"><i>${pk===k?'●':''}</i>${v.n} (${v.sn})</button>`).join('')}<div class="sub">${pl.d}</div></td></tr>
         <tr><th>가져갈 것</th><td>${torchRow(di)}</td></tr>
-        <tr><th>판정</th><td>3번 · 한 번 성공률 <b>${rate}%</b> · ${pl.dur/60000}분</td></tr>
-        <tr><th>컨디션</th><td><div class="g2" style="gap:14px">${gauges()}</div></td></tr>
-      </table>
-      <div class="ff"><p class="pledge">${a?'조사 중입니다. 오른쪽 탭에서 볼 수 있어요.':'돌아오면 보고서가 올라옵니다.'}</p>${a?`<button class="btn${CL.autoAsk?' pri':''}" data-act="autostop">${CL.autoAsk?'정말 중단 · 지금까지 얻은 것만 챙겨요':'조사 중단하고 복귀'}</button>`:'<button class="btn pri" data-act="autogo">지시서 내고 맡기기</button>'}</div>
-    </div>` });
-}
-function dispView(){
-  const D = S.disp, si = D ? D.i : S.dispTo, s = DISP[si], days = D ? D.days : S.dispDays, mi = D ? D.mis : S.dispMis, mis = MISSIONS[mi];
-  const picks = DISP.map((x,i)=>`<button class="pick${si===i?' on':''}" data-act="dto" data-v="${i}"${D?' disabled':''}>${pix('?',32)}<span><b>${x.n}</b> <span class="hint">${x.c}</span> <span class="tg ${GC[x.g]}">${GRADES[x.g]}</span><small>맞이하는 곳: ${x.host}</small></span></button>`).join('');
-  const last = S.reports.find(r=>r.k==='disp');
-  const tLog = ['log', D?'파견 일지':'보고서', () => { if(D){ const n = Math.min(D.days, Math.floor((Date.now()-D.start)/DAY));
-      return sec('파견 일지',s.n,`<div class="pbar"><i data-prog="disp" style="width:${prog('disp')}%"></i></div><p class="hint" data-left="disp">${leftTxt('disp')}</p>
-        <ul class="logl">${Array.from({length:n},(_,k)=>`<li><b>${k+1}일째</b><br>${esc(k<s.log.length?s.log[k]:DISP_FILL[k%DISP_FILL.length])}</li>`).reverse().join('')||'<li>출국 수속 중입니다.</li>'}</ul>
-        <button class="btn sm" data-act="dispback" style="margin-top:10px">조기 복귀 신청</button>`); }
-    return last ? sec(last.h,last.tm,`<ul class="logl">${last.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`) : `<div><div class="nh">다녀온 사원들의 메모</div><div class="notes"><div class="note np">파견 중엔 본사 일을 못 해요.<small>윤도현</small></div><div class="note ny">에버애프터 랜드는 두 번째 퍼레이드 보지 마세요.<small>최태오</small></div></div></div>`; }];
-  const tTo = ['to','파견지',()=>sec('파견지','해외 리미널 스페이스',`<div class="col" style="gap:6px">${picks}</div>`)];
-  return frame({ sub:'disp'+(D?'-on':''), tabbed:true, tabs: D ? [tLog,tTo] : [tTo,tLog], left:`
-    <div class="form doc">
-      <div class="fh"><div><div class="dt">파견명령서</div><div class="no">파견-2026-1208-${s.ls.slice(3)} · 대외협력팀</div></div>${signBox(D?stampMe():'<span class="hole">도장</span>',stampYoon)}</div>
-      <table class="f">
-        <tr><th>파견지</th><td><b>${s.ls} ${s.n}</b> (${s.c}) <span class="tg ${GC[s.g]}">${GRADES[s.g]}</span></td></tr>
-        <tr><th>기간</th><td>${[3,7,14].map(n=>`<button class="ck r${days===n?' on':''}" data-act="ddays" data-v="${n}"${D?' disabled':''}><i>${days===n?'●':''}</i>${n}일</button>`).join('')}<div class="sub">파견지의 하루는 여기 시간으로 ${DAY/60000}분입니다. 자기 전에 보내 두면 좋습니다. 위험 등급은 날마다 바뀌고, 높을수록 잠열을 더 받습니다.</div></td></tr>
-        <tr><th>임무</th><td>${MISSIONS.map((m,i)=>`<button class="ck r${mi===i?' on':''}" data-act="dmis" data-v="${i}"${D?' disabled':''}><i>${mi===i?'●':''}</i>${m[1]}</button>`).join('')}<div class="sub">${mis[2]}</div></td></tr>
+        <tr><th>판정</th><td>3번 · 한 번 성공률 <b>${autoRate()}%</b> · ${pl.dur/60000}분</td></tr>
+      </table>`}
+      ${a ? gGo(`<button class="btn${CL.autoAsk?' pri':''}" data-act="autostop">${CL.autoAsk?'정말 중단 · 지금까지 얻은 것만 챙겨요':'조사 중단하고 복귀'}</button>`, '돌아오면 맨 위에 보고서가 떠요.')
+          : gGo(`<button class="btn pri" data-act="autogo"${bad?' disabled':''}>지시서 내고 맡기기</button>`, '그동안 다른 일을 할 수 있어요. 돌아오면 맨 위에 보고서가 떠요.', bad)}</div>
+    </div>` + gLast('auto'); }
+function dispForm(){ const D = S.disp, si = D ? D.i : S.dispTo, s = DISP[si], days = D ? D.days : S.dispDays, mi = D ? D.mis : S.dispMis, mis = MISSIONS[mi];
+  const run = D ? (() => { const n = Math.min(D.days, Math.floor((Date.now()-D.start)/DAY)); return `<div class="grun"><div class="pbar"><i data-prog="disp" style="width:${prog('disp')}%"></i></div><p class="hint" data-left="disp">${leftTxt('disp')}</p><ul class="logl">${Array.from({length:n},(_,k)=>`<li><b>${k+1}일째</b><br>${esc(k<s.log.length?s.log[k]:DISP_FILL[k%DISP_FILL.length])}</li>`).reverse().slice(0,3).join('')||'<li>출국 수속 중입니다.</li>'}</ul></div>`; })() : '';
+  return `<div class="form doc xf gform">
+      <div class="fh"><div><div class="dt">파견명령서</div><div class="no">${s.ls} ${esc(s.n)} (${esc(s.c)}) · 맞이하는 곳 ${esc(s.host)}</div></div>${signBox(D?stampMe():'<span class="hole">도장</span>',stampYoon)}</div><div class="xf-body">
+      ${D ? run : `<table class="f">
+        <tr><th>기간</th><td>${[3,7,14].map(n=>`<button class="ck r${days===n?' on':''}" data-act="ddays" data-v="${n}"><i>${days===n?'●':''}</i>${n}일</button>`).join('')}<div class="sub">여기 시간으로 하루가 ${DAY/60000}분이에요. 자기 전에 보내 두면 좋아요.</div></td></tr>
+        <tr><th>임무</th><td>${MISSIONS.map((m,i)=>`<button class="ck r${mi===i?' on':''}" data-act="dmis" data-v="${i}"><i>${mi===i?'●':''}</i>${m[1]}</button>`).join('')}<div class="sub">${mis[2]}</div></td></tr>
         <tr><th>예상 정산</th><td>잠열 ${Math.round(days*(mis[0]==='교류'?150:100)*(1+s.g*.25)).toLocaleString()} Zz · 수당 ${days*(mis[0]==='지원'?350:200)} Zz · 침식도 +${days}</td></tr>
-      </table>
-      <div class="ff"><p class="pledge">파견 중에는 본사 근무를 할 수 없습니다.</p>${D?'':'<button class="btn pri" data-act="dispgo">도장 찍고 파견 가기</button>'}</div>
-    </div>` });
-}
-V.gate = () => S.ex ? exploreView() : ttl('1F','출입구') + gtabs() + (S.gtab==='auto'?autoView():S.gtab==='disp'?dispView():selfView());
+      </table>`}
+      ${D ? gGo('<button class="btn" data-act="dispback">조기 복귀 신청</button>', '') : gGo('<button class="btn pri" data-act="dispgo">도장 찍고 파견 가기</button>', '파견 중에는 본사 근무를 할 수 없어요.')}</div>
+    </div>` + gLast('disp'); }
+V.gate = () => { if(S.ex) return exploreView(); FR.cur = null; const md = gMode();
+  return ttl('1F','출입구') + `<div class="xwin gwin">${gateTop()}${gQuick()}${gDest(md)}${gHow(md)}${md==='auto'?autoForm():md==='disp'?dispForm():selfForm()}</div>`; };
 
 const lookSw = (k,l,arr) => `<span class="lbl">${l}</span><div class="sws6">${arr.map(c=>`<button class="sw6${P[k]===c?' on':''}" style="background:${c}" data-act="look" data-k="${k}" data-v="${c}" aria-label="${l} ${c}"></button>`).join('')}</div>`;
 const lookChips = (k,l,arr) => `<span class="lbl">${l}</span><div class="chips6">${arr.map((n,i)=>`<button class="chip6${(P[k]|0)===i?' on':''}" data-act="look" data-k="${k}" data-v="${i}" data-n="1">${n}</button>`).join('')}</div>`;
@@ -5504,7 +5553,11 @@ const ACT = {
       const s = $('#scn'); if(s) s.classList.add(r.res==='lose'?'shake':'flash');
       floatMany(fx); }, 850); },
   torch(){ S.takeTorch = !S.takeTorch; render(); },
-  gtab(el){ S.gtab = el.dataset.v; if(cur!=='gate') go('gate'); else render(); },
+  gtab(el){ S.gtab = el.dataset.v; if(S.gtab !== 'disp') CL.gLast = S.gtab; if(cur!=='gate') go('gate'); else render(); },
+  glk(){ CL.gLk = !CL.gLk; render(); },
+  ggrp(el){ S.gtab = el.dataset.v === 'disp' ? 'disp' : (CL.gLast || 'self'); render(); },
+  gdest(el){ const v = +el.dataset.v; if(S.gtab === 'disp'){ if(!S.disp) S.dispTo = v; } else { S.dest = v; if(!S.auto) S.autoDest = v; } render(); },
+  grep(){ const r = S.reports[0]; if(!r) return; S.repSeen = repKey(r); save(); render(); popup(['돌아온 내용이에요.'].concat(r.lines.map(esc)).join('<br>'), r.h); },
   dest(el){ S.dest = +el.dataset.v; S.destOpen = false; render(); },
   destopen(){ S.destOpen = !S.destOpen; render(); if(S.destOpen){ const q = document.querySelector('[data-destq]'); if(q && isWide()) q.focus(); } },
   destg(el){ el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); destFilter(); },
@@ -5512,10 +5565,10 @@ const ACT = {
   pledge(){ S.pledge = !S.pledge; render(); },
   fwarp(){ if(cur === 'farm') fGo(F.room ? 0 : fMyLot()); },
   godest(el){ S.dest = +el.dataset.v; S.gtab = 'self'; go('gate'); },
-  depart(){ if(S.stamping || S.ex) return; if(woundBlock('탐사를 나갈')) return; if(locked(MAPS[S.dest])){ popup(lockMsg(MAPS[S.dest])); return; } if(!S.pledge){ popup('서약에 먼저 체크해 주세요.'); return; } S.lastEx = {d:S.dest, w:S.exWhy|0, t:S.takeTorch?1:0}; S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
+  depart(){ if(S.stamping || S.ex) return; if(woundBlock('탐사를 나갈')) return; if(locked(MAPS[S.dest])){ popup(lockMsg(MAPS[S.dest])); return; } S.lastEx = {d:S.dest, w:S.exWhy|0, t:S.takeTorch?1:0}; S.stamping = true; S.destOpen = false; render(); setTimeout(() => { S.stamping = false; S.pledge = false; startEx(S.dest); }, 800); },
   vitals(){ const c = conds(), ck = Object.keys(COND).filter(k => c[k]);
     popup(`체력 ${S.hp} / ${maxHp()} · 침식도 ${S.ero} / 100<br>근력 ${stShow('str')} · 정신 ${stShow('men')} · 교감 ${stShow('emp')} · 통찰 ${stShow('ins')}<br>보유 잠열 ${S.zz.toLocaleString()} Zz` + (ck.length ? ck.map(k => `<br><b>${esc(COND[k].n)}</b> ${esc(COND[k].d)}`).join('') : '<br>상태이상 없음') + (S.ero>=80 ? '<br><b>침식도가 80을 넘었어요.</b> 100이 되면 이 사원은 돌아오지 못해요.' : ''), '내 상태'); },
-  redepart(){ const L = S.lastEx; if(!L || !MAPS[L.d] || S.stamping || S.ex) return; S.dest = L.d; S.exWhy = L.w|0; S.takeTorch = !!(L.t && S.bag.torch); S.pledge = true; ACT.depart(); },
+  redepart(){ const L = S.lastEx; if(!L || !MAPS[L.d] || S.stamping || S.ex) return; S.gtab = 'self'; S.dest = L.d; S.exWhy = L.w|0; S.takeTorch = !!(L.t && S.bag.torch); S.pledge = true; ACT.depart(); },
   docfix(el){ const id = el.dataset.id, k = el.dataset.k, c = CR(id); if(!c || !(S.docs[id]||{})[k]) return; S.fix = S.fix || {};
     if(docWrong(c,k) && !docFixed(id,k)){ S.fix[fixKey(id,k)] = 1; S.zz += 80; post('work',{sys:1,t:`${P.name} 사원의 수정 요청으로 ${id} 문서가 정정되었습니다.`}); save(); cloudPush(); render(); popup('기록이 현장과 달랐던 게 맞아요. 문서를 바로 고쳤어요.<br>정정 수당 80 Zz', '수정 요청 접수'); }
     else popup('대조해 봤는데 기록과 현장이 같아요. 고칠 곳이 없습니다.', '수정 요청 반려'); },
