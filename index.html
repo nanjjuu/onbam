@@ -2187,8 +2187,12 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .rl-k{display:inline-block;border:1.5px solid var(--c);color:var(--c);font-size:11px;font-weight:800;padding:0 6px;line-height:1.6;background:#fff;white-space:nowrap}
 .rl-d{border:1.5px solid #111;background:#F4F3EF;padding:18px;grid-column:1/-1}
 .rl-top{display:flex;justify-content:space-between;align-items:center;gap:10px} .rl-top .lbl.k{margin:0} .rl-bo{font-size:12px;font-weight:800;border:1.5px solid #111;padding:1px 8px;background:#111;color:#F4F3EF}
-.rl-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;justify-items:center;margin:16px 0;text-align:center} .rl-pair>div:not(.rl-ln){display:grid;justify-items:center;gap:3px} .rl-pair .pho{width:76px;height:76px} .rl-pair small{font-size:11.5px;color:#555}
-.rl-ln{display:grid;gap:5px;justify-items:center;min-width:90px;position:relative} .rl-ln::before{content:"";position:absolute;left:-30px;right:-30px;top:50%;border-top:1.5px dashed #111;z-index:0} .rl-ln .rl-k{position:relative;z-index:1}
+.rl-pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;justify-items:center;margin:16px 0;text-align:center} .rl-pair>div:not(.rl-ln){display:grid;justify-items:center;gap:3px} .rl-pair .pho{width:76px;height:76px} .rl-pair small{font-size:11.5px;color:#555}
+.rl-ln{display:grid;gap:12px;min-width:150px;width:100%}
+.rl-ar{display:grid;gap:3px;justify-items:center} .rl-ar i{display:block;width:100%;height:10px;position:relative}
+.rl-ar i::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #111} .rl-ar i::after{content:"";position:absolute;top:0;border:5px solid transparent}
+.rl-ar.r i::after{right:-2px;border-left:9px solid #111;border-right:0} .rl-ar.l i::after{left:-2px;border-right:9px solid #111;border-left:0}
+.rl-ar.no i::before{border-top-style:dashed;border-color:#999} .rl-ar.no.r i::after{border-left-color:#999} .rl-ar.no.l i::after{border-right-color:#999}
 .rl-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px} .rl-b{border:1.5px solid #111;border-left-width:5px;padding:12px;background:#fff;min-height:130px} .rl-b.b{border-left-color:#777}
 .rl-bh{display:flex;align-items:center;gap:8px;margin-bottom:8px} .rl-bh .pho{width:26px;height:26px} .rl-bh b{font-size:12.5px;flex:1;min-width:0} .rl-b p{font-size:13.5px;line-height:1.7;margin:0;word-break:keep-all} .rl-t{font-weight:800;margin-bottom:4px!important} .rl-b small{display:block;margin-top:8px;font-size:11.5px;color:#555}
 .rl-form{display:grid;gap:10px} .rl-form .lbl.k{margin:0} .rl-to{display:flex;align-items:center;gap:10px;margin:0} .rl-to small{color:#555;font-size:12px} .rl-form .rb-s{grid-template-columns:repeat(6,minmax(0,1fr))} .rl-form textarea{resize:vertical}
@@ -2212,6 +2216,9 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .care-i button.on{background:#111;color:#F4F3EF} .care-i button.on small{color:#C9C7C0}
 .rb-s.care-n{grid-template-columns:repeat(5,minmax(0,1fr))}
 .care-f{border-left:3px solid #111;padding:2px 0 4px 12px;margin:6px 0 8px} .care-f .sub{margin:8px 0 6px} .care-f .rb-s{max-width:340px}
+#minip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:420;display:flex;align-items:center;gap:10px;background:#0E0C0D;color:#F4F3EF;border:1.5px solid #E8D45A;padding:7px 14px;font-size:13px;font-weight:600;box-shadow:4px 4px 0 rgba(0,0,0,.45);max-width:calc(100vw - 24px);white-space:nowrap;animation:pop .15s ease-out;pointer-events:none}
+#minip[hidden]{display:none} #minip span{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;color:#E8D45A} #minip em{font-style:normal;display:inline-flex;align-items:center;gap:5px} #minip b{font-weight:800}
+@media (max-width:700px){ #minip{bottom:120px;flex-wrap:wrap;white-space:normal;justify-content:center} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -3334,7 +3341,7 @@ const authMsg = e => { const m = (e && e.message) || ''; const f = AUTH_ERR.find
 async function boot(){
   await pullContent();
   if(sb){ try{ const {data} = await sb.auth.getSession(); if(data && data.session) await enter(data.session.user); }catch(e){ CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.'; } }
-  CL.ready = true; render();
+  CL.ready = true; render(); try{ mkMid(); }catch(e){}
 }
 async function authSubmit(){
   if(CL.busy || !sb) return; const mail = $('#au-mail').value.trim(), pw = $('#au-pw').value, nm = CL.mode==='up' ? $('#au-name').value.trim() : '';
@@ -3386,7 +3393,7 @@ async function cloudPush(){
     const {error} = await sb.from('saves').upsert({user_id:CL.user.id, data:d, updated_at:new Date().toISOString()});
     if(!error){ CL.pushed = body;
       sb.from('employees').update({name:(P.name||'사원').slice(0,12), team:P.team, rank:P.rank, motto:P.motto, hair:P.hair, cloth:P.cloth, seen_at:new Date().toISOString(),
-        snap:{bio:P.bio||{}, rel:(P.rel||[]).slice(0,20), pf:PREFS.filter(x => (P.pref||{})[x[0]]).map(x => x[0]), hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, men:S.men, emp:S.emp, ins:S.ins, cells:cellsDone(), caps:capsDone(), cond:Object.keys(conds()).map(k => (COND[k]||{}).n).filter(Boolean).join(' '), prev:((S.prev||[]).slice(-1)[0]||{}).n||'', at:S.at, st:S.set.status, dc:docsCompact(), fx:Object.keys(S.fix||{}), rd:S.raid||{}, pn:(P.pref||{}).pair ? String(P.pairN||'').slice(0,12) : '', lk:{s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, ph:okPhoto(P.ph)?P.ph:''}}).eq('user_id', CL.user.id).then(()=>{}); }
+        snap:{bio:P.bio||{}, rel:(P.rel||[]).slice(0,20), pf:PREFS.filter(x => (P.pref||{})[x[0]]).map(x => x[0]), hp:S.hp, mhp:maxHp(), ero:S.ero, zz:S.zz, str:S.str, men:S.men, emp:S.emp, ins:S.ins, cells:cellsDone(), caps:capsDone(), cond:Object.keys(conds()).map(k => (COND[k]||{}).n).filter(Boolean).join(' '), prev:((S.prev||[]).slice(-1)[0]||{}).n||'', at:S.at, st:S.set.status, dc:docsCompact(), fx:Object.keys(S.fix||{}), rd:S.raid||{}, pn:(P.pref||{}).pair ? String(P.pairN||'').slice(0,12) : '', lk:{s:P.skin, hs:P.hs, ey:P.ey, ac:P.ac}, ph:okPhoto(P.ph)?P.ph:'', pb:okPhoto(P.pm)&&okPhoto(P.photo)?P.pm:''}}).eq('user_id', CL.user.id).then(()=>{}); }
   }catch(e){} CL.pushing = false;
 }
 function cloudTick(){ if(!CL.loaded) return; CL.sec++;
@@ -3458,7 +3465,7 @@ async function pullGrants(){
   if(S.in) render();
 }
 /* 사원 명부 */
-async function pullRoster(){ const {data} = await sb.from('employees').select('user_id,emp_no,name,team,rank,motto,hair,cloth,snap,seen_at,created_at').order('emp_no'); if(data) CL.roster = data.map(e => ({...e, team:KW(e.team)})); }
+async function pullRoster(){ try{ mkMid(); }catch(e){} const {data} = await sb.from('employees').select('user_id,emp_no,name,team,rank,motto,hair,cloth,snap,seen_at,created_at').order('emp_no'); if(data) CL.roster = data.map(e => ({...e, team:KW(e.team)})); }
 const seenTxt = iso => { const m = Math.floor((Date.now()-new Date(iso))/60000); return m < 3 ? '근무 중' : m < 60 ? m+'분 전' : m < 1440 ? Math.floor(m/60)+'시간 전' : Math.floor(m/1440)+'일 전'; };
 const rosterRow = (e, extra='') => `<div class="ln"><div class="pho" style="width:40px;height:40px">${ava(e)}</div><div><b>${esc(e.name)}</b> <span class="hint">${pad4(e.emp_no)}</span><small><span class="tg amber">${esc(e.rank||'사원')}</span> ${esc(TM(e.team||''))}${e.motto?' · '+esc(e.motto):''}${prefChips(e)}</small></div><span class="hint" style="text-align:right"><span class="lamp" style="--c:${Date.now()-new Date(e.seen_at)<180000?'#8FCB74':'#5F645E'}"></span>${seenTxt(e.seen_at)}${extra}</span></div>`;
 const isOn = e => Date.now()-new Date(e.seen_at)<180000;
@@ -3514,7 +3521,7 @@ function rbList(){ const B = RB(); let L = empList().slice();
   const by = {on:(a,b) => new Date(b.seen_at) - new Date(a.seen_at), name:(a,b) => String(a.name).localeCompare(String(b.name),'ko'), join:(a,b) => (a.emp_no||0) - (b.emp_no||0)};
   return L.sort(by[B.sort] || by.on); }
 function rbDetail(e){ const me = isMe(e), n = relAll(e).length;
-  return `<div class="rb-dp" style="--c:${tcol(e)}"><div class="pho big">${ava(e)}</div><h3>${esc(e.name)}${me?' <span class="tg">나</span>':''}</h3><p class="rb-sub">${esc(teamOf(e))} · ${esc(e.rank||'사원')}</p>
+  return `<div class="rb-dp" style="--c:${tcol(e)}"><div class="pho big">${avaBig(e)}</div><h3>${esc(e.name)}${me?' <span class="tg">나</span>':''}</h3><p class="rb-sub">${esc(teamOf(e))} · ${esc(e.rank||'사원')}</p>
     <dl class="rb-dl"><div><dt>사번</dt><dd>${pad4(e.emp_no)}</dd></div><div><dt>부서</dt><dd>${esc(TM(e.team||''))}</dd></div><div><dt>지금 있는 곳</dt><dd>${esc(whereTxt(e))}</dd></div><div><dt>관계</dt><dd>${n ? n+'건' : '아직 없음'}</dd></div></dl>
     ${e.motto ? `<p class="rb-mt">「${esc(e.motto)}」</p>` : ''}${prefChips(e) ? `<p class="rb-pf">${prefChips(e)}</p>` : ''}
     <div class="rb-b"><button class="btn pri" data-act="pvopen" data-v="${esc(e.user_id)}">프로필 보기</button>${me ? '<button class="btn" data-go="profile">내 정보 고치기</button>' : `<button class="btn" data-act="mdm" data-v="${esc(e.user_id)}">1:1 메시지</button>`}</div></div>`; }
@@ -3525,14 +3532,14 @@ function rosterBoard(){ const B = RB(), all = empList(), L = rbList(), sel = all
     <div class="lbl k"><i class=shp></i>SHOW 보기</div><div class="rb-s two">${fb('rbon','0',!B.on,`전체 ${all.length}`)}${fb('rbon','1',!!B.on,`접속 중 ${onN}`)}</div>
     <div class="lbl k"><i class=shp></i>RANK 직급</div><div class="rb-s">${fb('rbrank','',!B.rank,'전체')}${ranks.map(r => fb('rbrank',r,B.rank===r,esc(r))).join('')}</div>
     <div class="lbl k"><i class=shp></i>SORT 정렬</div><div class="rb-s">${fb('rbsort','on',B.sort==='on','접속 순')}${fb('rbsort','name',B.sort==='name','이름 순')}${fb('rbsort','join',B.sort==='join','입사 순')}</div></aside>`;
-  const card = e => { const nm = String(e.name).toLowerCase(); return `<button class="rb-c${sel && sel.user_id===e.user_id?' on':''}" style="--c:${tcol(e)}" data-act="rbsel" data-v="${esc(e.user_id)}" data-q="${esc(nm)}"${q && !nm.includes(q) ? ' hidden' : ''}><i class="lamp" style="--c:${isOn(e)?'#8FCB74':'#B9B5AC'}"></i><span class="pho">${ava(e)}</span><b>${esc(e.name)}</b><small><i class="dm" style="--c:${tcol(e)}"></i>${esc(teamOf(e))} · ${esc(e.rank||'사원')}</small><em>${esc(whereTxt(e))}</em></button>`; };
+  const card = e => { const nm = String(e.name).toLowerCase(); return `<button class="rb-c${sel && sel.user_id===e.user_id?' on':''}" style="--c:${tcol(e)}" data-act="rbsel" data-v="${esc(e.user_id)}" data-q="${esc(nm)}"${q && !nm.includes(q) ? ' hidden' : ''}><i class="lamp" style="--c:${isOn(e)?'#8FCB74':'#B9B5AC'}"></i><span class="pho">${avaBig(e)}</span><b>${esc(e.name)}</b><small><i class="dm" style="--c:${tcol(e)}"></i>${esc(teamOf(e))} · ${esc(e.rank||'사원')}</small><em>${esc(whereTxt(e))}</em></button>`; };
   return `<div class="stf">${filt}<section class="rb-m"><div class="rb-h"><span class="lbl k"><i class=shp></i>${B.team ? esc(B.team) : 'ALL STAFF 모든 사원'} <b>${L.length}명</b></span><span class="rb-on"><i class="lamp" style="--c:#8FCB74"></i>지금 접속 중 ${onN}명</span></div>
     <div class="rb-g" id="rbg">${L.map(card).join('') || '<p class="xp">조건에 맞는 사원이 없어요.</p>'}</div></section><aside class="rb-d">${sel ? rbDetail(sel) : '<p class="xp">명부를 불러오는 중입니다…</p>'}</aside></div>`; }
 document.addEventListener('input', e => { if(!(e.target && e.target.matches && e.target.matches('[data-rbq]'))) return; const q = e.target.value.trim().toLowerCase(); RB().q = e.target.value; document.querySelectorAll('#rbg .rb-c').forEach(c => { c.hidden = !!q && !c.dataset.q.includes(q); }); });
 document.addEventListener('change', e => { if(!(e.target && e.target.matches && e.target.matches('[data-bio]'))) return; const k = e.target.dataset.bio, mx = {age:12, ht:12, pers:160, note:500}[k]; if(!mx) return; P.bio = P.bio || {}; P.bio[k] = e.target.value.trim().slice(0, mx); save(); cloudPush(); });
 function pfView(e){ const sn = e.snap||{}, b = bioOf(e), me = isMe(e), since = e.created_at ? new Date(e.created_at) : null, z = n => String(n).padStart(2,'0');
   const row = (k,v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '', none = '<span class="hint">아직 적지 않았어요.</span>';
-  return `<div class="pvw"><div class="pv-fig" style="--c:${tcol(e)}"><div class="pho">${ava(e)}</div><p>${pad4(e.emp_no)} · ${esc(teamOf(e))}</p></div>
+  return `<div class="pvw"><div class="pv-fig" style="--c:${tcol(e)}"><div class="pho">${avaBig(e)}</div><p>${pad4(e.emp_no)} · ${esc(teamOf(e))}</p></div>
     <div class="pv-doc"><div class="pv-top"><span>${esc(e.rank||'사원')}</span><span><i class="lamp" style="--c:${isOn(e)?'#8FCB74':'#B9B5AC'}"></i>${isOn(e) ? '근무 중 · '+esc(whereTxt(e)) : esc(seenTxt(e.seen_at))}</span></div>
       ${e.motto ? `<blockquote class="pv-q">${esc(e.motto)}</blockquote>` : ''}
       <div class="pv-2"><div><div class="lbl k"><i class=shp></i>PROFILE 기본</div><dl class="rb-dl">${row('이름',esc(e.name))}${row('나이',esc(b.age||''))}${row('키',esc(b.ht||''))}${row('부서',esc(TM(e.team||'')))}${row('직급',esc(e.rank||'사원'))}${since ? row('입사',`${since.getFullYear()}.${z(since.getMonth()+1)}.${z(since.getDate())}`) : ''}</dl></div>
@@ -3556,7 +3563,7 @@ function relSave(){ const v = PV(), E = v.edit; if(!E) return; const to = E.to |
 function relDetail(e, x){ const o = empBy(x.id), both = x.a && x.b, mineSide = isMe(e) ? x.a : isMe(o) ? x.b : null, can = isMe(e) || isMe(o);
   const box = (who, r, cls) => `<div class="rl-b ${cls}"><div class="rl-bh"><span class="pho">${ava(who)}</span><b>${esc(josa(who.name,'이','가'))} 적은 관계${isMe(who) ? ' (나)' : ''}</b>${r ? relTag(r.k) : ''}</div>${r ? `${r.t ? `<p class="rl-t">「${esc(r.t)}」</p>` : ''}<p>${nl2(r.b)}</p><small>적은 날 ${esc(r.d||'')}</small>` : '<p class="hint">아직 적지 않았어요.</p>'}</div>`;
   return `<div class="rl-top"><span class="lbl k"><i class=shp></i>RELATION 관계 자세히</span>${both ? '<span class="rl-bo">서로 적음</span>' : ''}</div>
-    <div class="rl-pair"><div><span class="pho">${ava(e)}</span><b>${esc(e.name)}</b><small>${esc(teamOf(e))}</small></div><div class="rl-ln">${x.a ? relTag(x.a.k) : ''}${x.b ? relTag(x.b.k) : ''}</div><div><span class="pho">${ava(o)}</span><b>${esc(o.name)}</b><small>${esc(teamOf(o))}</small></div></div>
+    <div class="rl-pair"><div><span class="pho">${avaBig(e)}</span><b>${esc(e.name)}</b><small>${esc(teamOf(e))}</small></div><div class="rl-ln"><div class="rl-ar r${x.a ? '' : ' no'}" aria-label="${esc(e.name)} → ${esc(o.name)}">${x.a ? relTag(x.a.k) : '<span class="rl-k" style="--c:#999">아직</span>'}<i></i></div><div class="rl-ar l${x.b ? '' : ' no'}" aria-label="${esc(o.name)} → ${esc(e.name)}"><i></i>${x.b ? relTag(x.b.k) : '<span class="rl-k" style="--c:#999">아직</span>'}</div></div><div><span class="pho">${avaBig(o)}</span><b>${esc(o.name)}</b><small>${esc(teamOf(o))}</small></div></div>
     <div class="rl-2">${box(e, x.a, 'a')}${box(o, x.b, 'b')}</div>
     <div class="rb-b"><button class="btn pri" data-act="pvopen" data-v="${esc(o.user_id)}">${esc(o.name)} 프로필 보기</button>${can ? `<button class="btn" data-act="relnew" data-v="${esc(isMe(e) ? o.user_id : e.user_id)}">${mineSide ? '내 쪽 고치기' : '내 쪽 관계 적기'}</button>` : ''}</div>`; }
 function relView(e){ const v = PV(), all = relAll(e), has = (x,k) => (x.a && x.a.k === k) || (x.b && x.b.k === k), kinds = REL_K.filter(k => all.some(x => has(x,k)));
@@ -3625,6 +3632,7 @@ const vAdmin = () => { if(CL.adm.mode==='grade') return ttl('管','관리자실'
     tabs:[['ops','운영',()=>repSec() + sec('공지','출근할 때 업무방에 보임', `<form id="admnotice" class="rowx" style="gap:6px"><input id="an-body" maxlength="200" placeholder="공지 내용" style="${IN};flex:1" aria-label="공지 내용"><button class="btn sm" type="submit">올리기</button></form>${CL.notices.map(n=>`<div class="ln"><span></span><div><b>${esc(n.body)}</b><small>${stamp(n.created_at)}</small></div>${delb('notices',n.id)}</div>`).join('')}`)
       + sec('포스트잇 관리','최근 12장', CL.notes.length ? CL.notes.map(n=>`<div class="ln"><span></span><div><b>${esc(n.body)}</b><small>${esc(n.who)} · ${stamp(n.created_at)}</small></div>${delb('notes',n.id)}</div>`).join('') : '<p class="xp">붙은 것이 없습니다.</p>')
       + sec('공유 문서고 기록','틀린 기록은 지우면 다시 가려집니다', A.fills.length ? A.fills.map(f=>`<div class="ln"><span></span><div><b>${esc(f.creature_id)} · ${FN[f.field]}</b><small>${esc(f.who)} · ${stamp(f.created_at)}</small></div>${delb('doc_fills',f.creature_id,f.field)}</div>`).join('') : '<p class="xp">기록이 없습니다.</p>')]] }); };
+function miniPop(t){ let el = document.getElementById('minip'); if(!el){ el = document.createElement('div'); el.id = 'minip'; el.setAttribute('role','status'); document.body.appendChild(el); } el.innerHTML = t; el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; clearTimeout(miniPop.h); miniPop.h = setTimeout(() => { el.hidden = true; }, 1000); }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(()=>{ el.hidden = true; }, 2800); }
 function post(k, m){
   const r = S.rooms[k]; if(!r) return; r.list.push(m); if(r.list.length > 80) r.list.splice(0, r.list.length-80);
@@ -3844,6 +3852,10 @@ function portrait(a, c){ return pix('face', 64, a == null ? LK() : typeof a === 
 const phImg = u => `<img class="phi" src="${u}" alt="">`;
 const myAva = () => okPhoto(P.ph) ? phImg(P.ph) : portrait();
 const myPhoto = () => okPhoto(P.photo) ? phImg(P.photo) : portrait();
+const avaBig = e => { if(CL.user && e && e.user_id === CL.user.id && okPhoto(P.photo)) return phImg(P.photo); const u = e.snap && e.snap.pb; return okPhoto(u) && u.length < 90000 ? phImg(u) : ava(e); };
+/* 남에게 보여 줄 중간 크기 사진. 예전에 올린 사진도 접속하면 한 번 만들어 둡니다 */
+function mkMid(){ if(!okPhoto(P.photo) || (P.pm && P.pmOf === P.photo.length)) return; const im = new Image(); im.onload = () => { const fit = (sz, q) => { const cv = document.createElement('canvas'), k = Math.min(1, sz/Math.max(im.width, im.height)); cv.width = Math.max(1, Math.round(im.width*k)); cv.height = Math.max(1, Math.round(im.height*k)); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.fillStyle = '#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); let u = cv.toDataURL('image/webp', q); if(!u.startsWith('data:image/webp')) u = cv.toDataURL('image/jpeg', q); return u; };
+    let m = fit(340, .8); if(m.length > 60000) m = fit(280, .74); if(m.length > 60000) m = fit(220, .7); if(!okPhoto(m) || m.length > 85000) return; P.pm = m; P.pmOf = P.photo.length; save(); cloudPush(); }; im.src = P.photo; }
 const ava = e => { const u = e.snap && e.snap.ph; return okPhoto(u) && u.length < 60000 ? phImg(u) : portrait(lookOf(e)); };
 
 /* ───────── 바닥 타일 (16칸으로 그리고 32×32로 다듬어 씁니다) ───────── */
@@ -4090,12 +4102,12 @@ function spotEvent(pre){ const m = MM(), g = Math.max(0, Math.min(4, m.g|0)), k 
 const ACARE = () => { const c = S.care || (S.care = {}); if(c.hpAt == null) c.hpAt = 30; if(c.calmAt == null) c.calmAt = 70; if(!c.hpK || !ITEMS[c.hpK]) c.hpK = 'can'; return c; };
 const careItems = () => Object.keys(ITEMS).filter(k => { const it = ITEMS[k]; return it.hp > 0 && !it.sp && !it.cure && !(it.ero > 0); });
 const careHpReady = () => { const c = ACARE(); return !!(c.hpOn && (S.bag[c.hpK]|0) > 0); }, careCalmReady = () => { const c = ACARE(); return !!(c.calmOn && (S.bag.calm|0) > 0); };
-function autoCare(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 100) return; const c = ACARE(); let did = false;
+function autoCare(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 100) return; const c = ACARE(), used = []; let did = false;
   for(let i = 0; i < 5 && c.hpOn && S.hp <= c.hpAt && S.hp < maxHp() && (S.bag[c.hpK]|0) > 0; i++){ const it = ITEMS[c.hpK], b = S.hp; give(c.hpK, -1); S.hp = Math.min(maxHp(), S.hp + it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0, S.ero + it.ero);
-    ex.log.unshift({tm:now(), t:`${josa(it.n,'을','를')} 자동으로 썼다. 체력 +${S.hp - b}`}); toast(`자동 사용 · ${it.n} (체력 ${S.hp})`); did = true; if(S.hp <= b) break; }
+    ex.log.unshift({tm:now(), t:`${josa(it.n,'을','를')} 자동으로 썼다. 체력 +${S.hp - b}`}); used.push(`${pix(c.hpK,24)}<b>${esc(it.n)}</b> 사용 · 체력 ${S.hp}`); did = true; if(S.hp <= b) break; }
   for(let i = 0; i < 5 && c.calmOn && S.ero >= c.calmAt && S.ero > (S.eroLock||0) && (S.bag.calm|0) > 0; i++){ const it = ITEMS.calm, b = S.ero; give('calm', -1); S.ero = Math.max(S.eroLock||0, S.ero + it.ero);
-    ex.log.unshift({tm:now(), t:`진정제를 자동으로 썼다. 침식도 −${b - S.ero}`}); toast(`자동 사용 · 진정제 (침식도 ${S.ero})`); did = true; if(S.ero >= b) break; }
-  if(did){ save(); paintHud(); } }
+    ex.log.unshift({tm:now(), t:`진정제를 자동으로 썼다. 침식도 −${b - S.ero}`}); used.push(`${pix('calm',24)}<b>진정제</b> 사용 · 침식도 ${S.ero}`); did = true; if(S.ero >= b) break; }
+  if(did){ save(); paintHud(); const m = {}; used.forEach(u => { const k = u.split(' 사용')[0]; (m[k] = m[k] || {n:0}).n++; m[k].t = u; }); miniPop('<span>자동 사용</span>' + Object.values(m).map(x => `<em>${x.n > 1 ? x.t.replace('</b> 사용', `</b> ${x.n}개 사용`) : x.t}</em>`).join('')); } }
 function careWarn(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 100) return; const c = ACARE();
   const hl = S.hp <= 10 ? 3 : S.hp <= 30 ? 2 : S.hp <= 50 ? 1 : 0, el = S.ero >= 90 ? 3 : S.ero >= 70 ? 2 : S.ero >= 50 ? 1 : 0, msg = [];
   if(hl > (ex.wh||0) && !careHpReady()) msg.push([hl === 3 ? '체력 위험' : '체력 주의', `체력이 ${[0,50,30,10][hl]} 이하로 떨어졌어요. (지금 ${S.hp})<br>${c.hpOn ? `자동으로 쓸 ${esc(josa(ITEMS[c.hpK].n,"이","가"))} 가방에 없어요.` : '자동 회복이 꺼져 있어요.'}<br>${hl === 3 ? '0이 되면 행동불능으로 실려 나가요. 지금 회복하거나 엘리베이터로 돌아가세요.' : '가방에서 회복하거나 복귀를 생각해 보세요.'}`]);
@@ -5834,7 +5846,7 @@ const ACT = {
     post('work',{sys:1,t:`${P.name} 사원이 ${s.n}(${s.c})에 ${S.dispDays}일 파견됩니다.`}); render(); },
   dispback(){ if(S.disp){ finishDisp(true); render(); } },
   look(el){ P[el.dataset.k] = el.dataset.n ? +el.dataset.v : el.dataset.v; lookFix(P); save(); render(); },
-  phdel(){ P.photo = ''; P.ph = ''; save(); render(); },
+  phdel(){ P.photo = ''; P.ph = ''; P.pm = ''; save(); render(); },
   imgclr(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = ''; edPaint(); const st = $('#edst'); if(st) st.textContent = '저장 안 한 변경이 있습니다'; },
   icpick(el){ CL.ed.pick = CL.ed.pick === el.dataset.p ? null : el.dataset.p; edPaint(); const q = document.querySelector('[data-icq]'); if(q) q.focus(); },
   icset(el){ const p = JSON.parse(el.dataset.p), k = p.pop(); edAt(p)[k] = el.dataset.v; CL.ed.pick = null; const st = $('#edst'); edPaint(); const s2 = $('#edst'); if(s2) s2.textContent = '저장 안 한 변경이 있습니다'; },
@@ -5951,7 +5963,7 @@ function photoIn(file){ if(!file) return; if(!/^image\/(png|webp|jpeg)$/.test(fi
     if(big.length > 300000) big = fit(440, 'image/jpeg', .82); if(big.length > 300000) big = fit(320, 'image/jpeg', .8); if(big.length > 300000) big = fit(256);
     let sm = fit(96); if(sm.length > 50000) sm = fit(64); if(sm.length > 50000) sm = fit(48);
     if(!okPhoto(big) || !okPhoto(sm)){ toast('이 사진은 넣을 수 없어요. 다른 파일로 해 주세요.'); return; }
-    P.photo = big; P.ph = sm; save(); render(); toast('사진을 바꿨어요.'); };
+    P.photo = big; P.ph = sm; P.pm = ''; save(); render(); mkMid(); toast('사진을 바꿨어요.'); };
     im.onerror = () => toast('사진을 읽지 못했어요.'); im.src = fr.result; }; fr.readAsDataURL(file); }
 document.addEventListener('change', e => { if(e.target.id === 'pf-photo') photoIn(e.target.files && e.target.files[0]); });
 document.addEventListener('change', e => { const t = e.target; if(!t.dataset || !t.dataset.imgp) return; const file = t.files && t.files[0], ps = t.dataset.imgp; if(!file) return;
