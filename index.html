@@ -5558,8 +5558,10 @@ document.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if(k && DIRV[
 window.addEventListener('blur', () => { G.held = []; F.held = []; });
 function photoIn(file){ if(!file) return; if(!/^image\/(png|webp|jpeg)$/.test(file.type)){ toast('PNG, WEBP, JPG만 올릴 수 있어요.'); return; } if(file.size > 8e6){ toast('8MB보다 작은 파일로 올려 주세요.'); return; }
   const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
-    const fit = (sz) => { const cv = document.createElement('canvas'), k = Math.min(1, sz/Math.max(im.width, im.height)); cv.width = Math.max(1, Math.round(im.width*k)); cv.height = Math.max(1, Math.round(im.height*k)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL('image/png'); };
-    let big = fit(256); if(big.length > 150000) big = fit(192); if(big.length > 150000) big = fit(128);
+    const fit = (sz, type='image/png', q) => { const cv = document.createElement('canvas'), k = Math.min(1, sz/Math.max(im.width, im.height)); cv.width = Math.max(1, Math.round(im.width*k)); cv.height = Math.max(1, Math.round(im.height*k)); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; if(type !== 'image/png'){ x.fillStyle = '#fff'; x.fillRect(0,0,cv.width,cv.height); } x.drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL(type, q); };
+    /* 사원증·프로필에 크게 쓰이니 넉넉한 해상도로: webp → jpeg → png 순서로 용량 안에 맞춤 */
+    let big = fit(560, 'image/webp', .86); if(!big.startsWith('data:image/webp')) big = fit(560, 'image/jpeg', .86);
+    if(big.length > 300000) big = fit(440, 'image/jpeg', .82); if(big.length > 300000) big = fit(320, 'image/jpeg', .8); if(big.length > 300000) big = fit(256);
     let sm = fit(96); if(sm.length > 50000) sm = fit(64); if(sm.length > 50000) sm = fit(48);
     if(!okPhoto(big) || !okPhoto(sm)){ toast('이 사진은 넣을 수 없어요. 다른 파일로 해 주세요.'); return; }
     P.photo = big; P.ph = sm; save(); render(); toast('사진을 바꿨어요.'); };
