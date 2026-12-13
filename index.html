@@ -2207,6 +2207,10 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 #popx .ftpv{width:560px;max-width:100%;text-align:left} .ft-lead{color:#B9B5AC;font-size:14px;line-height:1.7;margin:6px 0 16px}
 .ft-doc{display:grid;gap:14px;border-top:1px solid #3a3a3a;padding-top:16px;margin-bottom:20px} .ft-doc h3{font-size:13.5px;color:#E9E7E2;margin:0 0 4px} .ft-doc p{font-size:13.5px;line-height:1.8;color:#C9C7C0;margin:0;word-break:keep-all} .ft-none{text-align:center;padding:18px 0}
 @media (max-width:700px){ .sfoot{gap:2px 18px;font-size:12.5px} }
+.care-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.care-i button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;align-items:center;text-align:left;border:1.5px solid #111;background:#fff;padding:7px 9px;min-height:44px} .care-i button canvas,.care-i button img,.care-i button svg{grid-row:1/3} .care-i b{font-size:13px} .care-i small{font-size:11px;color:#555}
+.care-i button.on{background:#111;color:#F4F3EF} .care-i button.on small{color:#C9C7C0}
+.rb-s.care-n{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -4070,6 +4074,43 @@ function gLoop(ts){
 }
 /* 반짝이 함정 확률(등급별 %)과 문구. 등급이 높을수록 자주, 세게 */
 const TRAP_P = [8, 14, 22, 30, 40];
+/* 반짝이는 스팟에서 나오는 것(%): 함정 30 · 잡동사니 20 · 허탕 30 · 진정제 5 · 통조림 5 · 손전등 1 · 생수 9. 가구를 건드렸을 때는 FURN_EV% 확률로 같은 표를 굴립니다 */
+const SPOT_T = [['trap',30],['junk',20],['none',30],['calm',5],['can',5],['torch',1],['water',9]], FURN_EV = 30;
+const SPOT_NONE = ['반짝이던 건 깨진 유리 조각이었다. 쓸 만한 건 없다.','가까이 가니 빛이 꺼졌다. 아무것도 없다.','먼지만 한 움큼 쥐었다. 허탕이다.'];
+function spotRoll(){ let n = rnd(1,100); for(const [k,w] of SPOT_T){ if(n <= w) return k; n -= w; } return 'none'; }
+function spotEvent(pre){ const m = MM(), g = Math.max(0, Math.min(4, m.g|0)), k = spotRoll(), lead = pre ? pre + ' ' : '';
+  if(k === 'trap'){ const kind = rnd(1,100), both = kind <= 10 + g*10, hp = -rnd(3 + g*3, 6 + g*5), er = rnd(2 + g*2, 4 + g*4), r = {t:lead + pick(TRAP_T)};
+    if(both){ r.hp = hp; r.ero = er; } else if(kind % 2){ r.hp = hp; } else { r.ero = er; }
+    apply(r); if(S.ex && rnd(1,100) <= 15 + g*5) addCond(r.hp ? (rnd(1,2) === 1 ? 'bleed' : 'rust') : 'tin'); if(check()){ G.held = []; G.mv = null; render(); } return; }
+  if(k === 'none'){ apply({t:lead + pick(SPOT_NONE)}); return; }
+  const it = k === 'junk' ? pick(JUNK.filter(q => ITEMS[q])) : k; if(!ITEMS[it]){ apply({t:lead + pick(SPOT_NONE)}); return; }
+  apply({t:pre ? pre : `바닥에 ${josa(ITEMS[it].n,'이','가')} 떨어져 있다.`, item:it}); }
+/* 탐사 중 자동 사용: 체력 회복 아이템 하나, 진정제 */
+const ACARE = () => { const c = S.care || (S.care = {}); if(c.hpAt == null) c.hpAt = 30; if(c.calmAt == null) c.calmAt = 70; if(!c.hpK || !ITEMS[c.hpK]) c.hpK = 'can'; return c; };
+const careItems = () => Object.keys(ITEMS).filter(k => { const it = ITEMS[k]; return it.hp > 0 && !it.sp && !it.cure && !(it.ero > 0); });
+const careHpReady = () => { const c = ACARE(); return !!(c.hpOn && (S.bag[c.hpK]|0) > 0); }, careCalmReady = () => { const c = ACARE(); return !!(c.calmOn && (S.bag.calm|0) > 0); };
+function autoCare(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 100) return; const c = ACARE(); let did = false;
+  for(let i = 0; i < 5 && c.hpOn && S.hp <= c.hpAt && S.hp < maxHp() && (S.bag[c.hpK]|0) > 0; i++){ const it = ITEMS[c.hpK], b = S.hp; give(c.hpK, -1); S.hp = Math.min(maxHp(), S.hp + it.hp); if(it.ero) S.ero = Math.max(S.eroLock||0, S.ero + it.ero);
+    ex.log.unshift({tm:now(), t:`${josa(it.n,'을','를')} 자동으로 썼다. 체력 +${S.hp - b}`}); toast(`자동 사용 · ${it.n} (체력 ${S.hp})`); did = true; if(S.hp <= b) break; }
+  for(let i = 0; i < 5 && c.calmOn && S.ero >= c.calmAt && S.ero > (S.eroLock||0) && (S.bag.calm|0) > 0; i++){ const it = ITEMS.calm, b = S.ero; give('calm', -1); S.ero = Math.max(S.eroLock||0, S.ero + it.ero);
+    ex.log.unshift({tm:now(), t:`진정제를 자동으로 썼다. 침식도 −${b - S.ero}`}); toast(`자동 사용 · 진정제 (침식도 ${S.ero})`); did = true; if(S.ero >= b) break; }
+  if(did){ save(); paintHud(); } }
+function careWarn(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 100) return; const c = ACARE();
+  const hl = S.hp <= 10 ? 3 : S.hp <= 30 ? 2 : S.hp <= 50 ? 1 : 0, el = S.ero >= 90 ? 3 : S.ero >= 70 ? 2 : S.ero >= 50 ? 1 : 0, msg = [];
+  if(hl > (ex.wh||0) && !careHpReady()) msg.push([hl === 3 ? '체력 위험' : '체력 주의', `체력이 ${[0,50,30,10][hl]} 이하로 떨어졌어요. (지금 ${S.hp})<br>${c.hpOn ? `자동으로 쓸 ${esc(josa(ITEMS[c.hpK].n,"이","가"))} 가방에 없어요.` : '자동 회복이 꺼져 있어요.'}<br>${hl === 3 ? '0이 되면 행동불능으로 실려 나가요. 지금 회복하거나 엘리베이터로 돌아가세요.' : '가방에서 회복하거나 복귀를 생각해 보세요.'}`]);
+  if(el > (ex.we||0) && !careCalmReady()) msg.push([el === 3 ? '침식도 위험' : '침식도 주의', `침식도가 ${[0,50,70,90][el]} 이상으로 올랐어요. (지금 ${S.ero})<br>${c.calmOn ? '자동으로 쓸 진정제가 가방에 없어요.' : '진정제 자동 사용이 꺼져 있어요.'}<br>${el === 3 ? '100이 되면 변이로 사원 등록이 말소돼요. 지금 진정제를 쓰거나 돌아가세요.' : '진정제를 쓰거나 복귀를 생각해 보세요.'}`]);
+  ex.wh = hl; ex.we = el; if(!msg.length) return; G.held = [];
+  if(msg.length === 1) popup(msg[0][1], msg[0][0]); else popup(msg.map(x => `<b>${x[0]}</b> · ${x[1].split('<br>')[0]}`).join('<br>') + '<br>지금 회복하거나 엘리베이터로 돌아가세요.', '몸 상태 주의'); }
+function careView(){ const c = ACARE(), items = careItems().filter(k => (S.bag[k]|0) > 0 || k === c.hpK || k === 'can' || k === 'water'), on = (v, a, k) => `<div class="rb-s two"><button class="${v?'on':''}" data-act="${a}" data-k="${k}" data-v="1">켜기</button><button class="${v?'':'on'}" data-act="${a}" data-k="${k}" data-v="0">끄기</button></div>`;
+  return sec('체력 회복 자동 사용', '탐사 중에만 써요', `${on(c.hpOn,'careon','hpOn')}
+      <p class="lbl" style="margin:12px 0 6px">쓸 아이템 (하나만 · 가방에 있는 것 위주로 보여요)</p><div class="care-i">${items.map(k => `<button class="${c.hpK===k?'on':''}" data-act="carek" data-v="${k}">${pix(k,24)}<b>${esc(ITEMS[k].n)}</b><small>체력 +${ITEMS[k].hp} · ${S.bag[k]|0}개</small></button>`).join('')}</div>
+      <p class="lbl" style="margin:12px 0 6px">체력이 이만큼 이하가 되면</p><div class="rb-s care-n">${[70,50,30,20,10].map(n => `<button class="${c.hpAt===n?'on':''}" data-act="careat" data-k="hpAt" data-v="${n}">${n}</button>`).join('')}</div>
+      <p class="hint" style="margin-top:8px">${c.hpOn ? `체력이 ${c.hpAt} 이하가 되면 ${esc(josa(ITEMS[c.hpK].n,'을','를'))} 알아서 써요.${(S.bag[c.hpK]|0) ? '' : ' 지금은 가방에 없어요.'}` : '꺼져 있어요.'}</p>`)
+    + sec('진정제 자동 사용', `가방에 ${S.bag.calm|0}개`, `${on(c.calmOn,'careon','calmOn')}
+      <p class="lbl" style="margin:12px 0 6px">침식도가 이만큼 이상이 되면</p><div class="rb-s care-n">${[30,50,70,80,90].map(n => `<button class="${c.calmAt===n?'on':''}" data-act="careat" data-k="calmAt" data-v="${n}">${n}</button>`).join('')}</div>
+      <p class="hint" style="margin-top:8px">${c.calmOn ? `침식도가 ${c.calmAt} 이상이 되면 진정제를 알아서 써요.${(S.bag.calm|0) ? '' : ' 지금은 가방에 없어요.'}` : '꺼져 있어요.'}</p>
+      <p class="fine6">* 체력 0이나 침식도 100이 된 뒤에는 되살려 주지 않아요. 자동으로 쓸 게 없을 때는 체력 50·30·10, 침식도 50·70·90에서 주의 창이 떠요.</p>`); }
+
 const TRAP_T = ['집으려는 순간 바닥 타일이 푹 꺼졌다. 발목이 꺾였다.','물건 밑에 가느다란 줄이 묶여 있었다. 천장에서 뭔가 쏟아졌다.','손이 닿자 물건이 먼저 손을 잡았다. 한참 만에야 놓아줬다.','줍는 사이 등 뒤에서 누가 이름을 불렀다. 돌아보면 안 되는 걸 알면서 돌아봤다.','반짝이던 건 미끼였다. 선반이 통째로 넘어왔다.'];
 const FURN = 'BTLSDPchsMVkCb', FURN_T = ['서랍을 열어 보니 안쪽에 뭔가 굴러다닌다.','틈새에 손을 넣었더니 뭔가 잡힌다.','밑을 들여다봤다. 누가 숨겨 둔 것 같다.'];
 function tryMove(d, ts){
@@ -4082,7 +4123,7 @@ function bump(tx,ty){
   if(t==='E') return exitPrompt();
   if(b){ const ex = S.ex; if(ex.bdone[t]) return say([b.after]); G.held = []; say(arr(b.t).map(fill), {ch:b.ch, src:{k:'bump', t}}); return; }
   if(FURN.includes(t)){ const ex = S.ex, k = tx+','+ty, fz = ex.fz || (ex.fz = {}); if(fz[k]) return; fz[k] = 1;
-    if(rnd(1,100) <= 12){ const pool = (m.items||[]).concat(['can','water']).filter(q => ITEMS[q]); if(pool.length){ G.held = []; apply({t:pick(FURN_T), item:pick(pool)}); } } }
+    if(rnd(1,100) <= FURN_EV){ G.held = []; spotEvent(pick(FURN_T)); } }
 }
 function arrive(){
   const ex = S.ex, m = MM();
@@ -4090,11 +4131,7 @@ function arrive(){
   { S.hp -= stepHp(MAPS[ex.m].g); paintHud(); if(check()){ G.held = []; G.mv = null; render(); return; } }
   const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y);
   if(li >= 0){ const l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
-    if(!l.heavy){ const g = Math.max(0, Math.min(4, m.g|0));
-      if(rnd(1,100) <= TRAP_P[g]){ const kind = rnd(1,100), both = kind <= 10 + g*10, hp = -rnd(3 + g*3, 6 + g*5), er = rnd(2 + g*2, 4 + g*4), r = {t:pick(TRAP_T), item:l.k};
-        if(both){ r.hp = hp; r.ero = er; } else if(kind % 2){ r.hp = hp; } else { r.ero = er; }
-        r.t += ` 그래도 ${josa(nm,'은','는')} 챙겼다.`; apply(r); if(rnd(1,100) <= 15 + g*5) addCond(r.hp ? (rnd(1,2) === 1 ? 'bleed' : 'rust') : 'tin'); if(check()){ G.held = []; G.mv = null; render(); } return; }
-      apply({t:`바닥에 ${josa(nm,'이','가')} 떨어져 있다.`, item:l.k}); return; }
+    if(!l.heavy){ spotEvent(''); return; }
     say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${nm}이(가) 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
   const i = m.ev.findIndex((e,k)=>e.step && e.x===ex.x && e.y===ex.y && !ex.done[k]);
   if(i >= 0){ ex.done[i] = 1; G.held = []; const e = m.ev[i]; say(arr(e.t).map(fill), e.ch ? {ch:e.ch, src:{k:'ev', i}} : null); return; }
@@ -5259,7 +5296,7 @@ function exploreView(){
     <div class="pad"><div class="dpad"><button data-pad="up" aria-label="위로">▲</button><button data-pad="left" aria-label="왼쪽으로">◀</button><i></i><button data-pad="right" aria-label="오른쪽으로">▶</button><button data-pad="down" aria-label="아래로">▼</button></div>
       <p class="keys"><kbd>← ↑ ↓ →</kbd> 걷기 &nbsp;<kbd>Z</kbd><kbd>Space</kbd> 살피기·넘기기 &nbsp;<kbd>X</kbd> 닫기<br>엘리베이터 앞에서 살피면 복귀합니다</p>
       <div class="ab"><button data-pad="b" aria-label="B 닫기">B</button><button data-pad="a" aria-label="A 살피기">A</button></div></div>`;
-  const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>'],['bag','가방'+(S.bagNew?' N':''),()=>{ S.bagNew = 0; return sec('가방','탐사 중에도 바로 쓸 수 있어요',bagList()); },'<path d="M5 8h14v12H5zM9 8V5h6v3"/>']];
+  const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>'],['bag','가방'+(S.bagNew?' N':''),()=>{ S.bagNew = 0; return sec('가방','탐사 중에도 바로 쓸 수 있어요',bagList()); },'<path d="M5 8h14v12H5zM9 8V5h6v3"/>'],['care','자동 사용'+(ACARE().hpOn||ACARE().calmOn?' ●':''),careView,'<path d="M12 5v14M5 12h14"/><rect x="3.5" y="3.5" width="17" height="17"/>']];
   const pk = tabs.find(x=>x[0]===S.exPop); FR.cur = pk ? pk[2] : () => '';
   return `<div class="xwin exw"><div class="xbar"><span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span>${condChips()}</div>
     <div class="exs"><div class="exm">${left}</div>
@@ -5438,6 +5475,7 @@ const reviveEro = () => Math.min(99, (S.eroLock||0) + 30);
 function check(){
   { const b = stFix(); if(b) toast(`능력치는 ${STMAX}까지예요. 넘친 ${b}점은 능력치 점수로 돌려드렸어요.`); }
   S.hp = Math.min(maxHp(), S.hp); S.ero = Math.max(S.eroLock||0, S.ero);
+  autoCare(); careWarn();
   { const tr = eroTier(); if(tr > (S.eroTier||0) && S.ero < 100) toast(ERO_HINT[tr]); S.eroTier = tr; }
   if(S.ero >= 100 && !S.mut){ const ex = S.ex && !S.ex.fin ? S.ex : null; S.mut = {n:P.name, tm:now(), at:ex ? `${MAPS[ex.m].f} ${MAPS[ex.m].n}` : '', log:ex ? ex.log.slice(0,5).reverse() : null, rec:ex ? ex.got.length : 0}; S.ex = null; S.auto = null; S.disp = null; G.mv = null;
     post('work',{sys:1,red:1,t:P.name+' 사원 침식도 100. 변이가 확인되어 사원 등록이 말소됩니다.'}); return true; }
@@ -5761,6 +5799,9 @@ const ACT = {
   arc(el){ S.arc = el.dataset.v; (S.ftab||(S.ftab={})).archive = 'cr'; render(); },
   post(el){ const v = +el.dataset.v; S.post = S.post===v ? -1 : v; render(); },
   expop(el){ S.exPop = S.exPop===el.dataset.v ? '' : el.dataset.v; render(); },
+  careon(el){ ACARE()[el.dataset.k] = el.dataset.v === '1'; save(); render(); if(check()) render(); },
+  carek(el){ if(ITEMS[el.dataset.v]){ ACARE().hpK = el.dataset.v; save(); render(); if(check()) render(); } },
+  careat(el){ ACARE()[el.dataset.k] = +el.dataset.v; save(); render(); if(check()) render(); },
   ftab(el){ (S.ftab || (S.ftab = {}))[el.dataset.k] = el.dataset.v; render(); },
   adest(el){ S.autoDest = +el.dataset.v; render(); },
   resooff(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !g.from || !S.gear[k]) return; if(!S.bag.unbind){ popup('감응을 떼어 내려면 비품실의 감응 절제 동의서가 필요해요.', '감응'); return; } give('unbind', -1); if(S.gearOn[k]) ACT.gearon({dataset:{k}, force:1, quiet:1}); delete S.gear[k]; if(S.gearLv) delete S.gearLv[k]; save(); check(); render(); popup(`<b>${esc(g.n)}</b>${g.trait ? ' 특성이' : josa(g.n,'이','가').slice(g.n.length)} 떨어져 나갔어요.`, '감응 절제'); },
@@ -5888,6 +5929,7 @@ document.addEventListener('keydown', e => {
   if(e.key==='Escape' && CL.dr){ CL.dr = null; paintDrw(); return; }
   if(e.key==='Escape' && S.msg.open){ S.msg.open = false; paintMsgr(); return; }
   const t = e.target, el = t && t.matches ? t : null, typing = el && el.matches('input,textarea,select');
+  { const px = document.getElementById('popx'); if(px && !px.hidden && !typing && KEYMAP[e.key]){ e.preventDefault(); if(!e.repeat && (KEYMAP[e.key]==='a' || KEYMAP[e.key]==='b')) px.hidden = true; return; } }
   if(!typing && ((cur==='gate' && S.ex) || cur==='farm') && !S.modal){ const k = KEYMAP[e.key]; if(k){ e.preventDefault(); if(!(e.repeat && (k==='a'||k==='b'))) gInput(k, true); return; } }
   if(e.key==='Enter' && el && el.matches('div[data-go]')) go(t.dataset.go);
 });
