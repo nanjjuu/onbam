@@ -2256,6 +2256,7 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .pfsave{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border:1.5px dashed #999;background:#F4F3EF} .pfsave span{flex:1;min-width:180px;font-size:13px;color:#666}
 .pfsave.dirty{border:1.5px solid #B3261E;background:#fff} .pfsave.dirty span{color:#B3261E;font-weight:700} .pfsave .btn{min-height:40px;padding:0 18px} .pfsave .btn:disabled{opacity:.4}
 .pf-a .ul6[data-pf]:focus{outline:none;border-bottom-width:2.5px!important}
+@media (min-width:701px) and (max-width:900px){ .lobm-g.w{grid-template-columns:240px minmax(0,1fr);gap:22px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -4999,20 +5000,22 @@ const CUT = {
   store:'<path d="M8 24h46v32H8Z" fill="#15110F"/><path d="M4 12h54v10H4Z" fill="#15110F"/><path d="M24 32h14v7H24Z" fill="#EBDDBF"/>',
   desk:'<path d="M8 8h46v32H8Z" fill="#15110F"/><path d="M13 13h36v22H13Z" fill="#EBDDBF"/><path d="M18 20h20M18 27h12" stroke="#15110F" stroke-width="3"/><path d="M26 40h10v10H26ZM16 50h30v6H16Z" fill="#15110F"/>'};
 const CURT = `<svg viewBox="0 0 150 720" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h150c-10 120-30 240-54 330 24 30 22 50-4 54-22 136-52 256-32 336H0Z" fill="#2C4446" stroke="#15110F" stroke-width="4"/><path d="M30 0c4 120 10 250 30 340M70 0c6 110 14 230 14 330M110 0c-6 100-14 220-22 320M50 390c-10 110-20 230-14 330" stroke="#15110F" stroke-width="2.500" fill="none"/><ellipse cx="96" cy="356" rx="16" ry="10" fill="#B8432F" stroke="#15110F" stroke-width="3"/></svg>`;
+/* 로비는 폰(700px 이하)만 줄인 모양이고, 그보다 넓으면 창 크기와 상관없이 같은 내용입니다 */
+const LOBQ = matchMedia('(min-width:701px)'), lobFull = () => LOBQ.matches;
 V.office = () => {
-  const tk = tasks(), em = navEm(), qp = Math.floor(S.quota/200);
+  const LW = lobFull(), tk = tasks(), em = navEm(), qp = Math.floor(S.quota/200);
   const FL = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
   const hot = FL.filter(f => em[f[0]]);
   const about = `${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}<section class="aboutbox lobm-about"><div class="lbl"><i class=shp></i>ABOUT 온밤</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p><button class="lnk" data-go="guide">안내서에서 더 읽기 ↗</button></section>`;
   return `<div class="lobm">
-    ${isWide() ? '' : bannerHTML()}
-    <div class="lobm-g${isWide() ? ' w' : ''}">
-      ${isWide() ? `<aside class="lob-me">${lobMe()}</aside>` : ''}
+    ${LW ? '' : bannerHTML()}
+    <div class="lobm-g${LW ? ' w' : ''}">
+      ${LW ? `<aside class="lob-me">${lobMe()}</aside>` : ''}
       <div class="lobm-main">
         ${firstTask(tk)}
         <div class="lobm-fl"><span class="k">지금 들를 곳</span>${hot.length ? hot.map(f => `<button data-go="${f[0]}"><b>${f[1]}</b> ${f[2]}<em>${em[f[0]]}</em></button>`).join('') : '<span class="none">급한 곳 없음</span>'}<button class="all" data-act="allm">▦ 전체 메뉴</button></div>
-        ${isWide() ? (()=>{ const nx = promoNext(); if(!nx) return ''; const G = promoGoals(nx).filter(([l,a,b]) => b > 0 && a < b); return `<button class="lobm-row" data-go="profile"><span class="k">승진</span><span class="t" style="font-weight:500;flex:1"><b>${esc(nx.n)}</b>까지 ${G.length ? G.map(([l,a,b]) => `${esc(l)} ${b-a}개`).join(' · ') : '신청할 수 있어요'}</span><span class="ar">↗</span></button>`; })() + about : `<button class="lobm-row" data-act="donate"><span class="k">할당량</span><span class="bar"><i style="width:${Math.min(100,qp)}%"></i></span><span class="t">${qp}%</span><span class="ar">넣기</span></button>`}
-        ${isWide() ? '' : `<section class="sbox lobm-promo">${promoSec()}</section>`}
+        ${LW ? (()=>{ const nx = promoNext(); if(!nx) return ''; const G = promoGoals(nx).filter(([l,a,b]) => b > 0 && a < b); return `<button class="lobm-row" data-go="profile"><span class="k">승진</span><span class="t" style="font-weight:500;flex:1"><b>${esc(nx.n)}</b>까지 ${G.length ? G.map(([l,a,b]) => `${esc(l)} ${b-a}개`).join(' · ') : '신청할 수 있어요'}</span><span class="ar">↗</span></button>`; })() + about : `<button class="lobm-row" data-act="donate"><span class="k">할당량</span><span class="bar"><i style="width:${Math.min(100,qp)}%"></i></span><span class="t">${qp}%</span><span class="ar">넣기</span></button>`}
+        ${LW ? '' : `<section class="sbox lobm-promo">${promoSec()}</section>`}
       </div>
     </div></div>`;
 };
@@ -6276,6 +6279,7 @@ document.addEventListener('submit', e => {
 });
 window.addEventListener('hashchange', () => { if(selfNav > 0){ selfNav--; return; } const h = location.hash.slice(1); if(h && h !== cur) go(h); });
 WIDE.addEventListener('change', () => render());
+LOBQ.addEventListener('change', () => { if(cur === 'office') render(); });
 const tick = () => { const t = now(); $('#clock').textContent = t; const c = $('#ck2'); if(c) c.textContent = t; const c3 = $('#ck3'); if(c3) c3.textContent = t; };
 /* 1초마다: 시계, 자동조사·파견 진행 막대, 끝나면 보고서 */
 setInterval(() => {
