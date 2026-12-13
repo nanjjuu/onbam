@@ -2429,6 +2429,40 @@ body{background:#fff!important}
 .dk-m em::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#B3261E;margin-right:4px;vertical-align:1px}
 .dk-gap{width:1px;align-self:center;height:18px;background:#C9C6BD;margin:0 8px}
 .dk-m button.x{color:#777;font-size:13px} .dk-m button.x b{font-weight:600} .dk-m button.x.on{color:#111}
+
+/* 4F 사무실 A안 */
+.dkA{display:grid;gap:18px;padding:16px 0 26px;background:none!important}
+.dk-gm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px 14px;border:1.5px solid #111;background:#fff;padding:12px 16px}
+.dk-gm .dk-st{border:2px solid #B3261E;color:#B3261E;font-weight:900;font-size:12px;padding:2px 6px;transform:rotate(-4deg);letter-spacing:.1em;margin-top:2px}
+.dk-gm>div{display:grid;gap:3px;min-width:0} .dk-gm>div b{font-size:15px;font-weight:800} .dk-gm>div p{margin:0;font-size:13.5px;color:#333;line-height:1.55}
+.dk-old>summary{cursor:pointer;font-size:12.5px;font-weight:700;white-space:nowrap;list-style:none;padding-top:2px} .dk-old>summary::-webkit-details-marker{display:none} .dk-old>summary::after{content:' ▾'} .dk-old[open]>summary::after{content:' ▴'}
+.dk-old[open]{grid-column:1/-1;grid-row:2} .dk-old>div{border-top:1px solid #D8D5CC;margin-top:8px}
+.dk-old details{border-bottom:1px solid #D8D5CC} .dk-old details summary{cursor:pointer;display:flex;gap:10px;padding:9px 2px;font-size:14px;list-style:none} .dk-old details summary span{font-size:12px;color:#666;min-width:38px} .dk-old details p{margin:0 0 10px 48px;font-size:13.5px;line-height:1.6;color:#333}
+.dk-gm:has(.dk-old[open]) .dk-old{grid-column:1/-1}
+.dk-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.dkA .bdw{margin:0} .dkA .bd-h{flex-wrap:wrap;border-bottom-width:2px} .dkA .bd-h b{font-family:inherit;font-size:18px;font-weight:900;letter-spacing:0} .dkA .bd-h>span:not(.att){margin-right:0} .dkA .bd-h .btn{white-space:nowrap}
+.att{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12.5px;font-weight:700;color:#111!important}
+.att i{width:22px;height:22px;border:1.5px solid #111;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:#B3261E;font-weight:900;background:#fff}
+.att i.on{border-color:#B3261E;border-radius:50%;transform:rotate(-8deg)} .att em{font-style:normal;color:#555;font-weight:600}
+.dkA .bd-h .att{margin-right:0} .dkA .bd-h{flex-wrap:wrap;row-gap:8px} .dkA .bd-h>*{white-space:nowrap} .dkA .bd-h>span:not(.att){flex:1 1 55%} .dkA .bd-h .att{margin-left:0;order:3} .dkA .bd-h .btn{margin-left:auto;order:4}
+.dkA .bd-th{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px} .dkA .bd-th .bd-av{width:30px;height:30px;overflow:hidden;display:block} .dkA .bd-th .bd-av>*{width:30px;height:30px}
+.wall .xbody.pins,.wall .xbody.pins>*{animation:none!important;opacity:1!important}
+.bd-nw{display:inline-block;width:7px;height:7px;border-radius:50%;background:#B3261E;margin-right:7px;vertical-align:3px}
+.wall{border:1.5px solid #111;background:#E6E3DA;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;background-image:radial-gradient(#CFCBBF 1px,transparent 1px);background-size:6px 6px}
+.wall>b{font-size:15px;font-weight:900} .wall>small{font-size:12px;color:#555;margin-top:-6px}
+.wall form{display:flex;gap:6px} .wall input{flex:1;width:0;min-width:0;border:1.5px solid #111;background:#fff;padding:7px 9px;font:inherit;font-size:13.5px}
+.wall .xbody.pins{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;flex:none}
+.pin{background:#FFF59A;padding:10px 12px 8px;font-size:13.5px;line-height:1.5;box-shadow:2px 3px 0 rgba(0,0,0,.18);word-break:break-word}
+.pin:nth-child(3n+2){background:#FFD1DC;transform:rotate(1.2deg)} .pin:nth-child(3n){background:#C9F0D2;transform:rotate(-1deg)} .pin:nth-child(3n+1){transform:rotate(-.6deg)}
+.pin small{display:block;font-size:11.5px;color:#555;margin-top:4px} .pin small button{font-weight:900;padding:0 4px}
+.pin-no{font-size:13px;color:#555;margin:0}
+@media (max-width:900px){
+ .dk-grid{grid-template-columns:minmax(0,1fr)}
+ .dk-gm{grid-template-columns:auto minmax(0,1fr)} .dk-old{grid-column:2}
+ .dkA .bd-h>span:not(.att){width:100%;order:2} .att{margin-left:0;order:3} .dkA .bd-h .btn{margin-left:auto;order:4}
+ .dkA .bd-th{grid-template-columns:30px minmax(0,1fr)} .dkA .bd-th>span:last-child{grid-column:2}
+ .wall .xbody.pins{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;padding:4px 2px 8px}
+}
 /* 1F 출입구 한 화면 */
 .gwin{display:flex;flex-direction:column;gap:18px;padding:18px 0 26px;background:none!important}
 .gwin .qgo{margin:0} .gwin .qgo-w{margin:0}
@@ -4591,9 +4625,14 @@ const POSTS = [
   ['자유','','탕비실 원두 바꾼 분 누구세요','정아린: 산미 있는 걸로 바꿨어요. 이강 씨 미안해요. (댓글 6)','오늘'],
   ['건의','','14번 사물함 치워 주세요','답변: 사물함은 13번까지입니다. — 안전관리팀','12.07'],
 ];
-V.desk = () => ttl('4F','사무실') + frame({ main:'게시판',
-  left: `<div class="bdw" id="bdw">${bdHTML()}</div><details class="bd-old"${S.post>=0?' open':''}><summary>회사 공지 ${POSTS.length}건</summary><div class="bd6"><div class="bh6"><span><i class=shp></i>TAG</span><span><i class=shp></i>TITLE</span><span><i class=shp></i>DATE</span></div>${POSTS.map((p,i)=>`<div class="post"><button data-act="post" data-v="${i}" aria-expanded="${S.post===i}"><span class="tg">${p[0]}</span><b>${p[2]}</b><span class="hint">${p[4]}</span></button>${S.post===i?`<p>${p[3]}</p>`:''}</div>`).join('')}</div><p class="fine6">총 ${POSTS.length}건 · 제목을 누르면 펼쳐집니다.</p></details>`,
-  aside: noteSec, tabs:[] });
+const attHTML = () => { const k = Math.min(3, S.rpw && S.rpw.k === wkKey() ? S.rpw.n : 0); return `<span class="att" title="20자 넘는 글 3개를 쓰면 200 Zz, 하루 첫 글은 50 Zz">이번 주 역극 ${[0,1,2].map(i => `<i class="${i<k?'on':''}">${i<k?'완':''}</i>`).join('')}<em>${k>=3 ? '200 Zz 받음' : '다 차면 200 Zz'}</em></span>`; };
+const pinsHTML = () => { const cl = ['ny','np','ng']; return CL.notes.length ? CL.notes.map((n,i) => `<div class="pin">${esc(n.body)}<small>${esc(n.who)} · ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기">×</button>`:''}</small></div>`).join('') : '<p class="pin-no">오늘은 아직 아무도 안 붙였어요.</p>'; };
+V.desk = () => { FR.cur = pinsHTML; const P0 = POSTS[0];
+  return ttl('4F','사무실') + `<div class="xwin dkA">
+    <div class="dk-gm"><span class="dk-st">공문</span><div><b>${esc(P0[2])}</b><p>${esc(P0[3])}</p></div>
+      <details class="dk-old"><summary>지난 공문 ${POSTS.length-1}건</summary><div>${POSTS.slice(1).map(p => `<details><summary><span>${esc(p[4])}</span><b>${esc(p[2])}</b></summary><p>${esc(p[3])}</p></details>`).join('')}</div></details></div>
+    <div class="dk-grid"><section class="dk-bd"><div class="bdw" id="bdw">${bdHTML()}</div></section>
+      <aside class="wall"><b>칸막이 포스트잇</b><small>자정에 싹 떼요 · 하루 첫 장 30 Zz</small><form id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 붙이기" aria-label="포스트잇 내용"><button class="btn sm" type="submit">붙이기</button></form><div class="xbody pins">${pinsHTML()}</div></aside></div></div>`; };
 
 function crDoc(){
   const c = CR(S.arc) || CREATURES[0], d = S.docs[c.id], n = docN(c.id), nd = docNeed(), f = k => { const cf = docConf(c.id,k), wr = docWrong(c,k), fx = wr && docFixed(c.id,k);
@@ -4950,16 +4989,18 @@ function bdPost(r, root, depth){ const B = CL.bd, mine = bdMine(r), canDel = min
   if(B.edit === r.id) return `<form class="bd-ef bd-p${isRoot?'':' re'}" data-id="${r.id}" style="margin-left:${ind}px">${isRoot ? `<input class="bd-in" name="t" maxlength="40" value="${esc(r.title||'')}" aria-label="제목">` : ''}<textarea class="bd-in" name="b" maxlength="1000" rows="${isRoot?5:3}" aria-label="내용">${esc(bdBody(r))}</textarea><div class="bd-bt"><button class="btn sm pri" type="submit">고친 대로 저장</button><button class="btn sm" type="button" data-act="bdedit" data-id="">그만두기</button></div></form>`;
   return `<div class="bd-p${isRoot?'':' re'}" id="bdp-${r.id}" style="margin-left:${ind}px"><div class="bd-m">${head}<b>${esc(r.who)}</b>${r.user_id === root.user_id ? '<em>스레드 주인</em>' : ''}<span>${stamp(r.created_at)}${r.updated_at ? ' · 고침' : ''}</span><i></i><button data-act="bdre" data-id="${r.id}">${B.re === r.id ? '답글 닫기' : '답글'}</button>${mine ? `<button data-act="bdedit" data-id="${r.id}">수정</button>` : ''}${canDel ? `<button class="x" data-act="bddel" data-id="${r.id}">${B.del === r.id ? '정말 지우기' : isRoot ? '스레드 삭제' : '삭제'}</button>` : ''}</div><p>${par ? `<span class="bd-to">@${esc(par.who)}</span> ` : ''}${esc(bdBody(r))}</p>${isRoot && bdLock(r) ? `<p class="bd-lkn">잠금 스레드 · 스레드 주인${bdLock(r).length ? ', ' + bdLock(r).map(esc).join(', ') : ''}, 글을 남긴 사원, 관리자만 볼 수 있어요.</p>` : ''}
     ${B.re === r.id ? `<form class="bd-rf in" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="${esc(r.who)} 님 글에 ${esc(bdWho())}(으)로 답글" aria-label="답글"></textarea><button class="btn sm pri" type="submit">답글</button></form>` : ''}</div>`; }
-function bdHTML(){ const B = CL.bd; if(B.off) return `<div class="bd-h"><b><i class=shp></i>THREAD 사무실 게시판</b></div><p class="bd-n">${CL.admin ? '게시판 표(board)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '게시판을 준비하고 있어요.'}</p>`;
+function bdHTML(){ const B = CL.bd; if(B.off) return `<div class="bd-h"><b>사원 게시판</b></div><p class="bd-n">${CL.admin ? '게시판 표(board)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '게시판을 준비하고 있어요.'}</p>`;
   const m = bdMap(), roots = B.list.filter(r => r.parent == null), kids = {}, cnt = {}, last = {};
   B.list.forEach(r => { if(r.parent != null && m[r.parent]){ (kids[r.parent] = kids[r.parent] || []).push(r); const g = bdRoot(r, m); cnt[g.id] = (cnt[g.id]||0) + 1; if(!last[g.id] || r.created_at > last[g.id]) last[g.id] = r.created_at; } });
-  const lt = r => last[r.id] && last[r.id] > r.created_at ? last[r.id] : r.created_at; roots.sort((a,b) => lt(b) < lt(a) ? -1 : 1);
+  const lt = r => last[r.id] && last[r.id] > r.created_at ? last[r.id] : r.created_at;
+  const nw = {}; roots.forEach(r => { const all = [r].concat(B.list.filter(x => x.parent != null && m[x.parent] && bdRoot(x, m).id === r.id)), my = all.filter(bdMine).map(x => x.created_at).sort().pop(); if(!my) return; const seen = [(S.bdRd||{})[r.id]||'', my].sort().pop(); nw[r.id] = all.some(x => !bdMine(x) && x.created_at > seen); });
+  roots.sort((a,b) => (nw[b.id]|0) - (nw[a.id]|0) || (lt(b) < lt(a) ? -1 : 1));
   const flat = (r, root, d) => bdPost(r, root, d) + (kids[r.id]||[]).map(k => flat(k, root, d+1)).join('');
   const tree = (r, root) => bdPost(r, root, 0) + (kids[r.id]||[]).map(k => `<div class="bd-g">${flat(k, root, 1)}</div>`).join('');
-  return `<div class="bd-h"><b><i class=shp></i>THREAD 사무실 게시판</b><span>캐릭터로 이야기 나누는 곳 · 스레드 ${roots.length}</span><span class="bd-ms">역극 미션 · 이번 주 ${Math.min(3, S.rpw && S.rpw.k === wkKey() ? S.rpw.n : 0)} / 3 · 20자 넘는 글 3개에 200 Zz, 하루 첫 글 50 Zz</span><button class="btn sm${B.write?'':' pri'}" data-act="bdnew">${B.write ? '닫기' : '새 스레드'}</button></div>
+  return `<div class="bd-h"><b>사원 게시판</b><span>캐릭터로 이야기해요 · 스레드 ${roots.length}</span>${attHTML()}<button class="btn sm${B.write?'':' pri'}" data-act="bdnew">${B.write ? '닫기' : '새 스레드'}</button></div>
     ${B.write ? `<form class="bd-f" id="bdform"><input class="bd-in" id="bd-t" maxlength="40" autocomplete="off" placeholder="스레드 제목" aria-label="스레드 제목"><textarea class="bd-in" id="bd-b" maxlength="1000" rows="5" placeholder="${esc(bdWho())}(으)로 쓰는 첫 글" aria-label="스레드 내용"></textarea><div class="bd-lkf"><label><input type="checkbox" id="bd-lk"> 잠금 스레드</label><input class="bd-in" id="bd-who" maxlength="60" autocomplete="off" placeholder="같이 볼 사원 이름 (쉼표로 구분)" aria-label="같이 볼 사원"></div><div class="bd-bt"><button class="btn sm pri" type="submit">스레드 세우기</button></div></form>` : ''}
     ${roots.length ? roots.map(r => { const on = B.open === r.id;
-      return `<article class="bd-t${on?' on':''}" id="bdt-${r.id}"><button class="bd-th" data-act="bdopen" data-id="${r.id}" aria-expanded="${on}"><span class="bd-av">${bdAva(r)}</span><b>${bdLock(r) ? '<em class="bd-lk">잠금</em>' : ''}${esc(r.title||'제목 없음')}</b><span>${esc(r.who)} · ${stamp(lt(r))} · 답글 ${cnt[r.id]||0}</span></button>
+      return `<article class="bd-t${on?' on':''}" id="bdt-${r.id}"><button class="bd-th" data-act="bdopen" data-id="${r.id}" aria-expanded="${on}"><span class="bd-av">${bdAva(r)}</span><b>${nw[r.id] ? '<i class="bd-nw" aria-label="새 답글"></i>' : ''}${bdLock(r) ? '<em class="bd-lk">잠금</em>' : ''}${esc(r.title||'제목 없음')}</b><span>${esc(r.who)} · ${stamp(lt(r))} · 답글 ${cnt[r.id]||0}</span></button>
         ${on ? `<div class="bd-o">${tree(r, r)}<form class="bd-rf" data-id="${r.id}"><textarea class="bd-in" name="b" maxlength="1000" rows="2" placeholder="이 스레드에 ${esc(bdWho())}(으)로 답글 달기" aria-label="스레드에 답글"></textarea><button class="btn sm pri" type="submit">답글</button></form></div>` : ''}</article>`; }).join('') : `<p class="bd-n">${B.ready ? '아직 세워진 스레드가 없어요. 첫 스레드를 세워 볼래요?' : '불러오는 중…'}</p>`}`; }
 function paintBoard(force){ const el = $('#bdw'); if(!el) return; const a = document.activeElement; if(!force && a && el.contains(a) && /INPUT|TEXTAREA/.test(a.tagName)) return; if(!force && [...el.querySelectorAll('input,textarea')].some(x => x.value && !x.closest('.bd-ef'))) return; el.innerHTML = bdHTML(); }
 
@@ -5474,7 +5515,7 @@ const ACT = {
   mlatt(el){ const M = CL.mbx, k = el.dataset.k, d = +el.dataset.d || 1; mailKeep(); M.att[k] = Math.max(0, Math.min(S.bag[k]||0, (M.att[k]||0) + d)); refreshSide(); },
   mlget(el){ mailGet(+el.dataset.id); },
   bdnew(){ const B = CL.bd; B.write = !B.write; paintBoard(true); if(B.write){ const t = $('#bd-t'); if(t) t.focus(); } },
-  bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; B.edit = null; B.del = null; B.re = null; paintBoard(true); },
+  bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; (S.bdRd = S.bdRd || {})[id] = new Date().toISOString(); save(); B.edit = null; B.del = null; B.re = null; paintBoard(true); },
   bdedit(el){ CL.bd.edit = el.dataset.id ? +el.dataset.id : null; CL.bd.del = null; paintBoard(true); },
   bddel(el){ const B = CL.bd, id = +el.dataset.id; if(B.del !== id){ B.del = id; paintBoard(true); return; } B.del = null; if(B.open === id) B.open = null; bdRun(sb.from('board').delete().eq('id', id), '지우지 못했어요.'); },
   cfg(el){ const k = el.dataset.k; S.set[k] = !S.set[k]; save(); auCtx(); auSync(); render(); if(S.set[k]){ if(k === 'sfx') SND.ok(); if(k === 'msn') SND.msg(); } },
