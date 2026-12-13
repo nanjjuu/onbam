@@ -2219,6 +2219,18 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 #minip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:420;display:flex;align-items:center;gap:10px;background:#0E0C0D;color:#F4F3EF;border:1.5px solid #E8D45A;padding:7px 14px;font-size:13px;font-weight:600;box-shadow:4px 4px 0 rgba(0,0,0,.45);max-width:calc(100vw - 24px);white-space:nowrap;animation:pop .15s ease-out;pointer-events:none}
 #minip[hidden]{display:none} #minip span{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;color:#E8D45A} #minip em{font-style:normal;display:inline-flex;align-items:center;gap:5px} #minip b{font-weight:800}
 @media (max-width:700px){ #minip{bottom:120px;flex-wrap:wrap;white-space:normal;justify-content:center} }
+.pf-a>.lbl.k small{font-family:var(--f);font-size:12px;font-weight:500;letter-spacing:0;color:#666;margin-left:8px;text-transform:none}
+.pf-a .fr6{grid-template-columns:78px minmax(0,1fr);gap:16px 12px;align-items:center} .pf-a .fr6>.lbl{font-size:13px;color:#333;margin:0}
+.pf-a .fr6.lk6{align-items:start;gap:16px 12px;margin-top:16px} .pf-a .fr6.lk6>.lbl{padding-top:8px}
+.two6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pf-gap{margin-top:30px!important}
+.bx6{display:block;margin-top:14px} .bx6>span{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:#333;margin-bottom:6px} .bx6>span small{font-weight:500;font-size:11.5px;color:#777}
+.bx6 textarea,#view .bx6 textarea{display:block;width:100%;border:1.5px solid #111!important;background:#fff!important;color:#111!important;padding:10px 12px!important;font:inherit;font-size:14.5px;line-height:1.7;border-radius:0;resize:vertical;min-height:84px;box-shadow:none}
+.bx6 textarea:focus{outline:2px solid #111;outline-offset:2px}
+.pf-lk .walk{border:1.5px solid #111;background:#fff;padding:12px;display:flex;justify-content:center;gap:18px;margin-top:12px}
+.pf6 .pf-lk{grid-column:1/-1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px;align-items:start;border-top:1.5px solid #111;padding-top:22px} .pf-lk>.lbl.k{grid-column:1/-1} .pf-lk .fr6.lk6{margin-top:12px} .pf6 .pf-lk{padding-bottom:14px}
+.pf-lk .walk{flex-direction:column;align-items:center;gap:10px;padding:18px 12px}
+@media (max-width:760px){ .pf6 .pf-lk{grid-template-columns:minmax(0,1fr)} .pf-lk .walk{flex-direction:row} .two6{gap:10px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -5449,19 +5461,21 @@ V.profile = () => {
     left: `<div class="pf6"><div class="pf-ph"><div class="frm"><div class="in${okPhoto(P.photo)?' hasph':''}">${myPhoto()}</div><span>${okPhoto(P.photo)?'자캐 사진':'자캐 사진 · 흑백 복사 처리'}</span></div>
         <div class="phup"><label class="btn sm">사진 올리기<input type="file" id="pf-photo" accept="image/png,image/webp,image/jpeg" hidden></label>${okPhoto(P.photo)?'<button class="btn sm" data-act="phdel">도트로 돌아가기</button>':''}</div>
         <p class="fine6">* 추천 규격: 가로 500 × 세로 600px (5:6 세로형), 배경을 투명하게 뺀 PNG, 8MB 이하<br>* 사원증 사진 칸이 세로로 길어서 얼굴이 위쪽 가운데에 오게 잘라 주면 딱 맞아요. 큰 사진은 알아서 줄여서 저장해요.<br>* 사진이 없으면 아래에서 꾸민 도트 캐릭터가 대신 나와요.</p>
-        <div class="lbl" style="margin-top:18px"><i class=shp></i>WALK 걷는 모습</div><div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div></div>
+</div>
       <div class="pf-a"><div class="lbl k"><i class=shp></i>A. 인적 사항</div>
         <div class="fr6"><label class="lbl" for="pf-name">이름</label>${S.renameOk ? `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" aria-label="새 이름"><button class="btn sm pri" data-act="renameok">이름 확정</button><button class="btn sm" data-act="renameno">취소</button></span>` : `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" readonly aria-readonly="true"><small>이름은 2F 비품실의 개명 신청서로 바꿔요${S.bag.rename ? ' · 가방에 '+S.bag.rename+'장 있음' : ''}</small></span>`}
           <label class="lbl" for="pf-team">부서</label><select class="ul6" id="pf-team" data-pf="team">${TEAMS.filter(t => t !== '인사팀' || P.team === '인사팀').map(t=>`<option${t===P.team?' selected':''}>${t}</option>`).join('')}</select>
-          <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}">
-          <label class="lbl" for="pf-age">나이</label><input class="ul6" type="text" id="pf-age" data-bio="age" maxlength="12" value="${esc((P.bio||{}).age||'')}" placeholder="예: 27살">
-          <label class="lbl" for="pf-ht">키</label><input class="ul6" type="text" id="pf-ht" data-bio="ht" maxlength="12" value="${esc((P.bio||{}).ht||'')}" placeholder="예: 171">
-          <label class="lbl tp6" for="pf-pers">성격</label><textarea class="ul6 bioa" id="pf-pers" data-bio="pers" maxlength="160" rows="2" placeholder="명부의 프로필에 보여요">${esc((P.bio||{}).pers||'')}</textarea>
-          <label class="lbl tp6" for="pf-note">소개</label><textarea class="ul6 bioa" id="pf-note" data-bio="note" maxlength="500" rows="5" placeholder="외형, 버릇, 지나온 일 같은 것">${esc((P.bio||{}).note||'')}</textarea>
-          ${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div>
+          <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}" placeholder="명부 카드에 보이는 한 줄">
+          <label class="lbl" for="pf-age">나이 · 키</label><span class="two6"><input class="ul6" type="text" id="pf-age" data-bio="age" maxlength="12" value="${esc((P.bio||{}).age||'')}" placeholder="나이 (예: 27살)" aria-label="나이"><input class="ul6" type="text" id="pf-ht" data-bio="ht" maxlength="12" value="${esc((P.bio||{}).ht||'')}" placeholder="키 (예: 171)" aria-label="키"></span></div>
+        <div class="lbl k pf-gap"><i class=shp></i>B. 소개 <small>명부의 프로필에 보여요</small></div>
+        <label class="bx6" for="pf-pers"><span>성격 <small>160자까지</small></span><textarea class="bioa" id="pf-pers" data-bio="pers" maxlength="160" rows="3" placeholder="어떤 사람인지 두세 줄로">${esc((P.bio||{}).pers||'')}</textarea></label>
+        <label class="bx6" for="pf-note"><span>소개 <small>500자까지</small></span><textarea class="bioa" id="pf-note" data-bio="note" maxlength="500" rows="7" placeholder="외형, 버릇, 지나온 일 같은 것">${esc((P.bio||{}).note||'')}</textarea></label>
         <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
+        <div class="pf-a pf-lk"><div class="lbl k"><i class=shp></i>C. 도트 캐릭터 <small>사진이 없을 때와 탐사 화면에 쓰여요</small></div>
+          <div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div>
+          <div class="fr6 lk6">${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div></div>
       ${condChips() ? `<div class="pf-b"><div class="lbl k"><i class=shp></i>상태이상</div>${condChips()}</div>` : ''}${(S.prev||[]).length ? `<div class="pf-b"><div class="lbl k"><i class=shp></i>인수인계 기록</div><p class="prevl">${S.prev.map(q => `전임 <b>${esc(q.n)}</b> ${esc(q.rank||'')} · ${esc(q.tm||'')} 변이`).join('<br>')}</p></div>` : ''}
-      <div class="pf-b"><div class="lbl k"><i class=shp></i>B. 능력치 <span>남은 포인트 <b>${S.sp - pdN}</b></span></div>
+      <div class="pf-b"><div class="lbl k"><i class=shp></i>D. 능력치 <span>남은 포인트 <b>${S.sp - pdN}</b></span></div>
         ${sp('str','근력')}${sp('men','정신')}${sp('emp','교감')}${sp('ins','통찰')}
         ${pdAny || !S.statLock ? `<div class="st-bt"><button class="btn pri" data-act="statlock"${pdAny || !S.statLock ? '' : ' disabled'}>${pdAny ? '이대로 확정' : '지금 값으로 확정'}</button>${pdAny ? '<button class="btn" data-act="statundo">되돌리기</button>' : ''}</div>` : ''}
         ${pdAny ? '<p class="fine6 st-w">* 아직 반영되지 않았어요. <b>확정</b>을 눌러야 능력치가 바뀝니다. 확정한 뒤에는 다시 내릴 수 없어요.</p>' : S.statLock ? `<p class="fine6">* 기본값은 소속이 정해요. 승진할 때마다 나눠 줄 점수 ${PROMO_SP}점을 받고, 능력치 하나는 ${STMAX}까지 올릴 수 있어요. 올린 뒤에는 확정을 눌러야 반영돼요.</p>` : ''}</div>
