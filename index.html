@@ -2211,6 +2211,7 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .care-i button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;align-items:center;text-align:left;border:1.5px solid #111;background:#fff;padding:7px 9px;min-height:44px} .care-i button canvas,.care-i button img,.care-i button svg{grid-row:1/3} .care-i b{font-size:13px} .care-i small{font-size:11px;color:#555}
 .care-i button.on{background:#111;color:#F4F3EF} .care-i button.on small{color:#C9C7C0}
 .rb-s.care-n{grid-template-columns:repeat(5,minmax(0,1fr))}
+.care-f{border-left:3px solid #111;padding:2px 0 4px 12px;margin:6px 0 8px} .care-f .sub{margin:8px 0 6px} .care-f .rb-s{max-width:340px}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -4101,6 +4102,12 @@ function careWarn(){ const ex = S.ex; if(!ex || ex.fin || S.hp <= 0 || S.ero >= 
   if(el > (ex.we||0) && !careCalmReady()) msg.push([el === 3 ? '침식도 위험' : '침식도 주의', `침식도가 ${[0,50,70,90][el]} 이상으로 올랐어요. (지금 ${S.ero})<br>${c.calmOn ? '자동으로 쓸 진정제가 가방에 없어요.' : '진정제 자동 사용이 꺼져 있어요.'}<br>${el === 3 ? '100이 되면 변이로 사원 등록이 말소돼요. 지금 진정제를 쓰거나 돌아가세요.' : '진정제를 쓰거나 복귀를 생각해 보세요.'}`]);
   ex.wh = hl; ex.we = el; if(!msg.length) return; G.held = [];
   if(msg.length === 1) popup(msg[0][1], msg[0][0]); else popup(msg.map(x => `<b>${x[0]}</b> · ${x[1].split('<br>')[0]}`).join('<br>') + '<br>지금 회복하거나 엘리베이터로 돌아가세요.', '몸 상태 주의'); }
+function careForm(){ const c = ACARE(), items = careItems().filter(k => (S.bag[k]|0) > 0 || k === c.hpK || k === 'can' || k === 'water'), nb = (k, list, cur) => `<div class="rb-s care-n">${list.map(n => `<button class="${cur===n?'on':''}" data-act="careat" data-k="${k}" data-v="${n}">${n}</button>`).join('')}</div>`;
+  return `<button class="ck${c.hpOn?' on':''}" data-act="careon" data-k="hpOn" data-v="${c.hpOn?0:1}"><i>${c.hpOn?'✓':''}</i>체력 회복 아이템 자동 사용${c.hpOn ? ` · 체력 ${c.hpAt} 이하에서 ${esc(ITEMS[c.hpK].n)}` : ''}</button>
+    ${c.hpOn ? `<div class="care-f"><p class="sub">쓸 아이템 (하나만)</p><div class="care-i">${items.map(k => `<button class="${c.hpK===k?'on':''}" data-act="carek" data-v="${k}">${pix(k,24)}<b>${esc(ITEMS[k].n)}</b><small>체력 +${ITEMS[k].hp} · ${S.bag[k]|0}개</small></button>`).join('')}</div><p class="sub">체력이 이만큼 이하가 되면</p>${nb('hpAt',[70,50,30,20,10],c.hpAt)}${(S.bag[c.hpK]|0) ? '' : `<p class="sub" style="color:#B3261E">지금 가방에 ${esc(josa(ITEMS[c.hpK].n,'이','가'))} 없어요. 2F 매점에서 챙겨 가세요.</p>`}</div>` : ''}
+    <br><button class="ck${c.calmOn?' on':''}" data-act="careon" data-k="calmOn" data-v="${c.calmOn?0:1}"><i>${c.calmOn?'✓':''}</i>진정제 자동 사용${c.calmOn ? ` · 침식도 ${c.calmAt} 이상에서` : ''} · 가방에 ${S.bag.calm|0}개</button>
+    ${c.calmOn ? `<div class="care-f"><p class="sub">침식도가 이만큼 이상이 되면</p>${nb('calmAt',[30,50,70,80,90],c.calmAt)}${(S.bag.calm|0) ? '' : '<p class="sub" style="color:#B3261E">지금 가방에 진정제가 없어요.</p>'}</div>` : ''}
+    <div class="sub">내려간 뒤에도 탐사 화면의 「자동 사용」에서 바꿀 수 있어요.</div>`; }
 function careView(){ const c = ACARE(), items = careItems().filter(k => (S.bag[k]|0) > 0 || k === c.hpK || k === 'can' || k === 'water'), on = (v, a, k) => `<div class="rb-s two"><button class="${v?'on':''}" data-act="${a}" data-k="${k}" data-v="1">켜기</button><button class="${v?'':'on'}" data-act="${a}" data-k="${k}" data-v="0">끄기</button></div>`;
   return sec('체력 회복 자동 사용', '탐사 중에만 써요', `${on(c.hpOn,'careon','hpOn')}
       <p class="lbl" style="margin:12px 0 6px">쓸 아이템 (하나만 · 가방에 있는 것 위주로 보여요)</p><div class="care-i">${items.map(k => `<button class="${c.hpK===k?'on':''}" data-act="carek" data-v="${k}">${pix(k,24)}<b>${esc(ITEMS[k].n)}</b><small>체력 +${ITEMS[k].hp} · ${S.bag[k]|0}개</small></button>`).join('')}</div>
@@ -5252,6 +5259,7 @@ function selfView(){
         <tr><th>행선지</th><td><div class="dsel"><span class="df">${m.f}</span><b>${esc(m.n)}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span>${m.dark?'<span class="tg">불 꺼짐</span>':''}<button class="dsel-b" data-act="destopen" aria-expanded="${S.destOpen?'true':'false'}">${S.destOpen?'접기 ▴':`탐사 위치 바꾸기 ▾`}</button></div>${S.destOpen ? destPanel(i) : `<div class="sub">갈 수 있는 곳 ${MAPS.length}곳 가운데 하나예요.</div>`}</td></tr>
         <tr><th>사유</th><td>${EX_WHY.map((w,k) => `<button class="ck r${(S.exWhy||0)===k?' on':''}" data-act="exwhy" data-v="${k}"><i>${(S.exWhy||0)===k?'●':''}</i>${w}</button>`).join('')}</td></tr>
         <tr><th>가져갈 것</th><td>${torchRow(S.dest)}</td></tr>
+        <tr><th>자동 사용</th><td>${careForm()}</td></tr>
         <tr><th>컨디션</th><td><div class="g2" style="gap:14px">${gauges()}</div></td></tr>
       </table>
       <button class="xf-pl${S.pledge?' on':''}" data-act="pledge"><i>${S.pledge?'✓':''}</i><span>위 내용을 확인했고, 규칙서가 틀렸더라도 회사에 책임을 묻지 않습니다.</span></button>
