@@ -2251,6 +2251,8 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 @media (max-width:980px){ .v-archive .arcg{grid-template-columns:minmax(0,1fr)} .v-archive .arcg .xside{position:static} }
 @media (max-width:700px){ .v-archive .arcg .crgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .keep6{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;font-weight:600} .keep6 label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px} .keep6 input{width:16px;height:16px;accent-color:#111;margin:0}
+.lgx-foot .sfoot{padding:0;gap:0 26px;flex:1;justify-content:center} .lgx-foot .sfoot button{color:inherit;font-family:var(--f);letter-spacing:0;font-size:13px;font-weight:700;min-height:32px;padding:4px 2px} .lgx-foot .sfoot button:hover,.lgx-foot .sfoot button:focus-visible{color:#111;border-color:currentColor}
+@media (max-width:700px){ .lgx-foot{flex-wrap:wrap} .lgx-foot .sfoot{order:3;flex-basis:100%;gap:0 16px;margin-top:6px} .lgx-foot .sfoot button{font-size:12px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -4944,7 +4946,7 @@ V.login = () => {
     <div class="lgx-top"><span>(주)단잠침대 → 온밤 · 사내망</span><span class="r">외부인 출입 금지</span></div>
     ${card ? `<div class="lgx-card"><button class="lgx-back" data-act="lgback">← 처음으로</button><div class="card6"><div class="c-h"><b>DANJAM</b><span>EMPLOYEE ID<br>사원증 · 출입 겸용</span><i>No. ${inn?P.id:'______'}</i></div>${body}</div></div>`
     : `<div class="lgx-l"><div class="lgx-on">ONBAM</div><p class="lgx-lead">바깥 공기는 이제 못 마셔요. 그래서 우리는 <b>자면서 일합니다.</b></p><nav class="lgx-m">${menu}</nav>${inn ? '<button class="lgx-sw" data-act="signout">다른 계정으로 로그인하기</button>' : ''}${CL.err ? `<p class="lgx-err">${esc(CL.err)}</p>` : ''}</div>`}
-    <div class="lgx-foot"><span>잠들면 출근이다.</span><span id="ck2">${now()}</span></div></section>`;
+    <div class="lgx-foot"><span>잠들면 출근이다.</span>${siteFoot()}<span id="ck2">${now()}</span></div></section>`;
   return CL.lgStep === 'about' ? landing(hero, inn, gone) : `<div class="lp" id="lp">${hero}</div>`;
 };
 
