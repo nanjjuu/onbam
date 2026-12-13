@@ -2253,6 +2253,9 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .keep6{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;font-weight:600} .keep6 label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px} .keep6 input{width:16px;height:16px;accent-color:#111;margin:0}
 .lgx-foot .sfoot{padding:0;gap:0 26px;flex:1;justify-content:center} .lgx-foot .sfoot button{color:inherit;font-family:var(--f);letter-spacing:0;font-size:13px;font-weight:700;min-height:32px;padding:4px 2px} .lgx-foot .sfoot button:hover,.lgx-foot .sfoot button:focus-visible{color:#111;border-color:currentColor}
 @media (max-width:700px){ .lgx-foot{flex-wrap:wrap} .lgx-foot .sfoot{order:3;flex-basis:100%;gap:0 16px;margin-top:6px} .lgx-foot .sfoot button{font-size:12px} }
+.pfsave{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border:1.5px dashed #999;background:#F4F3EF} .pfsave span{flex:1;min-width:180px;font-size:13px;color:#666}
+.pfsave.dirty{border:1.5px solid #B3261E;background:#fff} .pfsave.dirty span{color:#B3261E;font-weight:700} .pfsave .btn{min-height:40px;padding:0 18px} .pfsave .btn:disabled{opacity:.4}
+.pf-a .ul6[data-pf]:focus{outline:none;border-bottom-width:2.5px!important}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -3706,7 +3709,13 @@ function rosterBoard(){ const B = RB(), all = empList(), L = rbList(), sel = all
   return `<div class="stf">${filt}<section class="rb-m"><div class="rb-h"><span class="lbl k"><i class=shp></i>${B.team ? esc(B.team) : 'ALL STAFF 모든 사원'} <b>${L.length}명</b></span><span class="rb-on"><i class="lamp" style="--c:#8FCB74"></i>지금 접속 중 ${onN}명</span></div>
     <div class="rb-g" id="rbg">${L.map(card).join('') || '<p class="xp">조건에 맞는 사원이 없어요.</p>'}</div></section><aside class="rb-d">${sel ? rbDetail(sel) : '<p class="xp">명부를 불러오는 중입니다…</p>'}</aside></div>`; }
 document.addEventListener('input', e => { if(!(e.target && e.target.matches && e.target.matches('[data-rbq]'))) return; const q = e.target.value.trim().toLowerCase(); RB().q = e.target.value; document.querySelectorAll('#rbg .rb-c').forEach(c => { c.hidden = !!q && !c.dataset.q.includes(q); }); });
-document.addEventListener('change', e => { if(!(e.target && e.target.matches && e.target.matches('[data-bio]'))) return; const k = e.target.dataset.bio, mx = {age:12, ht:12, pers:160, note:500}[k]; if(!mx) return; P.bio = P.bio || {}; P.bio[k] = e.target.value.trim().slice(0, mx); save(); cloudPush(); });
+/* 내 프로필 인적 사항: 고친 값은 CL.pfd에 모아 두었다가 저장을 눌러야 반영합니다 */
+const PF_BIO = {age:12, ht:12, pers:160, note:500};
+const pfCur = k => PF_BIO[k] ? ((P.bio||{})[k]||'') : (P[k]||'');
+const pfv = k => CL.pfd && k in CL.pfd ? CL.pfd[k] : pfCur(k);
+function pfMark(){ const b = document.getElementById('pfsave'); if(!b) return; const d = !!CL.pfd; b.classList.toggle('dirty', d); b.querySelector('span').textContent = d ? '저장 안 한 변경이 있어요' : '고친 뒤 저장을 눌러야 사원증과 명부에 반영돼요'; b.querySelectorAll('button').forEach(x => x.disabled = !d); }
+function pfEdit(t){ const k = t.dataset.pf; const d = CL.pfd || {}; d[k] = t.value; if(Object.keys(d).every(x => String(d[x]) === String(pfCur(x)))) CL.pfd = null; else CL.pfd = d; pfMark(); }
+document.addEventListener('change', e => { const t = e.target; if(t && t.matches && t.matches('select[data-pf]')) pfEdit(t); });
 function pfView(e){ const sn = e.snap||{}, b = bioOf(e), me = isMe(e), since = e.created_at ? new Date(e.created_at) : null, z = n => String(n).padStart(2,'0');
   const row = (k,v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '', none = '<span class="hint">아직 적지 않았어요.</span>';
   return `<div class="pvw"><div class="pv-fig" style="--c:${tcol(e)}"><div class="pho">${avaBig(e)}</div><p>${pad4(e.emp_no)} · ${esc(teamOf(e))}</p></div>
@@ -5628,13 +5637,13 @@ V.profile = () => {
 </div>
       <div class="pf-a"><div class="lbl k"><i class=shp></i>A. 인적 사항</div>
         <div class="fr6"><label class="lbl" for="pf-name">이름</label>${S.renameOk ? `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" aria-label="새 이름"><button class="btn sm pri" data-act="renameok">이름 확정</button><button class="btn sm" data-act="renameno">취소</button></span>` : `<span class="nm-ed"><input class="ul6" type="text" id="pf-name" maxlength="8" value="${esc(P.name)}" readonly aria-readonly="true"><small>이름은 2F 비품실의 개명 신청서로 바꿔요${S.bag.rename ? ' · 가방에 '+S.bag.rename+'장 있음' : ''}</small></span>`}
-          <label class="lbl" for="pf-team">부서</label><select class="ul6" id="pf-team" data-pf="team">${TEAMS.filter(t => t !== '인사팀' || P.team === '인사팀').map(t=>`<option${t===P.team?' selected':''}>${t}</option>`).join('')}</select>
-          <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(P.motto)}" placeholder="명부 카드에 보이는 한 줄">
-          <label class="lbl" for="pf-age">나이 · 키</label><span class="two6"><input class="ul6" type="text" id="pf-age" data-bio="age" maxlength="12" value="${esc((P.bio||{}).age||'')}" placeholder="나이 (예: 27살)" aria-label="나이"><input class="ul6" type="text" id="pf-ht" data-bio="ht" maxlength="12" value="${esc((P.bio||{}).ht||'')}" placeholder="키 (예: 171)" aria-label="키"></span></div>
+          <label class="lbl" for="pf-team">부서</label><select class="ul6" id="pf-team" data-pf="team">${TEAMS.filter(t => t !== '인사팀' || P.team === '인사팀').map(t=>`<option${t===pfv('team')?' selected':''}>${t}</option>`).join('')}</select>
+          <label class="lbl" for="pf-motto">한마디</label><input class="ul6" type="text" id="pf-motto" data-pf="motto" maxlength="24" value="${esc(pfv('motto'))}" placeholder="명부 카드에 보이는 한 줄">
+          <label class="lbl" for="pf-age">나이 · 키</label><span class="two6"><input class="ul6" type="text" id="pf-age" data-pf="age" maxlength="12" value="${esc(pfv('age'))}" placeholder="나이 (예: 27살)" aria-label="나이"><input class="ul6" type="text" id="pf-ht" data-pf="ht" maxlength="12" value="${esc(pfv('ht'))}" placeholder="키 (예: 171)" aria-label="키"></span></div>
         <div class="lbl k pf-gap"><i class=shp></i>B. 소개 <small>명부의 프로필에 보여요</small></div>
-        <label class="bx6" for="pf-pers"><span>성격 <small>160자까지</small></span><textarea class="bioa" id="pf-pers" data-bio="pers" maxlength="160" rows="3" placeholder="어떤 사람인지 두세 줄로">${esc((P.bio||{}).pers||'')}</textarea></label>
-        <label class="bx6" for="pf-note"><span>소개 <small>500자까지</small></span><textarea class="bioa" id="pf-note" data-bio="note" maxlength="500" rows="7" placeholder="외형, 버릇, 지나온 일 같은 것">${esc((P.bio||{}).note||'')}</textarea></label>
-        <p class="fine6">* 고친 내용은 바로 저장되고, 사원증에도 그대로 찍힙니다.</p></div>
+        <label class="bx6" for="pf-pers"><span>성격 <small>160자까지</small></span><textarea class="bioa" id="pf-pers" data-pf="pers" maxlength="160" rows="3" placeholder="어떤 사람인지 두세 줄로">${esc(pfv('pers'))}</textarea></label>
+        <label class="bx6" for="pf-note"><span>소개 <small>500자까지</small></span><textarea class="bioa" id="pf-note" data-pf="note" maxlength="500" rows="7" placeholder="외형, 버릇, 지나온 일 같은 것">${esc(pfv('note'))}</textarea></label>
+        <div class="pfsave${CL.pfd ? ' dirty' : ''}" id="pfsave"><span>${CL.pfd ? '저장 안 한 변경이 있어요' : '고친 뒤 저장을 눌러야 사원증과 명부에 반영돼요'}</span><button class="btn" data-act="pfundo"${CL.pfd ? '' : ' disabled'}>되돌리기</button><button class="btn pri" data-act="pfsave"${CL.pfd ? '' : ' disabled'}>저장</button></div></div>
         <div class="pf-a pf-lk"><div class="lbl k"><i class=shp></i>C. 도트 캐릭터 <small>사진이 없을 때와 탐사 화면에 쓰여요</small></div>
           <div class="walk">${['pd','ps','pu'].map(k=>pix(k,48,LK())).join('')}</div>
           <div class="fr6 lk6">${lookChips('hs','머리 모양',HSTY)}${lookSw('hair','머리 색',HAIRS)}${lookSw('skin','피부',SKINS)}${lookChips('ey','눈',EYES)}${lookChips('ac','소품',ACCS)}${lookSw('cloth','근무복',CLOTHES)}</div></div></div>
@@ -5993,6 +6002,8 @@ const ACT = {
     if(S.zz < cost){ toast(`${cost.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= cost; give(k, n); render(); floatMany([[`+${n} ${it.n}`,'ok'],[`−${cost.toLocaleString()} Zz`,'']]); },
   gomail(){ CL.dr = CL.dr === 'g:mail' ? null : 'g:mail'; paintDrw(); },
   ononly(){ CL.onOnly = !CL.onOnly; render(); },
+  pfsave(){ const d = CL.pfd; if(!d) return; Object.keys(d).forEach(k => { const v = String(d[k]); if(PF_BIO[k]){ P.bio = P.bio || {}; P.bio[k] = v.trim().slice(0, PF_BIO[k]); } else if(k === 'team'){ if(TEAMS.includes(v)) P.team = v; } else if(k === 'motto'){ P.motto = v.slice(0,24); } }); CL.pfd = null; save(); cloudPush(); render(); toast('인적 사항을 저장했어요.'); },
+  pfundo(){ CL.pfd = null; render(); },
   ft(el){ const k = el.dataset.v; if(k === 'install') return ftInstall(); if(k === 'notice'){ ftNotice(); if(sb) Promise.resolve(pullNotices()).then(() => { const x = document.getElementById('popx'), p = x && x.querySelector('.ftpv'); if(p && !x.hidden && p.getAttribute('aria-label') === '공지사항') ftNotice(); }).catch(() => {}); return; }
     const D = FT_DOC[k]; if(D) docPop(D[0], D[1], D[2].map(x => `<section><h3>${x[0]}</h3><p>${x[1]}</p></section>`).join('')); },
   ftinstall(){ const e = CL.bip; if(!e) return; CL.bip = null; e.prompt(); const el = document.getElementById('popx'); if(el) el.hidden = true; },
@@ -6229,8 +6240,7 @@ document.addEventListener('input', e => {
   if(t.dataset.nk) return;
   if(t.id==='rs-name' || t.id==='rs-note'){ if(t.id==='rs-name') S.rsName = t.value.trim(); else S.rsNote = t.value;
     const ok = S.rsAck && S.rsName===P.name; $('#rsgo').disabled = !ok; $('#rs-sign').innerHTML = ok ? stampMe('slam') : '<span class="hole">서명</span>'; return; }
-  const k = t.dataset.pf; if(!k) return; P[k] = t.value || (k==='name'?'사원':''); save();
-  const c = $('#pfcard'); if(c) c.innerHTML = idcard();
+  if(t.dataset.pf){ pfEdit(t); return; }
 });
 document.addEventListener('click', e => { if(!S.tkOpen || (e.target.closest && e.target.closest('.tkw') && !e.target.closest('.todo'))) return; S.tkOpen = false; const w = document.querySelector('.tkw'); if(w) w.outerHTML = tkBtn(); }, true);
 document.addEventListener('submit', e => {
