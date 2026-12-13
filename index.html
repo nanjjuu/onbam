@@ -2417,6 +2417,18 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 
 /* 첫 화면과 같은 흰 바탕 */
 body{background:#fff!important}
+/* 하단 메뉴 바 정리 */
+.dk-m{gap:0}
+.dk-m button{padding:0 12px;font-size:14px;color:#444;border-top:0;border-bottom:3px solid transparent;position:relative}
+.dk-m button span{font-size:14px;letter-spacing:.02em;color:#111}
+.dk-m button.on{background:none;color:#111;border-bottom-color:#111} .dk-m button.on span{color:#111} .dk-m button.on b{font-weight:800}
+.dk-m button:hover{background:#F1F0EC}
+.dk-m .allb{background:#fff;color:#111;border:1.5px solid #111;height:auto;align-self:center;padding:7px 12px;margin-right:10px}
+.dk-m .allb:hover{background:#111;color:#fff}
+.dk-m em{background:none;color:#B3261E;padding:0;font-size:11.5px}
+.dk-m em::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#B3261E;margin-right:4px;vertical-align:1px}
+.dk-gap{width:1px;align-self:center;height:18px;background:#C9C6BD;margin:0 8px}
+.dk-m button.x{color:#777;font-size:13px} .dk-m button.x b{font-weight:600} .dk-m button.x.on{color:#111}
 /* 1F 출입구 한 화면 */
 .gwin{display:flex;flex-direction:column;gap:18px;padding:18px 0 26px;background:none!important}
 .gwin .qgo{margin:0} .gwin .qgo-w{margin:0}
@@ -4230,7 +4242,7 @@ function paintDrw(){ let R = document.getElementById('ftabs'), D = document.getE
   if(d){ document.getElementById('drwt').textContent = String(d.n).replace(/<[^>]*>/g,'').replace(/N$/,''); const b = document.getElementById('drwb'); if(b.dataset.k !== CL.dr){ b.dataset.k = CL.dr; b.scrollTop = 0; } b.innerHTML = d.fn(); } }
 function dockHTML(){
   if(isWide()){ const em = navEm(), T = [['office','','로비'],['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동'],['roster','','명부'],['guide','','안내']].concat(CL.admin?[['admin','','관리자실']]:[]);
-    return `<div class="dk-m"><button class="allb" data-act="allm" aria-label="전체 메뉴 펼치기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><b>전체 메뉴</b></button>${T.map(e=>`<button class="${cur===e[0]?'on':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
+    return `<div class="dk-m"><button class="allb" data-act="allm" aria-label="전체 메뉴 펼치기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><b>전체 메뉴</b></button>${T.map(e=>(e[0]==='roster'?'<i class="dk-gap"></i>':'')+`<button class="${cur===e[0]?'on':''}${['roster','guide','admin'].includes(e[0])?' x':''}" data-go="${e[0]}">${e[1]?`<span>${e[1]}</span>`:''}<b>${e[2]}</b>${em[e[0]]?`<em>${em[e[0]]}</em>`:''}</button>`).join('')}</div>`; }
   const c = conds(), ck = Object.keys(COND).filter(k => c[k]);
   return `<button class="dkv" data-act="vitals" aria-label="내 상태 자세히 보기"><span class="dkg"><span class="dg"><i>체력</i><span class="bar"><i style="width:${S.hp/maxHp()*100}%"></i></span><b>${S.hp}</b></span>
     <span class="dg${S.ero>=80?' hot':''}"><i>침식</i><span class="bar"><i class="hatch" style="width:${S.ero}%"></i></span><b>${S.ero}</b></span></span>
