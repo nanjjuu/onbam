@@ -2095,6 +2095,19 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
   .xf .ck,.cf-p .ck{min-height:40px;display:inline-flex;align-items:center}
   .cf-r .tgl{min-height:32px}
 }
+.pv-dl{margin:18px auto 0;max-width:440px;text-align:left;border-top:1px solid rgba(244,243,239,.35)}
+.pv-dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:7px 2px;border-bottom:1px solid rgba(244,243,239,.18);font-size:14px;color:#F4F3EF}
+.pv-dl dt{font-family:var(--m6,'IBM Plex Mono',monospace);font-size:12px;letter-spacing:.06em;color:#C9C7C0;align-self:center} .pv-dl dd{margin:0;font-weight:700;word-break:keep-all}
+.pv-dl .bad dd{color:#FFB4A8}
+.cctv{margin:16px auto 0;max-width:440px;text-align:left}
+.cctv summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(244,243,239,.6);color:#F4F3EF;padding:9px 14px;font-weight:700;font-size:13.5px;min-height:40px}
+.cctv summary::-webkit-details-marker{display:none} .cctv summary::before{content:"▶";font-size:10px} .cctv[open] summary::before{content:"▼"} .cctv summary:hover{background:#F4F3EF;color:#111}
+.cctv-b{position:relative;margin-top:8px;background:#060707;border:1.5px solid #3a3d3e;padding:30px 14px 12px;font-family:var(--m6,'IBM Plex Mono',monospace);font-size:12.5px;line-height:1.6;color:#BFD4C2;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.cctv-r{position:absolute;top:8px;left:12px;color:#E0584A;font-size:11px;letter-spacing:.14em;animation:blink 1.2s steps(2) infinite}
+.cctv ol{list-style:none;margin:0;padding:0;display:grid;gap:5px} .cctv li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px} .cctv time{color:#6f8473} .cctv li.bad span{color:#FFB4A8}
+.cctv p{margin:0} .cctv-e{margin-top:10px!important;padding-top:8px;border-top:1px dashed #3a3d3e;color:#8fa393}
+.gfin .pv-dl{margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){ .cctv-r{animation:none} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -3480,7 +3493,7 @@ const blocked = (x,y) => SOLID.includes(tileAt(x,y)) || evAt(x,y) >= 0;
 const gBusy = () => { const ex = S.ex; return !ex || ex.dlg || ex.encId || ex.roll || ex.fin; };
 function startEx(i){
   S.ex = {m:i, seed:rnd(1,2147483646)}; const m = MM();
-  S.ex = {m:i, seed:S.ex.seed, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], torch:torchOn(), fin:0, dim:0, encId:null, roll:0}; if(S.ex.torch) torchWear(5);
+  S.ex = {m:i, seed:S.ex.seed, x:m.start[0], y:m.start[1], dir:m.start[2]||'down', dlg:null, done:{}, gone:{}, seen:{}, bdone:{}, trap:{}, got:[], items:[], log:[], t0:Date.now(), hp0:S.hp, ero0:S.ero, zz0:S.zz, torch:torchOn(), fin:0, dim:0, encId:null, roll:0}; if(S.ex.torch) torchWear(5);
   G.held = []; G.mv = null; G.bumped = ''; randomizeEx(m);
   post('work',{sys:1,t:`${P.name} 사원이 ${m.f} ${m.n}(으)로 내려갔습니다.`});
   say([`엘리베이터 ▼ ${m.f}. 문이 열린다.`, m.intro]);
@@ -3595,7 +3608,7 @@ function apply(r){
   if(r.item){ give(r.item); ex.items.push(r.item); lines.push(`▶ ${josa(ITEMS[r.item].n,'을','를')} 얻었다!`); banner(pix(r.item,32), ITEMS[r.item].n, '가방에 넣었다'); }
   if(r.doc){ const [id,k] = r.doc; if(docFill(id,k)){ ex.got.push(r.doc); lines.push(`▶ ${id}의 ${FIELD[k]} 칸을 채웠다!`); banner(pix(id,32), `${id} · ${FIELD[k]}`, '문서고에 기록했다'); } }
   if(r.dim) ex.dim = 1;
-  if(r.t) ex.log.unshift({t:fill(r.t), bad:(r.hp||0) < 0});
+  if(r.t) ex.log.unshift({tm:now(), t:fill(r.t), bad:(r.hp||0) < 0});
   S.didExplore = true;
   paintHud(); refreshSide();
   if(check()){ G.held = []; G.mv = null; render(); return; }
@@ -3608,7 +3621,7 @@ function encounter(id, then){
   setTimeout(() => { if(S.ex !== ex) return; ex.encId = null; const g = document.getElementById('genc'); if(g) g.hidden = true;
     const pre = [];
     if(docFill(id,'a')){ ex.got.push([id,'a']); pre.push(`▶ ${id}의 외형 칸을 채웠다!`); banner(pix(id,32), `${id} · 외형`, '문서고에 기록했다'); refreshSide(); }
-    ex.log.unshift({t:`${id} 「${c.name}」 조우`}); then(pre); }, 1700);
+    ex.log.unshift({tm:now(), t:`${id} 「${c.name}」 조우`}); then(pre); }, 1700);
 }
 const encHTML = id => { const c = CR(id); return `<div class="enc-in">${pix(id,176)}<div><span class="tg fill red">조우</span><b>${id}</b><strong>「${esc(c.name)}」</strong><small>${GRADES[c.grade]}</small></div></div>`; };
 function startRoll(s, rate, roll, ok, then){
@@ -4647,6 +4660,13 @@ function selfView(){
 }
 const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?`<span class="hg t${tDur()<=20?' low':''}" aria-label="손전등 내구도"><em>손전등</em><i><b style="width:${tDur()}%"></b></i>${tDur()}</span>`:''}`; };
 const paintHud = () => { const h = document.getElementById('hud'); if(h && S.ex) h.innerHTML = hudHTML(); };
+const exDur = ex => { if(!ex.t0) return ''; const t = Math.max(0, Math.floor((Date.now() - ex.t0)/1000)), z = n => String(n).padStart(2,'0'); return `${z(Math.floor(t/3600))}:${z(Math.floor(t/60)%60)}:${z(t%60)}`; };
+const sgnD = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+const pvRows = L => `<dl class="pv-dl">${L.filter(Boolean).map(([k,v,c]) => `<div${c?` class="${c}"`:''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const cctvHTML = (log, tail) => `<details class="cctv"><summary>마지막 CCTV 확인</summary><div class="cctv-b"><span class="cctv-r">● REC</span>${(log||[]).length ? `<ol>${log.map(l => `<li class="${l.bad?'bad':''}"><time>${l.tm||'--:--'}</time><span>${esc(l.t)}</span></li>`).join('')}</ol>` : '<p>남은 기록이 없습니다. 카메라가 닿지 않는 곳이었어요.</p>'}<p class="cctv-e">${tail}</p></div></details>`;
+function exSum(ex){ const m = MAPS[ex.m], seen = Object.keys(ex.seen||{}).length, dz = ex.zz0 == null ? 0 : S.zz - ex.zz0;
+  return [['도달한 층', `${esc(m.f)} ${esc(m.n)}`], ex.t0 ? ['근무 시간', exDur(ex)] : null, ['걸음', `${ex.walk||0}걸음`], ['조우 개체', `${seen}종`], ['신규 기록', `${ex.got.length}칸`], ['회수 비품', `${ex.items.length}개`], dz > 0 ? ['확보 잠열', `${dz.toLocaleString()} Zz`] : null,
+    ex.hp0 == null ? null : ['몸 상태', `체력 ${sgnD(S.hp - ex.hp0)} · 침식도 ${sgnD(S.ero - ex.ero0)}`, S.ero - ex.ero0 > 0 || S.hp - ex.hp0 < 0 ? 'bad' : '']]; }
 function finCards(){ const ex = S.ex, out = [], cnt = {};
   ex.got.forEach(([id,k]) => out.push({doc:1, img:pix(id,48), t:`${id} · ${FIELD[k]}`, s:'문서고에 기록했다', n:0}));
   ex.items.forEach(k => { cnt[k] = (cnt[k]||0) + 1; });
@@ -4655,9 +4675,9 @@ function finCards(){ const ex = S.ex, out = [], cnt = {};
 function finHTML(){ const ex = S.ex, m = MAPS[ex.m], L = finCards(), i = Math.min(CL.fin|0, L.length), all = i >= L.length;
   const card = c => `<div class="fcard${c.doc?' doc':''}"><div>${c.n?`<span class="n">×${c.n}</span>`:''}<span class="ic">${c.img}</span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div></div>`;
   const d = new Date(), tm = `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-  return `<div class="gfin"><div class="pv" role="dialog" aria-label="탐사 결과"><span class="pv-l">EXPEDITION REPORT</span><h2 class="pv-h">${esc(m.n)}에서 돌아왔다</h2><p class="pv-s">${esc(m.f)} · 직접 탐사 · ${ex.walk||0}걸음 · ${tm}</p>
+  return `<div class="gfin"><div class="pv" role="dialog" aria-label="탐사 결과"><span class="pv-l">EXPEDITION REPORT</span><h2 class="pv-h">복귀 완료</h2><p class="pv-s">정상적으로 퇴근 처리되었습니다. · ${tm}</p>${pvRows(exSum(ex))}
     ${!L.length ? '<p class="fnone">이번에는 빈손으로 돌아왔어요. 채운 기록 칸도 없습니다.</p>' : all ? `<div class="fall">${L.map(card).join('')}</div>` : `<div class="fone">${card(L[i])}</div>`}
-    <div class="pv-b">${all ? `<button class="btn pri" data-act="back">사옥으로</button><button class="btn gh" data-act="toarchive">문서고에서 보기</button><button class="btn gh" data-act="again">다른 층 고르기</button>` : `<button class="btn pri" data-act="finnext">넘기기</button><span class="pg">${i+1} / ${L.length}</span><button class="btn gh" data-act="finall">모두 넘기기</button>`}</div></div></div>`; }
+    <div class="pv-b">${all ? `<button class="btn pri" data-act="back">사옥으로</button><button class="btn gh" data-act="toarchive">업무일지 확인</button><button class="btn gh" data-act="again">다음 근무 준비</button>` : `<button class="btn pri" data-act="finnext">넘기기</button><span class="pg">${i+1} / ${L.length}</span><button class="btn gh" data-act="finall">모두 넘기기</button>`}</div></div></div>`; }
 const exRec = () => { const ex = S.ex, m = MAPS[ex.m];
   return sec('이 층 크리처', `이번에 채운 칸 ${ex.got.length}`, m.cr.map(crRow).join(''))
     + sec('주운 것', '', ex.items.length ? `<div class="rowx">${Object.entries(ex.items.reduce((m,k)=>(m[k]=(m[k]||0)+1,m),{})).map(([k,n])=>`<span class="tipi" tabindex="0" data-tip="${esc((ITEMS[k]||{}).n||k)}${n>1?' ×'+n:''}">${pix(k,32)}${n>1?`<u>${n}</u>`:''}</span>`).join('')}</div>` : '<p class="xp">아직 없음</p>')
@@ -4779,14 +4799,22 @@ V.guide = () => ttl('GUIDE','신입 사원 안내서') + frame({ main:'세계관
         ['ls','리미널 스페이스',()=>sec('확인된 공간','6',`<table class="t">${SPACES.map(s=>`<tr><td class="nm">${s[0]} ${s[1]}<br><span class="hint">${s[2]}</span></td><td class="dim">${s[3]}</td></tr>`).join('')}</table>`)]] });
 
 /* ───────── 그리기 ───────── */
+const capsDoneSafe = () => { try{ return CREATURES.reduce((n,c) => n + docN(c.id), 0); }catch(e){ return 0; } };
 function paintMut(){ const el = $('#modal'), t = CL.mutTeam || String(P.team).split(' · ')[0];
-  el.innerHTML = `<div class="modal" style="--c:var(--ero)"><div class="pv" role="alertdialog" aria-label="변이 · 인수인계"><span class="pv-l">HANDOVER</span><h2 class="pv-h">${esc(S.mut.n)} 사원은 변이했습니다</h2><p class="pv-s">침식도 100. 사람으로 돌아오지 못해 등록이 말소됩니다. 후임에게 인수인계해 주세요.</p>
+  el.innerHTML = `<div class="modal" style="--c:var(--ero)"><div class="pv" role="alertdialog" aria-label="변이 · 인수인계"><span class="pv-l">HANDOVER</span><h2 class="pv-h">복귀 실패</h2><p class="pv-s"><b>${esc(S.mut.n)}</b> 사원, 귀하의 자리는 비워 두겠습니다.<br>침식도 100. 변이가 확인되어 등록이 말소됩니다. 후임에게 인수인계해 주세요.</p>
+    ${pvRows([S.mut.at ? ['최종 확인 위치', esc(S.mut.at)] : null, ['미복귀 사유', '변이 · 제압 대상으로 분류', 'bad'], ['계승 가능한 기록', `문서 ${capsDoneSafe()}칸 · 직급 ${esc(P.rank)}`]])}
+    ${S.mut.log ? cctvHTML(S.mut.log, '마지막 화면에서 사원은 카메라를 한 번 올려다봤습니다. 사원증은 바닥에 있었어요.') : ''}
     <ol class="pv-st"><li><small>그대로</small>직급 ${esc(P.rank)} · 능력치 · 가방 속 아이템</li><li><small>절반</small>잠열 ${S.zz.toLocaleString()} → ${Math.floor(S.zz/2).toLocaleString()} Zz</li><li><small>사라짐</small>장비 전부 · 침식도와 상태이상은 0에서 다시</li></ol>
     <div class="mutf"><label>후임 이름<input type="text" id="mut-name" maxlength="8" placeholder="새 캐릭터 이름" value="${esc(CL.mutName||'')}"></label><div class="mutt">${TEAMS.filter(x => x !== '인사팀' || t === '인사팀').map(x => `<button type="button" class="${x===t?'on':''}" data-act="mutteam" data-v="${x}">${x}</button>`).join('')}</div></div>
     <div class="pv-b"><button class="btn pri" data-act="handover">인수인계하고 새로 시작</button><span>능력치는 소속을 바꿔도 그대로예요</span></div></div></div>`; }
 function paintModal(){
   if(S.in && S.mut){ if(!$('#mut-name')) paintMut(); return; }
   const m = S.modal;
+  if(m && m.fail){ const f = m.fail;
+    $('#modal').innerHTML = `<div class="modal" style="--c:${m.c}"><div class="pv" role="alertdialog" aria-label="복귀 실패"><span class="pv-l">RESCUE REPORT</span><h2 class="pv-h">복귀 실패</h2><p class="pv-s">${esc(P.name)} 사원은 제 발로 돌아오지 못했습니다. 구조팀이 대신 데려왔어요.</p>
+      ${pvRows([['최종 확인 위치', esc(f.at)], ['미복귀 사유', '행동불능 · 구조팀 회수', 'bad']].concat(f.rows).concat([['지금 상태', '체력 1 · 중상', 'bad']]))}
+      ${cctvHTML(f.log, '화면이 기울어진다. 이후 기록은 구조팀 카메라로 이어집니다.')}
+      <div class="pv-b"><button class="btn pri" data-act="close" id="mok">확인</button><span class="pv-esc">Esc</span></div></div></div>`; $('#mok').focus(); return; }
   $('#modal').innerHTML = !m ? '' : `<div class="modal" style="--c:${m.c}"><div class="pv" role="alertdialog" aria-label="${m.h}"><span class="pv-l">RESCUE REPORT</span><h2 class="pv-h">${m.h}</h2><p class="pv-s">${esc(P.name)} 사원 · ${esc(P.team)}</p>
     <div class="pv-card"><div><div class="mscn">${pix('pd',96,LK(),m.img==='down'?'down':'')}</div></div></div>
     <ol class="pv-st">${m.steps.map((s,i)=>`<li><small>STEP ${i+1}</small>${s}</li>`).join('')}</ol><div class="pv-b"><button class="btn pri" data-act="close" id="mok">확인</button><span class="pv-esc">Esc</span></div></div></div>`;
@@ -4839,10 +4867,11 @@ function check(){
   { const b = stFix(); if(b) toast(`능력치는 ${STMAX}까지예요. 넘친 ${b}점은 능력치 점수로 돌려드렸어요.`); }
   S.hp = Math.min(maxHp(), S.hp); S.ero = Math.max(S.eroLock||0, S.ero);
   { const tr = eroTier(); if(tr > (S.eroTier||0) && S.ero < 100) toast(ERO_HINT[tr]); S.eroTier = tr; }
-  if(S.ero >= 100 && !S.mut){ S.ex = null; S.auto = null; S.disp = null; G.mv = null; S.mut = {n:P.name, tm:now()};
+  if(S.ero >= 100 && !S.mut){ const ex = S.ex && !S.ex.fin ? S.ex : null; S.mut = {n:P.name, tm:now(), at:ex ? `${MAPS[ex.m].f} ${MAPS[ex.m].n}` : '', log:ex ? ex.log.slice(0,5).reverse() : null, rec:ex ? ex.got.length : 0}; S.ex = null; S.auto = null; S.disp = null; G.mv = null;
     post('work',{sys:1,red:1,t:P.name+' 사원 침식도 100. 변이가 확인되어 사원 등록이 말소됩니다.'}); return true; }
-  if(S.hp <= 0){ S.hp = 1; S.ex = null; G.mv = null; addCond('wound', 1);
-    S.modal = {c:'var(--hp)',img:'down',h:'체력 0',steps:['행동불능','구조팀이 구조해 귀환','체력 1로 소생 · 중상 상태']};
+  if(S.hp <= 0){ const ex = S.ex && !S.ex.fin ? S.ex : null, fail = ex ? {rows:exSum(ex).filter(Boolean).filter(r => r[0] !== '몸 상태' && r[0] !== '도달한 층'), at:`${MAPS[ex.m].f} ${MAPS[ex.m].n}`, log:ex.log.slice(0,5).reverse()} : null;
+    S.hp = 1; S.ex = null; G.mv = null; addCond('wound', 1);
+    S.modal = {c:'var(--hp)',img:'down',h:'체력 0',steps:['행동불능','구조팀이 구조해 귀환','체력 1로 소생 · 중상 상태'],fail};
     post('work',{sys:1,red:1,t:P.name+' 사원 행동불능. 구조팀이 데려왔습니다.'}); return true; }
   return false;
 }
