@@ -2243,6 +2243,13 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .f-fig .px{background:#E3E0D8!important;border:1.5px solid #111;padding:8px;box-sizing:border-box;image-rendering:pixelated}
 .fl6 .f-fig{align-items:flex-start} .fl6 .f-fig p{font-size:13.5px;line-height:1.75;word-break:keep-all;margin:0}
 @media (max-width:700px){ .fl6 .f-fig{flex-direction:column;align-items:center;text-align:center} .fl6 .f-fig .px{width:160px;height:160px} }
+/* 문서고는 화면 폭을 다 씁니다 */
+.v-archive .xpage{max-width:none}
+.v-archive .arcg{grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:28px}
+.v-archive .arcg .crgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.v-archive .arcg .xside{position:sticky;top:12px}
+@media (max-width:980px){ .v-archive .arcg{grid-template-columns:minmax(0,1fr)} .v-archive .arcg .xside{position:static} }
+@media (max-width:700px){ .v-archive .arcg .crgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
