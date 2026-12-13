@@ -3452,7 +3452,8 @@ function load(d){ try{ if(d){ Object.assign(P, d.P||{}); P.team = KW(P.team);
           if(cnt[c] < 6) nf['g'+(c*6+cnt[c]++)] = {s:q.s, u:q.u||0}; else if(e === 3 && k && ITEMS[k]) S.bag[k] = (S.bag[k]||0)+1; }); S.fp = nf; S.farmV = 3; }
       crMove();
       /* 층을 다시 짠 뒤에는 예전 저장의 층 번호가 맞지 않습니다 */
-      if(d.S.mapV !== 2){ S.ex = null; S.auto = null; S.lastEx = null; S.dest = 0; S.autoDest = 0; S.mapV = 2; }
+      if(d.S.mapV !== 2 && d.S.mapV !== 3){ S.auto = null; S.lastEx = null; S.dest = 0; S.autoDest = 0; }
+      if(d.S.mapV !== 3){ S.ex = null; S.mapV = 3; }
       DISP.forEach(s => { if(S.docs[s.cr.id] && !CR(s.cr.id)) CREATURES.push({...s.cr, grade:s.g, at:`${s.ls} ${s.n} (${s.c})`}); }); }
     else if(d.set) Object.assign(S.set, d.set);
     if(d.skin==='light' || d.skin==='night') document.documentElement.dataset.skin=d.skin; } }catch(e){}
@@ -4040,8 +4041,8 @@ const ava = e => { const u = e.snap && e.snap.ph; return okPhoto(u) && u.length 
 
 /* ───────── 바닥 타일 (16칸으로 그리고 32×32로 다듬어 씁니다) ───────── */
 const TS = 16, tcache = {};
-function mk(key, fn){ if(tcache[key]) return tcache[key]; const c = document.createElement('canvas'); c.width = c.height = TS; const x = c.getContext('2d');
-  const R = (a,b,w,h,col) => { x.fillStyle = PX[col]||col; x.fillRect(a,b,w,h); }; fn(R,x); const d = x.getImageData(0,0,TS,TS).data, g = []; for(let b=0;b<TS;b++){ const l = []; for(let a=0;a<TS;a++){ const i = (b*TS+a)*4; l.push(d[i+3] ? 'rgb('+d[i]+','+d[i+1]+','+d[i+2]+')' : null); } g.push(l); }
+function mk(key, fn, pal){ if(tcache[key]) return tcache[key]; const c = document.createElement('canvas'); c.width = c.height = TS; const x = c.getContext('2d');
+  const R = (a,b,w,h,col) => { x.fillStyle = (pal && pal[col])||PX[col]||col; x.fillRect(a,b,w,h); }; fn(R,x); const d = x.getImageData(0,0,TS,TS).data, g = []; for(let b=0;b<TS;b++){ const l = []; for(let a=0;a<TS;a++){ const i = (b*TS+a)*4; l.push(d[i+3] ? 'rgb('+d[i]+','+d[i+1]+','+d[i+2]+')' : null); } g.push(l); }
   const c2 = document.createElement('canvas'); c2.width = c2.height = TS*2; const y = c2.getContext('2d'); up2(g, TS).forEach((l,b) => l.forEach((col,a) => { if(col){ y.fillStyle = col; y.fillRect(a,b,1,1); } })); return tcache[key] = c2; }
 const FLOOR = {
   tile:R => { R(0,0,16,16,'m'); R(0,15,16,1,'d'); R(15,0,1,16,'d'); R(2,2,2,1,'l'); R(9,9,1,1,'l'); },
@@ -4069,7 +4070,56 @@ const TD = {
   C:R => { R(3,3,10,10,'k'); R(4,4,8,4,'m'); R(4,8,8,4,'d'); R(4,4,8,1,'l'); },
   b:R => { R(4,2,8,12,'k'); R(5,3,6,10,'m'); R(6,4,1,1,'k'); R(9,4,1,1,'k'); R(6,7,1,1,'k'); R(9,7,1,1,'k'); R(7,10,2,2,'l'); },
 };
+/* ───────── 층 테마: 색과 바닥·벽·가구 그림을 테마마다 따로 씁니다 ─────────
+   pal은 기본 네 색(k d m l)을 덮어쓰고, td에 없는 가구는 기본 그림을 테마 색으로 칠합니다. open은 방 사이 벽을 틔울 확률 */
+const MAPTH = {}; 'co:B3 B6 B12 B18 B24 B29|sc:B5 B11 B16 B21 B25|po:B10 B15 B19 B26 B30|pl:B7 B9 B20 B23 B28|nap:B4 B14 B31|fo:B8 B13 B17 B22 B27 B32|ca:C01 C02 C03'.split('|').forEach(s => { const [k,v] = s.split(':'); v.split(' ').forEach(id => { MAPTH[id] = k; }); });
+const TH = {
+  co:{pal:{d:'#33383D',m:'#7F888E',l:'#DCE2E4'}, floor:R => FLOOR.tile(R)},
+  sc:{pal:{d:'#4B3927',m:'#A98657',l:'#F0E0B6',g:'#2F4A3A'},
+    floor:R => { R(0,0,16,16,'m'); [3,7,11,15].forEach(y => R(0,y,16,1,'d')); R(5,0,1,3,'d'); R(12,4,1,3,'d'); R(3,8,1,3,'d'); R(10,12,1,3,'d'); R(1,1,3,1,'l'); R(8,9,3,1,'l'); },
+    wallf:R => { R(0,0,16,16,'l'); R(0,0,16,2,'k'); R(0,9,16,1,'d'); R(0,10,16,6,'m'); R(0,10,16,1,'k'); R(4,11,1,5,'d'); R(11,11,1,5,'d'); R(0,15,16,1,'k'); },
+    td:{ k:R => { R(0,2,16,10,'k'); R(1,3,14,8,'g'); R(3,5,5,1,'l'); R(4,7,7,1,'l'); R(0,12,16,1,'m'); R(11,12,3,1,'l'); },
+      T:R => { R(2,2,12,8,'k'); R(3,3,10,5,'l'); R(3,8,10,1,'d'); R(3,10,1,3,'k'); R(12,10,1,3,'k'); R(5,11,6,4,'k'); R(6,12,4,2,'m'); },
+      V:R => { R(1,2,14,13,'k'); R(2,3,12,3,'l'); R(2,6,12,8,'m'); R(2,6,12,1,'d'); R(7,8,2,4,'d'); } }},
+  po:{pal:{d:'#1E4350',m:'#5CA4B0',l:'#DFF3F1'},
+    floor:R => { R(0,0,16,16,'l'); [0,4,8,12].forEach(v => { R(v,0,1,16,'m'); R(0,v,16,1,'m'); }); R(5,9,3,3,'m'); R(13,1,3,3,'m'); },
+    wallf:R => { R(0,0,16,16,'m'); [3,7,11].forEach(y => R(0,y,16,1,'d')); R(0,0,1,16,'d'); R(8,0,1,16,'d'); R(0,0,16,1,'k'); R(0,12,16,3,'l'); R(0,15,16,1,'k'); },
+    water:(R,f) => { R(0,0,16,16,'m'); R(0,0,16,16,'#3F8FA0'); R(2+f*3,4,5,1,'l'); R(9-f*2,10,5,1,'l'); R(5,13,3,1,'d'); R(12,2,2,1,'d'); },
+    td:{ C:R => { R(3,1,10,14,'k'); R(4,2,8,3,'l'); R(4,5,8,9,'m'); [6,8,10,12].forEach(y => R(4,y,8,1,'l')); } }},
+  pl:{pal:{d:'#59344F',m:'#DB8CA7',l:'#FCEBCB',a:'#7FC6C4',y:'#F0C24B'}, chk:1, open:.45,
+    floor:(R,p) => { R(0,0,16,16,p?'a':'m'); R(0,0,16,1,'l'); R(0,0,1,16,'l'); R(0,15,16,1,'d'); R(15,0,1,16,'d'); R(7,13,2,2,p?'m':'a'); },
+    wallf:R => { R(0,0,16,16,'l'); R(0,0,16,2,'k'); [1,5,9,13].forEach(x => R(x,2,2,9,'y')); R(0,11,16,1,'d'); R(0,12,16,4,'a'); R(0,15,16,1,'k'); },
+    td:{ B:R => { R(1,6,7,9,'k'); R(2,7,5,7,'y'); R(8,3,7,12,'k'); R(9,4,5,10,'a'); R(4,1,6,6,'k'); R(5,2,4,4,'m'); R(5,2,4,1,'l'); R(9,4,5,1,'l'); R(2,7,5,1,'l'); },
+      C:R => { R(4,3,8,10,'k'); R(5,4,6,3,'y'); R(5,7,6,5,'a'); R(5,7,6,1,'l'); } }},
+  nap:{pal:{d:'#3B3550',m:'#8F86AE',l:'#EDE6F2'}, floor:R => FLOOR.carpet(R),
+    wallf:R => { R(0,0,16,16,'m'); R(0,0,16,2,'k'); [2,7,12].forEach(x => { R(x,4,2,2,'l'); R(x+1,8,1,1,'l'); }); R(0,12,16,3,'d'); R(0,15,16,1,'k'); }},
+  fo:{pal:{d:'#1E3325',m:'#56794A',l:'#CBD9A6',b:'#6B4A2E'}, open:.85,
+    floor:R => { R(0,0,16,16,'d'); [[2,3],[9,1],[13,6],[5,9],[11,12],[1,13]].forEach(([x,y]) => { R(x,y,1,2,'m'); R(x+1,y+1,1,1,'m'); }); R(7,5,1,1,'l'); R(14,14,1,1,'b'); R(4,14,2,1,'b'); },
+    wall:R => { R(0,0,16,16,'k'); [[1,3],[8,2],[4,9],[11,10],[13,5]].forEach(([x,y]) => { R(x,y,3,2,'d'); R(x+1,y-1,1,1,'d'); }); },
+    wallf:R => { R(0,0,16,16,'k'); R(2,5,2,11,'b'); R(10,4,3,12,'b'); R(12,4,1,12,'k'); R(0,0,16,5,'d'); R(1,1,3,2,'m'); R(7,2,4,2,'m'); R(13,0,2,2,'m'); R(5,4,2,2,'d'); R(0,15,16,1,'k'); R(6,13,2,2,'d'); },
+    water:(R,f) => { R(0,0,16,16,'#16303A'); R(2+f*3,4,5,1,'#4E7F86'); R(9-f*2,10,5,1,'#4E7F86'); R(5,13,3,1,'k'); R(12,2,2,1,'k'); },
+    td:{ P:R => { R(6,9,4,7,'k'); R(7,9,2,6,'b'); R(2,1,12,9,'k'); R(3,2,10,7,'m'); R(4,3,4,2,'l'); R(9,6,3,2,'d'); R(5,7,2,1,'d'); },
+      C:R => { R(4,5,8,9,'k'); R(5,6,6,3,'l'); R(5,9,6,4,'b'); R(7,7,2,1,'b'); },
+      B:R => { for(let i=0;i<8;i++) R(7-i,3+i,2+i*2,1,'k'); for(let i=1;i<8;i++) R(8-i,3+i,i*2,1,'m'); for(let i=1;i<8;i++) R(8-i,3+i,1,1,'l'); R(0,11,16,2,'k'); R(7,6,2,5,'k'); },
+      S:R => { R(7,2,2,13,'k'); R(7,8,2,7,'b'); R(2,3,12,5,'k'); R(3,4,10,3,'l'); R(5,5,6,1,'d'); } }},
+  ca:{pal:{d:'#2D2440',m:'#7A6A98',l:'#E8DBB2',g:'#C9A24A',u:'#3F6FA8',b:'#5A3C2A'}, chk:1, open:.6,
+    floor:(R,p) => { R(0,0,16,16,p?'m':'d'); R(0,0,16,1,p?'l':'m'); R(0,0,1,16,p?'l':'m'); R(7,7,2,2,p?'d':'m'); },
+    wallf:R => { R(0,0,16,16,'m'); R(0,0,16,2,'k'); R(0,6,16,1,'d'); R(0,11,16,1,'d'); R(4,2,1,4,'d'); R(11,7,1,4,'d'); R(6,12,1,3,'d'); R(0,14,16,2,'d'); R(0,15,16,1,'k'); },
+    td:{ k:R => { R(4,1,8,13,'k'); R(5,3,6,10,'u'); R(6,2,4,1,'u'); R(5,3,6,3,'g'); R(7,7,2,3,'r'); R(5,9,6,1,'k'); R(7,2,1,11,'k'); R(10,10,1,3,'g'); },
+      C:R => { R(1,3,14,10,'k'); R(2,4,12,3,'b'); R(2,7,12,5,'d'); R(2,7,12,1,'g'); },
+      M:R => { R(0,0,16,16,'k'); [1,4,7,10,13].forEach((x,i) => { const t = 2+(i%2)*2; R(x,t,2,11-t,'g'); R(x,t,1,11-t,'l'); }); R(1,12,14,3,'b'); R(2,13,12,1,'l'); [4,7,10].forEach(x => R(x,13,1,1,'k')); },
+      V:R => { R(0,4,16,11,'k'); R(0,5,16,3,'l'); R(0,8,16,6,'r'); R(7,8,2,6,'g'); R(4,10,8,1,'g'); } }},
+};
+function thTile(m, k, tx, ty, f){ const T = TH[k], P = T.pal, c = (m.map[ty]||'')[tx]||'#', K = k+'|', par = T.chk ? (tx+ty)&1 : 0, F = R => T.floor(R, par);
+  if(c==='#'){ const b = (m.map[ty+1]||'')[tx]; return b && b!=='#' ? mk(K+'wf', T.wallf||WALLF, P) : mk(K+'w', T.wall||(R => { R(0,0,16,16,'k'); R(0,15,16,1,'d'); }), P); }
+  if(c==='~') return mk(K+'~'+f, R => T.water ? T.water(R,f) : (R(0,0,16,16,'d'), R(2+f*3,4,5,1,'m'), R(9-f*2,10,5,1,'m'), R(5,13,3,1,'k'), R(12,2,2,1,'k')), P);
+  if(c==='.' || c===',') return mk(K+'f'+par, F, P);
+  if(c==='-') return mk(K+'-'+par, R => { F(R); R(7,1,2,14,'l'); }, P);
+  if(c==='x') return mk(K+'x', R => { R(0,0,16,16,'#B9B5AE'); R(0,0,16,1,'k'); R(0,0,1,16,'k'); R(0,15,16,1,'k'); R(15,0,1,16,'k'); R(6,6,3,3,'#8E8A84'); R(9,4,1,3,'#8E8A84'); }, P);
+  return mk(K+c+par, (R,x) => { if(WALLMOUNT.includes(c)) (T.wallf||WALLF)(R); else F(R); ((T.td && T.td[c])||TD[c]||(()=>{}))(R,x); }, P);
+}
 function tileImg(m, tx, ty, f){
+  { const k = m.th || MAPTH[m.id]; if(k && TH[k]) return thTile(m, k, tx, ty, f); }
   const row = m.map[ty]||'', c = row[tx]||'#';
   if(c==='#'){ const b = (m.map[ty+1]||'')[tx]; return b && b!=='#' ? mk('wallf', WALLF) : mk('wall', R => { R(0,0,16,16,'k'); R(0,15,16,1,'d'); }); }
   if(c==='~') return mk('water'+f, R => { R(0,0,16,16,'d'); R(2+f*3,4,5,1,'m'); R(9-f*2,10,5,1,'m'); R(5,13,3,1,'k'); R(12,2,2,1,'k'); });
@@ -4170,7 +4220,7 @@ const GNPC = [
   {spr:'npc',h:'#8C7276',c:'#0E0C0D',once:1,after:'그 사람은 아직 길을 찾고 있다.',t:['서류 가방을 든 사원이 서성인다.','"저 올라가는 길인데, 엘리베이터가 어느 쪽이었죠?"'],ch:[{l:'알려 준다',r:{t:'고맙다고 하더니 반대쪽으로 걸어간다.',ero:4}},{l:'모른다고 한다',r:{t:'"그렇죠. 저도 사흘째예요." 그 사람이 웃는다.',ero:6}}]},
 ];
 function genTry(mi, seed){
-  const B = MAPS[mi], R = rng32(seed), ri = (a,b) => a + Math.floor(R()*(b-a+1)), rp = a => a[ri(0,a.length-1)];
+  const B = MAPS[mi], OPN = (TH[B.th || MAPTH[B.id]]||{}).open||0, R = rng32(seed), ri = (a,b) => a + Math.floor(R()*(b-a+1)), rp = a => a[ri(0,a.length-1)];
   const sh = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = ri(0,i); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const all = B.map.join(''), fc = (all.split(',').length > all.split('.').length) ? ',' : '.';
   const [nc,nr] = rp([[2,2],[3,2],[3,2],[2,3],[3,2]]);
@@ -4186,7 +4236,7 @@ function genTry(mi, seed){
   let merged = 0;
   sh(edges).forEach(([a,b,k]) => { const fa = find(a), fb = find(b), tree = fa !== fb; if(!tree && R() > .22) return; par[fa] = fb; adj[a].push(b); adj[b].push(a);
     const A = rooms[a];
-    if(tree && !merged && rooms.length > 4 && R() < .3){ merged = 1; if(k==='h') for(let y=A.t+1;y<=A.b-1;y++){ g[y][A.rr+1] = fc; keep(A.rr+1,y); } else for(let x=A.l+2;x<=A.rr-1;x++){ g[A.b+1][x] = fc; keep(x,A.b+1); } return; }
+    if(tree && ((OPN && R() < OPN) || (!merged && rooms.length > 4 && R() < .3))){ merged++; if(k==='h') for(let y=A.t+1;y<=A.b-1;y++){ g[y][A.rr+1] = fc; keep(A.rr+1,y); } else for(let x=A.l+2;x<=A.rr-1;x++){ g[A.b+1][x] = fc; keep(x,A.b+1); } return; }
     let x, y; if(k==='h'){ x = A.rr+1; y = ri(A.t+1, A.b); } else { y = A.b+1; x = ri(A.l+2, A.rr-1); }
     g[y][x] = fc; keep(x,y); doors.push([x,y]);
     if(R() < .3){ const x2 = k==='h' ? x : x-1, y2 = k==='h' ? y-1 : y; if(k==='h' ? y2 > A.t : x2 > A.l+1){ g[y2][x2] = fc; keep(x2,y2); } } });
@@ -4455,8 +4505,6 @@ function gDraw(ts){
   const base = {down:'pd', up:'pu', left:'ps', right:'ps'}[ex.dir];
   G.sx = Math.round(px-cx); G.sy = Math.round(py-cy);
   x.drawImage(spCanvas(base+wf, {...LK(), flip:ex.dir==='right'}), G.sx, G.sy - (wf ? 1 : 0));
-  /* 모든 층이 어둡고 내 주변만 보인다. 불 꺼진 층은 더 좁게, 손전등을 들면 넓게 */
-  { const r = ex.dim ? 24 : m.dark ? (ex.torch ? 58 : 36) : (ex.torch ? 76 : 50); x.drawImage(darkMask(r), G.sx+8-VW, G.sy+8-VH, VW*2, VH*2); }
   /* 바라보는 칸에 살필 것이 있으면 작은 화살표 */
   if(!gBusy() && !G.mv){ const [dx,dy] = DIRV[ex.dir], i = evAt(ex.x+dx, ex.y+dy), t = tileAt(ex.x+dx, ex.y+dy);
     if((i >= 0 && !ex.done[i]) || t==='E'){ const ax = (ex.x+dx)*16-cx+5, ay = (ex.y+dy)*16-cy-6+(f?1:0); x.fillStyle = PX.l; x.fillRect(ax,ay,6,1); x.fillRect(ax+1,ay+1,4,1); x.fillRect(ax+2,ay+2,2,1); x.fillStyle = PX.k; x.fillRect(ax-1,ay-1,8,1); } }
@@ -5426,7 +5474,7 @@ const gtabs = () => `<div class="gtabs">${[['self','직접 탐사','지도를 �
 const signBox = (a,b) => `<div class="sign"><div><div class="k">신청</div><div class="s">${a}</div></div><div><div class="k">팀장</div><div class="s">${b}</div></div></div>`;
 const stampYoon = '<span class="stamp" style="transform:rotate(7deg)">윤<br>도현</span>';
 const stampMe = (cls='') => `<span class="stamp ${cls}" style="transform:rotate(-6deg)">${esc(P.name.slice(0,3))}</span>`;
-const torchRow = (i) => S.bag.torch ? `<button class="ck${S.takeTorch?' on':''}" data-act="torch"><i>${S.takeTorch?'✓':''}</i>손전등 · 판정 주사위 합 +3, 어두운 곳이 넓게 보임 · 내구도 ${tDur()}/100${S.bag.torch > 1 ? ' · 예비 '+(S.bag.torch-1)+'개' : ''}</button><div class="sub">${i == null ? '' : `이 층은 ${GRADES[MAPS[i].g]} 등급이라 손전등이 ${tMulOf(i) === 1 ? '보통 속도로' : tMulOf(i) < 1 ? '천천히 ('+tMulOf(i)+'배)' : '빨리 ('+tMulOf(i)+'배)'} 닳아요. `}부서지면 예비 손전등을 바로 꺼내 써요.</div>` : '<span class="ck off"><i></i>손전등 없음 · 2F 매점에서 삽니다</span>';
+const torchRow = (i) => S.bag.torch ? `<button class="ck${S.takeTorch?' on':''}" data-act="torch"><i>${S.takeTorch?'✓':''}</i>손전등 · 판정 주사위 합 +3 · 내구도 ${tDur()}/100${S.bag.torch > 1 ? ' · 예비 '+(S.bag.torch-1)+'개' : ''}</button><div class="sub">${i == null ? '' : `이 층은 ${GRADES[MAPS[i].g]} 등급이라 손전등이 ${tMulOf(i) === 1 ? '보통 속도로' : tMulOf(i) < 1 ? '천천히 ('+tMulOf(i)+'배)' : '빨리 ('+tMulOf(i)+'배)'} 닳아요. `}부서지면 예비 손전등을 바로 꺼내 써요.</div>` : '<span class="ck off"><i></i>손전등 없음 · 2F 매점에서 삽니다</span>';
 const exNo = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return [`탐사-${d.getFullYear()}-${z(d.getMonth()+1)}${z(d.getDate())}`, `${d.getFullYear()}. ${z(d.getMonth()+1)}. ${z(d.getDate())}.`]; };
 const EX_WHY = ['정보수집','크리처 조사','길 확인','그냥 궁금해서'];
 function destPanel(i){ const gs = [...new Set(MAPS.map(d => d.g))].sort();
@@ -5450,7 +5498,7 @@ function selfView(){
       <div class="xf-body"><table class="f">
         <tr><th>신청자</th><td><span class="pen">${esc(P.name)}</span> &nbsp;${esc(P.team)} · ${P.id}</td></tr>
         <tr><th>신청일</th><td>${day}</td></tr>
-        <tr><th>행선지</th><td><div class="dsel"><span class="df">${m.f}</span><b>${esc(m.n)}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span>${m.dark?'<span class="tg">불 꺼짐</span>':''}<button class="dsel-b" data-act="destopen" aria-expanded="${S.destOpen?'true':'false'}">${S.destOpen?'접기 ▴':`탐사 위치 바꾸기 ▾`}</button></div>${S.destOpen ? destPanel(i) : `<div class="sub">갈 수 있는 곳 ${MAPS.length}곳 가운데 하나예요.</div>`}</td></tr>
+        <tr><th>행선지</th><td><div class="dsel"><span class="df">${m.f}</span><b>${esc(m.n)}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><button class="dsel-b" data-act="destopen" aria-expanded="${S.destOpen?'true':'false'}">${S.destOpen?'접기 ▴':`탐사 위치 바꾸기 ▾`}</button></div>${S.destOpen ? destPanel(i) : `<div class="sub">갈 수 있는 곳 ${MAPS.length}곳 가운데 하나예요.</div>`}</td></tr>
         <tr><th>사유</th><td>${EX_WHY.map((w,k) => `<button class="ck r${(S.exWhy||0)===k?' on':''}" data-act="exwhy" data-v="${k}"><i>${(S.exWhy||0)===k?'●':''}</i>${w}</button>`).join('')}</td></tr>
         <tr><th>가져갈 것</th><td>${torchRow(S.dest)}</td></tr>
         <tr><th>자동 사용</th><td>${careForm()}</td></tr>
