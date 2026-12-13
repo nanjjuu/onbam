@@ -5865,11 +5865,13 @@ function edAfter(){ crRetire(); { const D = k => { try{ return JSON.parse(EDDEF[
     { const DI = D('ITEMS')||{}, DC = D('CROPS')||[], DR = D('RECIPES')||[], DG = D('GEAR')||{}, NEWOUT = ['baekban','psoup','sandwich','soymilk','salad','jamtoast','applepie','pstew','mutang','risotto','herbtea','ade','spie','lotusjuk'];
       if(DC.length && !CROPS.every(c => c && c.c && c.k)) CROPS.splice(0, CROPS.length, ...DC);
       DR.forEach(d => { if(NEWOUT.includes(d.out) && !RECIPES.some(r => r.out === d.out)) RECIPES.push(d); });
-      const need = new Set(['kit','gauze','neutral','earplug','ghpass','unbind','seed','sprout']); CROPS.forEach(c => need.add(c.k)); RECIPES.forEach(r => { need.add(r.out); Object.keys(r.need||{}).forEach(k => need.add(k)); });
+      const need = new Set(['kit','gauze','neutral','earplug','ghpass','unbind','seed','sprout','recall']); CROPS.forEach(c => need.add(c.k)); RECIPES.forEach(r => { need.add(r.out); Object.keys(r.need||{}).forEach(k => need.add(k)); });
       need.forEach(k => { if(!ITEMS[k] && DI[k]) ITEMS[k] = DI[k]; });
       ['ghat','trowel','cgloves','apron','rboots'].forEach(k => { if(!GEAR[k] && DG[k]) GEAR[k] = DG[k]; });
       if(GEAR.w_pillow && !GEAR.w_pillow.trait && DG.w_pillow) GEAR.w_pillow = DG.w_pillow;
       if(typeof COND === 'object'){ const DN = D('COND')||{}; Object.keys(DN).forEach(k => { if(!COND[k]) COND[k] = DN[k]; }); } }
+    /* 손전등 1000 Zz · 어두운 탐사지 설명 (예전에 저장해 둔 표에도 한 번만 반영) */
+    if(ITEMS.torch && !ITEMS.torch.v1000){ ITEMS.torch.price = 1000; ITEMS.torch.d = '판정 주사위 +3 · 어두운 탐사지에서 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; ITEMS.torch.v1000 = 1; }
     if(ITEMS.calm && !ITEMS.calm.v10){ ITEMS.calm.ero = -10; ITEMS.calm.d = '침식도 −10'; ITEMS.calm.v10 = 1; }
     if(TEAMS.some(t => TEAMOLD[t])){ TEAMS.splice(0, TEAMS.length, ...TEAMNEW); }
     if(ITEMS.torch && /\+10%/.test(ITEMS.torch.d||'')) ITEMS.torch.d = '판정 주사위 +3 · 시야 넓게 · 내구도 100, 다 닳으면 부서짐'; }
