@@ -2481,6 +2481,18 @@ body{background:#fff!important}
 .pv-b{color:#bbb!important;font-size:13px!important}
 @media (max-width:700px){ #popx .pv,.modal .pv{padding:22px 18px} .pv-dl>div,.pv-st li{grid-template-columns:96px minmax(0,1fr)} }
 body:has(#popx:not([hidden])) #onair,body:has(#modal .modal) #onair{display:none!important}
+
+/* 1:1 대화: 캐릭터 / 오너 칸 */
+.mth .dmsw{margin-left:auto;display:inline-flex;border:1.5px solid #111}
+.mth .dmsw button{width:auto!important;height:auto!important;border-radius:0!important;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;background:#fff;color:#111;cursor:pointer;position:relative}
+.mth .dmsw button+button{border-left:1.5px solid #111}
+.mth .dmsw button.on{background:#111!important;color:#fff}
+.mth .dmsw em{font-style:normal;font-size:10px;background:#B3261E;color:#fff;border-radius:8px;padding:0 5px;margin-left:5px}
+.dmhint{flex:none;font-size:12px;color:#666;padding:6px 12px;border-bottom:1px dashed #ccc;background:#fafafa}
+.chat.ooc{background:repeating-linear-gradient(45deg,#fff 0 10px,#f6f6f4 10px 20px)}
+.chat.ooc .msg{background:#fff!important;color:#111!important;border:1.5px dashed #888!important}
+.chat.ooc .msg.me{border-color:#111!important}
+.chat.ooc .msg .who,.chat.ooc .msg .t{color:#666!important}
 </style>
 </head>
 <body>
@@ -4214,12 +4226,16 @@ function msgrHTML(){
       return `<button class="mr" data-act="mroom" data-v="${k}">${who?`<div class="pho">${portrait(who.hair,who.cloth)}</div>`:'<span class="mic">#</span>'}<div><b>${r.dm?esc(r.n):'# '+r.n}</b><small>${l?esc(l.sys?l.t:(l.me?'나':l.who)+': '+l.t):'대화가 없습니다'}</small></div><span class="rt">${l&&l.tm?l.tm:''}${r.un?`<em>${r.un}</em>`:''}</span></button>`; };
     const lc = CL.chat.list[CL.chat.list.length-1], all = wide ? '' : `<button class="mr" data-act="mroom" data-v="all"><span class="mic">@</span><div><b>전체 채팅</b><small>${lc ? esc(lc.who+': '+lc.body) : '접속한 사원 모두와'}</small></div><span class="rt">${CL.chat.un?`<em>${CL.chat.un}</em>`:''}</span></button>`;
     const peers = (CL.roster||[]).filter(e => CL.user && e.user_id !== CL.user.id).map(e => { const L = dmWith(e.user_id), l = L[L.length-1]; return [e, l]; }).sort((a,b) => ((b[1]||{}).id||0) - ((a[1]||{}).id||0));
-    body = `<div class="mlh">채널</div>${all}${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}<div class="mlh" style="margin-top:16px">1:1 <span>${peers.length}</span></div>${CL.dm.off && CL.admin ? '<p class="gc-n">1:1 대화 표(dm)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.</p>' : ''}${peers.map(([e,l]) => `<button class="mr" data-act="mroom" data-v="u:${e.user_id}"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b><small>${l ? esc((l.from_user === CL.user.id ? '나' : l.from_who)+': '+l.body) : '아직 나눈 대화가 없어요'}</small></div><span class="rt">${l ? stamp(l.created_at) : ''}${dmUn(e.user_id) ? `<em>${dmUn(e.user_id)}</em>` : ''}</span></button>`).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
+    body = `<div class="mlh">채널</div>${all}${keys.filter(k=>!S.rooms[k].dm).map(row).join('')}<div class="mlh" style="margin-top:16px">1:1 <span>${peers.length}</span></div>${CL.dm.off && CL.admin ? '<p class="gc-n">1:1 대화 표(dm)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.</p>' : ''}${peers.map(([e,l]) => `<button class="mr" data-act="mroom" data-v="u:${e.user_id}"><div class="pho">${ava(e)}</div><div><b>${esc(e.name)}</b><small>${l ? esc((l.from_user === CL.user.id ? '나' : l.from_who)+': '+dmPrev(l.body)) : '아직 나눈 대화가 없어요'}</small></div><span class="rt">${l ? stamp(l.created_at) : ''}${dmUn(e.user_id) ? `<em>${dmUn(e.user_id)}</em>` : ''}</span></button>`).join('') || '<p class="gc-n">아직 다른 사원이 없어요.</p>'}`;
   } else if(M.tab==='msg' && String(M.room).startsWith('u:')){
     thread = true; const pid = M.room.slice(2), pe = (CL.roster||[]).find(e => e.user_id === pid), L = dmWith(pid); if(L.length){ (S.dmRead || (S.dmRead = {}))[pid] = Math.max(S.dmRead[pid]||0, L[L.length-1].id); S.alerts = (S.alerts||[]).filter(a => a.k !== 'dm:'+pid); }
-    body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>${esc(pe ? pe.name : '사원')}</b><small>둘만 보는 1:1 대화</small></div>
-      <div class="chat" id="chat">${L.length ? L.map(m => `<div class="msg${m.from_user === CL.user.id ? ' me' : ''}"><span class="who">${esc(m.from_user === CL.user.id ? P.name : m.from_who)}<span class="t">${stamp(m.created_at)}</span></span>${esc(m.body)}</div>`).join('') : `<div class="sys">${CL.dm.off ? '1:1 대화를 준비하고 있어요.' : '첫마디를 건네 보세요.'}</div>`}</div>
-      <form class="inp" id="dmform" data-to="${esc(pid)}"><input id="say" maxlength="500" autocomplete="off" placeholder="${esc(pe ? pe.name : '사원')} 님에게" aria-label="1:1 메시지"><button class="btn sm" type="submit">보내기</button></form>`;
+    const o = M.side === 'o', SD = S.dmSide || (S.dmSide = {}), sd = SD[pid] || (SD[pid] = {c:0, o:0}), mine = L.filter(m => dmO(m.body) === o), other = L.filter(m => dmO(m.body) !== o && m.from_user === pid && m.id > sd[o ? 'c' : 'o']).length;
+    if(mine.length) sd[o ? 'o' : 'c'] = Math.max(sd[o ? 'o' : 'c'], mine[mine.length-1].id);
+    const nm = pe ? pe.name : '사원';
+    body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>${esc(nm)}</b><span class="dmsw" role="tablist"><button role="tab" class="${o?'':'on'}" data-act="dmside" data-v="c">캐릭터${!o && 0 ? '' : (o && other ? `<em>${other}</em>` : '')}</button><button role="tab" class="${o?'on':''}" data-act="dmside" data-v="o">오너${!o && other ? `<em>${other}</em>` : ''}</button></span></div>
+      <div class="dmhint">${o ? '오너끼리 나누는 이야기예요. 캐릭터 대화와 섞이지 않아요.' : '캐릭터로 나누는 대화예요.'}</div>
+      <div class="chat${o?' ooc':''}" id="chat">${mine.length ? mine.map(m => `<div class="msg${m.from_user === CL.user.id ? ' me' : ''}"><span class="who">${esc(m.from_user === CL.user.id ? P.name : m.from_who)}${o ? ' 오너' : ''}<span class="t">${stamp(m.created_at)}</span></span>${esc(dmTxt(m.body))}</div>`).join('') : `<div class="sys">${CL.dm.off ? '1:1 대화를 준비하고 있어요.' : o ? '오너끼리 첫마디를 건네 보세요.' : '첫마디를 건네 보세요.'}</div>`}</div>
+      <form class="inp" id="dmform" data-to="${esc(pid)}" data-ooc="${o?1:''}"><input id="say" maxlength="490" autocomplete="off" placeholder="${o ? `${esc(nm)} 오너에게 (오너 대화)` : `${esc(nm)} 님에게`}" aria-label="1:1 메시지"><button class="btn sm" type="submit">보내기</button></form>`;
   } else if(M.tab==='msg' && M.room==='all'){
     thread = true; CL.chat.un = 0;
     body = `<div class="mth"><button data-act="mback" aria-label="대화방 목록으로">${SVGI(IC.back)}</button><b>전체 채팅</b><small>접속한 사원 모두에게 보여요</small></div><div class="chat" id="gcl">${chatRows()}</div>${chatForm()}`;
@@ -4889,14 +4905,15 @@ const dmPeer = r => r.from_user === CL.user.id ? r.to_user : r.from_user;
 const dmWith = id => CL.dm.list.filter(r => dmPeer(r) === id);
 const dmUn = id => { const seen = (S.dmRead||{})[id] || 0; return CL.dm.list.filter(r => r.from_user === id && r.id > seen).length; };
 const dmUnAll = () => { const me = CL.user && CL.user.id, R = S.dmRead || {}; return CL.dm.list.filter(r => r.to_user === me && r.id > (R[r.from_user]||0)).length; };
+const OOC = '[오너] ', dmO = b => String(b||'').startsWith(OOC), dmTxt = b => dmO(b) ? String(b).slice(OOC.length) : String(b||''), dmPrev = b => (dmO(b) ? '(오너) ' : '') + dmTxt(b);
 async function pullDM(){ if(!sb || !CL.user) return; const D = CL.dm, me = CL.user.id;
   try{ const {data, error} = await sb.from('dm').select('id,from_user,to_user,from_who,body,created_at').order('id',{ascending:false}).limit(400); if(error){ D.off = 1; return; }
     const rows = (data||[]).filter(r => r.from_user === me || r.to_user === me).sort((a,b) => a.id - b.id), top = rows.length ? rows[rows.length-1].id : 0, was = D.list.length ? D.list[D.list.length-1].id : 0; D.off = 0;
     if(S.dmLast == null){ S.dmLast = top; S.dmRead = S.dmRead || {}; rows.forEach(r => { if(r.to_user === me) S.dmRead[r.from_user] = Math.max(S.dmRead[r.from_user]||0, r.id); }); }
     const seeing = id => S.msg.open && S.msg.tab === 'msg' && S.msg.room === 'u:'+id;
-    rows.filter(r => r.to_user === me && r.id > S.dmLast).forEach(r => { if(!seeing(r.from_user) && S.set.dm !== false) alertAdd({k:'dm:'+r.from_user, h:'메신저 · 1:1', t:`${r.from_who}: ${String(r.body).slice(0,36)}`, a:'dm', v:r.from_user}); });
+    rows.filter(r => r.to_user === me && r.id > S.dmLast).forEach(r => { if(!seeing(r.from_user) && S.set.dm !== false) alertAdd({k:'dm:'+r.from_user, h:'메신저 · 1:1', t:`${r.from_who}: ${dmPrev(r.body).slice(0,36)}`, a:'dm', v:r.from_user}); });
     if(top > S.dmLast) S.dmLast = top; if(top !== was || rows.length !== D.list.length){ D.list = rows; if(typeof paintMsgr === 'function') paintMsgr(); } }catch(e){ D.off = 1; } }
-async function sendDM(to, t){ t = String(t||'').trim().slice(0,500); if(!t || !sb || !to) return; const {error} = await sb.from('dm').insert({to_user:to, from_who:bdWho(), body:t}); if(error){ toast(CL.dm.off ? '1:1 대화 표가 아직 준비되지 않았어요.' : '보내지 못했어요.'); return; } await pullDM(); paintMsgr(); }
+async function sendDM(to, t, ooc){ t = String(t||'').trim().slice(0,490); if(!t || !sb || !to) return; const {error} = await sb.from('dm').insert({to_user:to, from_who:bdWho(), body:(ooc ? OOC : '') + t}); if(error){ toast(CL.dm.off ? '1:1 대화 표가 아직 준비되지 않았어요.' : '보내지 못했어요.'); return; } await pullDM(); paintMsgr(); }
 
 /* 5F 우편함 (mail 표): 편지에 아이템과 잠열을 붙여 보낸다 */
 CL.mbx = {list:[], off:0, busy:false, d:{to:'', b:'', z:''}, att:{}};
@@ -5603,6 +5620,7 @@ const ACT = {
   mtab(el){ S.msg.tab = el.dataset.v; if(el.dataset.v==='msg' && S.msg.room && S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); },
   mroom(el){ S.msg.room = el.dataset.v; if(S.rooms[S.msg.room]) S.rooms[S.msg.room].un = 0; paintMsgr(); const f = $('#say') || $('#gcin'); if(f) f.focus(); },
   mback(){ S.msg.room = null; paintMsgr(); },
+  dmside(el){ S.msg.side = el.dataset.v === 'o' ? 'o' : 'c'; paintMsgr(); const i = $('#say'); if(i) i.focus(); },
   dm(el){ const n = el.dataset.n, k = 'dm-'+n, p = PEOPLE.find(x=>x.n===n);
     if(!S.rooms[k]) S.rooms[k] = {n, dm:1, d:p.team, un:0, list:[]};
     S.msg = {open:true, tab:'msg', room:k}; S.rooms[k].un = 0; paintMsgr(); $('#say').focus(); },
@@ -5681,7 +5699,7 @@ document.addEventListener('submit', e => {
     sb.auth.updateUser({password:a}).then(r => { toast(r && r.error ? '암호를 바꾸지 못했어요. ' + (r.error.message||'') : '암호를 바꿨어요.'); if(!(r && r.error)){ $('#pw1').value = ''; $('#pw2').value = ''; } }).catch(() => toast('암호를 바꾸지 못했어요.')); return; }
   if(e.target.id === 'repform'){ const b = $('#rep-b').value.trim().slice(0,1000), k = (e.target.querySelector('[name=rk]:checked')||{}).value === 'idea' ? 'idea' : 'bug'; if(!b){ toast('내용을 적어 주세요.'); return; }
     sb.from('reports').insert({who:bdWho(), kind:k, body:b}).then(r => { if(r.error){ toast('보내지 못했어요. 제보함이 아직 준비되지 않았을 수 있어요.'); return; } CL.rep.sent = '보냈어요. 관리자가 확인할 거예요. 고마워요.'; render(); if(CL.admin) pullReports(); }); return; }
-  if(e.target.id === 'dmform'){ const i = $('#say'), t = i.value; i.value = ''; sendDM(e.target.dataset.to, t); return; }
+  if(e.target.id === 'dmform'){ const i = $('#say'), t = i.value; i.value = ''; sendDM(e.target.dataset.to, t, !!e.target.dataset.ooc); return; }
   if(e.target.classList.contains('bd-rf')){ const b = e.target.querySelector('textarea').value.trim().slice(0,1000); if(!b) return; e.target.querySelector('textarea').value = ''; CL.bd.re = null; bdRun(sb.from('board').insert({parent:+e.target.dataset.id, who:bdWho(), body:b}), '답글을 달지 못했어요.').then(ok => { if(ok){ rpCount(b); paintBoard(true); } }); return; }
   if(e.target.classList.contains('bd-ef')){ const id = +e.target.dataset.id, r = CL.bd.list.find(x => x.id === id), b = e.target.querySelector('[name=b]').value.trim().slice(0,1000), ti = e.target.querySelector('[name=t]'); if(!r || !b) return;
     const old = CL.bd.list.find(x => x.id === id), mk0 = old && BDL.exec(old.body||''); const row = {body:((mk0 ? mk0[0].replace(/\n?$/,'\n') : '') + b).slice(0,1000), updated_at:new Date().toISOString()}; if(ti){ const t = ti.value.trim().slice(0,40); if(!t) return; row.title = t; } CL.bd.edit = null; bdRun(sb.from('board').update(row).eq('id', id), '고치지 못했어요.'); return; }
