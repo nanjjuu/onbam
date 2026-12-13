@@ -3642,7 +3642,7 @@ function gFx(kind, txt){
   const f = document.createElement('span'); f.className = 'gflt' + (kind==='heal' ? ' up' : ''); f.textContent = txt;
   f.style.left = (G.sx+8)/VW*100+'%'; f.style.top = (G.sy)/VH*100+'%'; w.appendChild(f); setTimeout(()=>f.remove(), 1000);
 }
-function finishEx(){ const ex = S.ex, m = MM(); ex.fin = 1; G.held = []; CL.fin = 0;
+function finishEx(){ const ex = S.ex, m = MM(); ex.fin = 1; ex.t1 = Date.now(); G.held = []; CL.fin = 0;
   post('work',{sys:1,t:`${P.name} 사원이 ${m.f} ${m.n}에서 복귀했습니다. 채운 기록 ${ex.got.length}칸.`}); S.didExplore = true; render(); }
 function gDraw(ts){
   const cv = document.getElementById('gm'); if(!cv || !S.ex) return;
@@ -4663,7 +4663,7 @@ function selfView(){
 }
 const hudHTML = () => { const ex = S.ex, m = MAPS[ex.m]; return `<span class="hf">${m.f}</span><span class="hg"><em>체력</em><i><b style="width:${S.hp/maxHp()*100}%"></b></i>${S.hp}</span><span class="hg e"><em>침식</em><i><b style="width:${S.ero}%"></b></i>${S.ero}</span>${ex.torch?`<span class="hg t${tDur()<=20?' low':''}" aria-label="손전등 내구도"><em>손전등</em><i><b style="width:${tDur()}%"></b></i>${tDur()}</span>`:''}`; };
 const paintHud = () => { const h = document.getElementById('hud'); if(h && S.ex) h.innerHTML = hudHTML(); };
-const exDur = ex => { if(!ex.t0) return ''; const t = Math.max(0, Math.floor((Date.now() - ex.t0)/1000)), z = n => String(n).padStart(2,'0'); return `${z(Math.floor(t/3600))}:${z(Math.floor(t/60)%60)}:${z(t%60)}`; };
+const exDur = ex => { if(!ex.t0) return ''; const t = Math.max(0, Math.floor(((ex.t1 || Date.now()) - ex.t0)/1000)), z = n => String(n).padStart(2,'0'); return `${z(Math.floor(t/3600))}:${z(Math.floor(t/60)%60)}:${z(t%60)}`; };
 const sgnD = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 const pvRows = L => `<dl class="pv-dl">${L.filter(Boolean).map(([k,v,c]) => `<div${c?` class="${c}"`:''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const cctvHTML = (log, tail) => `<details class="cctv"><summary>마지막 CCTV 확인</summary><div class="cctv-b"><span class="cctv-r">● REC</span>${(log||[]).length ? `<ol>${log.map(l => `<li class="${l.bad?'bad':''}"><time>${l.tm||'--:--'}</time><span>${esc(l.t)}</span></li>`).join('')}</ol>` : '<p>남은 기록이 없습니다. 카메라가 닿지 않는 곳이었어요.</p>'}<p class="cctv-e">${tail}</p></div></details>`;
@@ -4675,7 +4675,7 @@ function finCards(){ const ex = S.ex, out = [], cnt = {};
   ex.items.forEach(k => { cnt[k] = (cnt[k]||0) + 1; });
   Object.keys(cnt).forEach(k => { const it = ITEMS[k] || {}; out.push({img:pix(k,40), t:it.n || k, s:it.d || '', n:cnt[k]}); });
   return out; }
-function finHTML(){ const ex = S.ex, m = MAPS[ex.m], L = finCards(), i = Math.min(CL.fin|0, L.length), all = i >= L.length;
+function finHTML(){ const ex = S.ex, m = MAPS[ex.m], L = finCards(), i = Math.min(CL.fin|0, L.length), all = i >= L.length || L.length <= 1;
   const card = c => `<div class="fcard${c.doc?' doc':''}"><div>${c.n?`<span class="n">×${c.n}</span>`:''}<span class="ic">${c.img}</span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div></div>`;
   const d = new Date(), tm = `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   return `<div class="gfin"><div class="pv" role="dialog" aria-label="탐사 결과"><span class="pv-l">EXPEDITION REPORT</span><h2 class="pv-h">복귀 완료</h2><p class="pv-s">정상적으로 퇴근 처리되었습니다. · ${tm}</p>${pvRows(exSum(ex))}
