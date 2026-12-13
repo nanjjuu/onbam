@@ -2250,6 +2250,7 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .v-archive .arcg .xside{position:sticky;top:12px}
 @media (max-width:980px){ .v-archive .arcg{grid-template-columns:minmax(0,1fr)} .v-archive .arcg .xside{position:static} }
 @media (max-width:700px){ .v-archive .arcg .crgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.keep6{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;font-weight:600} .keep6 label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px} .keep6 input{width:16px;height:16px;accent-color:#111;margin:0}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -3504,22 +3505,25 @@ const AUTH_ERR = [[/invalid login/i,'메일이나 비밀번호가 맞지 않습�
 const authMsg = e => { const m = (e && e.message) || ''; const f = AUTH_ERR.find(x=>x[0].test(m)); return f ? f[1] : '처리하지 못했습니다. ' + m; };
 async function boot(){
   await pullContent();
+  if(!CL.mail) CL.mail = lsGet('onbam-mail') || '';
   if(sb){ try{ const {data} = await sb.auth.getSession(); if(data && data.session) await enter(data.session.user); }catch(e){ CL.err = '서버에 연결하지 못했습니다. 잠시 뒤에 새로 고쳐 주세요.'; } }
-  CL.ready = true; render(); try{ mkMid(); }catch(e){}
+  CL.ready = true; if(lsGet('onbam-auto') === '1' && CL.user && CL.loaded && !S.resigned && !S.in){ render(); ACT.login(); } else render(); try{ mkMid(); }catch(e){}
 }
+const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, lsSet = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} };
 async function authSubmit(){
   if(CL.busy || !sb) return; const mail = $('#au-mail').value.trim(), pw = $('#au-pw').value, nm = CL.mode==='up' ? $('#au-name').value.trim() : '';
   if(CL.mode==='up') nuSync();
   CL.mail = mail; CL.name = nm; CL.err = ''; CL.busy = true; render();
   try{
     if(CL.mode==='up'){
-      if(!nm) throw {message:'사원 이름을 적어 주세요.'};
+      if(!nm) throw {message:'사원 이름을 적어 주세요.'}; lsSet('onbam-mail', mail);
       const {data, error} = await sb.auth.signUp({email:mail, password:pw, options:{data:{name:nm}, emailRedirectTo:location.origin + location.pathname}});
       if(error) throw error;
       if(data.user && data.user.identities && !data.user.identities.length) throw {message:'already registered'};
       if(!data.session){ CL.mode = 'in'; CL.busy = false; CL.err = '인증 메일을 보냈습니다. 메일함의 링크를 누른 다음 출근해 주세요.'; render(); return; }
       await enter(data.session.user);
     } else {
+      const km = $('#au-keepmail'), au = $('#au-auto'); lsSet('onbam-mail', km && !km.checked ? '' : mail); lsSet('onbam-auto', au && au.checked ? '1' : null);
       const {data, error} = await sb.auth.signInWithPassword({email:mail, password:pw}); if(error) throw error;
       await enter(data.session.user);
     }
@@ -4927,7 +4931,7 @@ V.login = () => {
   else body = `<form id="authform"><div class="c-b"><div class="c-ph dot"><span>자캐 사진 붙이는 곳</span></div>
       <div class="c-f"><label class="lbl" for="au-mail"><i class=shp></i>MAIL 메일</label><input class="ul6" id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}">
         <label class="lbl" for="au-pw"><i class=shp></i>PASSWORD 암호</label><input class="ul6" id="au-pw" type="password" autocomplete="current-password" required minlength="6">
-        <div class="lbl"><i class=shp></i>DEPT 부서</div><div class="ul6 dim">출근하면 찍힙니다</div></div></div>
+        <div class="keep6"><label><input type="checkbox" id="au-keepmail"${lsGet('onbam-mail') || lsGet('onbam-mail') === null ? ' checked' : ''}> 아이디 저장</label><label><input type="checkbox" id="au-auto"${lsGet('onbam-auto') === '1' ? ' checked' : ''}> 자동 출근</label></div></div></div>
     ${BARC}
     ${CL.err?`<p class="err">${esc(CL.err)}</p>`:''}
     <div class="c-btn"><button class="b6" type="submit"${CL.busy?' disabled':''}>${CL.busy?'처리 중…':'출근하기 →'}</button><button class="g6" type="button" data-act="authmode" data-v="up">처음이에요</button></div></form>
@@ -5933,7 +5937,7 @@ const ACT = {
   lpopen(){ const l = $('#lp'); if(l) l.scrollTo({top:0, behavior:'smooth'}); const m = $('#au-mail'); if(m) m.focus({preventScroll:true}); },
   authmode(el){ CL.mode = el.dataset.v; CL.err = ''; const m = $('#au-mail'); if(m) CL.mail = m.value; render(); const l = $('#lp'); if(l) l.scrollTop = 0; },
   nulook(el){ nu()[el.dataset.k] = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===el)); if(el.dataset.k==='team'){ const h = $('#nu-team'), t = $('#nu-tm'); if(h) h.value = el.dataset.v; if(t) t.textContent = el.dataset.v; } const pv = $('#nu-prev'), wk = $('#nu-walk'); if(pv) pv.innerHTML = nuPrev(); if(wk) wk.innerHTML = nuWalk(); },
-  async signout(){ await cloudPush(); try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); },
+  async signout(){ lsSet('onbam-auto', null); await cloudPush(); try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); },
   memodel(el){ delRow('map_memos', +el.dataset.id).then(pullMemos).then(refreshSide); },
   bdre(el){ const B = CL.bd, id = +el.dataset.id; B.re = B.re === id ? null : id; B.edit = null; B.del = null; paintBoard(true); const t = document.querySelector('.bd-rf.in textarea'); if(t) t.focus(); },
   algo(el){ const i = +el.dataset.i, a = (S.alerts||[])[i]; if(!a) return; S.alerts.splice(i, 1); save();
