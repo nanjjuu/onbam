@@ -2231,6 +2231,9 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .pf6 .pf-lk{grid-column:1/-1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px;align-items:start;border-top:1.5px solid #111;padding-top:22px} .pf-lk>.lbl.k{grid-column:1/-1} .pf-lk .fr6.lk6{margin-top:12px} .pf6 .pf-lk{padding-bottom:14px}
 .pf-lk .walk{flex-direction:column;align-items:center;gap:10px;padding:18px 12px}
 @media (max-width:760px){ .pf6 .pf-lk{grid-template-columns:minmax(0,1fr)} .pf-lk .walk{flex-direction:row} .two6{gap:10px} }
+.bagl.bsell .ln{grid-template-columns:32px minmax(0,1fr) auto} .bb6{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end} .bb6 .btn.sm{min-height:32px;padding:3px 10px} .bagl .sp6{color:#7A5C10}
+.btn.sm.sl6{border-style:dashed}
+.crt6{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px} .crt6 button{border:1.5px solid #111;padding:8px;font-weight:800;min-height:40px;background:#fff} .crt6 button.on{background:#111;color:#F4F3EF}
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
@@ -2382,6 +2385,7 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
   #ftabs button::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
   #ftabs button[data-v="g:mail"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14'/%3E%3Cpath d='M3 6l9 7 9-7'/%3E%3C/svg%3E")}
   #ftabs button[data-v="g:bag"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 8h16v12H4z'/%3E%3Cpath d='M9 8V5h6v3'/%3E%3C/svg%3E")}
+  #ftabs button[data-v="g:craft"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7'/%3E%3C/svg%3E")}
   #ftabs button[data-v="g:shop"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6'/%3E%3C/svg%3E")}
   #ftabs .nw{top:8px!important;right:14px!important}
   #onair{bottom:72px!important}
@@ -4490,10 +4494,10 @@ function fieldBody(){
   if(S.reports.length){ const r = S.reports[0]; h += `<div class="fs"><b>${esc(r.h)}</b> <span class="hint">${r.tm}</span><ul class="logl">${r.lines.slice(-2).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`; }
   return h;
 }
-function bagList(){
-  const ks = Object.keys(S.bag);
+function bagList(sell){
+  const ks = Object.keys(S.bag).filter(k => ITEMS[k]);
   if(!ks.length) return '<p class="xp">가방이 비었습니다.</p>';
-  return `<div class="bagl">${ks.map(k=>{const it=ITEMS[k], can=it.hp||it.ero||it.sp||it.respec||it.rename||it.cure; return `<div class="ln">${pix(k,32)}<div><b>${it.n}</b> × ${S.bag[k]}<small>${itD(it)}</small></div>${can?`<button class="btn sm" data-act="use" data-k="${k}">쓰기</button>`:'<span class="hint">지님</span>'}</div>`;}).join('')}</div>`;
+  return `<div class="bagl${sell?' bsell':''}">${ks.map(k=>{const it=ITEMS[k], can=it.hp||it.ero||it.sp||it.respec||it.rename||it.cure, sp = sell && it.sell > 0; return `<div class="ln">${pix(k,32)}<div><b>${it.n}</b> × ${S.bag[k]}<small>${itD(it)}</small>${sp?`<small class="sp6">되팔면 개당 ${it.sell} Zz</small>`:''}</div><span class="bb6">${can?`<button class="btn sm" data-act="use" data-k="${k}">쓰기</button>`:(sp?'':'<span class="hint">지님</span>')}${sp?`<button class="btn sm sl6" data-act="sell" data-k="${k}" aria-label="${esc(it.n)} 1개 되팔기">팔기</button>${S.bag[k] > 1 ? `<button class="btn sm sl6" data-act="sellall" data-k="${k}" aria-label="${esc(it.n)} 전부 되팔기">전부</button>` : ''}`:''}</span></div>`;}).join('')}</div>`;
 }
 const crRow = id => { const c = CR(id), n = docN(id), k = knows(id,'a');
   return `<div class="crow">${crPix(id,48)}<div><div class="rowx" style="justify-content:space-between"><b>${id} ${k?'「'+esc(c.name)+'」':'「???」'}</b><span class="tg ${n===3?'green':GC[c.grade]}">${n===3?'완료':GRADES[c.grade]}</span></div>${dots3(n)}</div></div>`; };
@@ -4607,7 +4611,8 @@ function shopHTML(){ const pick = CL.buyK;
 const SHOPCAT = [['회복',['can','water','calm','kit','gauze','neutral']],['탐사 도구',['torch','earplug']],['서류 · 이용권',['respec','rename','unbind','ghpass']]];
 const GDR = {
   mail:[() => '우편' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
-  bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방','먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지',bagList()) + gearBag() + petSlot()],
+  bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방', drwEx() ? '먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지' : '먹거나 쓰기, 바로 되팔기 · 종류마다 '+BAGMAX+'개까지', bagList(!drwEx())) + gearBag() + petSlot()],
+  craft:[() => '제작', () => { const t = CL.crt === 'make' ? 'make' : 'cook'; return `<div class="crt6"><button class="${t==='cook'?'on':''}" data-act="crtab" data-v="cook">요리</button><button class="${t==='make'?'on':''}" data-act="crtab" data-v="make">아이템 제작</button></div>` + craftSec(t); }],
   shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`],
 };
 const drwOn = () => S.in && cur !== 'login' && !(S.ex && !S.ex.fin && cur === 'gate');
@@ -5943,7 +5948,9 @@ const ACT = {
   drwx(){ CL.dr = null; paintDrw(); },
   sleepx(){ if(!S.sleepEnd) return; S.sleepEnd = 0; S.day.sleep = Math.max(0, (S.day.sleep|0) - 1); S.note = ''; save(); render(); toast('자다가 일어났어요. 회복은 없고, 오늘 잠 횟수는 돌려받았어요.'); },
   popx(){ const el = document.getElementById('popx'); if(el) el.hidden = true; },
-  sell(el){ const k = el.dataset.k; if(!S.bag[k]) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
+  sell(el){ const k = el.dataset.k; if(!S.bag[k] || !(ITEMS[k].sell > 0)) return; give(k,-1); S.zz += ITEMS[k].sell; render(); floatTxt(`+${ITEMS[k].sell} Zz`); },
+  sellall(el){ const k = el.dataset.k, n = S.bag[k]|0, it = ITEMS[k]; if(!n || !(it.sell > 0)) return; give(k,-n); S.zz += it.sell*n; render(); floatTxt(`${it.n} ${n}개 · +${(it.sell*n).toLocaleString()} Zz`); },
+  crtab(el){ CL.crt = el.dataset.v; paintDrw(); },
   room(el){ S.room = el.dataset.v; render(); },
   extract(el){ const id = (el && el.dataset && el.dataset.id) || 'ONB-004', x = wardOf(id); if(S.busy || !x) return; if(woundBlock('추출 작업을 할')) return; const w = wd(id), g = WG(id); if(w.out) return;
     if(!leftToday('extract')){ popup('오늘 추출 횟수를 다 썼습니다. 자정에 다시 열립니다.'); return; } S.day.extract++; S.busy = 'extract'; S.busyId = id; render();
@@ -6213,10 +6220,14 @@ const AU = {ctx:null, master:null, bgm:null, amb:null};
 function auCtx(){ try{ if(!AU.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AU.ctx = new C(); AU.master = AU.ctx.createGain(); AU.master.connect(AU.ctx.destination); } if(AU.ctx.state === 'suspended') AU.ctx.resume().catch(()=>{}); return AU.ctx; }catch(e){ return null; } }
 function beep(fs, dur=0.09, type='square', vol=0.05){ if(!AU.ctx) return; const c = AU.ctx; let t = c.currentTime; try{ fs.forEach(f => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t+dur); o.connect(g); g.connect(AU.master); o.start(t); o.stop(t+dur+0.03); t += dur*0.85; }); }catch(e){} }
 function clickSnd(vol=0.16){ if(!AU.ctx) return; const c = AU.ctx, t = c.currentTime; try{ if(!AU.clk){ const n = Math.floor(c.sampleRate*0.018), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 4); AU.clk = b; } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = AU.clk; f.type = 'bandpass'; f.frequency.value = 3200 + Math.random()*500; f.Q.value = 1.4; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(AU.master); s.start(t); }catch(e){} }
-const SND = { btn(){ if(S.set.btn) clickSnd(); }, ok(){ if(S.set.sfx) beep([660,880,1320], 0.09, 'triangle', 0.06); }, hit(){ if(S.set.sfx) beep([190,120], 0.11, 'sawtooth', 0.06); }, msg(){ if(S.set.msn) beep([880,1175], 0.08, 'sine', 0.06); },
-  plant(){ if(S.set.sfx){ beep([150,105], 0.07, 'triangle', 0.09); setTimeout(() => beep([420,560], 0.045, 'sine', 0.035), 130); } },
-  water(){ if(S.set.sfx) beep([1500,1180,1350,980,1120], 0.045, 'sine', 0.04); },
-  pick(){ if(S.set.sfx) beep([520,700,930], 0.06, 'triangle', 0.055); } };
+/* 효과음 파일: /sfx/ 폴더에 이 이름으로 넣으면 그 소리를 쓰고, 없으면 지금처럼 브라우저가 만든 소리를 씁니다 */
+const SFX_F = {btn:'click', ok:'ok', hit:'hit', msg:'msg', plant:'plant', water:'water', pick:'pick'}, SFX_B = {};
+function sfxLoad(){ if(!AU.ctx || sfxLoad.on) return; sfxLoad.on = 1; Object.entries(SFX_F).forEach(([k,f]) => { (async () => { for(const ext of ['ogg','mp3','wav']){ try{ const r = await fetch(`/sfx/${f}.${ext}`); if(!r.ok || !/audio|octet/.test(r.headers.get('content-type')||'')) continue; SFX_B[k] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); return; }catch(e){} } })(); }); }
+function sfxPlay(k, vol=0.5){ const b = SFX_B[k]; if(!b || !AU.ctx) return false; try{ const s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(AU.master); s.start(); return true; }catch(e){ return false; } }
+const SND = { btn(){ if(S.set.btn && !sfxPlay('btn', .45)) clickSnd(); }, ok(){ if(S.set.sfx && !sfxPlay('ok')) beep([660,880,1320], 0.09, 'triangle', 0.06); }, hit(){ if(S.set.sfx && !sfxPlay('hit')) beep([190,120], 0.11, 'sawtooth', 0.06); }, msg(){ if(S.set.msn && !sfxPlay('msg')) beep([880,1175], 0.08, 'sine', 0.06); },
+  plant(){ if(S.set.sfx && !sfxPlay('plant')){ beep([150,105], 0.07, 'triangle', 0.09); setTimeout(() => beep([420,560], 0.045, 'sine', 0.035), 130); } },
+  water(){ if(S.set.sfx && !sfxPlay('water')) beep([1500,1180,1350,980,1120], 0.045, 'sine', 0.04); },
+  pick(){ if(S.set.sfx && !sfxPlay('pick')) beep([520,700,930], 0.06, 'triangle', 0.055); } };
 function auSync(){ const c = AU.ctx; if(!c) return; const on = S.in && cur !== 'login';
   try{ AU.master.gain.value = S.set.muteBg && document.hidden ? 0 : 1;
     if(on && S.set.amb && !AU.amb){ const len = c.sampleRate*2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); let v = 0; for(let i = 0; i < len; i++){ v = (v + (Math.random()*2-1)*0.02) * 0.985; d[i] = v*3; }
@@ -6226,7 +6237,7 @@ function auSync(){ const c = AU.ctx; if(!c) return; const on = S.in && cur !== '
         g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.045, t+0.5); g.gain.exponentialRampToValueAtTime(0.0001, t+2.6); o.connect(g); o2.connect(g); g.connect(AU.master); o.start(t); o2.start(t); o.stop(t+2.7); o2.stop(t+2.7); };
       play(); AU.bgm = setInterval(play, 1800); }
     if((!on || !S.set.bgm) && AU.bgm){ clearInterval(AU.bgm); AU.bgm = null; } }catch(e){} }
-document.addEventListener('pointerdown', e => { if(!S.in) return; auCtx(); auSync(); if(e.target.closest && e.target.closest('button,[data-act],[data-go],summary')) SND.btn(); }, true);
+document.addEventListener('pointerdown', e => { if(!S.in) return; auCtx(); auSync(); sfxLoad(); if(e.target.closest && e.target.closest('button,[data-act],[data-go],summary')) SND.btn(); }, true);
 document.addEventListener('visibilitychange', auSync);
 const FSZ = {'보통':1, '크게':1.1, '아주 크게':1.2};
 function applyFs(){ const z = FSZ[S.set.fs] || 1; document.body.style.zoom = S.in && z !== 1 ? z : ''; }
