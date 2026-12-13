@@ -3552,6 +3552,7 @@ function openEv(i, pre=[]){
   const ex = S.ex, e = MM().ev[i];
   if(ex.done[i]) return say([e.after || '이미 살펴본 곳이다.']);
   say(pre.concat(arr(e.t).map(fill)), e.ch ? {ch:e.ch, src:{k:'ev', i}} : null);
+  if(e.spr==='note' && !e.ch){ ex.done[i] = 1; ex.gone[i] = 1; }
 }
 function exitPrompt(){ G.held = []; say(['엘리베이터다. 1F로 올라갈까?'], {ch:[{l:'올라간다', fn:finishEx},{l:'더 둘러본다', fn:()=>{}}]}); }
 function say(lines, o){ const ex = S.ex; if(!ex) return; lines = lines.filter(Boolean); if(!lines.length){ ex.dlg = null; paintDlg(); return; }
@@ -3594,10 +3595,10 @@ function choose(ci){
   ex.dlg = null; paintDlg();
   if(c.fn) return c.fn();
   if(c.need && !S.bag[c.need]) return say([`${ITEMS[c.need].n}이(가) 없다.`, ITEMS[c.need].d+'에서 구할 수 있을지도.']);
-  const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once) ex.done[src.i] = 1; if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
+  const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once){ ex.done[src.i] = 1; if(MM().ev[src.i].spr==='note') ex.gone[src.i] = 1; } if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
   if(c.chk && menFree(c.chk[0], MAPS[ex.m].g)){ mark(); return apply(c.ok); }
   if(c.chk){ const [s,p] = c.chk, R = rollDice(s, dcOf(p, MAPS[ex.m].g), ex.torch), ok = R.ok; if(ex.torch) torchWear(3);
-    return startRoll(s, `${R.dc} 이상이면 성공`, R.tot, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
+    return startRoll(s, '', R.tot, ok, () => { mark(); apply(ok ? c.ok : c.ng); }); }
   mark(); apply(c.r || {});
 }
 function apply(r){
@@ -3629,7 +3630,7 @@ const encHTML = id => { const c = CR(id); return `<div class="enc-in">${pix(id,1
 function startRoll(s, rate, roll, ok, then){
   const ex = S.ex; ex.roll = 1; G.held = [];
   const el = document.getElementById('groll'); if(!el){ ex.roll = 0; return then(); }
-  el.hidden = false; el.innerHTML = `<div class="roll-in"><small>${SN[s]} 판정 · ${rate}</small><b id="rolln">--</b><em id="rollr"></em></div>`;
+  el.hidden = false; el.innerHTML = `<div class="roll-in"><small>${SN[s]} 판정${rate ? ' · '+rate : ''}</small><b id="rolln">--</b><em id="rollr"></em></div>`;
   let k = 0; const iv = setInterval(() => { const n = document.getElementById('rolln'); if(n) n.textContent = rnd(1, 50 + stN(s)*10);
     if(++k >= 13){ clearInterval(iv); if(n) n.textContent = roll; const r = document.getElementById('rollr'); if(r){ r.textContent = ok ? '성공' : '실패'; r.className = ok ? 'ok' : 'ng'; }
       setTimeout(() => { if(S.ex !== ex) return; const g = document.getElementById('groll'); if(g) g.hidden = true; ex.roll = 0; then(); }, 750); } }, 55);
