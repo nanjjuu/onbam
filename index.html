@@ -2234,6 +2234,15 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .bagl.bsell .ln{grid-template-columns:32px minmax(0,1fr) auto} .bb6{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end} .bb6 .btn.sm{min-height:32px;padding:3px 10px} .bagl .sp6{color:#7A5C10}
 .btn.sm.sl6{border-style:dashed}
 .crt6{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px} .crt6 button{border:1.5px solid #111;padding:8px;font-weight:800;min-height:40px;background:#fff} .crt6 button.on{background:#111;color:#F4F3EF}
+/* 문서고 크리처: 그림이 묻히지 않게 밝은 칸 위에, 번호와 등급은 따로 한 줄씩 */
+.arcg .crt{gap:6px;min-height:0;padding:10px 10px 12px} .arcg .crt .id{font-size:11px;letter-spacing:.02em}
+.arcg .crt .prog{position:static;order:-1;align-self:flex-end;margin:0 0 -16px}
+.arcg .crt .px{width:100%;height:auto;aspect-ratio:1;max-width:96px;align-self:center;margin:2px 0 4px;background:#E3E0D8;border:1.5px solid #111;padding:6px;box-sizing:border-box;image-rendering:pixelated}
+.arcg .crt b{font-size:14px;line-height:1.35;word-break:keep-all} .arcg .crt small{opacity:.75}
+.arcg .crt:hover .px,.arcg .crt.on .px{border-color:#E9E7E2}
+.f-fig .px{background:#E3E0D8!important;border:1.5px solid #111;padding:8px;box-sizing:border-box;image-rendering:pixelated}
+.fl6 .f-fig{align-items:flex-start} .fl6 .f-fig p{font-size:13.5px;line-height:1.75;word-break:keep-all;margin:0}
+@media (max-width:700px){ .fl6 .f-fig{flex-direction:column;align-items:center;text-align:center} .fl6 .f-fig .px{width:160px;height:160px} }
 /* 4F 사무실 게시판 · 탐사 메모 쓰기 */
 .bdw{margin-bottom:22px} .bd-h{display:flex;align-items:center;gap:12px;border-bottom:1.500px solid #111;padding-bottom:10px} .bd-h b{font-family:var(--m6);font-size:13px;letter-spacing:.04em} .bd-h span{font-size:12.5px;color:#555;margin-right:auto}
 .bd-n{padding:26px 0;color:#555;font-size:14px;text-align:center}
