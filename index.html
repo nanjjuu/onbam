@@ -1519,6 +1519,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;ba
 .paper6 .b6{display:block;width:100%;height:50px;margin-top:22px;flex:none}
 .paper6 .err{margin-top:14px;padding:8px 12px;background:var(--rib);color:#fff;font-weight:700;font-size:14px}
 .ap6{grid-template-columns:330px minmax(0,520px) minmax(240px,302px);max-width:1280px;margin:0 auto;padding:28px 28px 80px}
+.ap6 .mo-only{display:none} @media (max-width:1180px){ .ap6 .pc-only{display:none} .ap6 .mo-only{display:inline} }
 .ap-l .g6{width:200px;height:42px;margin-top:26px}
 .ap-r{padding-top:30px} .tilt6{transform:rotate(-2deg);background:#fff} .tilt6 .c-h{height:52px;padding:0 14px;gap:10px} .tilt6 .c-h b{font-size:22px} .tilt6 .c-b{padding:16px 14px 0;gap:14px} .tilt6 .c-ph{width:104px;height:132px} .tilt6 .ph .px{width:84px;height:84px} .tilt6 .ul6{min-height:26px;margin:2px 0 8px;font-size:14px;overflow-wrap:anywhere}
 .c-w{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1.500px dashed #111;margin-top:14px} .c-w .walk{display:flex;gap:6px} .c-w .px{width:44px;height:44px} .c-w span{font-family:var(--m6);font-size:11px;color:#555;line-height:1.4}
@@ -2371,6 +2372,8 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .lobm-fl button em{font-style:normal;background:#C4302B;color:#fff;font-size:11px;font-weight:800;padding:1px 5px}
 .lobm-fl button.all{margin-left:auto;background:#111;color:#fff}
 .lobm-fl .none{color:#888;font-size:13px}
+#dlgt{white-space:pre-line}
+.lobm-fl button.bd{border-color:#C4302B!important;background:#FBEDEC} .lobm-fl button.bd.wk{border-color:#B8862F!important;background:#FBF3E2} .lobm-fl button.bd.wk em{color:#fff;background:#B8862F}
 .lobm-main .bimg{aspect-ratio:16/5}
 .lobm-about{margin-top:-17px!important;border-top:0!important}
 .lobm-about p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3577,11 +3580,12 @@ async function enter(user){
   let d = sv.data && sv.data.data, t = (d && d.t) || 0;
   try{ const l = JSON.parse(localStorage.getItem('onbam-u-'+user.id)||'null'); if(l && l.core && l.t > t){ d = JSON.parse(l.core); t = l.t; } }catch(e){}
   if(d){ load(d); if(d.skin) document.documentElement.dataset.skin = d.skin; CL.pushed = sv.data && sv.data.data && sv.data.data.t === t ? JSON.stringify({P:d.P, S:d.S, skin:d.skin}) : ''; }
-  else { P.name = emp.name; load(null); }
+  else { P.name = emp.name; load(null); S.welcome = 1; }
   P.id = pad4(emp.emp_no); if(!d){ P.name = emp.name; if(emp.team) P.team = KW(emp.team); if(HAIRS.includes(emp.hair)) P.hair = emp.hair; if(CLOTHES.includes(emp.cloth)) P.cloth = emp.cloth; P.motto = emp.motto || ''; }
   CL.t = t; CL.loaded = true;
   const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data; admRank();
   await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat(), pullBoard(), pullMemos(), pullRoster(), pullDM(), pullMail(), pullReports()]);
+  if(S.welcome === 1) setTimeout(() => alertAdd({k:'welcome', h:'인사팀 · 입사 선물', t:'웰컴키트가 우편함에 와 있어요', a:'mail'}), 1500);
 }
 async function cloudPush(){
   if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
@@ -4427,7 +4431,7 @@ function arrive(){
   const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y);
   if(li >= 0){ const l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
     if(!l.heavy){ spotEvent(''); return; }
-    say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${nm}이(가) 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
+    say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${josa(nm,'이','가')} 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
   const i = m.ev.findIndex((e,k)=>e.step && e.x===ex.x && e.y===ex.y && !ex.done[k]);
   if(i >= 0){ ex.done[i] = 1; G.held = []; const e = m.ev[i]; say(arr(e.t).map(fill), e.ch ? {ch:e.ch, src:{k:'ev', i}} : null); return; }
   if(tileAt(ex.x,ex.y)==='x' && m.trap && !ex.trap[ex.x+','+ex.y]){ ex.trap[ex.x+','+ex.y] = 1; G.held = []; apply({t:m.trap.t, hp:m.trap.hp}); }
@@ -4483,7 +4487,7 @@ function choose(ci){
   const ex = S.ex, D = ex.dlg, c = D.ch[ci], src = D.src;
   ex.dlg = null; paintDlg();
   if(c.fn) return c.fn();
-  if(c.need && !S.bag[c.need]) return say([`${ITEMS[c.need].n}이(가) 없다.`, ITEMS[c.need].d+'에서 구할 수 있을지도.']);
+  if(c.need && !S.bag[c.need]) return say([`${josa(ITEMS[c.need].n,'이','가')} 없다.`, ITEMS[c.need].d+'에서 구할 수 있을지도.']);
   const mark = () => { if(c.keep || !src) return; if(src.k==='ev' && MM().ev[src.i].once){ ex.done[src.i] = 1; if(MM().ev[src.i].spr==='note') ex.gone[src.i] = 1; } if(src.k==='bump' && MM().bump[src.t].once) ex.bdone[src.t] = 1; };
   if(c.chk && menFree(c.chk[0], MAPS[ex.m].g)){ mark(); return apply(c.ok); }
   if(c.chk){ const [s,p] = c.chk, R = rollDice(s, dcOf(p, MAPS[ex.m].g), ex.torch), ok = R.ok; if(ex.torch) torchWear(3);
@@ -4504,7 +4508,7 @@ function apply(r){
   S.didExplore = true;
   paintHud(); refreshSide();
   if(check()){ G.held = []; G.mv = null; render(); return; }
-  if(lines.length) say(lines);
+  if(lines.length) say([lines.join('\n')]); /* 한 번의 일은 한 창에 */
 }
 function encounter(id, then){
   const ex = S.ex, c = CR(id); ex.encId = id; G.held = [];
@@ -4929,12 +4933,12 @@ function signupPage(){
   <form id="authform" class="ap6" oninput="nuSync()">
     <div class="ap-l"><div class="an6">HIRED?</div><h1>입사 지원서</h1>
       <p class="lead">계정을 만들고, 온밤에서 일할 사원을 한 명 만들어 주세요. 이름이랑 생김새는 입사한 뒤에도 프로필에서 고칠 수 있어요.</p>
-      <p class="fine6">* 능력치 20점은 입사하고 나서 프로필에서 나눠요.<br>* 지원서를 내면 사번이 바로 나오고, 그 자리에서 출근입니다.<br>* 합격률 100%. 아무도 떨어진 적 없어요. 이상하죠?</p>
+      <p class="fine6">* 능력치는 고른 부서가 알아서 나눠 줘요. 승진할 때마다 10점씩 받아서 프로필에서 올려요.<br>* 지원서를 내면 사번이 바로 나오고, 그 자리에서 출근입니다.<br>* 합격률 100%. 아무도 떨어진 적 없어요. 이상하죠?</p>
       <button type="button" class="g6" data-act="authmode" data-v="in">← 출근 화면으로</button></div>
     <div class="paper6 ap-p"><div class="p-hd"><div><small>(주)온밤 · 인사팀 · 서식 HR-01</small><h2>입사지원서</h2></div><span>접수 No.<br><b>______</b></span></div>
       <div class="lbl k"><i class=shp></i>1. 계정 — 출근할 때 써요</div>
       <div class="tb6 two"><label for="au-mail">메일</label><input id="au-mail" type="email" autocomplete="email" required value="${esc(CL.mail||'')}"><label for="au-pw">암호 6자+</label><input id="au-pw" type="password" autocomplete="new-password" required minlength="6"></div>
-      <div class="lbl k"><i class=shp></i>2. 사원 만들기 — 오른쪽 사원증에 바로 찍혀요</div>
+      <div class="lbl k"><i class=shp></i>2. 사원 만들기 — <span class="pc-only">오른쪽</span><span class="mo-only">아래</span> 사원증에 바로 찍혀요</div>
       <div class="fr6"><label class="lbl" for="au-name">이름 (8자)</label><input class="ul6" id="au-name" type="text" maxlength="8" required value="${esc(CL.name||'')}">
         <label class="lbl" for="au-no">사번</label><input class="ul6" id="au-no" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{1,4}" placeholder="1~9999 · 비우면 랜덤" value="${esc(CL.no||'')}">
         <label class="lbl" for="nu-motto">한마디</label><input class="ul6" id="nu-motto" type="text" maxlength="24" placeholder="비워도 됩니다" value="${esc(n.motto)}">
@@ -5030,7 +5034,10 @@ const LOBQ = matchMedia('(min-width:701px)'), lobFull = () => true;
 V.office = () => {
   const LW = lobFull(), tk = tasks(), em = navEm(), qp = Math.floor(S.quota/200);
   const FL = [['dorm','5F','기숙사'],['desk','4F','사무실'],['archive','3F','문서고'],['store','2F','비품실'],['gate','1F','출입구'],['farm','B1','농장'],['ward','B2','관리동']];
-  const hot = FL.filter(f => em[f[0]]);
+  const kitN = (Object.values(ITEMS).find(i => i.cure === 'wound')||{n:'응급 처치 키트'}).n, sl = S.sleepEnd && Date.now() < S.sleepEnd ? Math.max(1, Math.ceil((S.sleepEnd - Date.now())/60000)) : 0;
+  /* 몸 상태가 먼저, 그다음 할 일이 있는 층. 합쳐서 세 개까지만 */
+  const body = [S.welcome === 1 && ['mail','웰컴키트','받으러 가기'], hasCond('wound') && ['store','중상',kitN+' 필요'], sl && ['dorm','자는 중',sl+'분 남음'], !sl && S.hp <= 30 && ['dorm','체력 '+S.hp,'잠자기'], S.ero >= 70 && ['store','침식 '+S.ero,'진정제']].filter(Boolean);
+  const hot = [...body.map(b => [b[0], b[1], b[2], 1]), ...FL.filter(f => em[f[0]]).map(f => [f[0], f[1], f[2], 0, em[f[0]]])].slice(0, 3);
   const about = `${okImg(BANNERS.img) ? `<div class="bimg"><img src="${esc(BANNERS.img)}" alt="" loading="lazy"></div>` : ''}<section class="aboutbox lobm-about"><div class="lbl"><i class=shp></i>ABOUT 온밤</div><h2>${esc(ABOUT.h||'')}</h2><p>${esc(ABOUT.p||'')}</p><button class="lnk" data-go="guide">안내서에서 더 읽기 ↗</button></section>`;
   return `<div class="lobm">
     ${LW ? '' : bannerHTML()}
@@ -5038,7 +5045,7 @@ V.office = () => {
       ${LW ? `<aside class="lob-me">${lobMe()}</aside>` : ''}
       <div class="lobm-main">
         ${firstTask(tk)}
-        <div class="lobm-fl"><span class="k">지금 들를 곳</span>${hot.length ? hot.map(f => `<button data-go="${f[0]}"><b>${f[1]}</b> ${f[2]}<em>${em[f[0]]}</em></button>`).join('') : '<span class="none">급한 곳 없음</span>'}<button class="all" data-act="allm">▦ 전체 메뉴</button></div>
+        <div class="lobm-fl"><span class="k">지금 들를 곳</span>${hot.length ? hot.map(f => f[3] ? `<button class="bd${f[0]==='mail'?' wk':''}" ${f[0]==='mail'?'data-act="gomail"':`data-go="${f[0]}"`}><em>${esc(f[1])}</em> ${esc(f[2])}</button>` : `<button data-go="${f[0]}"><b>${f[1]}</b> ${f[2]}<em>${f[4]}</em></button>`).join('') : '<span class="none">급한 곳 없음</span>'}<button class="all" data-act="allm">▦ 전체 메뉴</button></div>
         ${LW ? (()=>{ const nx = promoNext(); if(!nx) return ''; const G = promoGoals(nx).filter(([l,a,b]) => b > 0 && a < b); return `<button class="lobm-row" data-go="profile"><span class="k">승진</span><span class="t" style="font-weight:500;flex:1"><b>${esc(nx.n)}</b>까지 ${G.length ? G.map(([l,a,b]) => `${esc(l)} ${b-a}개`).join(' · ') : '신청할 수 있어요'}</span><span class="ar">↗</span></button>`; })() + about : `<button class="lobm-row" data-act="donate"><span class="k">할당량</span><span class="bar"><i style="width:${Math.min(100,qp)}%"></i></span><span class="t">${qp}%</span><span class="ar">넣기</span></button>`}
         ${LW ? '' : `<section class="sbox lobm-promo">${promoSec()}</section>`}
       </div>
@@ -5494,19 +5501,25 @@ async function pullMail(){ if(!sb || !CL.user) return; const M = CL.mbx, me = CL
     M.list.filter(r => r.to_user === me && !r.claimed_at && r.id > S.mailLast).forEach(r => alertAdd({k:'mail:'+r.id, h:'5F 우편함 · 새 우편', t:`${r.from_who} 님이 우편을 보냈어요`, a:'mail'}));
     if(top > S.mailLast){ S.mailLast = top; save(); } }catch(e){ M.off = 1; } }
 const mailAttTxt = r => { const it = r.items && typeof r.items === 'object' ? Object.entries(r.items).filter(([k,n]) => ITEMS[k] && n > 0).map(([k,n]) => `${ITEMS[k].n} ×${n}`) : []; if(r.zz > 0) it.push(`${(+r.zz).toLocaleString()} Zz`); return it.join(', '); };
-const mailNew = () => CL.user ? CL.mbx.list.filter(r => r.to_user === CL.user.id && !r.claimed_at).length : 0;
+const mailNew = () => (S.welcome === 1 ? 1 : 0) + (CL.user ? CL.mbx.list.filter(r => r.to_user === CL.user.id && !r.claimed_at).length : 0);
 function mailKeep(){ const M = CL.mbx, g = id => { const e = $('#'+id); return e ? e.value : null; }; ['to','b','z'].forEach(k => { const v = g('ml-'+k); if(v != null) M.d[k] = v; }); }
+/* 웰컴키트: 새로 가입한 사원만 한 번 받는다. S.welcome 1 = 받을 수 있음, 2 = 받음 */
+const WELCOME = [['can',10],['calm',3],['kit',1],['gauze',1],['neutral',1],['recall',1],['respec',1]];
+const welcomeTxt = () => WELCOME.filter(([k]) => ITEMS[k]).map(([k,n]) => `${ITEMS[k].n} ×${n}`).join(' · ');
+function welcomeGet(){ if(S.welcome !== 1) return; WELCOME.forEach(([k,n]) => { if(ITEMS[k]) give(k, n); }); S.welcome = 2; S.alerts = (S.alerts||[]).filter(a => a.k !== 'welcome'); save(); render(); floatTxt('웰컴키트 받음 · 가방에 넣었어요', 'ok'); }
+const welcomeCard = () => S.welcome === 1 ? `<div class="ml-r new wk"><div class="h"><b>인사팀</b><span>입사 선물</span></div><p>입사를 축하해요. 첫 출근에 필요한 것들을 챙겨 뒀어요. 받기를 누르면 바로 가방에 들어가요.</p><div class="a"><span>${esc(welcomeTxt())}</span><button class="btn sm pri" data-act="wkget">받기</button></div></div>` : '';
 function mailSec(){ const M = CL.mbx, me = CL.user.id, others = (CL.roster||[]).filter(e => e.user_id !== me), bag = Object.keys(S.bag).filter(k => ITEMS[k] && S.bag[k] > 0), att = Object.entries(M.att).filter(([k,n]) => n > 0 && S.bag[k]);
-  if(M.off) return sec('우편함','', `<p class="xp">${CL.admin ? '우편 표(mail)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '우편함을 준비하고 있어요.'}</p>`);
+  const wk = S.welcome === 1 ? sec('입사 선물','인사팀', welcomeCard()) : '';
+  if(M.off) return wk + sec('우편함','', `<p class="xp">${CL.admin ? '우편 표(mail)가 아직 없어요. Supabase에서 SQL을 한 번 돌려 주세요.' : '우편함을 준비하고 있어요.'}</p>`);
   const inbox = M.list.filter(r => r.to_user === me), sent = M.list.filter(r => r.from_user === me).slice(0, 6);
-  return sec('우편 보내기', '편지 · 아이템 · 잠열', `<form class="ml-f" id="mailform">
+  return wk + sec('우편 보내기', '편지 · 아이템 · 잠열', `<form class="ml-f" id="mailform">
       <label>받는 사람<select id="ml-to" class="bd-in">${others.length ? others.map(e => `<option value="${e.user_id}"${M.d.to === e.user_id ? ' selected' : ''}>${esc(e.name)} · ${pad4(e.emp_no)}</option>`).join('') : '<option value="">아직 다른 사원이 없어요</option>'}</select></label>
       <label>편지<textarea id="ml-b" class="bd-in" maxlength="300" rows="3" placeholder="짧게 한마디 (300자)">${esc(M.d.b)}</textarea></label>
       <label>잠열 붙이기 <small>지금 ${S.zz.toLocaleString()} Zz</small><input id="ml-z" class="bd-in" type="number" min="0" max="${S.zz}" step="10" placeholder="0" value="${esc(M.d.z)}"></label>
       <div class="ml-a"><span>아이템 붙이기 <small>가방에서 누르면 한 개씩 담겨요</small></span><div class="ml-bag">${bag.length ? bag.map(k => `<button type="button" class="tipi" data-act="mlatt" data-k="${k}" data-tip="${esc(ITEMS[k].n)} · 가방 ${S.bag[k]}">${pix(k,28)}<u>${S.bag[k] - (M.att[k]||0)}</u></button>`).join('') : '<small>가방이 비어 있어요</small>'}</div>
         ${att.length ? `<div class="ml-at">${att.map(([k,n]) => `<button type="button" data-act="mlatt" data-k="${k}" data-d="-1">${esc(ITEMS[k].n)} ×${n} <b>−</b></button>`).join('')}</div>` : ''}</div>
       <button class="btn pri" type="submit"${others.length && !M.busy ? '' : ' disabled'}>우편 부치기</button></form>`)
-    + sec('받은 우편', `${inbox.length}통${mailNew() ? ' · 안 받은 것 '+mailNew() : ''}`, inbox.length ? inbox.map(r => { const a = mailAttTxt(r); return `<div class="ml-r${r.claimed_at || !a ? '' : ' new'}"><div class="h"><b>${esc(r.from_who)}</b><span>${stamp(r.created_at)}</span></div>${r.body ? `<p>${esc(r.body)}</p>` : ''}${a ? `<div class="a"><span>${esc(a)}</span>${r.claimed_at ? '<em>받음</em>' : `<button class="btn sm pri" data-act="mlget" data-id="${r.id}">받기</button>`}</div>` : ''}</div>`; }).join('') : '<p class="xp">아직 받은 우편이 없어요.</p>')
+    + sec('받은 우편', `${inbox.length}통${mailNew() ? ' · 안 받은 것 '+mailNew() : ''}`, (inbox.length ? inbox.map(r => { const a = mailAttTxt(r); return `<div class="ml-r${r.claimed_at || !a ? '' : ' new'}"><div class="h"><b>${esc(r.from_who)}</b><span>${stamp(r.created_at)}</span></div>${r.body ? `<p>${esc(r.body)}</p>` : ''}${a ? `<div class="a"><span>${esc(a)}</span>${r.claimed_at ? '<em>받음</em>' : `<button class="btn sm pri" data-act="mlget" data-id="${r.id}">받기</button>`}</div>` : ''}</div>`; }).join('') : '<p class="xp">아직 받은 우편이 없어요.</p>'))
     + sec('보낸 우편', '최근 6통', sent.length ? sent.map(r => { const a = mailAttTxt(r); return `<div class="ml-r"><div class="h"><b>${esc(r.to_who||'')} 님에게</b><span>${stamp(r.created_at)}</span></div>${r.body ? `<p>${esc(r.body)}</p>` : ''}${a ? `<div class="a"><span>${esc(a)}</span><em>${r.claimed_at ? '받아 감' : '아직 안 받음'}</em></div>` : ''}</div>`; }).join('') : '<p class="xp">보낸 우편이 없어요.</p>'); }
 async function mailSend(){ const M = CL.mbx; mailKeep(); if(M.busy) return; const to = M.d.to || (($('#ml-to')||{}).value||''), e = (CL.roster||[]).find(x => x.user_id === to), body = String(M.d.b||'').trim().slice(0,300), zz = Math.max(0, Math.floor(+M.d.z||0)), items = {};
   Object.entries(M.att).forEach(([k,n]) => { n = Math.min(n|0, S.bag[k]||0); if(n > 0 && ITEMS[k]) items[k] = n; });
@@ -5538,7 +5551,7 @@ function destFilter(){ const bx = document.getElementById('dpick'); if(!bx) retu
 document.addEventListener('input', e => { if(e.target && e.target.matches && e.target.matches('[data-destq]')) destFilter(); });
 function selfView(){
   const i = S.dest, m = MAPS[i], [no, day] = exNo(), why = EX_WHY[S.exWhy||0] || EX_WHY[0], rdy = S.pledge && !S.stamping;
-  const blk = hasCond('wound') ? '중상 상태예요. 구급상자로 치료해야 나갈 수 있어요.' : '';
+  const blk = hasCond('wound') ? `중상 상태예요. ${esc((Object.values(ITEMS).find(i => i.cure === 'wound')||{n:'응급 처치 키트'}).n)}로 치료해야 나갈 수 있어요.` : '';
   const L = S.lastEx && MAPS[S.lastEx.d] ? S.lastEx : null, Lm = L && MAPS[L.d], Lblk = blk || (Lm && locked(Lm) ? lockMsg(Lm) : '');
   const warn = S.ero >= 80 ? `<p class="qgo-w">침식도가 ${S.ero}예요. 100이 되면 이 사원은 돌아오지 못해요.</p>` : '';
   const quick = (L && !S.stamping ? `<div class="qgo${Lblk?' off':''}"><div><small>지난번 그대로</small><b>${Lm.f} ${esc(Lm.n)}</b><span>${GRADES[Lm.g]} · ${esc(EX_WHY[L.w]||EX_WHY[0])}${L.t && S.bag.torch ? ' · 손전등 챙김' : ''}</span>${Lblk?`<em>${Lblk}</em>`:''}</div><button class="btn pri" data-act="redepart"${Lblk?' disabled':''}>바로 내려가기</button></div>` : (blk ? `<div class="qgo off"><div><em>${blk}</em></div></div>` : '')) + warn;
@@ -5992,6 +6005,7 @@ const ACT = {
   mdm(el){ S.msg.open = true; S.msg.tab = 'msg'; S.msg.room = 'u:'+el.dataset.v; paintMsgr(); const f = $('#say'); if(f) f.focus(); },
   mlatt(el){ const M = CL.mbx, k = el.dataset.k, d = +el.dataset.d || 1; mailKeep(); M.att[k] = Math.max(0, Math.min(S.bag[k]||0, (M.att[k]||0) + d)); refreshSide(); },
   mlget(el){ mailGet(+el.dataset.id); },
+  wkget(){ welcomeGet(); },
   bdnew(){ const B = CL.bd; B.write = !B.write; paintBoard(true); if(B.write){ const t = $('#bd-t'); if(t) t.focus(); } },
   bdopen(el){ const B = CL.bd, id = +el.dataset.id; B.open = B.open === id ? null : id; (S.bdRd = S.bdRd || {})[id] = new Date().toISOString(); save(); B.edit = null; B.del = null; B.re = null; paintBoard(true); },
   bdedit(el){ CL.bd.edit = el.dataset.id ? +el.dataset.id : null; CL.bd.del = null; paintBoard(true); },
