@@ -3377,7 +3377,7 @@ const itD = it => { const fx = itFx(it), d = String(it.d||'').replace(/(체력|�
 const NOZZ = '잠을 조금 더 주무시고 오세요!';
 const STAT_USE = {str:'근력 판정(상자 옮기기, 뛰어서 지나가기)과 제압에 붙어요. 탐사 중에 덜 지쳐요', men:'정신 판정(돌아보지 않기, 지켜보기, 자장가)에 붙어요. 추출 때 침식이 덜 올라요', emp:'교감 판정(돌보기)에 붙어요. 잠열 추출량과 수확에도요', ins:'통찰 판정(함정 피하기, 빈틈 노리기)에 붙어요', agi:'통찰 판정에 붙어요', vit:'교감 판정에 붙어요'};
 function gearSec(){ const ks = Object.entries(GEAR).filter(([k,g]) => !g.from);
-  return `<div class="lbl k hd6"><i class=shp></i>장비 <span>사면 바로 착용할 수 있어요 · 강화는 5F 기숙사 가방</span></div>
+  return `<div class="lbl k hd6"><i class=shp></i>장비 <span>사면 바로 착용할 수 있어요 · 강화는 가방 서랍에서</span></div>
   <div class="gg7">${ks.map(([k,g]) => { const on = S.gearOn[k], own = S.gear[k], a = gAmt(g), pe = gPen(g), pr = gPrice(g);
     const btn = own ? `<button class="btn sm${on?'':' pri'}" data-act="gearon" data-k="${k}">${on?'벗기':'착용'}</button>` : S.zz < pr ? `<button class="btn sm" disabled>잔액 부족</button>` : `<button class="btn sm pri" data-act="gear" data-k="${k}">사기 · ${pr} Zz</button>`;
     return `<div class="gk${on?' on':''}"><button class="i" data-act="gearinfo" data-k="${k}" aria-label="${esc(g.n)} 자세히">${pix(g.icon&&SP[g.icon]?g.icon:SP[k]?k:'g_helmet',40)}</button><div class="t"><b>${esc(g.n)}</b><span>${SN[g.stat]||g.stat} ${sgn(a)}${pe?` · <i>침식 +${pe}</i>`:''}</span>${on?'<em>착용 중</em>':own?'<em class="o">보유</em>':''}</div>${btn}</div>`; }).join('')}</div>
@@ -3610,7 +3610,7 @@ async function enter(user){
   CL.t = t; CL.loaded = true;
   const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data; admRank();
   await Promise.all([pullShared(), pullNotes(), pullNotices(), pullGrants(), pullChat(), pullBoard(), pullMemos(), pullRoster(), pullDM(), pullMail(), pullReports()]);
-  if(S.welcome === 1) setTimeout(() => alertAdd({k:'welcome', h:'인사팀 · 입사 선물', t:'웰컴키트가 우편함에 와 있어요', a:'mail'}), 1500);
+  if(S.welcome === 1) setTimeout(() => alertAdd({k:'welcome', h:'인사팀 · 입사 선물', t:'웰컴키트가 선물함에 와 있어요', a:'mail'}), 1500);
 }
 async function cloudPush(){
   if(!sb || !CL.loaded || noSave || CL.pushing || !CL.json || CL.json === CL.pushed) return;
@@ -4491,9 +4491,9 @@ function paintDlg(){ const d = document.getElementById('dlg'); if(d) d.innerHTML
    반짝이는 칸은 반반 확률로 [탐색] 판정: 통찰 다이스, 조사지 등급이 높을수록 기준이 오른다(dcOf) */
 const SEARCH_P = 50;
 function lootSearch(li){ const ex = S.ex, l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
-  if(l.heavy){ say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${josa(nm,'이','가')} 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
+  if(l.heavy){ say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${josa(nm,'이','가')} 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', fn:() => { ex.loot.push(l); apply({t:'상자는 그대로 둔다.'}); }}]}); return; }
   if(rnd(1,100) > SEARCH_P){ spotEvent(''); return; }
-  say(['뭔가 있는 것 같은데, 잘 보이지 않는다.'], {ch:[{l:'[탐색] 꼼꼼히 뒤진다', chk:['ins',40], ok:{t:`찾았다. 구석에 ${josa(nm,'이','가')} 숨어 있었다.`, item:l.k}, ng:{t:'분명 뭔가 있었는데 끝내 찾지 못했다.'}},{l:'그냥 지나간다', r:{t:'손대지 않고 지나간다.'}}]}); }
+  say(['뭔가 있는 것 같은데, 잘 보이지 않는다.'], {ch:[{l:'[탐색] 꼼꼼히 뒤진다', chk:['ins',40], ok:{t:`찾았다. 구석에 ${josa(nm,'이','가')} 숨어 있었다.`, item:l.k}, ng:{t:'분명 뭔가 있었는데 끝내 찾지 못했다.'}},{l:'그냥 지나간다', fn:() => { ex.loot.push(l); apply({t:'손대지 않고 지나간다. 나중에 다시 살펴볼 수 있다.'}); }}]}); }
 function pressA(){
   const ex = S.ex; if(!ex || ex.fin || ex.encId || ex.roll) return;
   const D = ex.dlg;
@@ -4752,7 +4752,7 @@ const SHOPCAT = [['회복',['can','water','calm','kit','gauze','neutral']],['탐
 const GDR = {
   mail:[() => '선물' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec(), () => '선물함 · 편지와 아이템'],
   bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방', drwEx() ? '먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지' : '먹거나 쓰기, 바로 되팔기 · 종류마다 '+BAGMAX+'개까지', bagList(!drwEx())) + gearBag() + petSlot()],
-  craft:[() => '제작', () => { const t = CL.crt === 'make' ? 'make' : 'cook'; return `<div class="crt6"><button class="${t==='cook'?'on':''}" data-act="crtab" data-v="cook">요리</button><button class="${t==='make'?'on':''}" data-act="crtab" data-v="make">아이템 제작</button></div>` + craftSec(t); }, () => CL.crt === 'make' ? '2F 비품실 · 아이템 제작' : '5F 공용 주방 · 요리'],
+  craft:[() => '제작', () => { const t = CL.crt === 'make' ? 'make' : 'cook'; return `<div class="crt6"><button class="${t==='cook'?'on':''}" data-act="crtab" data-v="cook">요리</button><button class="${t==='make'?'on':''}" data-act="crtab" data-v="make">아이템 제작</button></div>` + craftSec(t); }, () => CL.crt === 'make' ? '2F 비품실 · 아이템 제작' : '공용 주방 · 요리'],
   shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`, () => '2F 비품실 매점'],
 };
 const drwOn = () => S.in && cur !== 'login' && !(S.ex && !S.ex.fin && cur === 'gate');
@@ -5182,7 +5182,7 @@ function dexWhere(k, f){
   if(f === 'gear'){ const g = GEAR[k] || {}; if(g.from){ const c = CR(g.from); return `B2 추출실 「${c ? (knows(c.id,'a') ? c.name : '???') : '???'}」에게서 받아요`; } return g.price > 0 ? '2F 비품실 장비 매점에서 팔아요' : '어딘가에서 나와요'; }
   const r = RECIPES.find(x => x.out === k);
   if(inShop(k)) return '2F 비품실 매점에서 팔아요';
-  if(r) return r.kind === 'cook' ? '5F 공용 주방에서 요리해요' : '2F 비품실에서 만들어요';
+  if(r) return r.kind === 'cook' ? '제작 서랍의 요리 칸에서 만들어요' : '2F 비품실에서 만들어요';
   if(GACHA.some(g => g[0] === k)) return '2F 비품 뽑기에서 나와요';
   return '아래층 탐사에서 주워요'; }
 function dexTab(){ const D = dexSync(), cropK = CROPS.map(c => c.k), F = CL.dexF || 'crop';
@@ -5547,7 +5547,7 @@ CL.mbx = {list:[], off:0, busy:false, d:{to:'', b:'', z:''}, att:{}};
 async function pullMail(){ if(!sb || !CL.user) return; const M = CL.mbx, me = CL.user.id;
   try{ const {data, error} = await sb.from('mail').select('id,from_user,to_user,from_who,to_who,body,items,zz,claimed_at,created_at').order('id',{ascending:false}).limit(120); if(error){ M.off = 1; return; } M.off = 0;
     M.list = (data||[]).filter(r => r.from_user === me || r.to_user === me); const top = M.list.length ? M.list[0].id : 0; if(S.mailLast == null) S.mailLast = 0;
-    M.list.filter(r => r.to_user === me && !r.claimed_at && r.id > S.mailLast).forEach(r => alertAdd({k:'mail:'+r.id, h:'5F 우편함 · 새 우편', t:`${r.from_who} 님이 우편을 보냈어요`, a:'mail'}));
+    M.list.filter(r => r.to_user === me && !r.claimed_at && r.id > S.mailLast).forEach(r => alertAdd({k:'mail:'+r.id, h:'선물함 · 새 우편', t:`${r.from_who} 님이 우편을 보냈어요`, a:'mail'}));
     if(top > S.mailLast){ S.mailLast = top; save(); } }catch(e){ M.off = 1; } }
 const mailAttTxt = r => { const it = r.items && typeof r.items === 'object' ? Object.entries(r.items).filter(([k,n]) => ITEMS[k] && n > 0).map(([k,n]) => `${ITEMS[k].n} ×${n}`) : []; if(r.zz > 0) it.push(`${(+r.zz).toLocaleString()} Zz`); return it.join(', '); };
 const mailNew = () => (S.welcome === 1 ? 1 : 0) + (CL.user ? CL.mbx.list.filter(r => r.to_user === CL.user.id && !r.claimed_at).length : 0);
@@ -6238,9 +6238,9 @@ const ACT = {
     for(let i = 0; i < n; i++){ let r = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(r <= w){ k = id; break; } r -= w; } if(!ITEMS[k]) k = 'water'; give(k); out.push(k); }
     S.lastGacha = out[out.length-1]; S.gachaRes = out; render(); floatTxt(n > 1 ? `비품 ${n}개 획득` : '+1 '+ITEMS[out[0]].n, 'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
-    if(S.gear[k]){ popup(`<b>${esc(josa(g.n,'은','는'))}</b> 이미 갖고 있어요. 장비는 종류마다 1개만 지닐 수 있어요.<br>착용과 강화는 5F 기숙사 가방에서 해요.`); return; }
+    if(S.gear[k]){ popup(`<b>${esc(josa(g.n,'은','는'))}</b> 이미 갖고 있어요. 장비는 종류마다 1개만 지닐 수 있어요.<br>착용과 강화는 오른쪽 가방 서랍에서 해요.`); return; }
     if(g.from) return; const pr = gPrice(g); if(S.zz < pr) return; S.zz -= pr; S.gear[k] = true; S.bagNew = 1; render(); floatTxt(g.n+' 구입','ok'); toast('바로 옆 착용 버튼으로 낄 수 있어요.'); },
-  gearinfo(el){ const g = GEAR[el.dataset.k]; if(!g) return; const a = gAmt(g), pe = gPen(g); popup(`${g.d?esc(g.d):''}<br>${SN[g.stat]||g.stat} ${sgn(a)} · 판정 성공률 ${sgn(a*8)}%${pe?` · 착용 중 침식도 +${pe}`:''}<br>${STAT_USE[g.stat]||''}<br>판정은 1d50 + 스탯 수만큼 1d10. 강화는 5F 기숙사 가방에서 해요.`, esc(g.n)); },
+  gearinfo(el){ const g = GEAR[el.dataset.k]; if(!g) return; const a = gAmt(g), pe = gPen(g); popup(`${g.d?esc(g.d):''}<br>${SN[g.stat]||g.stat} ${sgn(a)} · 판정 성공률 ${sgn(a*8)}%${pe?` · 착용 중 침식도 +${pe}`:''}<br>${STAT_USE[g.stat]||''}<br>판정은 1d50 + 스탯 수만큼 1d10. 강화는 가방 서랍에서 해요.`, esc(g.n)); },
   gearup(el){ const k = el.dataset.k, g = GEAR[k]; if(!g || !S.gear[k]) return; const lv = gLv(k); if(lv >= GMAX){ popup('이 장비는 더 강화할 수 없어요.'); return; } const c = gUpCost(lv);
     if(S.zz < c){ toast(`${c.toLocaleString()} Zz이 필요해요. ${NOZZ}`); return; } S.zz -= c; (S.gearLv || (S.gearLv = {}))[k] = lv + 1;
     const o = S.gearOn[k]; if(o && typeof o === 'object'){ const na = gAmtL(g,k); if(o.stat in SN) S[o.stat] = Math.max(1, S[o.stat] + na - o.amt); o.amt = na; S.hp = Math.min(S.hp, maxHp()); }
