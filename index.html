@@ -2386,6 +2386,9 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .petg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px} .petg>div{border:1.5px solid #111;background:#F5F5F4;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center} .petg b{font-size:13px} .petg small{font-size:11px;color:#666;line-height:1.35} .petg .sil .px,.petg .sil img,.petg .sil canvas,.petg .sil svg{filter:brightness(0);opacity:.55}
 .wards6.wd2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} .wdoc{border:1.5px solid #111;background:#F5F5F4;padding:14px 16px}
 .wdoc .wd-h{display:flex;gap:14px;align-items:center;margin:10px 0 12px} .wdoc .wd-h b{display:block;font-size:17px} .wdoc .wd-h small{display:block;font-size:12px;color:#666;margin-top:2px} .wd-l{margin:0 0 14px} .wd-l>div{border-top:1px solid #ccc;padding:8px 0} .wd-l dt{font-size:12px;font-weight:800;margin-bottom:3px} .wd-l dd{margin:0;font-size:13px;line-height:1.55;color:#333}
+#upd{position:fixed;inset:0;z-index:600;display:grid;place-items:center;background:rgba(17,17,17,.45)} #upd.mini{inset:auto;left:50%;top:12px;transform:translateX(-50%);background:none}
+#upd .ubx{width:min(360px,calc(100vw - 32px));background:#F5F5F4;border:2px solid #111;box-shadow:6px 6px 0 #111;padding:22px 22px 18px;color:#111} #upd .ubx b{font-size:18px} #upd .ubx p{margin:8px 0 16px;font-size:14px;line-height:1.55;color:#444}
+#upd .urw{display:flex;gap:8px} #upd button{font:inherit;font-weight:800;border:1.5px solid #111;padding:10px 14px;cursor:pointer} #upd .go{background:#111;color:#F5F5F4;flex:1} #upd .no{background:#fff;color:#111} #upd.mini .go{flex:none;padding:7px 14px;font-size:13px;box-shadow:3px 3px 0 rgba(17,17,17,.25)}
 .onl1{display:flex;align-items:baseline;gap:10px;width:100%;border:1.5px solid #111;background:#F5F5F4;padding:12px 14px;font:inherit;cursor:pointer;margin-top:0}
 .onl1 span{color:#5a7d3a;font-size:13px;font-weight:800}.onl1 small{margin-left:auto;color:#666;font-size:12px}
 #msgr .gc{flex:1 1 auto}
@@ -3245,7 +3248,12 @@ function rollDay(){ /* 추출실 8호는 없앴어요. 예전 저장에 남은 8
   return ch; }
 const fmtLeft = ms => { const m = Math.max(1, Math.ceil(ms/60000)); return m >= 60 ? Math.floor(m/60)+'시간 '+(m%60)+'분' : m+'분'; };
 /* 문서 칸을 채웁니다. 한 건을 다 채우면 능력치 점수 1점 */
-function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false; d[k] = true; shareDoc(id,k);
+/* 같은 칸을 DOCHIT번 보고 와야 내 칸이 채워진다. 그 전까지는 단서만 쌓인다 */
+const DOCHIT = 3, docHits = (id,k) => ((S.docHit||{})[id+':'+k])|0;
+function docFill(id,k){ const d = S.docs[id]; if(!d || d[k]) return false;
+  const H = S.docHit || (S.docHit = {}), n = (H[id+':'+k]|0) + 1; H[id+':'+k] = n;
+  if(n < DOCHIT){ toast(`${id} ${FIELD[k]} 단서 ${n}/${DOCHIT} · ${DOCHIT - n}번 더 보면 칸이 채워져요`); return false; }
+  delete H[id+':'+k]; d[k] = true; shareDoc(id,k);
   if(d.a && d.b && d.c) toast(id+' 문서 완성');
   checkPromo();
   return true; }
@@ -3283,10 +3291,12 @@ function torchWear(n){ if(!S.bag.torch) return; const raw = S.torchDur == null ?
   post('work',{sys:1,t:`${P.name} 사원의 손전등이 내구도 0으로 부서졌습니다.${more ? ' 예비 손전등으로 바꿔 들었습니다.' : ' 2F 비품실에서 다시 살 수 있습니다.'}`}); }
 /* 잠 길이: [분, 이름, 체력 회복, 침식도 내림]. 6시간부터 침식도도 같이 내려가요 */
 const SLP = [[10,'10분',30,0],[30,'30분',45,0],[60,'1시간',60,0],[120,'2시간',80,0],[360,'6시간',100,10],[480,'8시간',100,15],[720,'12시간',100,25]];
+/* 잠으로 회복하는 체력은 펫 보너스를 더해도 100까지. 6시간 이상은 딱 100 */
+const slpHp = o => Math.min(100, o[2] + (o[0] >= 360 ? 0 : petBonus()));
 const slpO = i => SLP[Math.max(0, Math.min(SLP.length-1, i|0))];
 const SLEEP_MS = 600000, sleepLeft = () => { const t = Math.max(0, Math.ceil((S.sleepEnd - Date.now())/1000)), h = Math.floor(t/3600); return `일어나기까지 ${h ? h+'시간 ' : ''}${Math.floor(t%3600/60)}분 ${String(t%60).padStart(2,'0')}초`; };
 function sleepTick(){ if(!S.sleepEnd) return false; if(Date.now() < S.sleepEnd){ document.querySelectorAll('[data-sleep]').forEach(e => { e.textContent = sleepLeft(); }); return false; }
-  const o = slpO(S.sleepK), h = Math.min(maxHp(), S.hp + o[2] + petBonus()) - S.hp, e0 = S.ero; S.hp += h; if(o[3]) S.ero = Math.max(S.eroLock||0, S.ero - o[3]); const de = e0 - S.ero;
+  const o = slpO(S.sleepK), h = Math.min(maxHp(), S.hp + slpHp(o)) - S.hp, e0 = S.ero; S.hp += h; if(o[3]) S.ero = Math.max(S.eroLock||0, S.ero - o[3]); const de = e0 - S.ero;
   S.sleepEnd = 0; S.note = `${o[1]} 푹 잤어요 · 체력 +${h}${de ? ` · 침식도 −${de}` : ''}`; save(); toast(`잘 잤어요. 체력 +${h}${de ? `, 침식도 −${de}` : ''}`); if(typeof SND !== 'undefined') SND.ok(); return true; }
 const prog = k => S[k] ? Math.min(100, (Date.now()-S[k].start)/S[k].dur*100) : 0;
 const leftTxt = k => { if(!S[k]) return ''; const s = Math.max(0, Math.ceil((S[k].start+S[k].dur-Date.now())/1000)); return k==='disp' ? `${Math.min(S.disp.days, Math.floor((Date.now()-S.disp.start)/DAY)+1)}일째 · 복귀까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}` : `돌아오기까지 ${s>=60 ? Math.ceil(s/60)+'분' : s+'초'}`; };
@@ -3425,7 +3435,7 @@ function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
   if(!S.pet) return sec('반려 크리처','', cand.length ? `<p class="xp">포획한 크리처 가운데 얌전한 것을 머리맡에 둘 수 있습니다.</p><div class="rowx" style="margin-top:10px">${cand.map(id=>`<button class="btn sm" data-act="pet" data-v="${id}">${esc(CR(id).name)}</button>`).join('')}</div>` : '<p class="xp">졸음이나 선잠 등급 크리처를 포획하면 머리맡에 둘 수 있습니다.</p>') + sec('데려올 수 있는 크리처', '', petGal());
   const c = CR(S.pet), pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] ? pf.food : '', food = (fav && S.bag[fav]) ? fav : ['lettuce','potato','bean'].find(k=>S.bag[k]);
-  return sec('반려 크리처', `친밀도 ${S.petLove} · ${petMood()}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">잠들 때 체력을 ${petBonus()} 더 회복합니다. 친밀도 1마다 2, 최대 20.${fav ? ` 좋아하는 먹이는 ${esc(ITEMS[fav].n)}, 주면 친밀도가 2 올라요.` : ''}</div></div></div>
+  return sec('반려 크리처', `친밀도 ${S.petLove} · ${petMood()}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">6시간보다 짧게 잘 때 체력을 ${petBonus()} 더 회복합니다(합쳐서 100까지). 친밀도 1마다 2, 최대 20.${fav ? ` 좋아하는 먹이는 ${esc(ITEMS[fav].n)}, 주면 친밀도가 2 올라요.` : ''}</div></div></div>
     ${S.petSay ? `<p class="petsay">${esc(S.petSay)}</p>` : ''}
     <div class="rowx petbt" style="margin-top:10px">${PETDO.map(([k,l]) => `<button class="btn sm" data-act="petdo" data-k="${k}"${S.day['pet_'+k] && !noLim() ? ' disabled' : ''}>${S.day['pet_'+k] && !noLim() ? l+' · 오늘 함' : l}</button>`).join('')}<button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div><p class="hint" style="margin-top:8px">쓰다듬기, 놀아 주기, 말 걸기는 하루에 한 번씩 할 수 있고 할 때마다 친밀도가 1 올라요.</p>`) + sec('데려올 수 있는 크리처', '', petGal()); }
 function noteSec(){ const cl = ['ny','np','ng'];
@@ -3526,7 +3536,8 @@ const sharedBy = (id,k) => CL.shared[id] && CL.shared[id][k];
 /* 여러 사원이 같이 채우는 값(문서 확인, 수정 요청, 레이드 기여)은 명부의 snap으로 모읍니다 */
 const others = () => (CL.roster||[]).filter(e => !CL.user || e.user_id !== CL.user.id);
 const activeN = () => 1 + others().filter(e => Date.now() - new Date(e.seen_at) < 7*86400000).length;
-const docNeed = () => Math.max(1, Math.min(4, Math.ceil(activeN() * 0.34)));
+/* 칸이 모두에게 열리려면 최근 7일 접속한 사원의 1/4이 확인해야 한다. 정원 30명이면 8명 */
+const docNeed = () => Math.max(1, Math.min(8, Math.ceil(activeN() * 0.25)));
 const docConf = (id,k) => { let n = others().filter(e => e.snap && e.snap.dc && String(e.snap.dc[id]||'').includes(k)).length; const w = sharedBy(id,k); if(!n && w && w !== P.name) n = 1; return n + (S.docs[id] && S.docs[id][k] ? 1 : 0); };
 const docOpen = (id,k) => docConf(id,k) >= docNeed();
 const docAllOpen = id => ['a','b','c'].every(k => docOpen(id,k));
@@ -4709,7 +4720,7 @@ const railHTML = () => { return ''; const tk = tasks(), left = tk.filter(x=>!x[5
     <section class="sbox"><div class="lbl k"><i class=shp></i>QUOTA 4분기 할당량 <span>${Math.floor(S.quota/200)}%</span></div><div class="qn"><b>${S.quota.toLocaleString()}</b><span>/ 20,000 Zz</span></div><div class="bar big"><i style="width:${Math.min(100,Math.floor(S.quota/200))}%"></i></div>${qformHTML()}</section>`; };
 /* 전체 메뉴판: 층 안에 숨은 탭까지 한 장에 */
 const MENU = () => [
-  ['5F','기숙사','dorm',[['_','침대','골라서 자고 회복'],['d:bag','가방 · 장비','쓰기 · 착용 · 강화'],['cook','공용 주방','요리하기'],['pet','반려 크리처','돌보기'],['d:mail','선물함','편지 · 아이템', typeof mailNew === 'function' ? mailNew() : 0]]],
+  ['5F','기숙사','dorm',[['_','침대','골라서 자고 회복'],['d:bag','가방 · 장비','쓰기 · 착용 · 강화'],['d:craft','공용 주방','제작 서랍에서 요리'],['pet','반려 크리처','돌보기'],['d:mail','선물함','편지 · 아이템', typeof mailNew === 'function' ? mailNew() : 0]]],
   ['4F','사무실','desk',[['_','게시판','스레드 · 답글'],['_','포스트잇','한 줄 남기기']]],
   ['3F','문서고','archive',[['_','임직원','인사 기록'],['emp','사원','사원 프로필'],['cr','크리처 문서','조사 기록']]],
   ['2F','비품실','store',[['_','사기 · 배급 · 뽑기',''],['gear','장비',''],['sell','팔기 · 제작','']]],
@@ -5092,13 +5103,13 @@ const CAM3 = `<svg viewBox="0 0 484 200" preserveAspectRatio="xMidYMid slice" ar
 V.dorm = () => ttl('5F','기숙사') + frame({ main:'침대',
   left: `<div class="scn fig6" id="scn"><span class="cap">FIG.503 — 3번 침대. 베개 밑에 뭔가 있다.</span>${S.sleepEnd?'<div class="ov dark"><b>Zz</b></div>':''}${S.note&&!S.busy?'<span class="zz">Zz</span>':''}${BEDFIG}<span class="cap b">오늘 남은 잠 ${leftToday('sleep')}번</span></div>`,
   aside: () => `<div class="lbl k"><i class=shp></i>CONDITION 잠들기 전에</div>
-    <div class="slp6" role="radiogroup" aria-label="얼마나 잘까요">${SLP.map((o,i) => { const on = (S.sleepEnd ? S.sleepK|0 : S.slp|0) === i; return `<button role="radio" aria-checked="${on}" class="${on?'on':''}" data-act="slp" data-i="${i}"${S.sleepEnd?' disabled':''}><b>${o[1]}</b><small>체력 +${o[2]+petBonus()}</small>${o[3]?`<small class="e">침식도 −${o[3]}</small>`:''}</button>`; }).join('')}</div>
-    ${(() => { const o = slpO(S.sleepEnd ? S.sleepK : S.slp), hp2 = Math.min(maxHp(), S.hp + o[2] + petBonus()), e2 = Math.max(S.eroLock||0, S.ero - o[3]); return `<dl class="kv6"><div><dt>체력</dt><dd>${S.hp} → ${hp2} / ${maxHp()}</dd></div><div><dt>침식도</dt><dd>${S.ero} → ${e2}</dd></div>`; })()}<div><dt>머리맡</dt><dd>${S.pet&&CR(S.pet)?esc(CR(S.pet).name):'비어 있음'}</dd></div></dl>
+    <div class="slp6" role="radiogroup" aria-label="얼마나 잘까요">${SLP.map((o,i) => { const on = (S.sleepEnd ? S.sleepK|0 : S.slp|0) === i; return `<button role="radio" aria-checked="${on}" class="${on?'on':''}" data-act="slp" data-i="${i}"${S.sleepEnd?' disabled':''}><b>${o[1]}</b><small>체력 +${slpHp(o)}</small>${o[3]?`<small class="e">침식도 −${o[3]}</small>`:''}</button>`; }).join('')}</div>
+    ${(() => { const o = slpO(S.sleepEnd ? S.sleepK : S.slp), hp2 = Math.min(maxHp(), S.hp + slpHp(o)), e2 = Math.max(S.eroLock||0, S.ero - o[3]); return `<dl class="kv6"><div><dt>체력</dt><dd>${S.hp} → ${hp2} / ${maxHp()}</dd></div><div><dt>침식도</dt><dd>${S.ero} → ${e2}</dd></div>`; })()}<div><dt>머리맡</dt><dd>${S.pet&&CR(S.pet)?esc(CR(S.pet).name):'비어 있음'}</dd></div></dl>
     <button class="go6" data-act="sleep"${S.busy||S.sleepEnd||!leftToday('sleep')?' disabled':''}><b>${S.sleepEnd?'자는 중':'잠들기'}</b><small data-sleep>${S.sleepEnd ? sleepLeft() : `${slpO(S.slp)[1]} 자고 나면 회복 · 오늘 ${leftToday('sleep')}번 남음`}</small></button>
     ${S.sleepEnd ? '<button class="btn sleepx" data-act="sleepx">그만 자고 일어나기 (회복 없음)</button>' : ''}
     ${S.note?`<p class="xok">${S.note}</p>`:''}
     <p class="fine6">* 얼마나 잘지 고르고 잠들어요. 자는 동안 다른 층에 다녀와도 됩니다.<br>* 6시간 넘게 푹 자면 침식도도 같이 내려가요.<br>* 침대 밑을 보지 마세요. 보더라도 아무 말 하지 마세요.<br>* 룸메이트가 둘로 보이면 관리동에 신고.</p>`,
-  tabs:[['cook','공용 주방',()=>drwGo('cook','공용 주방','재료로 요리해요. 제작 서랍의 요리 칸과 같은 곳이에요.')],['pet','반려 크리처',petSec]] });
+  tabs:[['pet','반려 크리처',petSec]] });
 
 const POSTS = [
   ['공지','amber','4분기 잠열 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신이 높은 사원에게 먼저 배정합니다.','12.01'],
@@ -5119,11 +5130,11 @@ V.desk = () => { FR.cur = pinsHTML; const P0 = POSTS[0];
 function crDoc(){
   const c = CR(S.arc) || CREATURES[0], d = S.docs[c.id], n = docN(c.id), nd = docNeed(), f = k => { const cf = docConf(c.id,k), wr = docWrong(c,k), fx = wr && docFixed(c.id,k);
     if(cf >= nd) return esc(docText(c,k)).replace(/\n/g,'<br>') + (Array.isArray(c.x) && !(wr && !fx) ? c.x.filter(r => r[0] === k).map(r => `<span class="f-x"><b>${esc(r[1])}</b>${esc(r[2])}</span>`).join('') : '') + (fx ? '<small>정정된 기록 · 현장 확인으로 고쳐졌어요</small>' : '') + (!d[k] && sharedBy(c.id,k) ? `<small>${esc(sharedBy(c.id,k))} 사원이 남긴 기록 · 내 칸은 아직 비어 있음</small>` : '') + (d[k] && !fx ? `<button class="fixb" data-act="docfix" data-id="${c.id}" data-k="${k}">내가 본 것과 달라요 · 수정 요청</button>` : '');
-    return `<span class="redact">가려진 기록입니다 가려짐</span><small>확인 ${cf} / ${nd}명${d[k] ? ' · 내 확인은 끝났어요. 다른 사원이 더 보고 와야 열려요' : ''}</small>`; };
+    return `<span class="redact">가려진 기록입니다 가려짐</span><small>확인 ${cf} / ${nd}명${d[k] ? ' · 내 확인은 끝났어요. 다른 사원이 더 보고 와야 열려요' : ` · 내 단서 ${docHits(c.id,k)} / ${DOCHIT}`}</small>`; };
   const mi = MAPS.findIndex(x=>x.cr.includes(c.id));
   return `<div class="fl6"><div class="f-h"><span>FILE ${c.id}</span><span>등급 ${dots3(n)} ${GRADES[c.grade]}</span></div>
     <div class="f-b"><h3>${knows(c.id,'a')?esc(c.name):'???'}</h3><p class="at">발견 ${esc(c.at)}${c.th ? ` · ${esc(c.th)} 테마 · ${esc(c.fm||'')}` : ''}</p>
-      <div class="f-fig">${crPix(c.id,112)}<p>내가 채운 칸 ${n} / 3${n===3?'<br>내 몫은 다 채웠습니다.':'<br>빈 칸은 현장에서 직접 보고 와야 채워집니다.'}${nd > 1 ? `<br>칸마다 사원 ${nd}명이 확인해야 열려요.` : ''}</p></div>
+      <div class="f-fig">${crPix(c.id,112)}<p>내가 채운 칸 ${n} / 3${n===3?'<br>내 몫은 다 채웠습니다.':`<br>빈 칸은 현장에서 같은 걸 ${DOCHIT}번 보고 와야 채워집니다.`}${nd > 1 ? `<br>칸마다 사원 ${nd}명이 확인해야 열려요.` : ''}</p></div>
       <div class="f-k"><i class=shp></i>외형</div><p>${f('a')}</p><div class="f-k"><i class=shp></i>특징 및 행동</div><p>${f('b')}</p><div class="f-k"><i class=shp></i>파훼법</div><p>${f('c')}</p>
       ${Array.isArray(c.s) && c.s.filter(Boolean).length ? `<div class="f-k"><i class=shp></i>안내문구 <small>조사 칸을 채울수록 열려요 · ${Math.ceil(c.s.length*n/3)}/${c.s.length}</small></div><ol class="f-s">${c.s.map((t,i) => i < Math.ceil(c.s.length*n/3) ? `<li>${esc(fill(t))}</li>` : `<li class="lk"><span class="redact">조사 칸을 더 채우면 열립니다</span></li>`).join('')}</ol>` : ''}
       ${Array.isArray(c.rec) && c.rec.length ? `<div class="f-k"><i class=shp></i>최초 조우 기록 <small>세 칸을 다 채우면 열려요</small></div>${n===3 ? `<div class="f-rec">${c.rec.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '<p><span class="redact">열람 권한이 없습니다 가려짐</span></p>'}` : ''}
@@ -6109,6 +6120,8 @@ const ACT = {
     if(t) (S.ftab || (S.ftab = {}))[v] = t; if(cur !== v) go(v); else render(); window.scrollTo(0, 0); },
   drw(el){ const v = el.dataset.v; CL.dr = CL.dr === v ? null : v; if(CL.dr && PHONE.matches && S.msg.open){ S.msg.open = false; paintMsgr(); } paintDrw(); },
   drwx(){ CL.dr = null; paintDrw(); },
+  updgo(){ try{ if(typeof save === 'function' && S.in) save(); }catch(e){} setTimeout(() => location.reload(), 150); },
+  updno(){ UPD.off = true; updShow(); },
   wdoc(el){ S.arc = el.dataset.v; (S.ftab || (S.ftab = {})).archive = 'cr'; go('archive'); window.scrollTo(0,0); },
   drwgo(el){ const k = el.dataset.v; if(k === 'cook' || k === 'make'){ CL.crt = k; CL.dr = 'g:craft'; } else CL.dr = 'g:'+k; if(PHONE.matches && S.msg.open){ S.msg.open = false; paintMsgr(); } paintDrw(); },
   mgo(el){ S.msg.open = false; paintMsgr(); const f = ACT[el.dataset.a]; if(f) f(el); paintDrw(); },
@@ -6393,12 +6406,31 @@ document.addEventListener('change', e => { if(e.target && e.target.matches && e.
 const AU = {ctx:null, master:null, bgm:null, amb:null};
 function auCtx(){ try{ if(!AU.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AU.ctx = new C(); AU.master = AU.ctx.createGain(); AU.master.connect(AU.ctx.destination); } if(AU.ctx.state === 'suspended') AU.ctx.resume().catch(()=>{}); return AU.ctx; }catch(e){ return null; } }
 function beep(fs, dur=0.09, type='square', vol=0.05){ if(!AU.ctx) return; const c = AU.ctx; let t = c.currentTime; try{ fs.forEach(f => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t+dur); o.connect(g); g.connect(AU.master); o.start(t); o.stop(t+dur+0.03); t += dur*0.85; }); }catch(e){} }
+/* 버튼 소리: 기계식 키보드를 누를 때 나는 '달칵'. 밝은 딸깍 + 짧고 낮은 바닥 닿는 소리 */
+function keySnd(vol=0.22){ if(!AU.ctx) return; const c = AU.ctx, t = c.currentTime + 0.002;
+  try{ if(!AU.key){ const n = Math.floor(c.sampleRate*0.012), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 6); AU.key = b; }
+    const tick = (at, freq, q, g0) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = AU.key; s.playbackRate.value = 0.9 + Math.random()*0.25; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = g0; s.connect(f); f.connect(g); g.connect(AU.master); s.start(at); };
+    tick(t, 2400 + Math.random()*400, 2.2, vol);              /* 딸깍: 키캡이 눌리는 순간 */
+    const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(210 + Math.random()*30, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.03);
+    og.gain.setValueAtTime(vol*0.9, t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.035); o.connect(og); og.connect(AU.master); o.start(t); o.stop(t + 0.04);   /* 바닥에 닿는 낮은 소리 */
+    tick(t + 0.055 + Math.random()*0.015, 3400, 3, vol*0.35);  /* 키가 올라오며 나는 작은 칵 */
+  }catch(e){} }
 function clickSnd(vol=0.16){ if(!AU.ctx) return; const c = AU.ctx, t = c.currentTime; try{ if(!AU.clk){ const n = Math.floor(c.sampleRate*0.018), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 4); AU.clk = b; } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = AU.clk; f.type = 'bandpass'; f.frequency.value = 3200 + Math.random()*500; f.Q.value = 1.4; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(AU.master); s.start(t); }catch(e){} }
+/* 새 버전 알림: 배포된 index.html이 지금 열린 것과 달라지면 새로고침을 권한다 */
+const UPD = {base:null, on:false, off:false};
+const updHash = t => { let h = 0; for(let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h; };
+async function updCheck(){ if(UPD.on || location.protocol === 'file:') return; try{ const r = await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'}); if(!r.ok) return; const h = updHash(await r.text());
+  if(UPD.base === null){ UPD.base = h; return; } if(h !== UPD.base){ UPD.on = true; updShow(); } }catch(e){} }
+function updShow(){ let el = document.getElementById('upd'); if(!el){ el = document.createElement('div'); el.id = 'upd'; document.body.appendChild(el); }
+  el.className = UPD.off ? 'mini' : '';
+  el.innerHTML = UPD.off ? `<button class="go" data-act="updgo">↻ 새 버전 · 새로고침</button>`
+    : `<div class="ubx" role="dialog" aria-label="업데이트 알림"><b>새 버전이 나왔어요</b><p>새로고침하면 바로 바뀐 화면으로 볼 수 있어요. 하던 건 저장돼 있어요.</p><div class="urw"><button class="go" data-act="updgo">새로고침</button><button class="no" data-act="updno">나중에</button></div></div>`; }
+updCheck(); setInterval(updCheck, 120000); document.addEventListener('visibilitychange', () => { if(!document.hidden) updCheck(); });
 /* 효과음 파일: /sfx/ 폴더에 이 이름으로 넣으면 그 소리를 쓰고, 없으면 지금처럼 브라우저가 만든 소리를 씁니다 */
-const SFX_F = {btn:'click', ok:'ok', hit:'hit', msg:'msg', plant:'plant', water:'water', pick:'pick'}, SFX_B = {};
+const SFX_F = {ok:'ok', hit:'hit', msg:'msg', plant:'plant', water:'water', pick:'pick'}, SFX_B = {};
 function sfxLoad(){ if(!AU.ctx || sfxLoad.on) return; sfxLoad.on = 1; Object.entries(SFX_F).forEach(([k,f]) => { (async () => { for(const ext of ['ogg','mp3','wav']){ try{ const r = await fetch(`/sfx/${f}.${ext}`); if(!r.ok || !/audio|octet/.test(r.headers.get('content-type')||'')) continue; SFX_B[k] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); return; }catch(e){} } })(); }); }
 function sfxPlay(k, vol=0.5){ const b = SFX_B[k]; if(!b || !AU.ctx) return false; try{ const s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(AU.master); s.start(); return true; }catch(e){ return false; } }
-const SND = { btn(){ if(S.set.btn && !sfxPlay('btn', .45)) clickSnd(); }, ok(){ if(S.set.sfx && !sfxPlay('ok')) beep([660,880,1320], 0.09, 'triangle', 0.06); }, hit(){ if(S.set.sfx && !sfxPlay('hit')) beep([190,120], 0.11, 'sawtooth', 0.06); }, msg(){ if(S.set.msn && !sfxPlay('msg')) beep([880,1175], 0.08, 'sine', 0.06); },
+const SND = { btn(){ if(S.set.btn) keySnd(); }, ok(){ if(S.set.sfx && !sfxPlay('ok')) beep([660,880,1320], 0.09, 'triangle', 0.06); }, hit(){ if(S.set.sfx && !sfxPlay('hit')) beep([190,120], 0.11, 'sawtooth', 0.06); }, msg(){ if(S.set.msn && !sfxPlay('msg')) beep([880,1175], 0.08, 'sine', 0.06); },
   plant(){ if(S.set.sfx && !sfxPlay('plant')){ beep([150,105], 0.07, 'triangle', 0.09); setTimeout(() => beep([420,560], 0.045, 'sine', 0.035), 130); } },
   water(){ if(S.set.sfx && !sfxPlay('water')) beep([1500,1180,1350,980,1120], 0.045, 'sine', 0.04); },
   pick(){ if(S.set.sfx && !sfxPlay('pick')) beep([520,700,930], 0.06, 'triangle', 0.055); } };
