@@ -4453,10 +4453,8 @@ function arrive(){
   const ex = S.ex, m = MM();
   ex.walk = (ex.walk||0) + 1; if(ex.torch && ex.walk % 12 === 0) torchWear(1);
   { S.hp -= stepHp(MAPS[ex.m].g); paintHud(); if(check()){ G.held = []; G.mv = null; render(); return; } }
-  const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y);
-  if(li >= 0){ const l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
-    if(!l.heavy){ spotEvent(''); return; }
-    say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${josa(nm,'이','가')} 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
+  const lh = (ex.loot||[]).find(l=>l.x===ex.x && l.y===ex.y);
+  if(lh && !lh.hint){ lh.hint = 1; toast(lh.heavy ? `무거운 상자가 있다 · ${FK()}${FK()==='Z'?'나 스페이스':''}로 살피기` : `뭔가 반짝인다 · ${FK()}${FK()==='Z'?'나 스페이스':''}로 살피기`); }
   const i = m.ev.findIndex((e,k)=>e.step && e.x===ex.x && e.y===ex.y && !ex.done[k]);
   if(i >= 0){ ex.done[i] = 1; G.held = []; const e = m.ev[i]; say(arr(e.t).map(fill), e.ch ? {ch:e.ch, src:{k:'ev', i}} : null); return; }
   if(tileAt(ex.x,ex.y)==='x' && m.trap && !ex.trap[ex.x+','+ex.y]){ ex.trap[ex.x+','+ex.y] = 1; G.held = []; apply({t:m.trap.t, hp:m.trap.hp}); }
@@ -4489,6 +4487,13 @@ function dlgHTML(){
     + (atChoice(D) ? `<div class="dch" role="listbox">${D.ch.map((c,k)=>`<button class="${k===D.cur?'on':''}" data-gch="${k}">${esc(c.l)}${c.need?`<small>${ITEMS[c.need].n} ${S.bag[c.need]?'있음':'없음'}</small>`:''}${c.chk && menFree(c.chk[0], MAPS[S.ex.m].g)?`<small>정신 ${MENREQ[MAPS[S.ex.m].g|0]} 이상 · 판정 없이 고를 수 있음</small>`:c.chk?`<small>${SN[c.chk[0]]} 판정 · 성공 ${chkRate(c.chk[0], dcOf(c.chk[1], MAPS[S.ex.m].g), S.ex.torch)}%</small>`:''}</button>`).join('')}</div>` : '');
 }
 function paintDlg(){ const d = document.getElementById('dlg'); if(d) d.innerHTML = dlgHTML(); }
+/* 바닥의 물건은 그 칸에서 Z·스페이스(폰은 A)로 살펴야 얻는다.
+   반짝이는 칸은 반반 확률로 [탐색] 판정: 통찰 다이스, 조사지 등급이 높을수록 기준이 오른다(dcOf) */
+const SEARCH_P = 50;
+function lootSearch(li){ const ex = S.ex, l = ex.loot.splice(li,1)[0], nm = ITEMS[l.k].n; G.held = [];
+  if(l.heavy){ say(['무거운 상자가 길을 막고 있다. 밑에 뭔가 깔려 있다.'], {ch:[{l:'들어서 옮긴다', chk:['str',30], ok:{t:`상자를 옮겼다. 밑에 ${josa(nm,'이','가')} 깔려 있었다.`, item:l.k}, ng:{t:'허리를 삐끗했다. 상자는 꿈쩍도 않는다.', hp:-8}},{l:'돌아서 간다', r:{t:'상자는 그대로 둔다.'}}]}); return; }
+  if(rnd(1,100) > SEARCH_P){ spotEvent(''); return; }
+  say(['뭔가 있는 것 같은데, 잘 보이지 않는다.'], {ch:[{l:'[탐색] 꼼꼼히 뒤진다', chk:['ins',40], ok:{t:`찾았다. 구석에 ${josa(nm,'이','가')} 숨어 있었다.`, item:l.k}, ng:{t:'분명 뭔가 있었는데 끝내 찾지 못했다.'}},{l:'그냥 지나간다', r:{t:'손대지 않고 지나간다.'}}]}); }
 function pressA(){
   const ex = S.ex; if(!ex || ex.fin || ex.encId || ex.roll) return;
   const D = ex.dlg;
@@ -4499,6 +4504,7 @@ function pressA(){
     const then = D.then; ex.dlg = null; paintDlg(); if(then) then(); return;
   }
   if(G.mv) return;
+  { const li = (ex.loot||[]).findIndex(l=>l.x===ex.x && l.y===ex.y); if(li >= 0) return lootSearch(li); }
   const [dx,dy] = DIRV[ex.dir], tx = ex.x+dx, ty = ex.y+dy, i = evAt(tx,ty);
   if(i >= 0) return interact(i);
   const t = tileAt(tx,ty);
@@ -5198,8 +5204,8 @@ function gachaStrip(){ const L = Array.isArray(S.gachaRes) ? S.gachaRes.filter(k
   return `<div class="gc7"><div class="t"><b>비품 뽑기</b><span>창고 자판기 · 뭐가 나올지 회사도 몰라요</span></div><div class="b"><button class="btn sm pri" data-act="gacha" data-n="1"${S.zz>=GP?'':' disabled'}>1번 · ${GP} Zz</button><button class="btn sm pri" data-act="gacha" data-n="10"${S.zz>=GP*10?'':' disabled'}>10번 · ${(GP*10).toLocaleString()} Zz</button></div>
     ${L.length ? `<div class="r">방금 나온 것 ${L.map(k => `<span class="tipi" tabindex="0" data-tip="${esc(ITEMS[k].n)}">${pix(k,24)}</span>`).join('')}</div>` : ''}</div>`; }
 V.store = () => ttl('2F','비품실') + frame({ main:'사기',
-  left: `${gachaStrip()}<div style="margin-top:22px">${rationHTML()}</div><div style="margin-top:${S.ration?16:30}px">${drwGo('shop','매점','회복약, 탐사 도구, 서류를 여기서 사요. 어느 층에서든 오른쪽 서랍으로 똑같이 열려요.')}</div>`,
-  tabs:[['gear','장비',gearSec],['sell','팔기 · 제작',()=>retTab()+'<div style="margin-top:28px">'+drwGo('make','아이템 제작','재료를 모아 도구를 만들어요. 제작 서랍의 아이템 제작 칸과 같은 곳이에요.')+'</div>']] });
+  left: `${gachaStrip()}<div style="margin-top:22px">${rationHTML()}</div><div style="margin-top:${S.ration?16:30}px">${shopHTML()}</div>`,
+  tabs:[['gear','장비',gearSec],['sell','팔기 · 제작',()=>retTab()+'<div style="margin-top:28px">'+craftSec('make')+'</div>']] });
 
 /* ───────── 걸어 다니는 농장 ─────────
    밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
