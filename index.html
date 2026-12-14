@@ -3593,6 +3593,8 @@ async function enter(user){
   try{ const l = JSON.parse(localStorage.getItem('onbam-u-'+user.id)||'null'); if(l && l.core && l.t > t){ d = JSON.parse(l.core); t = l.t; } }catch(e){}
   if(d){ load(d); if(d.skin) document.documentElement.dataset.skin = d.skin; CL.pushed = sv.data && sv.data.data && sv.data.data.t === t ? JSON.stringify({P:d.P, S:d.S, skin:d.skin}) : ''; }
   else { P.name = emp.name; load(null); S.welcome = 1; }
+  /* 테스트: 기존 계정 중 관리자A·B·C는 웰컴키트를 한 번 받아 볼 수 있다 */
+  if(S.welcome == null && WELCOME_TEST.includes(emp.name)) S.welcome = 1;
   P.id = pad4(emp.emp_no); if(!d){ P.name = emp.name; if(emp.team) P.team = KW(emp.team); if(HAIRS.includes(emp.hair)) P.hair = emp.hair; if(CLOTHES.includes(emp.cloth)) P.cloth = emp.cloth; P.motto = emp.motto || ''; }
   CL.t = t; CL.loaded = true;
   const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); CL.admin = !!ad.data; admRank();
@@ -5534,6 +5536,7 @@ const mailAttTxt = r => { const it = r.items && typeof r.items === 'object' ? Ob
 const mailNew = () => (S.welcome === 1 ? 1 : 0) + (CL.user ? CL.mbx.list.filter(r => r.to_user === CL.user.id && !r.claimed_at).length : 0);
 function mailKeep(){ const M = CL.mbx, g = id => { const e = $('#'+id); return e ? e.value : null; }; ['to','b','z'].forEach(k => { const v = g('ml-'+k); if(v != null) M.d[k] = v; }); }
 /* 웰컴키트: 새로 가입한 사원만 한 번 받는다. S.welcome 1 = 받을 수 있음, 2 = 받음 */
+const WELCOME_TEST = ['관리자A','관리자B','관리자C'];
 const WELCOME = [['can',10],['calm',3],['kit',1],['gauze',1],['neutral',1],['recall',1],['respec',1]];
 const welcomeTxt = () => WELCOME.filter(([k]) => ITEMS[k]).map(([k,n]) => `${ITEMS[k].n} ×${n}`).join(' · ');
 function welcomeGet(){ if(S.welcome !== 1) return; WELCOME.forEach(([k,n]) => { if(ITEMS[k]) give(k, n); }); S.welcome = 2; S.alerts = (S.alerts||[]).filter(a => a.k !== 'welcome'); save(); render(); floatTxt('웰컴키트 받음 · 가방에 넣었어요', 'ok'); }
