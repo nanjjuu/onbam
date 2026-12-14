@@ -6234,7 +6234,10 @@ const ACT = {
     P.name = v; S.renameOk = false; save(); render(); toast(`이름을 ${v}(으)로 바꿨어요.`); if(old !== v) post('work',{sys:1,t:`${old} 사원이 ${v}(으)로 이름을 바꿨습니다.`}); },
   mates(){ go('roster'); },
   craft(el){ const r = RECIPES[+el.dataset.i]; if(!r || !canMake(r)) return; if(roomFor(r.out) < 1){ popup(fullMsg(r.out)); return; } Object.entries(r.need).forEach(([k,n])=>give(k,-n)); if(r.sp && !rollDice('emp', COOKDC).ok){ save(); render(); popup(`<b>${esc(ITEMS[r.out].n)}</b> 만들기에 실패했어요.<br>재료가 냄비 안에서 날뛰다가 못 쓰게 됐어요. 교감이 높을수록 잘 돼요.`, '조리 실패'); return; } give(r.out); render(); floatTxt('+1 '+ITEMS[r.out].n,'ok'); },
-  gacha(el){ const n = +el.dataset.n === 10 ? 10 : 1; if(S.zz < GP*n) return; S.zz -= GP*n; const out = [];
+  gacha(el){ const n = +el.dataset.n === 10 ? 10 : 1; if(S.zz < GP*n) return;
+    /* 뭐가 나와도 가방에 들어갈 자리가 있을 때만 돈을 받는다 */
+    { const full = GACHA.map(g => g[0]).filter(k => ITEMS[k] && roomFor(k) < n); if(full.length){ popup(`가방에 ${full.map(k => esc(ITEMS[k].n)).join(', ')} 자리가 모자라요.<br>뽑기에서 나올 수 있는 물건이라, ${n}개가 다 들어갈 자리가 있어야 뽑을 수 있어요. 잠열은 쓰지 않았어요.`, '가방이 꽉 찼어요'); return; } }
+    S.zz -= GP*n; const out = [];
     for(let i = 0; i < n; i++){ let r = rnd(1,100), k = GACHA[0][0]; for(const [id,w] of GACHA){ if(r <= w){ k = id; break; } r -= w; } if(!ITEMS[k]) k = 'water'; give(k); out.push(k); }
     S.lastGacha = out[out.length-1]; S.gachaRes = out; render(); floatTxt(n > 1 ? `비품 ${n}개 획득` : '+1 '+ITEMS[out[0]].n, 'ok'); },
   gear(el){ const k = el.dataset.k, g = GEAR[k]; if(!g) return;
