@@ -1627,6 +1627,8 @@ body.desk6 #msgr{right:7vw;top:calc(58px + 6vh);bottom:76px;border:0;padding:0;b
 .exw{border-top:0} .exw .xbar{margin-bottom:12px}
 .exs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
 .exm{min-width:0}
+/* 가방·현장 기록을 열어도 지도를 덮지 않게: 지도 옆에 한 칸을 내준다 */
+@media (min-width:901px){ .exs.pop{grid-template-columns:minmax(0,1fr) minmax(300px,380px) auto} .exs.pop .expop{position:static;width:auto;max-height:calc(100vh - 260px);grid-column:2;grid-row:1} .exs.pop .exi{grid-column:3;grid-row:1} }
 .exw .gwrap,.exw .pad{max-width:calc((100vh - 330px)*15/11)}
 body.exing .exw .gwrap,body.exing .exw .pad{max-width:calc((100vh - 372px)*15/11)}
 .exi{display:flex;flex-direction:column;gap:8px}
@@ -2379,6 +2381,11 @@ h1,h2,h3,h4,.pv-h,.ttl6,.lp-h1,.btn,button b{text-wrap:balance}
 .lobm-promo{padding:16px!important}
 .prm-r.na{color:#999}.prm-r.na .ck{border-style:dashed!important;background:none!important;color:#999}.prm-r.na .bar{border-style:dashed!important;background:none!important}
 .mgo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .mgo button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid #111;background:#fff;padding:8px 10px;font:inherit;text-align:left;cursor:pointer} .mgo b{font-size:14px} .mgo small{font-size:11px;color:#666;line-height:1.3}
+.drwgo{display:flex;align-items:center;gap:16px;border:1.5px solid #111;background:#F5F5F4;padding:16px 18px} .drwgo>div{flex:1;min-width:0} .drwgo b{font-size:16px} .drwgo p{margin:4px 0 0;font-size:13px;color:#555;line-height:1.5} .drwgo .btn{white-space:nowrap}
+@media (max-width:700px){ .drwgo{flex-direction:column;align-items:stretch} }
+.petg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px} .petg>div{border:1.5px solid #111;background:#F5F5F4;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center} .petg b{font-size:13px} .petg small{font-size:11px;color:#666;line-height:1.35} .petg .sil .px,.petg .sil img,.petg .sil canvas,.petg .sil svg{filter:brightness(0);opacity:.55}
+.wards6.wd2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} .wdoc{border:1.5px solid #111;background:#F5F5F4;padding:14px 16px}
+.wdoc .wd-h{display:flex;gap:14px;align-items:center;margin:10px 0 12px} .wdoc .wd-h b{display:block;font-size:17px} .wdoc .wd-h small{display:block;font-size:12px;color:#666;margin-top:2px} .wd-l{margin:0 0 14px} .wd-l>div{border-top:1px solid #ccc;padding:8px 0} .wd-l dt{font-size:12px;font-weight:800;margin-bottom:3px} .wd-l dd{margin:0;font-size:13px;line-height:1.55;color:#333}
 .onl1{display:flex;align-items:baseline;gap:10px;width:100%;border:1.5px solid #111;background:#F5F5F4;padding:12px 14px;font:inherit;cursor:pointer;margin-top:0}
 .onl1 span{color:#5a7d3a;font-size:13px;font-weight:800}.onl1 small{margin-left:auto;color:#666;font-size:12px}
 #msgr .gc{flex:1 1 auto}
@@ -3341,7 +3348,7 @@ const RECIPES = [
 ];
 const COOKDC = 60, cookRate = r => r.sp ? Math.max(5, Math.min(99, chkRate('emp', COOKDC))) : 100;
 const canMake = r => Object.entries(r.need).every(([k,n]) => (S.bag[k]||0) >= n);
-function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>r.kind!==kind || !ITEMS[r.out] || Object.keys(r.need||{}).some(k => !ITEMS[k])?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${itD(ITEMS[r.out])}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}${r.sp ? ` · 특이 요리 · 교감 판정 성공 ${cookRate(r)}%` : ''}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
+function craftSec(kind){ return sec(kind==='cook'?'공용 주방':'제작대', kind==='cook'?'농장에서 거둔 것으로 요리':'재료를 모아 만들기', `<div class="bagl">${RECIPES.map((r,i)=>[r,i]).sort((a,b)=>canMake(b[0])-canMake(a[0])).map(([r,i])=>r.kind!==kind || !ITEMS[r.out] || Object.keys(r.need||{}).some(k => !ITEMS[k])?'':`<div class="ln">${pix(r.out,32)}<div><b>${ITEMS[r.out].n}</b><small>${itD(ITEMS[r.out])}</small><small>${Object.entries(r.need).map(([k,n])=>`${ITEMS[k].n} ${S.bag[k]||0}/${n}`).join(', ')}${r.sp ? ` · 특이 요리 · 교감 판정 성공 ${cookRate(r)}%` : ''}</small></div><button class="btn sm" data-act="craft" data-i="${i}"${canMake(r)?'':' disabled'}>만들기</button></div>`).join('')}</div>`); }
 /* 뽑기 확률: [물건, 100 중 몫] */
 const GACHA = [['water',30],['can',26],['lettuce',10],['calm',10],['torch',6],['pticket',5],['chalk',5],['ticket',4],['towel',2],['tonic',2]];
 const GP = 100;
@@ -3411,13 +3418,16 @@ function petSlot(){ if(S.pet && !CR(S.pet)) S.pet = null; const cand = petCand()
   return sec('펫 장착 칸', '한 마리만 데리고 다녀요 · 포획한 졸음·선잠 등급', `<div class="ln gearl petl"><span class="gpix">${cur ? pix(cur,40) : '<i class="pet0">빈 칸</i>'}</span><div class="gbody"><div class="gt"><b>${cur ? esc(CR(cur).name) : '데리고 있는 펫 없음'}</b><span class="tg ${cur?'amber':''}">${cur?'장착 중':'비어 있음'}</span></div>${cur ? `<div class="gch"><span>${f[0]}</span><span>${f[1]}</span><span>잠잘 때 체력 +${petBonus()}</span></div>` : `<p class="gd">${cand.length ? '아래에서 골라 장착해 보세요.' : '졸음이나 선잠 등급 크리처를 포획하면 여기에 장착할 수 있어요.'}</p>`}</div>${cur ? '<button class="btn sm" data-act="pet" data-v="">해제</button>' : ''}</div>`
     + cand.filter(id => id !== cur).map(id => { const g = PFX[petFxOf(id)]; return `<div class="ln gearl petl"><span class="gpix">${pix(id,40)}</span><div class="gbody"><div class="gt"><b>${esc(CR(id).name)}</b><span class="tg">대기</span></div><div class="gch"><span>${g[0]}</span><span>${g[1]}</span></div></div><button class="btn sm pri" data-act="pet" data-v="${id}">장착</button></div>`; }).join(''));
 }
+/* 반려로 둘 수 있는 크리처 한눈에: 잡은 건 그대로, 못 잡은 건 실루엣과 나오는 층 */
+function petGal(){ const L = CREATURES.filter(c => c.grade <= 1 && PETS[c.id]); if(!L.length) return '';
+  return `<div class="petg">${L.map(c => { const got = !!S.cap[c.id], seen = got || knows(c.id,'a'); return `<div class="${got?'got':'sil'}">${pix(c.id,40)}<b>${seen ? esc(PETS[c.id].n || c.name) : '???'}</b><small>${got ? (S.pet === c.id ? '머리맡에 있음' : '포획함') : esc(c.at)+'에서 나와요'}</small></div>`; }).join('')}</div><p class="hint" style="margin-top:6px">문서 세 칸을 다 열면 크리처 문서에서 포획 작전에 나설 수 있어요. 졸음·선잠 등급만 반려로 둘 수 있어요.</p>`; }
 function petSec(){ if(S.pet && !CR(S.pet)) S.pet = null;
   const cand = Object.keys(S.cap).filter(id => CR(id) && CR(id).grade <= 1);
-  if(!S.pet) return sec('반려 크리처','', cand.length ? `<p class="xp">포획한 크리처 가운데 얌전한 것을 머리맡에 둘 수 있습니다.</p><div class="rowx" style="margin-top:10px">${cand.map(id=>`<button class="btn sm" data-act="pet" data-v="${id}">${esc(CR(id).name)}</button>`).join('')}</div>` : '<p class="xp">졸음이나 선잠 등급 크리처를 포획하면 머리맡에 둘 수 있습니다.</p>');
+  if(!S.pet) return sec('반려 크리처','', cand.length ? `<p class="xp">포획한 크리처 가운데 얌전한 것을 머리맡에 둘 수 있습니다.</p><div class="rowx" style="margin-top:10px">${cand.map(id=>`<button class="btn sm" data-act="pet" data-v="${id}">${esc(CR(id).name)}</button>`).join('')}</div>` : '<p class="xp">졸음이나 선잠 등급 크리처를 포획하면 머리맡에 둘 수 있습니다.</p>') + sec('데려올 수 있는 크리처', '', petGal());
   const c = CR(S.pet), pf = petOf(S.pet), fav = pf.food && ITEMS[pf.food] ? pf.food : '', food = (fav && S.bag[fav]) ? fav : ['lettuce','potato','bean'].find(k=>S.bag[k]);
   return sec('반려 크리처', `친밀도 ${S.petLove} · ${petMood()}`, `<div class="crow">${pix(S.pet,48)}<div><b>${esc(c.name)}</b><div class="hint">잠들 때 체력을 ${petBonus()} 더 회복합니다. 친밀도 1마다 2, 최대 20.${fav ? ` 좋아하는 먹이는 ${esc(ITEMS[fav].n)}, 주면 친밀도가 2 올라요.` : ''}</div></div></div>
     ${S.petSay ? `<p class="petsay">${esc(S.petSay)}</p>` : ''}
-    <div class="rowx petbt" style="margin-top:10px">${PETDO.map(([k,l]) => `<button class="btn sm" data-act="petdo" data-k="${k}"${S.day['pet_'+k] && !noLim() ? ' disabled' : ''}>${S.day['pet_'+k] && !noLim() ? l+' · 오늘 함' : l}</button>`).join('')}<button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div><p class="hint" style="margin-top:8px">쓰다듬기, 놀아 주기, 말 걸기는 하루에 한 번씩 할 수 있고 할 때마다 친밀도가 1 올라요.</p>`); }
+    <div class="rowx petbt" style="margin-top:10px">${PETDO.map(([k,l]) => `<button class="btn sm" data-act="petdo" data-k="${k}"${S.day['pet_'+k] && !noLim() ? ' disabled' : ''}>${S.day['pet_'+k] && !noLim() ? l+' · 오늘 함' : l}</button>`).join('')}<button class="btn sm" data-act="feed"${food && leftToday('feed')?'':' disabled'}>${!leftToday('feed')?'오늘은 먹였습니다':food?ITEMS[food].n+' 먹이기':'먹일 작물이 없습니다'}</button><button class="btn sm" data-act="pet" data-v="">돌려보내기</button></div><p class="hint" style="margin-top:8px">쓰다듬기, 놀아 주기, 말 걸기는 하루에 한 번씩 할 수 있고 할 때마다 친밀도가 1 올라요.</p>`) + sec('데려올 수 있는 크리처', '', petGal()); }
 function noteSec(){ const cl = ['ny','np','ng'];
   return sec('포스트잇 게시판','매일 자정에 싹 떼요 · 하루 첫 장은 30 Zz', `<form class="rowx" id="noteform"><input id="notein" maxlength="60" autocomplete="off" placeholder="한 줄 남기기" aria-label="포스트잇 내용" style="flex:1;min-width:0;background:var(--pit);border:1px solid var(--hair-2);color:#E8DED6;padding:6px 9px;font-size:14.5px"><button class="btn sm" type="submit">붙이기</button></form><div class="notes">${CL.notes.length ? CL.notes.map((n,i)=>`<div class="note ${cl[i%3]}">${esc(n.body)}<small>${esc(n.who)}, ${stamp(n.created_at)}${n.user_id===CL.user.id||CL.admin?` <button data-act="notedel" data-id="${n.id}" aria-label="포스트잇 떼기" style="font-weight:900;padding:0 4px">×</button>`:''}</small></div>`).join('') : '<p class="xp">오늘은 아직 아무도 붙이지 않았습니다.</p>'}</div><p class="hint" style="margin-top:10px">모든 사원이 같이 보는 게시판입니다. <b>자정이 지나면 전날 포스트잇은 전부 떼어 내요.</b> 오래 남길 말은 왼쪽 게시판에 적어 주세요.</p>`); }
 const ERO_HINT = ['', '발소리가 가끔 하나 더 들립니다.', '손끝에서 베개 솜 같은 것이 묻어납니다.', '거울 속 얼굴이 한 박자 늦게 따라옵니다.'];
@@ -4721,14 +4731,16 @@ function shopHTML(){ const pick = CL.buyK;
     <p class="fine6">* 소모품은 종류마다 ${BAGMAX}개까지. 환불은 안 돼요.</p>`; }
 const SHOPCAT = [['회복',['can','water','calm','kit','gauze','neutral']],['탐사 도구',['torch','recall','earplug']],['서류 · 이용권',['respec','rename','unbind','ghpass']]];
 const GDR = {
-  mail:[() => '선물' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec()],
+  mail:[() => '선물' + (typeof mailNew === 'function' && mailNew() ? ' '+mailNew() : ''), () => mailSec(), () => '선물함 · 편지와 아이템'],
   bag:[() => '가방' + (S.bagNew ? '<em class="nw">N</em>' : ''), () => sec('가방', drwEx() ? '먹거나 쓰기 · 종류마다 '+BAGMAX+'개까지' : '먹거나 쓰기, 바로 되팔기 · 종류마다 '+BAGMAX+'개까지', bagList(!drwEx())) + gearBag() + petSlot()],
-  craft:[() => '제작', () => { const t = CL.crt === 'make' ? 'make' : 'cook'; return `<div class="crt6"><button class="${t==='cook'?'on':''}" data-act="crtab" data-v="cook">요리</button><button class="${t==='make'?'on':''}" data-act="crtab" data-v="make">아이템 제작</button></div>` + craftSec(t); }],
-  shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`],
+  craft:[() => '제작', () => { const t = CL.crt === 'make' ? 'make' : 'cook'; return `<div class="crt6"><button class="${t==='cook'?'on':''}" data-act="crtab" data-v="cook">요리</button><button class="${t==='make'?'on':''}" data-act="crtab" data-v="make">아이템 제작</button></div>` + craftSec(t); }, () => CL.crt === 'make' ? '2F 비품실 · 아이템 제작' : '5F 공용 주방 · 요리'],
+  shop:[() => '매점', () => `<div class="v-store">${shopHTML()}</div>`, () => '2F 비품실 매점'],
 };
 const drwOn = () => S.in && cur !== 'login' && !(S.ex && !S.ex.fin && cur === 'gate');
 const drwEx = () => !!(S.ex && !S.ex.fin);
-function drwOf(){ const d = CL.dr; if(!d) return null; if(d[0] === 'g'){ const g = GDR[d.slice(2)]; return g ? {n:g[0](), fn:g[1]} : null; } return null; }
+function drwOf(){ const d = CL.dr; if(!d) return null; if(d[0] === 'g'){ const g = GDR[d.slice(2)]; return g ? {n:(g[2]||g[0])(), fn:g[1]} : null; } return null; }
+/* 층 안에서는 서랍을 여는 버튼만 둔다. 서랍이 본체 */
+const drwGo = (k, h, d) => { const v = k === 'cook' || k === 'make' ? 'craft' : k; return `<div class="drwgo"><div><b>${h}</b><p>${d}</p></div><button class="btn pri" data-act="drwgo" data-v="${k}">${v === 'shop' ? '매점' : '제작'} 서랍 열기 →</button></div>`; };
 function paintDrw(){ let R = document.getElementById('ftabs'), D = document.getElementById('drw'), B = document.getElementById('drwbk');
   if(!R){ B = document.createElement('div'); B.id = 'drwbk'; B.dataset.act = 'drwx'; D = document.createElement('aside'); D.id = 'drw'; D.setAttribute('aria-label','서랍'); D.innerHTML = '<div class="drw-h"><b id="drwt"></b><button data-act="drwx" aria-label="서랍 닫기">닫기 ✕</button></div><div class="xwin v6 drww"><div class="xbody xpage drw-b" id="drwb"></div></div>'; R = document.createElement('nav'); R.id = 'ftabs'; R.setAttribute('aria-label','파일첩'); document.body.append(B, D, R); }
   if(!drwOn()){ CL.dr = null; R.hidden = true; D.classList.remove('open'); B.classList.remove('open'); R.classList.remove('open'); return; }
@@ -5084,7 +5096,7 @@ V.dorm = () => ttl('5F','기숙사') + frame({ main:'침대',
     ${S.sleepEnd ? '<button class="btn sleepx" data-act="sleepx">그만 자고 일어나기 (회복 없음)</button>' : ''}
     ${S.note?`<p class="xok">${S.note}</p>`:''}
     <p class="fine6">* 얼마나 잘지 고르고 잠들어요. 자는 동안 다른 층에 다녀와도 됩니다.<br>* 6시간 넘게 푹 자면 침식도도 같이 내려가요.<br>* 침대 밑을 보지 마세요. 보더라도 아무 말 하지 마세요.<br>* 룸메이트가 둘로 보이면 관리동에 신고.</p>`,
-  tabs:[['cook','공용 주방',()=>craftSec('cook')],['pet','반려 크리처',petSec]] });
+  tabs:[['cook','공용 주방',()=>drwGo('cook','공용 주방','재료로 요리해요. 제작 서랍의 요리 칸과 같은 곳이에요.')],['pet','반려 크리처',petSec]] });
 
 const POSTS = [
   ['공지','amber','4분기 잠열 할당량 안내','목표 20,000 Zz. 마감까지 23일. 추출실 3호는 정신이 높은 사원에게 먼저 배정합니다.','12.01'],
@@ -5145,13 +5157,22 @@ V.archive = () => { const hid = CREATURES.reduce((n,c)=>n+3-docN(c.id),0), fs = 
     left: `<div class="crgrid">${L.map((c,i)=>`<button class="crt npct${(S.npc|0)===i?' on':''}" data-act="npc" data-v="${i}"><span class="id">${esc(c.rank||'')}</span><span class="pho npcp">${portrait(c.hair,c.cloth)}</span><b>${esc(c.n)}</b><small>${esc(TM(c.team||''))}</small></button>`).join('')}</div><p class="fine6">직급마다 한 사람씩 · 누르면 오른쪽에 인사 기록이 펼쳐집니다.</p>`,
     aside: npcDoc,
     tabs:[['emp',`사원 ${empList().length}`, rosterBoard],['cr',`크리처 ${CREATURES.length}`, () => `<div class="xgrid arcg"><div class="xmain"><div class="crgrid">${CREATURES.map(c=>`<button class="crt${S.arc===c.id?' on':''}" data-act="arc" data-v="${c.id}"><span class="id">${c.id}</span>${dots3(docN(c.id))}${crPix(c.id,64)}<b>${knows(c.id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]}</small></button>`).join('')}</div><p class="fine6">가려진 칸 ${hid} · 문서를 누르면 오른쪽에 펼쳐집니다.</p></div><div class="xside">${crDoc()}</div></div>`],['dex','도감',dexTab]] }); };
+/* 도감 물음표 칸 힌트: 어디서 손에 넣는지 한 줄 */
+function dexWhere(k, f){
+  if(f === 'crop'){ const c = CROPS.find(x => x.k === k); return c && c.sp ? 'B1 농장 온실에서 길러요' : 'B1 농장 공용 밭에서 길러요'; }
+  if(f === 'gear'){ const g = GEAR[k] || {}; if(g.from){ const c = CR(g.from); return `B2 추출실 「${c ? (knows(c.id,'a') ? c.name : '???') : '???'}」에게서 받아요`; } return g.price > 0 ? '2F 비품실 장비 매점에서 팔아요' : '어딘가에서 나와요'; }
+  const r = RECIPES.find(x => x.out === k);
+  if(inShop(k)) return '2F 비품실 매점에서 팔아요';
+  if(r) return r.kind === 'cook' ? '5F 공용 주방에서 요리해요' : '2F 비품실에서 만들어요';
+  if(GACHA.some(g => g[0] === k)) return '2F 비품 뽑기에서 나와요';
+  return '아래층 탐사에서 주워요'; }
 function dexTab(){ const D = dexSync(), cropK = CROPS.map(c => c.k), F = CL.dexF || 'crop';
   const G = {crop:['작물', CROPS.filter(c => ITEMS[c.k]).map(c => [c.k, ITEMS[c.k].n, `${c.g < 1 ? Math.round(c.g*60)+'분' : c.g+'시간'}이면 자라요${c.sp ? ' · 온실 전용' : ''}`])],
     item:['아이템', Object.keys(ITEMS).filter(k => !cropK.includes(k)).map(k => [k, ITEMS[k].n, itD(ITEMS[k])])],
     gear:['장비', Object.keys(GEAR).map(k => [k, GEAR[k].n, esc(GEAR[k].d||''), 1])]};
   const cnt = k => G[k][1].filter(x => D[x[0]]).length, L = G[F][1];
   return `<div class="dexh">${Object.keys(G).map(k => `<button class="${F===k?'on':''}" data-act="dexf" data-v="${k}">${G[k][0]} <small>${cnt(k)} / ${G[k][1].length}</small></button>`).join('')}</div>
-    <div class="dexg">${L.map(([k,n,d,g]) => D[k] ? `<div class="dex">${pix(g ? (GEAR[k].icon&&SP[GEAR[k].icon]?GEAR[k].icon:SP[k]?k:'g_helmet') : k,48)}<b>${esc(n)}</b><small>${d}</small></div>` : `<div class="dex no"><span class="q">?</span><b>???</b><small>아직 손에 넣은 적 없음</small></div>`).join('')}</div>
+    <div class="dexg">${L.map(([k,n,d,g]) => D[k] ? `<div class="dex">${pix(g ? (GEAR[k].icon&&SP[GEAR[k].icon]?GEAR[k].icon:SP[k]?k:'g_helmet') : k,48)}<b>${esc(n)}</b><small>${d}</small></div>` : `<div class="dex no"><span class="q">?</span><b>???</b><small>${esc(dexWhere(k, F))}</small></div>`).join('')}</div>
     <p class="fine6">한 번이라도 가방에 들어온 것이 도감에 남아요. 다 써도 지워지지 않습니다.</p>`; }
 
 const retTab = () => { const ks = Object.keys(S.bag).filter(k=>ITEMS[k].sell);
@@ -5164,8 +5185,8 @@ function gachaStrip(){ const L = Array.isArray(S.gachaRes) ? S.gachaRes.filter(k
   return `<div class="gc7"><div class="t"><b>비품 뽑기</b><span>창고 자판기 · 뭐가 나올지 회사도 몰라요</span></div><div class="b"><button class="btn sm pri" data-act="gacha" data-n="1"${S.zz>=GP?'':' disabled'}>1번 · ${GP} Zz</button><button class="btn sm pri" data-act="gacha" data-n="10"${S.zz>=GP*10?'':' disabled'}>10번 · ${(GP*10).toLocaleString()} Zz</button></div>
     ${L.length ? `<div class="r">방금 나온 것 ${L.map(k => `<span class="tipi" tabindex="0" data-tip="${esc(ITEMS[k].n)}">${pix(k,24)}</span>`).join('')}</div>` : ''}</div>`; }
 V.store = () => ttl('2F','비품실') + frame({ main:'사기',
-  left: `${gachaStrip()}<div style="margin-top:22px">${rationHTML()}</div><div style="margin-top:${S.ration?16:30}px">${shopHTML()}</div>`,
-  tabs:[['gear','장비',gearSec],['sell','팔기 · 제작',()=>retTab()+'<div style="margin-top:28px">'+craftSec('make')+'</div>']] });
+  left: `${gachaStrip()}<div style="margin-top:22px">${rationHTML()}</div><div style="margin-top:${S.ration?16:30}px">${drwGo('shop','매점','회복약, 탐사 도구, 서류를 여기서 사요. 어느 층에서든 오른쪽 서랍으로 똑같이 열려요.')}</div>`,
+  tabs:[['gear','장비',gearSec],['sell','팔기 · 제작',()=>retTab()+'<div style="margin-top:28px">'+drwGo('make','아이템 제작','재료를 모아 도구를 만들어요. 제작 서랍의 아이템 제작 칸과 같은 곳이에요.')+'</div>']] });
 
 /* ───────── 걸어 다니는 농장 ─────────
    밭 열두 칸을 직접 걸어 다니며 돌봅니다. 구획마다 네 칸, 칸마다 따로 심고 물 주고 거둡니다 */
@@ -5404,13 +5425,19 @@ function wardCard(x){ const id = x.cr, c = CR(id); if(!c) return ''; const w = w
       <button class="wgo" data-act="extract" data-id="${id}"${S.busy||!leftToday('extract')?' disabled':''}>잠들어 연결하기 <b>${extractRate(id)}%</b></button>
       ${l?`<p class="narr">${l.ok?`추출 성공. <b>+${l.zz} Zz</b>`:'추출 실패. 꿈이 닿지 않았습니다.'} 침식도 +${l.up}.</p>`:''}
       <p class="fine6">오늘 추출 ${leftToday('extract')}번 · 돌보기 ${leftToday('care')}번 남음 · 추출할 때마다 침식도가 오릅니다<br>* 안정도 10마다 성공률 +1%, 하루에 20씩 떨어집니다. 좋아하는 행동과 싫어하는 행동은 해 보면 단추에 표시돼요.</p></div></div>`; }
+/* 넓은 화면 추출실 오른쪽: 지금 고른 크리처의 문서 요약 */
+function wardDoc(id){ const c = CR(id); if(!c) return ''; const nd = docNeed(), w = wd(id), line = k => docConf(id,k) >= nd ? esc(String(docText(c,k)).split('\n')[0]) : '<span class="redact">가려진 기록</span>';
+  const seen = Object.entries(w.seen||{}), CN = {pat:'쓰다듬기',play:'놀아 주기',talk:'말 걸기'};
+  return `<div class="wdoc"><div class="lbl k"><i class=shp></i>FILE ${c.id}</div><div class="wd-h">${crPix(id,72)}<div><b>${knows(id,'a')?esc(c.name):'???'}</b><small>${GRADES[c.grade]} · 발견 ${esc(c.at)}</small><small>내가 채운 칸 ${docN(id)} / 3</small></div></div>
+    <dl class="wd-l"><div><dt>외형</dt><dd>${line('a')}</dd></div><div><dt>특징</dt><dd>${line('b')}</dd></div><div><dt>파훼법</dt><dd>${line('c')}</dd></div>${seen.length ? `<div><dt>돌봐 본 것</dt><dd>${seen.map(([k,v]) => `${esc((CARE[k]||{}).n || CN[k] || k)} ${v==='like'?'좋아함':v==='hate'?'싫어함':'보통'}`).join(' · ')}</dd></div>` : ''}</dl>
+    <button class="btn sm" data-act="wdoc" data-v="${id}">3F 문서고에서 전체 보기 →</button></div>`; }
 V.ward = () => {
     if(!WARDX().some(x => x.room === S.wroom)) S.wroom = (WARDX()[0]||{}).room || '';
   const sel = S.wroom;
   const strip = `<div class="wstrip">${WARDX().map(x => { const c = CR(x.cr); if(!c) return ''; const w = wd(x.cr); return `<button class="${sel===x.room?'on':''}${w.out?' al':''}" data-act="wroom" data-v="${esc(x.room)}"><span>${esc(x.room)}</span><b>${esc(c.name)}</b><small>${w.out ? '!! 탈출' : `호감 ${w.love} · 스트레스 ${w.stress}`}</small></button>`; }).join('')}</div>`;
   const logTab = () => sec('추출 기록','최근 5번',S.wardLog.length?`<ul class="logl">${S.wardLog.slice(0,5).map(x=>`<li class="${x.ok?'':'bad'}"><b>${x.ok?'성공 · +'+x.zz+' Zz':'실패'}</b>${x.id && CR(x.id) ? ' · '+esc(CR(x.id).name) : ''} · 침식도 +${x.up}</li>`).join('')}</ul>`:'<p class="xp">아직 기록이 없습니다.</p>');
   const x = WARDX().find(q => q.room === sel);
-  return ttl('B2','관리동') + frame({ main:'추출실', left: strip + `<div class="wards6 one">${x ? wardCard(x) : '<p class="xp">추출실이 비어 있어요.</p>'}</div>`,
+  return ttl('B2','관리동') + frame({ main:'추출실', left: strip + `<div class="wards6 ${x && isWide() ? 'wd2' : 'one'}">${x ? wardCard(x) + (isWide() ? wardDoc(x.cr) : '') : '<p class="xp">추출실이 비어 있어요.</p>'}</div>`,
     tabs:[['log','기록',logTab],['cr','크리처',()=>sec('추출실에 있는 크리처',`${WARDX().filter(q => CR(q.cr)).length}`, WARDX().filter(q => CR(q.cr)).map(q => crRow(q.cr)).join('')) + sec('포획해 둔 크리처', capsDone()+'종 · 추출량 +'+capsDone()*10+'%', capsDone() ? Object.keys(S.cap).filter(CR).map(crRow).join('') : '<p class="xp">문서를 다 채운 크리처는 3F 문서고에서 포획할 수 있습니다.</p>')]] });
 };
 
@@ -5616,7 +5643,7 @@ function exploreView(){
   const tabs = [['rule','규칙서',()=>lawtag(ex.m),'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'],['rec','현장 기록',exRec,'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.500"/>'],['memo','메모',()=>memos(ex.m),'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>'],['bag','가방'+(S.bagNew?' N':''),()=>{ S.bagNew = 0; return sec('가방','탐사 중에도 바로 쓸 수 있어요',bagList()); },'<path d="M5 8h14v12H5zM9 8V5h6v3"/>'],['care','자동 사용'+(ACARE().hpOn||ACARE().calmOn?' ●':''),careView,'<path d="M12 5v14M5 12h14"/><rect x="3.5" y="3.5" width="17" height="17"/>']];
   const pk = tabs.find(x=>x[0]===S.exPop); FR.cur = pk ? pk[2] : () => '';
   return `<div class="xwin exw"><div class="xbar"><span class="code-s">${m.f}</span><b>${m.n}</b><span class="tg ${GC[m.g]}">${GRADES[m.g]}</span><span class="qt">「${m.q}」</span>${condChips()}</div>
-    <div class="exs"><div class="exm">${left}</div>
+    <div class="exs${pk?' pop':''}"><div class="exm">${left}</div>
       <div class="exi">${tabs.map(t=>`<button class="${pk&&pk[0]===t[0]?'on':''}" data-act="expop" data-v="${t[0]}" aria-expanded="${!!(pk&&pk[0]===t[0])}">${SVGI(t[3])}<span>${t[1]}</span></button>`).join('')}</div>
       ${pk?`<div class="expop" role="dialog" aria-label="${pk[1]}"><div class="h"><b>${pk[1]}</b><button data-act="expop" data-v="" aria-label="접기">접기 ×</button></div><div class="xbody">${FR.cur()}</div></div>`:''}</div></div>`;
 }
@@ -6079,6 +6106,8 @@ const ACT = {
     if(t) (S.ftab || (S.ftab = {}))[v] = t; if(cur !== v) go(v); else render(); window.scrollTo(0, 0); },
   drw(el){ const v = el.dataset.v; CL.dr = CL.dr === v ? null : v; if(CL.dr && PHONE.matches && S.msg.open){ S.msg.open = false; paintMsgr(); } paintDrw(); },
   drwx(){ CL.dr = null; paintDrw(); },
+  wdoc(el){ S.arc = el.dataset.v; (S.ftab || (S.ftab = {})).archive = 'cr'; go('archive'); window.scrollTo(0,0); },
+  drwgo(el){ const k = el.dataset.v; if(k === 'cook' || k === 'make'){ CL.crt = k; CL.dr = 'g:craft'; } else CL.dr = 'g:'+k; if(PHONE.matches && S.msg.open){ S.msg.open = false; paintMsgr(); } paintDrw(); },
   mgo(el){ S.msg.open = false; paintMsgr(); const f = ACT[el.dataset.a]; if(f) f(el); paintDrw(); },
   sleepx(){ if(!S.sleepEnd) return; S.sleepEnd = 0; S.day.sleep = Math.max(0, (S.day.sleep|0) - 1); S.note = ''; save(); render(); toast('자다가 일어났어요. 회복은 없고, 오늘 잠 횟수는 돌려받았어요.'); },
   popx(){ const el = document.getElementById('popx'); if(el) el.hidden = true; },
@@ -6205,7 +6234,7 @@ const ACT = {
     if(!leftToday('care')){ toast('오늘 돌보기 횟수를 다 썼어요.'); return; } S.day.care = (S.day.care||0) + 1;
     const fx = [], kind = x.like===k ? 'like' : x.hate===k ? 'hate' : 'ok'; w.seen[k] = kind;
     let mood = +a.mood || 0; if(a.stat && SN[a.stat] && !rollDice(a.stat, dcOf(40, WG(id))).ok){ mood = 0; S.ero += 3; fx.push(['잘 안 됐다 · 침식도 +3','bad']); }
-    if(mood && kind !== 'hate' && rnd(1,100) <= WSTAT_P){ const st = STK.includes(x.st) ? x.st : STK[(parseInt(String(id).replace(/\D/g,''),10)||0) % STK.length]; if(stBase(st) < STMAX){ S[st]++; fx.push([`${SN[st]} +1`,'ex']); setTimeout(() => popup(`「${esc((CR(id)||{}).name||id)}」 곁에 있다가 뭔가 옮아 왔어요.<br><b>${SN[st]} +1</b>`, '교감'), 300); } }
+    if(mood && kind !== 'hate' && rnd(1,100) <= WSTAT_P){ const st = STK.includes(x.st) ? x.st : STK[(parseInt(String(id).replace(/\D/g,''),10)||0) % STK.length]; if(stBase(st) < STMAX){ S[st]++; fx.push([`${SN[st]} +1`,'ex']); setTimeout(() => toast(`「${(CR(id)||{}).name||id}」 곁에 있다가 옮아 왔어요 · ${SN[st]} +1`), 300); } }
     if(kind==='hate'){ w.mood = Math.max(0, w.mood-10); w.stress = Math.min(100, w.stress+30); w.love = Math.max(0, w.love-5); fx.push(['싫어한다','bad'],['스트레스 +30','bad']); }
     else { if(mood){ const m = kind==='like' ? Math.round(mood*1.5) : mood; w.mood = Math.min(100, w.mood+m); fx.push([`안정도 +${m}`,'ex']); }
       const lv = kind==='like' ? 12 : 4, st = kind==='like' ? 15 : 5; w.love = Math.min(100, w.love+lv); w.stress = Math.max(0, w.stress-st); fx.push([`${kind==='like'?'좋아한다 · ':''}호감도 +${lv}`,'ex']); }
